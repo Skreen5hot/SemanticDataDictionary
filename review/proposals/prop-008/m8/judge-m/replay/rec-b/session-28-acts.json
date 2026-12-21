@@ -1,0 +1,1770 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Rack 🖥 0",
+   "keys": [
+    "ot:Rack 🖥 0",
+    "at:Rack 🖥 0/Label 🏷",
+    "at:Rack 🖥 0/a~1b~0c 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "keys": [
+    "at:Rack 🖥 0/Cost~0Center"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 🖥 0/Owner",
+   "keys": [
+    "at:Rack 🖥 0/Owner"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 🖥 0/Active",
+   "keys": [
+    "at:Rack 🖥 0/Active"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 🖥 0/a~1b~0c",
+   "keys": [
+    "at:Rack 🖥 0/a~1b~0c"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Data \"Center\" 1",
+   "keys": [
+    "ot:Data \"Center\" 1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Version",
+   "keys": [
+    "at:Data \"Center\" 1/Version"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Email",
+   "keys": [
+    "at:Data \"Center\" 1/Email"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Code",
+   "keys": [
+    "at:Data \"Center\" 1/Code"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Purchase Date",
+   "keys": [
+    "at:Data \"Center\" 1/Purchase Date"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Name",
+   "keys": [
+    "at:Data \"Center\" 1/Name"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Email 2",
+   "keys": [
+    "at:Data \"Center\" 1/Email 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/URL",
+   "keys": [
+    "at:Data \"Center\" 1/URL"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "keys": [
+    "at:Data \"Center\" 1/Label 🏷"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Version 2",
+   "keys": [
+    "at:Data \"Center\" 1/Version 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "keys": [
+    "at:Data \"Center\" 1/Serial Number"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Scan Event 2",
+   "keys": [
+    "ot:Scan Event 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 2/Ports~1Protocols",
+   "keys": [
+    "at:Scan Event 2/Ports~1Protocols"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 2/Code 2",
+   "keys": [
+    "at:Scan Event 2/Code 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 2/Status",
+   "keys": [
+    "at:Scan Event 2/Status"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 2/Ports~1Protocols 2",
+   "keys": [
+    "at:Scan Event 2/Ports~1Protocols 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "keys": [
+    "at:Data \"Center\" 1/Cost~0Center 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "keys": [
+    "at:Data \"Center\" 1/Owner 2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 2/Code",
+   "keys": [
+    "at:Scan Event 2/Code"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:43Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Rack 🖥 0",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 🖥 0/Active",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 2/Code",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 2/Status",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:46Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Version",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:46Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Email 2",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Email",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "decision": "accept",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:48Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Rack 🖥 0/Owner",
+    "at:Rack 🖥 0/a~1b~0c"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:48Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+     "id": "t2"
+    },
+    {
+     "key": "ot:Data \"Center\" 1"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:51Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+     "id": "t2"
+    },
+    {
+     "key": "ot:Data \"Center\" 1"
+    }
+   ],
+   "clears": 34,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:55Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+     "id": "t1"
+    },
+    {
+     "key": "ot:Data \"Center\" 1"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Code",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "decision": "reject",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Email 2",
+   "decision": "reject",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Name",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/URL",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Version",
+   "decision": "reject",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Version 2",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 🖥 0/Active",
+   "decision": "reject",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Data \"Center\" 1",
+   "decision": "reject",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Rack 🖥 0",
+   "decision": "reject",
+   "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "decision": "accept",
+   "report": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:57Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Rack 🖥 0/Owner",
+    "at:Rack 🖥 0/a~1b~0c"
+   ],
+   "clears": 33,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:31:58Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:39.681Z",
+   "t1": "2026-12-15T16:31:39.770Z",
+   "extra": {
+    "key": "ot:Rack 🖥 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 🖥 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:39.876Z",
+   "t1": "2026-12-15T16:31:39.986Z",
+   "extra": {
+    "key": "at:Rack 🖥 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 🖥 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:40.065Z",
+   "t1": "2026-12-15T16:31:40.134Z",
+   "extra": {
+    "key": "at:Rack 🖥 0/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 🖥 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:40.200Z",
+   "t1": "2026-12-15T16:31:40.255Z",
+   "extra": {
+    "key": "at:Rack 🖥 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 🖥 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:40.344Z",
+   "t1": "2026-12-15T16:31:40.475Z",
+   "extra": {
+    "key": "at:Rack 🖥 0/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 🖥 0/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:40.593Z",
+   "t1": "2026-12-15T16:31:40.699Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:40.812Z",
+   "t1": "2026-12-15T16:31:40.907Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.025Z",
+   "t1": "2026-12-15T16:31:41.119Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.216Z",
+   "t1": "2026-12-15T16:31:41.324Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.411Z",
+   "t1": "2026-12-15T16:31:41.495Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.561Z",
+   "t1": "2026-12-15T16:31:41.618Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.676Z",
+   "t1": "2026-12-15T16:31:41.736Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Email 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Email 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.806Z",
+   "t1": "2026-12-15T16:31:41.868Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/URL"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/URL",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:41.920Z",
+   "t1": "2026-12-15T16:31:41.968Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.031Z",
+   "t1": "2026-12-15T16:31:42.086Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Version 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Version 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.160Z",
+   "t1": "2026-12-15T16:31:42.235Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.299Z",
+   "t1": "2026-12-15T16:31:42.369Z",
+   "extra": {
+    "key": "ot:Scan Event 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Scan Event 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.442Z",
+   "t1": "2026-12-15T16:31:42.513Z",
+   "extra": {
+    "key": "at:Scan Event 2/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.577Z",
+   "t1": "2026-12-15T16:31:42.636Z",
+   "extra": {
+    "key": "at:Scan Event 2/Code 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Code 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.700Z",
+   "t1": "2026-12-15T16:31:42.754Z",
+   "extra": {
+    "key": "at:Scan Event 2/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.823Z",
+   "t1": "2026-12-15T16:31:42.884Z",
+   "extra": {
+    "key": "at:Scan Event 2/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:42.939Z",
+   "t1": "2026-12-15T16:31:43.024Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Cost~0Center 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Cost~0Center 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:43.120Z",
+   "t1": "2026-12-15T16:31:43.172Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Owner 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Owner 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:43.250Z",
+   "t1": "2026-12-15T16:31:43.310Z",
+   "extra": {
+    "key": "at:Scan Event 2/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:45.181Z",
+   "t1": "2026-12-15T16:31:45.284Z",
+   "extra": {
+    "key": "ot:Rack 🖥 0",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 🖥 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:45.468Z",
+   "t1": "2026-12-15T16:31:45.585Z",
+   "extra": {
+    "key": "at:Rack 🖥 0/Active",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 🖥 0/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:45.765Z",
+   "t1": "2026-12-15T16:31:45.926Z",
+   "extra": {
+    "key": "at:Scan Event 2/Code",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:46.166Z",
+   "t1": "2026-12-15T16:31:46.318Z",
+   "extra": {
+    "key": "at:Scan Event 2/Status",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 2/Status",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:46.573Z",
+   "t1": "2026-12-15T16:31:46.836Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Version",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Version",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:47.105Z",
+   "t1": "2026-12-15T16:31:47.277Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Email 2",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Email 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:47.554Z",
+   "t1": "2026-12-15T16:31:47.743Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Cost~0Center 2",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Cost~0Center 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:47.987Z",
+   "t1": "2026-12-15T16:31:48.169Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Email",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:48.409Z",
+   "t1": "2026-12-15T16:31:48.551Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Serial Number",
+    "rp": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Serial Number",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 0",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:48.689Z",
+   "t1": "2026-12-15T16:31:49.067Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t2",
+     "known:ot:Data \"Center\" 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      3
+     ],
+     "labels": [
+      "at:Rack 🖥 0/Owner",
+      "at:Rack 🖥 0/a~1b~0c"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 2",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:50.878Z",
+   "t1": "2026-12-15T16:31:51.178Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1|",
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t2",
+     "known:ot:Data \"Center\" 1",
+     "9e4b2e870e2cd4f0f1b1126beeaccb1ba1645d0a00615384e4d4da57d466b400|t1",
+     "9e4b2e870e2cd4f0f1b1126beeaccb1ba1645d0a00615384e4d4da57d466b400|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Data \"Center\" 1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "known 6",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:55.763Z",
+   "t1": "2026-12-15T16:31:55.835Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1|",
+     "known:ot:Data \"Center\" 1",
+     "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121|t1",
+     "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true,
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 7",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:56.140Z",
+   "t1": "2026-12-15T16:31:56.352Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1|",
+     "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t2",
+     "known:ot:Data \"Center\" 1",
+     "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121|t1",
+     "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Data \"Center\" 1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 8",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:56.637Z",
+   "t1": "2026-12-15T16:31:56.717Z",
+   "extra": {
+    "ref": "known:ot:Data \"Center\" 1",
+    "items": [
+     "at:Rack 🖥 0/Active",
+     "at:Data \"Center\" 1/Version",
+     "at:Data \"Center\" 1/Code",
+     "at:Data \"Center\" 1/Name",
+     "at:Data \"Center\" 1/Email 2",
+     "at:Data \"Center\" 1/Cost~0Center 2",
+     "at:Data \"Center\" 1/URL",
+     "at:Data \"Center\" 1/Label 🏷",
+     "at:Data \"Center\" 1/Version 2",
+     "at:Data \"Center\" 1/Owner 2",
+     "ot:Data \"Center\" 1",
+     "at:Rack 🖥 0/Cost~0Center",
+     "ot:Rack 🖥 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Rack 🖥 0/Label 🏷"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Data \"Center\" 1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 9",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:57.426Z",
+   "t1": "2026-12-15T16:31:57.500Z",
+   "extra": {
+    "key": "at:Data \"Center\" 1/Owner 2",
+    "rp": "c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 1/Owner 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 11",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:31:58.342Z",
+   "t1": "2026-12-15T16:31:58.417Z",
+   "extra": {
+    "conf": [
+     "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|ot:Data \"Center\" 1|"
+    ],
+    "ref": "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|ot:Data \"Center\" 1|"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|ot:Data \"Center\" 1|",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,564 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1site-2~1owner-8",
+   "text": "<b>x</b>, approved",
+   "by": "",
+   "at": "2026-12-16T09:00:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 2/Ports~1Protocols 2",
+   "decision": "reject",
+   "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+   "by": "Alice",
+   "at": "2026-12-16T09:00:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 2/Purchase Date",
+   "decision": "reject",
+   "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+   "by": "Alice",
+   "at": "2026-12-16T09:00:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1site-2~1owner-8",
+   "decision": "reject",
+   "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+   "by": "Alice",
+   "at": "2026-12-16T09:00:18Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Site 2/Purchase Date",
+   "decision": "reject",
+   "clears": 2,
+   "by": "Alice",
+   "at": "2026-12-16T09:00:23Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Person 0",
+    "at:object-type-attribute~1person-0~1ip-address-0",
+    "at:Person 0/Code",
+    "at:object-type-attribute~1person-0~1notes-1",
+    "ot:object-type~1site-2-2",
+    "at:object-type-attribute~1site-2~1ports-protocols-6",
+    "at:object-type-attribute~1site-2~1notes-7",
+    "at:Site 2/Purchase Date",
+    "at:Site 2/Label 🏷",
+    "at:Site 2/Purchase Date 2"
+   ],
+   "reports": [
+    "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce",
+    "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce",
+    "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce",
+    "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T09:00:23Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Site 2/Ports~1Protocols 2",
+    "at:object-type-attribute~1site-2~1owner-8"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T09:00:26Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1site-2~1ports-protocols-6",
+   "text": "unknown , ? ,  —",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T09:00:30Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1site-2-2",
+   "decision": "accept",
+   "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T09:00:37Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 2/Purchase Date 2",
+   "decision": "accept",
+   "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T09:00:38Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Site 2/Ports~1Protocols 2",
+    "at:object-type-attribute~1site-2~1owner-8"
+   ],
+   "clears": 6,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T09:00:42Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Site 2/Ports~1Protocols 2",
+   "decision": "reject",
+   "clears": 1,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T09:00:42Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1site-2~1owner-8",
+   "decision": "reject",
+   "clears": 3,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T09:00:43Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Site 2/Ports~1Protocols 2",
+    "at:object-type-attribute~1site-2~1owner-8"
+   ],
+   "reports": [
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299",
+    "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T09:00:43Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "nullEq",
+   "step": 3,
+   "by": "",
+   "t0": "2026-12-16T09:00:17.452Z",
+   "t1": "2026-12-16T09:00:17.488Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-2~1owner-8"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1site-2~1owner-8",
+     "nth": 0,
+     "v": "<b>x</b>, approved",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 4,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:18.595Z",
+   "t1": "2026-12-16T09:00:18.755Z",
+   "extra": {
+    "ref": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+    "items": [
+     "at:Site 2/Ports~1Protocols 2",
+     "at:object-type-attribute~1site-2~1owner-8",
+     "at:Site 2/Purchase Date"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 5,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:19.060Z",
+   "t1": "2026-12-16T09:00:19.262Z",
+   "extra": {
+    "ref": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+    "items": [
+     "at:Site 2/Ports~1Protocols 2",
+     "at:object-type-attribute~1site-2~1owner-8",
+     "at:Site 2/Purchase Date"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 9,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:22.987Z",
+   "t1": "2026-12-16T09:00:23.134Z",
+   "extra": {
+    "key": "at:Site 2/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 2/Purchase Date",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 12,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:23.754Z",
+   "t1": "2026-12-16T09:00:24.001Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 13,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:24.449Z",
+   "t1": "2026-12-16T09:00:24.935Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-2~1owner-8",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1site-2~1owner-8",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 15,
+   "by": "Alice",
+   "t0": "2026-12-16T09:00:26.401Z",
+   "t1": "2026-12-16T09:00:27.036Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t1",
+     "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+     "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0,
+      1
+     ],
+     "labels": [
+      "at:Site 2/Ports~1Protocols 2",
+      "at:object-type-attribute~1site-2~1owner-8"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 19,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T09:00:30.796Z",
+   "t1": "2026-12-16T09:00:30.818Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-2~1ports-protocols-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "unknown , ? ,  —",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1site-2~1ports-protocols-6",
+     "nth": 0,
+     "v": "unknown , ? ,  —",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 23,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T09:00:37.750Z",
+   "t1": "2026-12-16T09:00:37.983Z",
+   "extra": {
+    "key": "ot:object-type~1site-2-2",
+    "rp": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1site-2-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 25,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T09:00:38.788Z",
+   "t1": "2026-12-16T09:00:38.894Z",
+   "extra": {
+    "key": "at:Site 2/Purchase Date 2",
+    "rp": "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 2/Purchase Date 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T09:00:42.573Z",
+   "t1": "2026-12-16T09:00:42.698Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t1",
+     "24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2",
+     "split:24871ff24216670075e227f69e98f19dca6ee84f261784bcc4db14eba1d49299|t2|",
+     "5e182275291047404996542e74512899819bbc8bcfc1d1ef1de21b18d5b4abce|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T09:00:42.813Z",
+   "t1": "2026-12-16T09:00:42.910Z",
+   "extra": {
+    "key": "at:Site 2/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 2/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T09:00:43.022Z",
+   "t1": "2026-12-16T09:00:43.093Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-2~1owner-8"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-2~1owner-8",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T09:00:43.187Z",
+   "t1": "2026-12-16T09:00:43.488Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

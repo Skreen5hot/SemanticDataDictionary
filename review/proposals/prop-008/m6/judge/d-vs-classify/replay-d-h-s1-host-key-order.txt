@@ -1,0 +1,69 @@
+=== d-h-s1-host/V-S9/5
+op 3: code E-ACC-UNCOVERED; CLI key "at:object-type-attribute~1organization-6~1code-17"; model key "at:Ticket 30/Status"; ambiguous []
+   uncovered entries in decisions order: [{"i":72,"key":"at:object-type-attribute~1organization-6~1code-17","report":"0d6b3fb6","decision":"accept"},{"i":115,"key":"at:Ticket 30/Status","report":"d3c46204","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/6
+op 5: code E-ACC-UNCOVERED; CLI key "ot:Ports~1Protocols 22"; model key "at:Licence 3/IP Address#10"; ambiguous []
+   uncovered entries in decisions order: [{"i":45,"key":"ot:Ports~1Protocols 22","report":"fbb8e632","decision":"accept"},{"i":93,"key":"at:Licence 3/IP Address#10","report":"eb5d6eb4","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/7
+op 4: code E-ACC-UNCOVERED; CLI key "at:object-type-attribute~1organization-5~1url-3-86"; model key "at:object-type-attribute~1network-3~1cost-center-2-28"; ambiguous []
+   uncovered entries in decisions order: [{"i":15,"key":"at:object-type-attribute~1organization-5~1url-3-86","report":"d80e8b1d","decision":"accept"},{"i":19,"key":"ot:object-type~1location-11-11","report":"d80e8b1d","decision":"accept"},{"i":63,"key":"at:object-type-attribute~1network-3~1cost-center-2-28","report":"d80e8b1d","decision":"accept"},{"i":67,"key":"ot:object-type~1network-8-8","report":"d80e8b1d","decision":"accept"},{"i":72,"key":"at:object-type-attribute~1software-12~1version-67","report":"d80e8b1d","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/11
+op 3: code E-ACC-UNCOVERED; CLI key "ot:object-type~1rack-15-15"; model key "at:object-type-attribute~1contract-13~1ports-protocols-64"; ambiguous []
+   uncovered entries in decisions order: [{"i":13,"key":"ot:object-type~1rack-15-15","report":"e93f1f9a","decision":"accept"},{"i":29,"key":"at:object-type-attribute~1contract-13~1ports-protocols-64","report":"cd8646a6","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 4: code E-ACC-UNCOVERED; CLI key "ot:object-type~1rack-11-11"; model key "at:object-type-attribute~1organization-4~1start-28"; ambiguous []
+   uncovered entries in decisions order: [{"i":29,"key":"ot:object-type~1rack-11-11","report":"04ffd5aa","decision":"accept"},{"i":41,"key":"ot:object-type~1organization-4-4","report":"e93f1f9a","decision":"accept"},{"i":57,"key":"at:object-type-attribute~1organization-4~1start-28","report":"e93f1f9a","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 5: code E-ACC-UNCOVERED; CLI key "at:object-type-attribute~1software-16~1code-95"; model key "at:object-type-attribute~1cafe-10~1owner-46"; ambiguous []
+   uncovered entries in decisions order: [{"i":2,"key":"at:object-type-attribute~1software-16~1code-95","report":"e93f1f9a","decision":"accept"},{"i":29,"key":"at:object-type-attribute~1cafe-10~1owner-46","report":"e93f1f9a","decision":"accept"},{"i":57,"key":"ot:object-type~1ports-protocols-5-5","report":"e93f1f9a","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/12
+op 4: code E-ACC-UNCOVERED; CLI key "ot:object-type~1location-11-11"; model key "at:object-type-attribute~1person-5~1serial-number-30"; ambiguous []
+   uncovered entries in decisions order: [{"i":18,"key":"ot:object-type~1location-11-11","report":"70af6501","decision":"accept"},{"i":39,"key":"at:object-type-attribute~1person-5~1serial-number-30","report":"38cdfe05","decision":"accept"},{"i":45,"key":"at:object-type-attribute~1rack-29~1ip-address-148","report":"9a4ebdad","decision":"accept"},{"i":48,"key":"ot:object-type~1vendor-18-18","report":"9a4ebdad","decision":"accept"},{"i":66,"key":"at:object-type-attribute~1rack-16~1owner-80","report":"70af6501","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/57
+op 3: code E-ACC-UNCOVERED; CLI key "ot:Vendor 12"; model key "at:Laptop 26/Name"; ambiguous []
+   uncovered entries in decisions order: [{"i":70,"key":"ot:Vendor 12","report":"84ebd687","decision":"accept"},{"i":126,"key":"at:Laptop 26/Name","report":"84ebd687","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 4: code E-ACC-UNCOVERED; CLI key "ot:Laptop 3"; model key "at:Contract 4/Größe 3"; ambiguous []
+   uncovered entries in decisions order: [{"i":8,"key":"ot:Laptop 3","report":"8a4d826c","decision":"accept"},{"i":17,"key":"at:Data \"Center\" 22/Größe 3","report":"84ebd687","decision":"accept"},{"i":26,"key":"at:Contract 4/Größe 3","report":"84ebd687","decision":"accept"},{"i":37,"key":"at:Location 31/a~1b~0c","report":"5c4a5439","decision":"accept"},{"i":91,"key":"at:Ports~1Protocols 14/Größe 4","report":"84ebd687","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 5: code E-ACC-UNCOVERED; CLI key "at:Vendor 16/IP Address#2"; model key "at:Contract 4/Code 2"; ambiguous []
+   uncovered entries in decisions order: [{"i":40,"key":"at:Vendor 16/IP Address#2","report":"8a4d826c","decision":"accept"},{"i":62,"key":"at:Contract 4/Code 2","report":"84ebd687","decision":"accept"},{"i":146,"key":"at:Location 9/IP Address","report":"84ebd687","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/63
+op 4: code E-ACC-UNCOVERED; CLI key "at:Server 31/Serial Number#2"; model key "at:Server 31/Ports~1Protocols"; ambiguous []
+   uncovered entries in decisions order: [{"i":13,"key":"at:Server 31/Serial Number#2","report":"0a0707c7","decision":"accept"},{"i":34,"key":"at:Server 31/Ports~1Protocols","report":"0a0707c7","decision":"accept"},{"i":55,"key":"ct:ot:Person 29","report":"0a0707c7","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 7: code E-ACC-UNCOVERED; CLI key "at:Site 33/Status"; model key "at:Site 30/Purchase Date"; ambiguous []
+   uncovered entries in decisions order: [{"i":52,"key":"at:Site 33/Status","report":"1815ed4f","decision":"accept"},{"i":55,"key":"at:Site 30/Purchase Date","report":"1815ed4f","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/64
+op 7: code E-ACC-UNCOVERED; CLI key "at:object-type-attribute~1network-19~1cost-center-56"; model key "at:Network 24/Serial Number 3"; ambiguous []
+   uncovered entries in decisions order: [{"i":12,"key":"at:object-type-attribute~1network-19~1cost-center-56","report":"f0c8b5b6","decision":"accept"},{"i":53,"key":"at:Rack 16/Purchase Date","report":"5ea3c1f8","decision":"accept"},{"i":63,"key":"at:Network 24/Serial Number 3","report":"5ea3c1f8","decision":"accept"},{"i":103,"key":"ot:object-type~1laptop-11-11","report":"f0c8b5b6","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/81
+op 2: code E-ACC-UNCOVERED; CLI key "at:Person 6/Purchase Date"; model key "at:Person 5/Owner"; ambiguous []
+   uncovered entries in decisions order: [{"i":14,"key":"at:Person 6/Purchase Date","report":"70d65ab7","decision":"accept"},{"i":33,"key":"at:Person 5/Owner","report":"70d65ab7","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/85
+op 1: code E-ACC-UNCOVERED; CLI key "at:Site 28/Label 🏷 2"; model key "at:Network 18/Serial Number"; ambiguous []
+   uncovered entries in decisions order: [{"i":76,"key":"at:Site 28/Label 🏷 2","report":"70443408","decision":"accept"},{"i":81,"key":"at:Network 18/Serial Number","report":"d112b0ce","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/93
+op 6: code E-ACC-UNCOVERED; CLI key "at:Location 16/Start #10"; model key "at:Cost~0Center 25/Active"; ambiguous []
+   uncovered entries in decisions order: [{"i":6,"key":"at:Location 16/Start #10","report":"4148544c","decision":"accept"},{"i":27,"key":"at:Cost~0Center 25/Active","report":"c0ba6b14","decision":"accept"},{"i":45,"key":"at:Network 24/Notes","report":"4148544c","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+op 10: code E-ACC-UNCOVERED; CLI key "at:Network 12/Version"; model key "at:Network 12/Ports~1Protocols 3#2"; ambiguous []
+   uncovered entries in decisions order: [{"i":24,"key":"at:Network 12/Version","report":"c0ba6b14","decision":"accept"},{"i":30,"key":"at:Network 12/Ports~1Protocols 3#2","report":"c0ba6b14","decision":"accept"},{"i":60,"key":"at:Rack 17/Version 4","report":"c0ba6b14","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/96
+op 3: code E-ACC-MISMATCH; CLI key null; model key undefined; ambiguous []
+   CLI message: Check report 1 was made against the known things of the SDD b6a0cb8a2324990456e99c49d9b6750f01dfaafb3d6e507e01070d0569592adc, which is not the known SDD of this act.
+op 9: code E-ACC-UNCOVERED; CLI key "at:object-type-attribute~1rack-17~1purchase-date-104"; model key "at:object-type-attribute~1data-center-21~1code-2-145"; ambiguous []
+   uncovered entries in decisions order: [{"i":12,"key":"at:object-type-attribute~1rack-17~1purchase-date-104","report":"2f5ff633","decision":"accept"},{"i":36,"key":"at:object-type-attribute~1data-center-21~1code-2-145","report":"2f5ff633","decision":"accept"}]
+   CLI names the first in decisions order: true ; model names the first in key order: true
+=== d-h-s1-host/V-S9/g3/4 (rerun dir, model after the fix; no line = CLI and model agree on every act)

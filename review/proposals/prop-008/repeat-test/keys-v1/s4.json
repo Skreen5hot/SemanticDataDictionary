@@ -1,0 +1,20 @@
+{
+  "sample": "s4",
+  "things": [
+    {"id": "k1", "label": "issue (ticket or work item)", "accept": ["cco:ont00000958", "cco:ont00000228"], "evidence": ["ent:#/issues/[]", "att:#/issues/[]/fields/summary"], "required": true, "note": "A Jira issue is a recorded request or report (information) or, read through it, the planned work it prescribes; both readings are defensible."},
+    {"id": "k2", "label": "assignee", "accept": ["cco:ont00001262", "cco:ont00001017"], "evidence": ["att:#/issues/[]/fields/assignee/accountId", "att:#/issues/[]/fields/assignee/displayName"], "required": true, "note": "The user account stands for a person (Agent tolerated for bot accounts)."},
+    {"id": "k3", "label": "reporter", "accept": ["cco:ont00001262", "cco:ont00001017"], "evidence": ["att:#/issues/[]/fields/reporter/accountId", "att:#/issues/[]/fields/reporter/displayName", "att:#/issues/[]/fields/reporter/active"], "required": true, "note": "The user account stands for a person (Agent tolerated for bot accounts)."}
+  ],
+  "types": {
+    "ent:#/issues/[]": {"thing": "k1"}
+  },
+  "attributes": {
+    "att:#/issues/[]/key": {"about": "owner", "thing": null, "note": "Identifier of the issue."},
+    "att:#/issues/[]/fields/summary": {"about": "owner", "thing": null, "note": "Short description of the issue."},
+    "att:#/issues/[]/fields/assignee/accountId": {"about": "other", "thing": "k2", "note": "Identifies the assignee, shared across all issues assigned to them."},
+    "att:#/issues/[]/fields/assignee/displayName": {"about": "other", "thing": "k2", "note": "Name of the assignee."},
+    "att:#/issues/[]/fields/reporter/accountId": {"about": "other", "thing": "k3", "note": "Identifies the reporter, shared across all issues they reported."},
+    "att:#/issues/[]/fields/reporter/displayName": {"about": "other", "thing": "k3", "note": "Name of the reporter."},
+    "att:#/issues/[]/fields/reporter/active": {"about": "other", "thing": "k3", "note": "Whether the reporter's account is active, a fact about the reporter not the issue."}
+  }
+}

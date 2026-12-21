@@ -1,0 +1,666 @@
+event 14: no visible Reconsider on at:Person 0/URL 2 #0
+event 25: paste (5397 characters): Rejected: 15 problem(s). Nothing from this reply can be used.
+event 27: paste (3810 characters): Rejected: 3 problem(s). Nothing from this reply can be used.
+event 29: paste (3880 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 31: paste (3903 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 33: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 35: paste (4174 characters): Rejected: 13 problem(s). Nothing from this reply can be used.
+event 37: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 47: paste (5397 characters): Rejected: 15 problem(s). Nothing from this reply can be used.
+event 53: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 65: Merge dialog, choosing "th:at:Rack 1/Status" (recorded "th:at:Rack 1/Status")
+event 73: Split dialog lists ["at:Rack 1/a~1b~0c","at:Rack 1/Serial Number","at:Rack 1/Start 2"]; checking ["at:Rack 1/Start 2"]
+event 74: Split enabled: true
+event 74: after Split: {"message":"","blocks":[{"thing":"th:at:Rack 1/Status","known":true,"splitFrom":null,"section":"bbf26197","items":["at:Rack 1/URL 2"]},{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"bbf26197","items":["ot:Person 0"]},{"thing":"th:at:Rack 1/Code","known":true,"splitFrom":null,"section":"bbf26197","items":["at:Rack 1/Notes"]},{"thing":"ot:Rack 1","known":true,"splitFrom":null,"section":"bbf26197","items":["at:Rack 1/a~1b~0c","at:Rack 1/Serial Number"]},{"thing":null,"known":false,"splitFrom":"ot:Rack 1","section":"bbf26197","items":["at:Rack 1/Start 2"]}]}
+event 88: paste (2745 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 95: paste (3776 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 100: Split dialog lists ["at:Rack 1/a~1b~0c","at:Rack 1/Serial Number"]; checking ["at:Rack 1/Serial Number"]
+before event 101 (splitGo  ): {
+ "message": "",
+ "sections": [
+  "bbf26197",
+  "c364d667",
+  "2459cc68"
+ ],
+ "items": [
+  {
+   "key": "ot:Person 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c364d667",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/URL",
+   "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+   "section": "2459cc68",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Start",
+   "dec": "Accepted by Alice",
+   "section": "2459cc68",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Email",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "t5",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/URL 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "t6",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Notes",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "known:th:at:Rack 1/Code",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/a~1b~0c",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "known:ot:Rack 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Serial Number",
+   "dec": "Accepted by Alice",
+   "section": "2459cc68",
+   "block": "known:ot:Rack 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Start 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "split:ot:Rack 1",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/URL 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Serial Number",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Email",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Rack 1",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Code",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Status",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Active",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Active 2",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "bbf26197",
+   "block": "th:at:Rack 1/Status"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "th:at:Rack 1/Status",
+   "known": true,
+   "splitFrom": null,
+   "section": "bbf26197",
+   "own": "th:at:Rack 1/Status Known from the previous SDD cco:ont00000203 (Event Status Nominal Information Content Entity) Information content: assess its evidence and rationale, then confirm. t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined. Clear decision Con"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "ot:Rack 1",
+   "section": "bbf26197",
+   "own": "Split from ot:Rack 1 cco:ont00000934 (Constituent State) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t1 cco:ont00001148 (Electromagnetic Communication Artifact Function) From the LLM's replythe act of inspecting itat:Person 0/URL at:Person 0/Purchase DateEvidence 1 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t2 cco:ont00001225 (Yellow) From the LLM's replythe site it is kept atat:Person 0/Purchase DateEvidence 2 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t3 cco:ont00000536 (Bond Certificate) From the LLM's replythe act of inspecting itat:Rack 1/Startat:Rack 1/Start names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t4 cco:ont00000919 (Parts List) From the LLM's replya supplierat:Rack 1/Serial Numberat:Rack 1/Serial Number names it. No item of this reply is about this thing, so it will not be saved. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t5",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t5 cco:ont00000262 (Shop) From the LLM's reply-----BEGIN CATALOGUE-----at:Rack 1/Emailat:Rack 1/Email names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t6",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t6 cco:ont00000753 (Ultra Low Frequency) From the LLM's replyAn organizational unit that people belong toat:Rack 1/URL 2at:Rack 1/URL 2 names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00001072 (FM Radio Broadcast Frequency) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Rack 1/Code",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "th:at:Rack 1/Code Known from the previous SDD cco:ont00001153 (Damaging Artifact Function) Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "ot:Rack 1 Known from the previous SDD cco:ont00000934 (Constituent State) Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t1 cco:ont00001148 (Electromagnetic Communication Artifact Function) From the LLM's replythe act of inspecting itat:Person 0/URL at:Person 0/Purchase DateEvidence 1 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t2 cco:ont00001225 (Yellow) From the LLM's replythe site it is kept atat:Person 0/Purchase DateEvidence 2 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t3 cco:ont00000536 (Bond Certificate) From the LLM's replythe act of inspecting itat:Rack 1/Startat:Rack 1/Start names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t4 cco:ont00000919 (Parts List) From the LLM's replya supplierat:Rack 1/Serial Numberat:Rack 1/Serial Number names it. No item of this reply is about this thing, so it will not be saved. W-CHK-THING-ICE · t4 · class · cco:ont00000919 · R-S38 — class cco:ont00000919 (Parts List) is information conten"
+  },
+  {
+   "thing": "t5",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t5 cco:ont00000262 (Shop) From the LLM's reply-----BEGIN CATALOGUE-----at:Rack 1/Emailat:Rack 1/Email names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t6",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t6 cco:ont00000753 (Ultra Low Frequency) From the LLM's replyAn organizational unit that people belong toat:Rack 1/URL 2at:Rack 1/URL 2 names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00001072 (FM Radio Broadcast Frequency) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Rack 1/Code",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "th:at:Rack 1/Code Known from the previous SDD cco:ont00001153 (Damaging Artifact Function) Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "ot:Rack 1 Known from the previous SDD cco:ont00000934 (Constituent State) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "ot:Rack 1",
+   "section": "2459cc68",
+   "own": "Split from ot:Rack 1 cco:ont00000934 (Constituent State) The split of ot:Rack 1 is on its block in Reply bbf26197. Go to the split"
+  }
+ ]
+}
+event 101: Split enabled: true
+event 101: after Split: {"message":"","blocks":[{"thing":"th:at:Rack 1/Status","known":true,"splitFrom":null,"section":"bbf26197","items":[]},{"thing":null,"known":false,"splitFrom":"ot:Rack 1","section":"bbf26197","items":[]},{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"c364d667","items":["ot:Person 0"]},{"thing":"th:at:Rack 1/Code","known":true,"splitFrom":null,"section":"c364d667","items":[]},{"thing":"ot:Rack 1","known":true,"splitFrom":null,"section":"c364d667","items":[]},{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"2459cc68","items":[]},{"thing":"th:at:Rack 1/Code","known":true,"splitFrom":null,"section":"2459cc68","items":["at:Rack 1/Notes"]},{"thing":"ot:Rack 1","known":true,"splitFrom":null,"section":"2459cc68","items":["at:Rack 1/a~1b~0c"]},{"thing":null,"known":false,"splitFrom":"ot:Rack 1","section":"2459cc68","items":["at:Rack 1/Start 2"]},{"thing":null,"known":false,"splitFrom":"ot:Rack 1","section":"2459cc68","items":["at:Rack 1/Serial Number"]}]}
+after event 101: {
+ "message": "",
+ "sections": [
+  "bbf26197",
+  "c364d667",
+  "2459cc68"
+ ],
+ "items": [
+  {
+   "key": "ot:Person 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c364d667",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/URL",
+   "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+   "section": "2459cc68",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Start",
+   "dec": "Accepted by Alice",
+   "section": "2459cc68",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Email",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "t5",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/URL 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "t6",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Notes",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "known:th:at:Rack 1/Code",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/a~1b~0c",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "2459cc68",
+   "block": "known:ot:Rack 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Start 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": "split:ot:Rack 1",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 1/Serial Number",
+   "dec": "Accepted by Alice",
+   "section": "2459cc68",
+   "block": "split:ot:Rack 1",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/URL 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "2459cc68",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Serial Number",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Email",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Rack 1",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Code",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Status",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Active",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 1/Active 2",
+   "dec": "Accepted by Alice",
+   "section": "—",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "bbf26197",
+   "block": "th:at:Rack 1/Status"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "th:at:Rack 1/Status",
+   "known": true,
+   "splitFrom": null,
+   "section": "bbf26197",
+   "own": "th:at:Rack 1/Status Known from the previous SDD cco:ont00000203 (Event Status Nominal Information Content Entity) Information content: assess its evidence and rationale, then confirm. t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined. Clear decision Con"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "ot:Rack 1",
+   "section": "bbf26197",
+   "own": "Split from ot:Rack 1 cco:ont00000934 (Constituent State) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t1 cco:ont00001148 (Electromagnetic Communication Artifact Function) From the LLM's replythe act of inspecting itat:Person 0/URL at:Person 0/Purchase DateEvidence 1 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t2 cco:ont00001225 (Yellow) From the LLM's replythe site it is kept atat:Person 0/Purchase DateEvidence 2 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t3 cco:ont00000536 (Bond Certificate) From the LLM's replythe act of inspecting itat:Rack 1/Startat:Rack 1/Start names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t4 cco:ont00000919 (Parts List) From the LLM's replya supplierat:Rack 1/Serial Numberat:Rack 1/Serial Number names it. No item of this reply is about this thing, so it will not be saved. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t5",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t5 cco:ont00000262 (Shop) From the LLM's reply-----BEGIN CATALOGUE-----at:Rack 1/Emailat:Rack 1/Email names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t6",
+   "known": false,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "t6 cco:ont00000753 (Ultra Low Frequency) From the LLM's replyAn organizational unit that people belong toat:Rack 1/URL 2at:Rack 1/URL 2 names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00001072 (FM Radio Broadcast Frequency) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Rack 1/Code",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "th:at:Rack 1/Code Known from the previous SDD cco:ont00001153 (Damaging Artifact Function) Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "c364d667",
+   "own": "ot:Rack 1 Known from the previous SDD cco:ont00000934 (Constituent State) Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t1 cco:ont00001148 (Electromagnetic Communication Artifact Function) From the LLM's replythe act of inspecting itat:Person 0/URL at:Person 0/Purchase DateEvidence 1 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t2 cco:ont00001225 (Yellow) From the LLM's replythe site it is kept atat:Person 0/Purchase DateEvidence 2 for ot:Person 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t3 cco:ont00000536 (Bond Certificate) From the LLM's replythe act of inspecting itat:Rack 1/Startat:Rack 1/Start names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t4 cco:ont00000919 (Parts List) From the LLM's replya supplierat:Rack 1/Serial Numberat:Rack 1/Serial Number names it. No item of this reply is about this thing, so it will not be saved. W-CHK-THING-ICE · t4 · class · cco:ont00000919 · R-S38 — class cco:ont00000919 (Parts List) is information conten"
+  },
+  {
+   "thing": "t5",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t5 cco:ont00000262 (Shop) From the LLM's reply-----BEGIN CATALOGUE-----at:Rack 1/Emailat:Rack 1/Email names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "t6",
+   "known": false,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "t6 cco:ont00000753 (Ultra Low Frequency) From the LLM's replyAn organizational unit that people belong toat:Rack 1/URL 2at:Rack 1/URL 2 names it. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00001072 (FM Radio Broadcast Frequency) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Rack 1/Code",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "th:at:Rack 1/Code Known from the previous SDD cco:ont00001153 (Damaging Artifact Function) Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "2459cc68",
+   "own": "ot:Rack 1 Known from the previous SDD cco:ont00000934 (Constituent State) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "ot:Rack 1",
+   "section": "2459cc68",
+   "own": "Split from ot:Rack 1 cco:ont00000934 (Constituent State) The split of ot:Rack 1 is on its block in Reply bbf26197. Go to the split"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "ot:Rack 1",
+   "section": "2459cc68",
+   "own": "Split from ot:Rack 1 cco:ont00000934 (Constituent State) Clear decision Reject thing"
+  }
+ ]
+}

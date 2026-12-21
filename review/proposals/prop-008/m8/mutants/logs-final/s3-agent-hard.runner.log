@@ -1,0 +1,14 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 270/272 pass
+   FAIL W-CS6-Δ72 Agent cases on the domain side, an error on the range side: the range is named: stderr message "The domain of cco:ont00001984 (has interest in) does not admit ot:Hardware, whose referentClass is cco:ont00000995 (Material Artifact) in this SDD. Decide the relation or the type again.", want exactly "The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+   FAIL W-CS6-Δ72 (also on the judge's construction): stderr message "The domain of cco:ont00001984 (has interest in) does not admit ot:Hardware, whose referentClass is cco:ont00000995 (Material Artifact) in this SDD. Decide the relation or the type again.", want exactly "The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+639 pass, 2 fail, 0 skip (pending)

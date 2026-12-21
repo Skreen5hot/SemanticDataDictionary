@@ -1,0 +1,121 @@
+{
+  "skeletonSha256": "6c9a83af8d816ec08218f0ec6fb0160c35d3794a9e58ac9536e8f2732821e050",
+  "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000613",
+      "label": "a piece of equipment",
+      "evidence": [
+        "ot:Contract 0",
+        "at:Contract 0/IP Address",
+        "at:Contract 0/Start"
+      ],
+      "rationale": "The records of ot:Contract 0 are about this."
+    },
+    {
+      "id": "t2",
+      "evidence": [
+        "at:Contract 0/Status",
+        "at:Contract 0/Größe"
+      ],
+      "class": "cco:ont00000465",
+      "label": "the purchase of it",
+      "rationale": "Evidence 1 for ot:Contract 0."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Contract 0",
+      "referent": "t1",
+      "referentClass": "cco:ont00000613",
+      "recordClass": "cco:ont00000693",
+      "rationale": "Records of ot:Contract 0."
+    },
+    {
+      "key": "at:Contract 0/Ports~1Protocols",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00000693",
+      "rationale": "Column at:Contract 0/Ports~1Protocols."
+    },
+    {
+      "key": "at:Contract 0/Email",
+      "about": "t2",
+      "role": "prescribes",
+      "iceClass": "cco:ont00001069",
+      "rationale": "Column at:Contract 0/Email."
+    },
+    {
+      "key": "at:Contract 0/Status",
+      "about": null,
+      "role": null,
+      "iceClass": null,
+      "rationale": "Column at:Contract 0/Status."
+    },
+    {
+      "key": "at:Contract 0/Cost~0Center",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00000589",
+      "rationale": "Column at:Contract 0/Cost~0Center."
+    },
+    {
+      "key": "at:Contract 0/Größe",
+      "about": "t2",
+      "role": "designates",
+      "iceClass": "cco:ont00001238",
+      "rationale": "Column at:Contract 0/Größe."
+    },
+    {
+      "key": "at:Contract 0/Start",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000845",
+      "rationale": "Column at:Contract 0/Start."
+    },
+    {
+      "key": "at:Contract 0/Purchase Date",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000275",
+      "rationale": "Column at:Contract 0/Purchase Date."
+    },
+    {
+      "key": "at:Contract 0/Owner",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00001324",
+      "rationale": "Column at:Contract 0/Owner."
+    },
+    {
+      "key": "at:Contract 0/Version",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000217",
+      "rationale": "Column at:Contract 0/Version."
+    },
+    {
+      "key": "at:Contract 0/IP Address",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000940",
+      "rationale": "Column at:Contract 0/IP Address."
+    },
+    {
+      "key": "at:Contract 0/Serial Number",
+      "relation": "cco:ont00001803",
+      "rationale": "Reference at:Contract 0/Serial Number."
+    },
+    {
+      "key": "at:Contract 0/Notes",
+      "relation": "bfo:BFO_0000056",
+      "rationale": "Reference at:Contract 0/Notes."
+    },
+    {
+      "key": "at:Contract 0/Name",
+      "relation": "bfo:BFO_0000057",
+      "rationale": "Reference at:Contract 0/Name."
+    }
+  ]
+}

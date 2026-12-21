@@ -1,0 +1,6 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:55373/ (Chromium 141.0.7390.37)
+FAIL  J-M8-16 (judge, Task AJ): a merge's field order takes a carried item by the about of its carried record, the proposal currently shown, not a reply's (CV-O2 "Order", "The proposal shown for an item"): the field nodes of the block that shows the merge, in CV-O2's field order (Cost Center about the chosen known thing, then Name about t1): got ["at:Organization/Name","at:Organization/Cost Center"], want ["at:Organization/Cost Center","at:Organization/Name"]
+FAIL  J-M8-17 (judge, Task AJ): a split whose new thing's first evidence is a known thing's key leaves that known thing's save-check row on its own block (RV-O4; UI-CONTRACT "A row of the save check", S-Q2; SDD R-S39 Keys, Split; R-S40): after the split of ot:Organization: the row's block ([section's report, data-thing, data-known, item]); RV-O4 puts it on the known block th:at:Software/Vendor Site: got ["9505f8955193630e43af533c19d68cb3d83ba97ad3f45a2e7b422f26f573ed99",null,false,null], want ["9505f8955193630e43af533c19d68cb3d83ba97ad3f45a2e7b422f26f573ed99","th:at:Software/Vendor Site",true,null]
+
+2 of 3 H-O1 checks failed

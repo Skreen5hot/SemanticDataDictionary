@@ -1,0 +1,7 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:64773/ (Chromium 141.0.7390.37)
+PASS  G2 (judge, Task G): a merge whose referent's type is not accepted: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))
+PASS  G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+PASS  G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+
+ok: all 4 H-O1 checks pass

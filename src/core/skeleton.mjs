@@ -1,7 +1,7 @@
 // core/skeleton (C-S2): Inventory -> Skeleton. Pure. Rules: R-S3 (refuse errored), R-S4, R-S9, R-S16, R-S26, R-S28,
 // R-S34 (the Skeleton's format and slot fields, by the Inventory's source.format).
 
-import { sha256Hex, fromUtf8, toU8, CONTEXT_IRI, CONTEXT_IRI_V1, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
+import { sha256Hex, fromUtf8, toU8, CONTEXT_IRI, CONTEXT_IRI_V1, CONTEXT_IRI_SDD, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
 import { nscDatatype } from './nsc.mjs';
 
 /** R-S9 value table (the 12 non-reference Jira types): the datatype only (v0.5: no value property). */
@@ -43,6 +43,10 @@ export const MESSAGES = {
 export const HISTORICAL_CONTEXT_DETAIL =
   'the file was made by an earlier release (context sdd-v1.jsonld); this release reads only sdd-v2.jsonld artifacts';
 
+/** R-S16 (v1.0, ruled 2026-12-12): the detail of the E-USAGE refusal of an artifact other than an SDD in the SDD's context. */
+export const SDD_CONTEXT_DETAIL =
+  "the file's context is sdd-v3.jsonld, which only an SDD uses; this artifact uses sdd-v2.jsonld";
+
 /** Parse a JSON artifact's bytes into an object (E-IO if it is not one). No context check. */
 export function readJsonObject(bytes, what) {
   let text = fromUtf8(toU8(bytes));
@@ -65,11 +69,13 @@ export function readJsonLd(bytes, what) {
 }
 
 /**
- * R-S16: the bundled context, else refused without dereferencing: the historical sdd-v1 context with E-USAGE (exit 2),
- * any other value with E-CTX-EXTERNAL (exit 1).
+ * R-S16: the bundled context of an artifact other than an SDD (sdd-v2.jsonld), else refused without dereferencing: the
+ * historical sdd-v1 context with E-USAGE (exit 2), the SDD's own context sdd-v3 with E-USAGE (v1.0: one context per
+ * kind), any other value with E-CTX-EXTERNAL (exit 1). An SDD's context is checked by accept.readPrevious.
  */
 export function checkContext(value) {
   if (value['@context'] === CONTEXT_IRI_V1) throw new UsageError('E-USAGE', HISTORICAL_CONTEXT_DETAIL);
+  if (value['@context'] === CONTEXT_IRI_SDD) throw new UsageError('E-USAGE', SDD_CONTEXT_DETAIL);
   if (value['@context'] !== CONTEXT_IRI) {
     const ctx = value['@context'];
     throw new DomainError('E-CTX-EXTERNAL', {

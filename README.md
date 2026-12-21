@@ -10,19 +10,24 @@ by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`
 [prop-007](review/proposals/prop-007/prop-007.md)) reads the **Normalized Source Contract** (NSC) beside the Jira
 Assets schema, paired with the contract producer NSC-GEN v0.4.1. It passed the reference runs on 2026-12-10 (rc.1,
 2026-12-07, stays available) and is prepared for the enterprise pilot
-([`project/PILOT-SESSION.md`](project/PILOT-SESSION.md)); its final acceptance follows the pilot. The `main` branch,
-and the online page, are v2.0, which this README describes. See [`project/PLAN.md`](project/PLAN.md).
+([`project/PILOT-SESSION.md`](project/PILOT-SESSION.md)); its final acceptance follows the pilot. rc.3 is **not yet
+published as a release**: its tagging is held. The latest published release candidate is `v2.0.0-rc.2`.
+**The `main` branch and the online page are the unreleased v3.0.0 candidate** (service spec v1.0, operator spec v1.0;
+[prop-008](review/proposals/prop-008/prop-008.md)), merged on 2026-12-21 with no release tag. Its page has SHA-256
+`19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`. This README still describes v2.0. See
+[`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 
-**Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. It serves the `main` branch (today the same bytes
-as `v2.0.0-rc.2`) and changes when `main` does. The page loads once and then makes no network request. Everything
+**Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. It serves the `main` branch and changes when `main`
+does. Since prop-008 was merged it is the **unreleased v3.0.0 candidate**, not a release. For a release, use one of the
+offline pages below. The page loads once and then makes no network request. Everything
 runs in your browser, and nothing you open or paste leaves your machine.
 
 **Offline (recommended inside an enterprise):**
 
 1. Download one release's page from [Releases](https://github.com/Skreen5hot/SemanticDataDictionary/releases):
-   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.3.html` (the release candidate). Check its SHA-256
+   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.2.html` (the latest published release candidate). Check its SHA-256
    against the release notes (`Get-FileHash <file> -Algorithm SHA256`). The same bytes can be built from the release's
    tag with `node tools/build-site.mjs` (`dist/index.html`).
 2. Copy that one file to the offline machine and open it in a current Chromium-based browser (Chrome, Edge). It

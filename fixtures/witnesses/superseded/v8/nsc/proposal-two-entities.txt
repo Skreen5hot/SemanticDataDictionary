@@ -1,0 +1,53 @@
+{
+  "skeletonSha256": "60693188f19c6ccdba002f064be3f876f1626dfc00078478be27a1d6bc51cf73",
+  "batch": "1/1",
+  "mappings": [
+    {
+      "key": "ent:team",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001180",
+      "rationale": "A record about a team, an organization."
+    },
+    {
+      "key": "att:team/id",
+      "iceClass": "cco:ont00000649",
+      "rationale": "Identifies the team."
+    },
+    {
+      "key": "att:team/name",
+      "iceClass": "cco:ont00001014",
+      "rationale": "The team's proper name."
+    },
+    {
+      "key": "att:team/notes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Free-text notes describe the team."
+    },
+    {
+      "key": "att:team/lead",
+      "relation": "cco:ont00001977",
+      "rationale": "The team has its lead as an affiliate."
+    },
+    {
+      "key": "att:team/members",
+      "relation": "bfo:BFO_0000129",
+      "rationale": "Each member is a member part of the team."
+    },
+    {
+      "key": "ent:person",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "A record about a person."
+    },
+    {
+      "key": "att:person/id",
+      "iceClass": "cco:ont00000649",
+      "rationale": "Identifies the person."
+    },
+    {
+      "key": "att:person/name",
+      "iceClass": "cco:ont00001014",
+      "rationale": "The person's proper name."
+    }
+  ]
+}

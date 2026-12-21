@@ -1,0 +1,22 @@
+{
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "batch": "1/1",
+  "mappings": [
+    {
+      "key": "ot:Server",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "bfo:BFO_0000015",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ct:ot:Blade Server",
+      "relation": "sdd:NoRelation",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ct:ot:Hard Drive",
+      "relation": "sdd:NoRelation",
+      "rationale": "Witness mapping."
+    }
+  ]
+}

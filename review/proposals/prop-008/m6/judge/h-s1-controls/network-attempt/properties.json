@@ -1,0 +1,177 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 8,
+    "scale": 0.05,
+    "runTag": "h-s1-control-network-attempt",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-jW5VXy",
+    "startedAt": "2026-12-13T12:05:47.718Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 10,
+      "origin": {
+        "nsc-gen-json": 3,
+        "hand": 5,
+        "nsc-gen-csv": 2
+      },
+      "attempts": {
+        "nsc-gen-json": 5,
+        "hand": 5,
+        "nsc-gen-csv": 2
+      },
+      "admitted": {
+        "nsc-gen-json": 3,
+        "hand": 5,
+        "nsc-gen-csv": 2
+      },
+      "refusalCodes": {
+        "NSC-GEN-E09": 2
+      },
+      "valueKinds": {
+        "decimal": 6,
+        "string": 14,
+        "integer": 18,
+        "boolean": 8,
+        "time": 5,
+        "object": 3,
+        "date": 7,
+        "uri": 5,
+        "binary": 4,
+        "datetime": 4
+      },
+      "slotKinds": {
+        "type": 18,
+        "attribute": 74,
+        "reference": 8,
+        "containment": 6
+      },
+      "readiness": {
+        "ready": 6,
+        "blocked": 4
+      },
+      "noArtifact": 1,
+      "twoArtifacts": 1,
+      "noRecordedDigest": 1,
+      "withExtension": 7,
+      "entities": {
+        "1": 7,
+        "2": 1,
+        "4": 1,
+        "5": 1
+      },
+      "collectionsPerEntity": {
+        "1": 6,
+        "2": 8,
+        "3": 4
+      }
+    },
+    "finishedAt": "2026-12-13T12:06:01.011Z",
+    "totalMs": 13295,
+    "cliCalls": 70,
+    "cliMsSum": 67078
+  },
+  "properties": {
+    "V-S3": {
+      "id": "V-S3",
+      "statement": "validated ⇒ mapping keys = DATA keys; every mutation caught with its code; batches partition the slot keys; every boundary forced (R-S12); budget 50,000 ⇒ E-PROMPT-BUDGET. G1 × budgets {69,000, 200,000} × proposals with 0–3 dropped/duplicated/renamed keys, n ≥ 200 triples; budget 50,000 on every schema.",
+      "n": 10,
+      "pass": 10,
+      "fail": 0,
+      "clauses": {
+        "budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written)": {
+          "pass": 10,
+          "fail": 0
+        },
+        "the batches' DATA keys partition the skeleton's slot keys": {
+          "pass": 20,
+          "fail": 0
+        },
+        "R-S12: every batch is whole groups (starts with a type slot)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "every batch boundary is forced (greedy fill, R-S12)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "(v1.0) every batch holds at most maxLines lines unless it is one group with W-PROMPT-LINES (R-S12)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "(v1.0) the PromptSet's lines equal the DATA line counts, and its maxLines the limit (R-S12)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "R-S12: W-PROMPT-OVERSIZE and (v1.0) W-PROMPT-LINES exactly for oversize groups, in group order (extra)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "every mutation is caught with its code": {
+          "pass": 20,
+          "fail": 0
+        },
+        "no error beyond the mutations (extra: the base proposal is correct)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "validated ⇒ mapping keys = the DATA keys exactly": {
+          "pass": 5,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "n counts schemas; each schema yields 2 triples (budgets 69,000 and 200,000) plus the 50,000 run: 20 triples."
+      ],
+      "extra": {
+        "triples": 20,
+        "mutations": {
+          "drop": 13,
+          "dup": 9,
+          "rename": 9,
+          "zero": 5
+        },
+        "maxLines": {
+          "8": 7,
+          "39": 3,
+          "120": 5,
+          "default": 5
+        },
+        "schemas": 10,
+        "g3Contracts": 5,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "h-s1-control-network-attempt/V-S3/0",
+        "h-s1-control-network-attempt/V-S3/1",
+        "h-s1-control-network-attempt/V-S3/2",
+        "h-s1-control-network-attempt/V-S3/3",
+        "h-s1-control-network-attempt/V-S3/4",
+        "h-s1-control-network-attempt/V-S3/g3/0",
+        "h-s1-control-network-attempt/V-S3/g3/1",
+        "h-s1-control-network-attempt/V-S3/g3/2",
+        "h-s1-control-network-attempt/V-S3/g3/3",
+        "h-s1-control-network-attempt/V-S3/g3/4",
+        "h-s1-control-network-attempt/V-S3/netguard"
+      ],
+      "ms": 13045
+    }
+  }
+}

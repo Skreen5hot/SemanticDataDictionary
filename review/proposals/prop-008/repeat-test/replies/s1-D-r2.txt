@@ -1,0 +1,10 @@
+{"skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d", "batch": "1/1", "things": [
+{"id": "t1", "class": "cco:ont00000300", "label": "a team", "evidence": ["ent:#", "att:#/Team%20ID", "att:#/Team%20Name"], "rationale": "Each row has a team ID and team name, so each record is about one team; the evidence does not say whether members are persons or organizations, so it is classed as a group of agents."},
+{"id": "t2", "class": "bfo:BFO_0000031", "label": "an application (software) the team has", "evidence": ["att:#/App%20Codes"], "rationale": "The App Codes column holds codes for applications or systems; the catalogue has no software class and nothing says more about what kind of artifact each one is, so this top-level class is used because the evidence for a more specific class is missing."},
+{"id": "t3", "class": "cco:ont00001017", "label": "the maintainer of the team's applications", "evidence": ["att:#/Maintainer"], "rationale": "The Maintainer column holds a name that could be a person or an organization, so it is classed as an agent."}],
+"mappings": [
+{"key": "ent:#", "referent": "t1", "referentClass": "cco:ont00000300", "recordClass": "cco:ont00000853", "rationale": "Each row describes one team."},
+{"key": "att:#/Team%20ID", "about": "t1", "role": "designates", "iceClass": "cco:ont00000649", "rationale": "The integer identifies the team and is not a name."},
+{"key": "att:#/Team%20Name", "about": "t1", "role": "designates", "iceClass": "cco:ont00001014", "rationale": "The value is the name of the team."},
+{"key": "att:#/App%20Codes", "about": "t2", "role": "designates", "iceClass": "cco:ont00000077", "rationale": "The codes identify the applications, which several teams could share, so the value is about the application and not the team."},
+{"key": "att:#/Maintainer", "about": "t3", "role": "designates", "iceClass": null, "rationale": "The value names the maintainer, who could be the same for several rows; it is not clear whether it is a personal name, so no specific ICE class is given."}]}

@@ -1,0 +1,164 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 36, the first export after the failure",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:Server 1/Purchase Date",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/URL",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-1~1ports-protocols-0",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 1",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-1~1ports-protocols-0",
+   "decision": "accept",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:12Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Server 1",
+   "decision": "reject",
+   "clears": 3,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1rack-0-0",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1rack-0-0",
+   "decision": "accept",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:18Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Server 1/URL"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:21Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Rack 0/URL",
+    "ot:Server 1"
+   ],
+   "reports": [
+    "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+    "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:23Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Server 1",
+   "decision": "accept",
+   "clears": 9,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:26Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+     "id": "t2"
+    },
+    {
+     "report": "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+     "id": "t1"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:27Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+     "id": "t1"
+    },
+    {
+     "report": "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+     "id": "t2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:30Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Server 1/URL",
+   "decision": "reject",
+   "clears": 1,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:07:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Purchase Date",
+   "decision": "reject",
+   "report": "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:07:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 1",
+   "decision": "reject",
+   "report": "a18c8b95414a077b0d3d69c92a683599cb8aa5013f9c07b38c1959065852c5c5",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:07:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1rack-0-0",
+   "decision": "reject",
+   "report": "33c1c48dba3804689e685c69ffcf837e6dea1287fc5a5dbf0dca23a974eb96cd",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:07:44Z"
+  }
+ ]
+}

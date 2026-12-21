@@ -1,0 +1,5 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:52222/ (Chromium 141.0.7390.37)
+PASS  W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)
+
+ok: all 2 H-O1 checks pass

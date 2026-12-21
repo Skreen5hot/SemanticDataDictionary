@@ -1,0 +1,2 @@
+::error title=H-S1 properties::no readable results (C:/Users/aaron/AppData/Local/Temp/claude/s/945613247032/scratchpad/hs1c/suite-absent/properties.json): ENOENT: no such file or directory, open 'C:\Users\aaron\AppData\Local\Temp\claude\s\945613247032\scratchpad\hs1c\suite-absent\properties.json'; the property run did not finish
+::notice title=H-S1 properties::{"verdict":"incomplete","violations":0,"incomplete":1,"reasons":["no readable results"]}

@@ -1,18 +1,20 @@
 // Artifact schema test (SDD OS-1). Node, no dependencies. Usage: node src/test/schemas.mjs (from anywhere).
 //
 // 1. Every current witness (fixtures/witnesses/**/*.jsonld outside superseded/, the NSC ones under nsc/ included)
-//    validates against the schema for its @type. SDD v0.8 (R-S16, R-S24, R-S34): schemas/inventory-v2, skeleton-v3,
-//    prompt-set-v2, check-report-v3, rerun-plan-v2 and sdd-v3 (.schema.json), context sdd-v2.jsonld. Every v0.7
-//    artifact (superseded/v7/) MUST fail them.
+//    validates against the schema for its @type. SDD v1.0 (prop-008; R-S16, R-S24): schemas/inventory-v2, skeleton-v3,
+//    prompt-set-v3, check-report-v4, rerun-plan-v2 and sdd-v4 (.schema.json); an SDD in context sdd-v3.jsonld, every
+//    other artifact in sdd-v2.jsonld. Every v0.7 artifact (superseded/v7/) and every version-3 SDD, PromptSet v2 and
+//    CheckReport v3 of v0.8.1 (superseded/v8/) MUST fail them.
 // 2. Artifacts the core emits but no witness file holds (errored inventories, oversize PromptSet warnings, rejected
 //    CheckReports for every R-S21 code family) are produced in-process by src/core and validated too.
 // 3. Corrupted artifacts MUST fail.
-// 4. shapes/sdd-v3.shacl.ttl: its generated term lists equal those re-derived from ontology/term-list.json. (No SHACL
-//    engine runs here; the shapes are checked by an external engine.)
+// 4. shapes/sdd-v4.shacl.ttl: its generated term lists equal those re-derived from ontology/term-list.json. The SHACL
+//    engine run is src/test/shacl.py (pySHACL), which validates every version-4 SDD witness against the shapes.
 //
-// Validation uses the core's own JSON Schema subset (src/core/jsonschema.mjs). The schemas use two keywords it does
-// not implement, `minimum` and `uniqueItems`; a supplementary walker below checks exactly those (and the R-S1 key
-// order of closed objects). Any other keyword in a schema fails the test.
+// Validation uses the core's own JSON Schema subset (src/core/jsonschema.mjs; v1.0 adds uniqueItems, allOf, anyOf and
+// oneOf). The schemas use one keyword it does not implement, `minimum`; a supplementary walker below checks exactly
+// that (and uniqueItems again, and the R-S1 key order of closed objects, through allOf and through the anyOf and oneOf
+// branches the instance matches). Any other keyword in a schema fails the test.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,18 +40,20 @@ const TYPES = {
   RerunPlan: 'rerun-plan',
   SemanticDataDictionary: 'sdd',
 };
-const VERSION = { inventory: 2, skeleton: 3, 'prompt-set': 2, 'check-report': 3, 'rerun-plan': 2, sdd: 3 }; // SDD v0.8 (prop-007, R-S24, R-S34)
+const VERSION = { inventory: 2, skeleton: 3, 'prompt-set': 3, 'check-report': 4, 'rerun-plan': 2, sdd: 4 }; // SDD v1.0 (prop-008, R-S24)
 const SCHEMAS = Object.fromEntries(Object.entries(TYPES).map(([t, n]) => [t, readJson(P('schemas', `${n}-v${VERSION[n]}.schema.json`))]));
 const CTX_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+const CTX_V2 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld';
+const CTX_V3 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld';
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log('FAIL ' + msg); };
 
 // ---------- keyword audit ----------
 const CORE_KEYWORDS = new Set(['$ref', 'type', 'enum', 'const', 'minLength', 'maxLength', 'pattern', 'required', 'properties',
-  'additionalProperties', 'items', 'minItems', 'if', 'then', 'else']);
+  'additionalProperties', 'items', 'minItems', 'if', 'then', 'else', 'uniqueItems', 'allOf', 'anyOf', 'oneOf']);
 const ANNOTATIONS = new Set(['$schema', '$id', 'title', 'description', '$defs']);
-const SUPPLEMENT = new Set(['minimum', 'uniqueItems']);
+const SUPPLEMENT = new Set(['minimum']);
 const used = new Set();
 function audit(s, where) {
   if (typeof s === 'boolean') return;
@@ -58,6 +62,7 @@ function audit(s, where) {
     if (!CORE_KEYWORDS.has(k) && !ANNOTATIONS.has(k) && !SUPPLEMENT.has(k)) fail(`${where}: keyword ${k} is neither in the core subset nor in the supplement`);
     if (k === 'properties' || k === '$defs') for (const [n, sub] of Object.entries(v)) audit(sub, `${where}/${k}/${n}`);
     else if (['items', 'additionalProperties', 'if', 'then', 'else'].includes(k) && typeof v === 'object') audit(v, `${where}/${k}`);
+    else if (['allOf', 'anyOf', 'oneOf'].includes(k)) v.forEach((sub, i) => audit(sub, `${where}/${k}/${i}`));
   }
 }
 for (const [t, s] of Object.entries(SCHEMAS)) audit(s, TYPES[t]);
@@ -80,6 +85,9 @@ function supplement(root, instance) {
       const ifOk = validate({ ...s.if, $defs: root.$defs }, v).length === 0;
       walk(ifOk ? s.then : s.else, v, ptr);
     }
+    const matches = (sub) => validate({ ...sub, $defs: root.$defs }, v).length === 0;
+    for (const sub of s.allOf || []) walk(sub, v, ptr);
+    for (const sub of [...(s.anyOf || []), ...(s.oneOf || [])]) if (matches(sub)) walk(sub, v, ptr);
     const isObj = v !== null && typeof v === 'object' && !Array.isArray(v);
     if (isObj && s.properties) {
       if (s.additionalProperties === false) {
@@ -136,14 +144,21 @@ for (const f of witnessFiles.sort()) {
 let historical = 0;
 for (const f of fs.readdirSync(P('fixtures', 'witnesses', 'superseded', 'v7'), { recursive: true }).filter((x) => String(x).endsWith('.jsonld'))) {
   const doc = readJson(P('fixtures', 'witnesses', 'superseded', 'v7', String(f)));
-  if (check(doc).length === 0) fail(`v0.7 artifact superseded/v7/${f} validates against the v0.8 schema`); else historical++;
+  if (check(doc).length === 0) fail(`v0.7 artifact superseded/v7/${f} validates against the v1.0 schema`); else historical++;
+}
+// v0.8.1 artifacts whose format v1.0 changed (SDD v3, PromptSet v2, CheckReport v3) are historical too (R-S24).
+let historical8 = 0;
+for (const f of fs.readdirSync(P('fixtures', 'witnesses', 'superseded', 'v8'), { recursive: true }).filter((x) => String(x).endsWith('.jsonld'))) {
+  const doc = readJson(P('fixtures', 'witnesses', 'superseded', 'v8', String(f)));
+  if (!['SemanticDataDictionary', 'PromptSet', 'CheckReport'].includes(doc['@type'])) continue;
+  if (check(doc).length === 0) fail(`v0.8.1 artifact superseded/v8/${f} validates against the v1.0 schema`); else historical8++;
 }
 
 // ---------- 2. derived artifacts produced by the core ----------
 const termList = readJson(P('ontology', 'term-list.json'));
 const terms = indexTerms(termList);
-const template = fs.readFileSync(P('spec', 'prompt-template-v3.txt'), 'utf8'); // R-S11 (v0.5 on)
-const proposalSchema = readJson(P('schemas', 'proposal-v2.schema.json'));
+const template = fs.readFileSync(P('spec', 'prompt-template-v4.txt'), 'utf8'); // R-S11 (v1.0)
+const proposalSchema = readJson(P('schemas', 'proposal-v3.schema.json'));
 const atlassian = readJson(P('vendor', 'atlassian', 'assets-import-schema-2021_09_15.json'));
 const W = (p) => fs.readFileSync(P('fixtures', 'witnesses', p));
 
@@ -164,11 +179,19 @@ for (const f of ['hostile-separators.json', 'synthetic-it-assets.json', 'minimal
 const fullSk = W('full/skeleton.jsonld'), fullInv = W('full/inventory.jsonld');
 const minSk = W('minimal/skeleton.jsonld'), minInv = W('minimal/inventory.jsonld');
 const ps = (o) => buildPrompts({ template, terms, ...o }).promptSet;
-const oversize = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 });
-if (oversize.warnings.length !== 5) fail('budget 63700 should give 5 W-PROMPT-OVERSIZE warnings');
-mustPass('PromptSet budget 63700', oversize, 'derived');
-mustPass('PromptSet budget 69000', ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 69000 }), 'derived');
+const DT = 4805; // Δ_T (v1.0, R-S12)
+const oversize = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT });
+if (oversize.warnings.length !== 5) fail('budget 63700 + Δ_T should give 5 W-PROMPT-OVERSIZE warnings');
+mustPass('PromptSet budget 63700 + Δ_T', oversize, 'derived');
+mustPass('PromptSet budget 69000 + Δ_T', ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 69000 + DT }), 'derived');
 mustPass('PromptSet --keys', ps({ skeletonBytes: minSk, inventoryBytes: minInv, keys: ['at:Organization/Cost Center'] }), 'derived');
+const lines8 = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, maxLines: 8 });
+if (lines8.warnings.length !== 1 || lines8.warnings[0].code !== 'W-PROMPT-LINES') fail('--max-lines 8 should give one W-PROMPT-LINES');
+mustPass('PromptSet --max-lines 8 (W-PROMPT-LINES)', lines8, 'derived');
+const both = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT, maxLines: 8 });
+if (!both.warnings.some((w) => w.code === 'W-PROMPT-LINES') || !both.warnings.some((w) => w.code === 'W-PROMPT-OVERSIZE')) fail('both limits: both warnings');
+mustPass('PromptSet both limits (W-PROMPT-OVERSIZE and W-PROMPT-LINES)', both, 'derived');
+mustPass('PromptSet --previous', ps({ skeletonBytes: minSk, inventoryBytes: minInv, previousBytes: W('minimal/sdd-things.jsonld') }), 'derived');
 
 // 2c. CheckReports, one per R-S21 code family, from mutated pastes against the minimal prompt.
 const minPrompt = W('minimal/prompt.txt');
@@ -188,15 +211,48 @@ const reportCases = [
   ['E-CHK-KIND', withAnswer((a) => { m(a, 'at:Organization/Name').iceClass = 'cco:ont00001808'; })],
   ['E-CHK-CATEGORY', withAnswer((a) => { m(a, 'ot:Organization').recordClass = 'cco:ont00001180'; })],
   ['E-CHK-HUMAN-FIELD', withAnswer((a) => { m(a, 'at:Organization/Cost Center').nullEquivalents = ['N/A']; })],
-  ['E-CHK-FIELDS', withAnswer((a) => { const x = m(a, 'at:Organization/Name'); delete x.iceClass; x.relation = 'cco:ont00001808'; })],
-  ['W-CHK-GENERIC', withAnswer((a) => { m(a, 'ot:Organization').referentClass = 'bfo:BFO_0000001'; })],
-  ['W-CHK-GENERIC+W-CHK-ICE-REFERENT', withAnswer((a) => { m(a, 'ot:Organization').referentClass = 'cco:ont00000958'; })],
+  ['E-CHK-FIELDS', withAnswer((a) => { delete m(a, 'at:Organization/Name').role; })],
+  ['W-CHK-GENERIC', withAnswer((a) => { m(a, 'ot:Organization').referentClass = 'bfo:BFO_0000001'; a.things[0].class = 'bfo:BFO_0000001'; })],
+  ['W-CHK-GENERIC+W-CHK-THING-ICE', withAnswer((a) => { m(a, 'ot:Organization').referentClass = 'cco:ont00000958'; a.things[0].class = 'cco:ont00000958'; })],
+  ['W-CHK-GENERIC (iceClass)', withAnswer((a) => { m(a, 'at:Organization/Name').iceClass = 'cco:ont00000958'; })],
+  // v1.0 (R-S36, R-S37, R-S10)
+  ['E-CHK-THING-ID', withAnswer((a) => { a.things.push(clone(a.things[0])); })],
+  ['E-CHK-EVIDENCE', withAnswer((a) => { a.things[0].evidence = ['at:Organization/Budget']; })],
+  ['E-CHK-REFERENT', withAnswer((a) => { m(a, 'ot:Organization').referent = 't7'; })],
+  ['E-CHK-REFERENT-CLASS', withAnswer((a) => { a.things[0].class = 'cco:ont00001262'; })],
+  ['E-CHK-ABOUT', withAnswer((a) => { m(a, 'at:Organization/Name').about = 't9'; })],
+  ['E-CHK-ROLE', withAnswer((a) => { m(a, 'at:Organization/Name').about = 'record'; })],
+  ['E-CHK-HUMAN-FIELD (relation)', withAnswer((a) => { m(a, 'at:Organization/Name').relation = 'bfo:BFO_0000178'; })],
+  ['E-CHK-KIND (class)', withAnswer((a) => { a.things[0].class = 'cco:ont00001808'; })],
+  ['E-CHK-TERM (class)', withAnswer((a) => { a.things[0].class = 'cco:ont99999999'; })],
 ];
 for (const [label, paste] of reportCases) {
   const r = report(paste);
   const codes = [...r.errors, ...r.warnings].map((e) => e.code).join(',');
-  if (!label.split('+').every((c) => codes.split(',').includes(c))) fail(`${label}: report codes ${codes}`);
+  if (!label.split(' ')[0].split('+').every((c) => codes.split(',').includes(c))) fail(`${label}: report codes ${codes}`);
   mustPass(`CheckReport ${label}`, r, 'derived');
+}
+// 2c''. v1.0 reports that need another prompt: a known referent (previousSddSha256 set), the Agent warning, ranges.
+{
+  const known = report(W('full/proposal-server-known.txt').toString('utf8'), fullSk, W('full/prompt-server.txt'));
+  if (known.status !== 'validated' || typeof known.previousSddSha256 !== 'string') fail('known referent report');
+  mustPass('CheckReport with previousSddSha256 (known referent)', known, 'derived');
+  const fullPrompt = W('full/prompt.txt');
+  const fv = extractAnswer(W('full/proposal-valid.txt').toString('utf8'));
+  const fcase = (label, f) => {
+    const a = clone(fv); f(a);
+    const r = report(JSON.stringify(a), fullSk, fullPrompt);
+    const codes = [...r.errors, ...r.warnings].map((e) => e.code);
+    if (!label.split('+').every((c) => codes.includes(c))) fail(`full ${label}: report codes ${codes.join(',')}`);
+    mustPass(`CheckReport (full) ${label}`, r, 'derived');
+  };
+  fcase('W-CHK-RANGE-AGENT+W-CHK-THING-ICE', (a) => { m(a, 'at:Person/Department').relation = 'cco:ont00001978'; });
+  fcase('E-CHK-RANGE', (a) => { m(a, 'at:Person/Department').relation = 'cco:ont00001984'; });
+  fcase('E-CHK-CATEGORY', (a) => { m(a, 'ot:Organization').recordClass = 'cco:ont00001180'; });
+  fcase('E-CHK-KIND', (a) => { m(a, 'ct:ot:Hard Drive').relation = 'bfo:BFO_0000001'; });
+  const batch2 = report(W('full/proposal-batch2.txt').toString('utf8'), fullSk, W('full/prompt-2-of-2.txt'));
+  if (!batch2.warnings.some((w) => w.code === 'W-CHK-RANGE-UNRESOLVED')) fail('batch 2: W-CHK-RANGE-UNRESOLVED');
+  mustPass('CheckReport W-CHK-RANGE-UNRESOLVED', batch2, 'derived');
 }
 // 2c'. (rc.3) The same keyed codes on NSC input: their keys are stableIds (R-S27), which check-report-v3 admits for
 // E-CHK-CATEGORY, E-CHK-RANGE, W-CHK-GENERIC, W-CHK-ICE-REFERENT and W-CHK-RANGE-UNRESOLVED as it does for Jira keys.
@@ -216,13 +272,17 @@ for (const [label, paste] of reportCases) {
     mustPass(`CheckReport (NSC) ${label}`, r, 'derived');
   };
   // The one-entity contract (ent:#), as the registrar's report reproduced it.
-  nscCase('W-CHK-GENERIC', '', (a) => { m(a, 'ent:#').referentClass = 'bfo:BFO_0000001'; });
-  nscCase('W-CHK-GENERIC+W-CHK-ICE-REFERENT', '', (a) => { m(a, 'ent:#').referentClass = 'cco:ont00000958'; });
+  // v1.0: a warning on a referent's class is the thing's (key t1); W-CHK-GENERIC keyed by an NSC key is on recordClass or iceClass.
+  nscCase('W-CHK-GENERIC', '', (a) => { m(a, 'ent:#').recordClass = 'cco:ont00000958'; });
+  nscCase('W-CHK-GENERIC', '', (a) => { m(a, 'att:#/Team%20Name').iceClass = 'cco:ont00000958'; });
   nscCase('E-CHK-CATEGORY', '', (a) => { m(a, 'ent:#').recordClass = 'cco:ont00001180'; });
   // Two entities with a reference (att:team/lead, Team -> Person).
   nscCase('E-CHK-CATEGORY', '-two-entities', (a) => { m(a, 'att:team/name').iceClass = 'cco:ont00001180'; });
   // member part of (bfo:BFO_0000129): domain and range material entity; a process (bfo:BFO_0000015) fails the range.
-  nscCase('E-CHK-RANGE', '-two-entities', (a) => { m(a, 'att:team/lead').relation = 'bfo:BFO_0000129'; m(a, 'ent:person').referentClass = 'bfo:BFO_0000015'; });
+  nscCase('E-CHK-RANGE', '-two-entities', (a) => {
+    m(a, 'att:team/lead').relation = 'bfo:BFO_0000129';
+    const p = m(a, 'ent:person'); p.referentClass = 'bfo:BFO_0000015'; a.things.find((t) => t.id === p.referent).class = 'bfo:BFO_0000015';
+  });
   nscCase('W-CHK-RANGE-UNRESOLVED', '-two-entities', (a) => { m(a, 'att:team/lead').relation = 'bfo:BFO_0000129'; }, ['att:team/lead']);
 }
 // W-CS4-Δ10 (all-BFO injection on the full fixture: CATEGORY, KIND, GENERIC at scale).
@@ -230,8 +290,14 @@ for (const [label, paste] of reportCases) {
   const { prompts } = buildPrompts({ skeletonBytes: fullSk, inventoryBytes: fullInv, template, terms });
   const skSha = readJson(P('fixtures', 'witnesses', 'full', 'check-report-valid.jsonld')).skeletonSha256;
   const slots = JSON.parse(fullSk.toString('utf8')).slots;
-  const fields = { type: ['recordClass', 'referentClass'], attribute: ['iceClass'], reference: ['relation'], containment: ['relation'] };
-  const ans = { skeletonSha256: skSha, batch: '1/1', mappings: slots.map((s) => Object.fromEntries([['key', s.key], ...fields[s.kind].map((f) => [f, 'bfo:BFO_0000001']), ['rationale', 'x']])) };
+  const types = slots.filter((s) => s.kind === 'type').map((s) => s.key);
+  const idOf = (k) => `t${types.indexOf(k) + 1}`;
+  const ownerOf = new Map(JSON.parse(fullInv.toString('utf8')).attributes.map((x) => [x.key, x.owner]));
+  const things = types.map((k) => ({ id: idOf(k), class: 'bfo:BFO_0000001', label: k, evidence: [k], rationale: 'x' }));
+  const mapping = (s) => (s.kind === 'type' ? { key: s.key, referent: idOf(s.key), recordClass: 'bfo:BFO_0000001', referentClass: 'bfo:BFO_0000001', rationale: 'x' }
+    : s.kind === 'attribute' ? { key: s.key, about: idOf(ownerOf.get(s.key)), role: 'describes', iceClass: 'bfo:BFO_0000001', rationale: 'x' }
+      : { key: s.key, relation: 'bfo:BFO_0000001', rationale: 'x' });
+  const ans = { skeletonSha256: skSha, batch: '1/1', things, mappings: slots.map(mapping) };
   const r = report(JSON.stringify(ans), fullSk, prompts[0].bytes);
   if (r.errors.length !== 52 || r.warnings.length !== 10) fail(`W-CS4-Δ10 gives ${r.errors.length} errors, ${r.warnings.length} warnings`);
   mustPass('CheckReport all-BFO injection', r, 'derived');
@@ -244,6 +310,10 @@ for (const [label, paste] of reportCases) {
   const b = clone(sdd); b.retired = [b.mappings.pop()]; mustPass('SDD with a retired mapping', b, 'derived');
   const c = readJson(P('fixtures', 'witnesses', 'full', 'sdd.jsonld')); c.mappings.find((x) => x.kind === 'containment').relation = 'sdd:NoRelation';
   mustPass('SDD with containment sdd:NoRelation', c, 'derived');
+  // v1.0: about "record" and null with a null role; a thing retired by removal (mergedInto null).
+  const e = clone(sdd); Object.assign(e.mappings[1], { about: 'record', role: null }); Object.assign(e.mappings[2], { about: null, role: null });
+  mustPass('SDD with about record and null', e, 'derived');
+  const f = clone(sdd); f.retiredThings = [{ ...f.things[0], mergedInto: null }]; mustPass('SDD with a retired thing', f, 'derived');
 }
 
 // ---------- 3. corruptions MUST fail ----------
@@ -257,6 +327,7 @@ const corruptions = [
     .flatMap(([t, file]) => [
       corrupt(`${t}: foreign @context`, file, (d) => { d['@context'] = 'https://example.org/ctx'; }),
       corrupt(`${t}: historical @context sdd-v1 (R-S16, v0.8)`, file, (d) => { d['@context'] = CTX_V1; }),
+      corrupt(`${t}: the other kind's context (R-S16, v1.0)`, file, (d) => { d['@context'] = d['@context'] === CTX_V3 ? CTX_V2 : CTX_V3; }),
       corrupt(`${t}: extra top-level member`, file, (d) => { d.extra = 1; }),
       corrupt(`${t}: missing member`, file, (d) => { delete d[Object.keys(d)[2]]; }),
       corrupt(`${t}: key order`, file, (d) => { const k = Object.keys(d)[2]; const v = d[k]; delete d[k]; d[k] = v; }),
@@ -309,7 +380,15 @@ const corruptions = [
   corrupt('CheckReport: unknown error code', 'minimal/bad-check-report.jsonld', (d) => { d.errors[0].code = 'E-CHK-OTHER'; }),
   corrupt('CheckReport: warning code in errors', 'minimal/bad-check-report.jsonld', (d) => { d.errors[1].code = 'W-CHK-GENERIC'; }),
   corrupt('CheckReport: refusal code in errors', 'minimal/bad-check-report.jsonld', (d) => { d.errors[0].code = 'E-CTX-EXTERNAL'; }),
-  corrupt('CheckReport: ICE-REFERENT on recordClass', 'full/check-report-valid.jsonld', (d) => { d.warnings[0].field = 'recordClass'; }),
+  corrupt('CheckReport: THING-ICE on recordClass', 'full/check-report-valid.jsonld', (d) => { d.warnings[0].field = 'recordClass'; }),
+  corrupt('CheckReport: THING-ICE keyed by a slot key', 'full/check-report-valid.jsonld', (d) => { d.warnings[0].key = 'ot:Software'; }),
+  corrupt('CheckReport: no previousSddSha256 (v1.0)', 'minimal/check-report.jsonld', (d) => { delete d.previousSddSha256; }),
+  corrupt('CheckReport: previousSddSha256 "none"', 'minimal/check-report.jsonld', (d) => { d.previousSddSha256 = 'none'; }),
+  corrupt('CheckReport: ABOUT on field role', 'minimal/bad-check-report-rerun.jsonld', (d) => { d.errors[0].field = 'role'; }),
+  corrupt('CheckReport: RANGE-AGENT rule R-S35', 'full/check-report-agent.jsonld', (d) => { d.warnings[1].rule = 'R-S35'; }),
+  corrupt('PromptSet: no maxLines (v1.0)', 'minimal/prompt-set.jsonld', (d) => { delete d.maxLines; }),
+  corrupt('PromptSet: prompt without lines', 'minimal/prompt-set.jsonld', (d) => { delete d.prompts[0].lines; }),
+  corrupt('PromptSet: W-PROMPT-LINES without maxLines', 'full/prompt-set-lines.jsonld', (d) => { d.warnings.push({ code: 'W-PROMPT-LINES', key: 'ot:Hardware', lines: 9 }); }),
   corrupt('CheckReport: warning value not a CURIE', 'full/check-report-valid.jsonld', (d) => { d.warnings[0].value = 'Organization'; }),
   // RerunPlan
   corrupt('RerunPlan: duplicate key', 'minimal/rerun-plan.jsonld', (d) => { d.unchanged.push('ot:Organization'); }),
@@ -321,6 +400,23 @@ const corruptions = [
   // SemanticDataDictionary
   corrupt('SDD: sddVersion 1 (R-S24)', 'minimal/sdd.jsonld', (d) => { d.sddVersion = 1; }),
   corrupt('SDD: sddVersion 2 (R-S24, v0.8)', 'minimal/sdd.jsonld', (d) => { d.sddVersion = 2; }),
+  corrupt('SDD: sddVersion 3 (R-S24, v1.0)', 'minimal/sdd.jsonld', (d) => { d.sddVersion = 3; }),
+  corrupt('SDD: no things (v1.0)', 'minimal/sdd.jsonld', (d) => { delete d.things; }),
+  corrupt('SDD: no retiredThings (v1.0)', 'minimal/sdd.jsonld', (d) => { delete d.retiredThings; }),
+  corrupt('SDD: thing without confirmation member', 'minimal/sdd-things.jsonld', (d) => { delete d.things[1].confirmation; }),
+  corrupt('SDD: thing key neither a type key nor th:', 'minimal/sdd-things.jsonld', (d) => { d.things[1].key = 'x:Cost Center'; }),
+  corrupt('SDD: thing with empty evidence', 'minimal/sdd-things.jsonld', (d) => { d.things[1].evidence = []; }),
+  corrupt('SDD: thing class not a CURIE', 'minimal/sdd-things.jsonld', (d) => { d.things[1].class = 'Organization'; }),
+  corrupt('SDD: thing with the reply id', 'minimal/sdd-things.jsonld', (d) => { d.things[1].id = 't2'; }),
+  corrupt('SDD: confirmation without by', 'minimal/sdd-thing-ice.jsonld', (d) => { delete d.things[1].confirmation.by; }),
+  corrupt('SDD: confirmation at not UTC seconds', 'minimal/sdd-thing-ice.jsonld', (d) => { d.things[1].confirmation.at = '2026-10-27 18:00:00'; }),
+  corrupt('SDD: retired thing without mergedInto', 'minimal/sdd-merged.jsonld', (d) => { delete d.retiredThings[0].mergedInto; }),
+  corrupt('SDD: live thing with mergedInto', 'minimal/sdd-things.jsonld', (d) => { d.things[0].mergedInto = null; }),
+  corrupt('SDD: attribute without about (v1.0)', 'minimal/sdd-things.jsonld', (d) => { delete d.mappings[1].about; }),
+  corrupt('SDD: attribute without role (v1.0)', 'minimal/sdd-things.jsonld', (d) => { delete d.mappings[1].role; }),
+  corrupt('SDD: attribute role off the list', 'minimal/sdd-things.jsonld', (d) => { d.mappings[1].role = 'names'; }),
+  corrupt('SDD: attribute relation sdd:NoRelation (R-S42)', 'minimal/sdd-things.jsonld', (d) => { d.mappings[2].relation = 'sdd:NoRelation'; }),
+  corrupt('SDD: things after mappings (R-S24 order)', 'minimal/sdd-things.jsonld', (d) => { const t = d.things; delete d.things; const r = { ...d }; for (const k of Object.keys(d)) delete d[k]; Object.assign(d, r); d.things = t; }),
   corrupt('SDD: absenceKinds without empty_array (R-S15, v0.8)', 'minimal/sdd.jsonld', (d) => { d.absenceKinds = d.absenceKinds.filter((k) => k !== 'empty_array'); }),
   corrupt('SDD: Jira SDD with entities (R-S33)', 'minimal/sdd.jsonld', (d) => { d.entities = []; }),
   // NSC input (v0.8): R-S24 to R-S34
@@ -340,8 +436,8 @@ const corruptions = [
   corrupt('Inventory (NSC): FL-NSC-FINDING without nscCode (R-S30)', 'nsc/inventory.jsonld', (d) => { delete find(d.flags, (f) => f.code === 'FL-NSC-FINDING').nscCode; }),
   corrupt('RerunPlan (NSC): FL-SOURCE-CHANGED with a key (R-S32)', 'nsc/rerun-plan-source.jsonld', (d) => { d.flags[0].key = 'ent:#'; }),
   corrupt('SDD: valueProperty present (v0.5, R-S9)', 'minimal/sdd.jsonld', (d) => { d.mappings[1].valueProperty = 'cco:ont00001765'; }),
-  corrupt('SDD: attribute without iceClass member (R-S5)', 'minimal/sdd-null.jsonld', (d) => { delete d.mappings[2].iceClass; }),
-  corrupt('SDD: iceClass not a CURIE or null', 'minimal/sdd-null.jsonld', (d) => { d.mappings[2].iceClass = 'none'; }),
+  corrupt('SDD: attribute without iceClass member (R-S5)', 'minimal/sdd-null.jsonld', (d) => { delete find(d.mappings, (x) => x.key === 'at:Organization/Cost Center').iceClass; }),
+  corrupt('SDD: iceClass not a CURIE or null', 'minimal/sdd-null.jsonld', (d) => { find(d.mappings, (x) => x.key === 'at:Organization/Cost Center').iceClass = 'none'; }),
   corrupt('SDD: type mapping with null referentClass', 'minimal/sdd.jsonld', (d) => { d.mappings[0].referentClass = null; }),
   corrupt('SDD: absenceKinds reordered', 'minimal/sdd.jsonld', (d) => { d.absenceKinds.reverse(); }),
   corrupt('SDD: absenceKinds short', 'minimal/sdd.jsonld', (d) => { d.absenceKinds.pop(); }),
@@ -372,7 +468,7 @@ for (const [label, doc] of corruptions) {
 
 // ---------- 4. SHACL term lists match the term list ----------
 {
-  const ttl = fs.readFileSync(P('shapes', 'sdd-v3.shacl.ttl'), 'utf8');
+  const ttl = fs.readFileSync(P('shapes', 'sdd-v4.shacl.ttl'), 'utf8');
   const generated = (name) => {
     const mm = ttl.match(new RegExp(`# BEGIN GENERATED ${name} \\((\\d+)\\)\\n[\\s\\S]*?sh:in \\(([\\s\\S]*?)\\) \\.\\n# END GENERATED ${name}`));
     if (!mm) { fail(`shapes: no generated list ${name}`); return []; }
@@ -397,7 +493,7 @@ for (const [label, doc] of corruptions) {
 
 // ---------- report ----------
 for (const [k, n] of Object.entries(counts).sort()) console.log(`valid: ${k} = ${n}`);
-console.log(`witness files: ${witnessFiles.length}; v0.7 artifacts rejected: ${historical}; corruptions rejected: ${caught}/${corruptions.length}`);
+console.log(`witness files: ${witnessFiles.length}; v0.7 artifacts rejected: ${historical}; v0.8.1 SDDs, PromptSets and CheckReports rejected: ${historical8}; corruptions rejected: ${caught}/${corruptions.length}`);
 console.log(`keywords used: ${[...used].sort().join(' ')} (supplement-checked: ${[...SUPPLEMENT].join(', ')})`);
 console.log(failures === 0 ? 'PASS' : `${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,1654 @@
+{
+ "environment": {
+  "node": "v25.2.1",
+  "os": "win32 10.0.19045 x64",
+  "cpuCount": 8,
+  "pageSha256": "8551a9e7c7ca7175b2c19169cbbaf0a9136c90501e6e2f3561ec50afd8a5105a",
+  "startedAt": "2026-12-13T21:38:11.001Z",
+  "chromium": "141.0.7390.37",
+  "finishedAt": "2026-12-13T21:38:57.125Z",
+  "runtimeSeconds": 46
+ },
+ "command": "node harness/props/v-o10.mjs --n 1 --from 200 --seed m4-v1.0-vo --jobs 1 --record review/proposals/prop-008/m6/judge/d-v-o-8551a9e7/diag/rec --out review/proposals/prop-008/m6/judge/d-v-o-8551a9e7/diag/s200.json",
+ "seedTag": "m4-v1.0-vo",
+ "nRequested": 1,
+ "nCompleted": 1,
+ "final": true,
+ "cli": {
+  "calls": 18,
+  "netguardLogLines": 0,
+  "netguardLog": []
+ },
+ "properties": [
+  {
+   "id": "V-O1",
+   "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+   "n": 1,
+   "pass": 0,
+   "fail": 1,
+   "clauses": {
+    "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+     "pass": 323,
+     "fail": 0
+    },
+    "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+     "pass": 5,
+     "fail": 0
+    },
+    "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+     "pass": 9,
+     "fail": 0
+    },
+    "the page validates a reply exactly when the CLI does (reliance)": {
+     "pass": 8,
+     "fail": 1
+    },
+    "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+     "pass": 35,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+     "pass": 23,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the time of the click": {
+     "pass": 23,
+     "fail": 0
+    },
+    "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+     "pass": 2,
+     "fail": 0
+    },
+    "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+     "pass": 141,
+     "fail": 1
+    },
+    "each thing a saved mapping names has its reply's class and label": {
+     "pass": 15,
+     "fail": 0
+    },
+    "no saved thing classed as information content without a confirmation": {
+     "pass": 6,
+     "fail": 0
+    },
+    "the decisions shown are exactly those held": {
+     "pass": 609,
+     "fail": 0
+    },
+    "acceptorName changes only on the name act": {
+     "pass": 29,
+     "fail": 0
+    },
+    "a prompt built over a previous SDD names it": {
+     "pass": 1,
+     "fail": 0
+    },
+    "relations change only on the Relation act": {
+     "pass": 96,
+     "fail": 0
+    },
+    "an act changes decisions only for the keys it names": {
+     "pass": 222,
+     "fail": 0
+    },
+    "confirmations change only on Confirm assessed": {
+     "pass": 11,
+     "fail": 0
+    },
+    "Reject thing rejects the items about the thing": {
+     "pass": 2,
+     "fail": 0
+    },
+    "a split is recorded as a split block": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a split shows the moved attributes under a new block Split from {id} (CV-O2)": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a split changes no decision": {
+     "pass": 21,
+     "fail": 0
+    },
+    "V-O1 acts as performed: every Clear decision with the act it clears": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 acts as performed: an act on an item names the reply it was made on": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+     "pass": 1,
+     "fail": 0
+    },
+    "each carried mapping not decided again is byte-identical": {
+     "pass": 18,
+     "fail": 0
+    },
+    "a merge is recorded as a merge note": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a merge changes no decision": {
+     "pass": 21,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a session whose previous SDD is not the one its prompts name saves nothing": {
+     "pass": 1,
+     "fail": 0
+    }
+   },
+   "failures": [
+    {
+     "clause": "the page validates a reply exactly when the CLI does (reliance)",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "again: page Rejected: 14 problem(s). Nothing from this reply can be used., CLI validated",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      }
+     ]
+    },
+    {
+     "clause": "every SDD saved records exactly the decisions held (CV-O3 v1.0)",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "step 17: thing ot:Network 0 accepted by Name \"quoted\" \\ back, not a name of an Accept in the session []",
+     "step": 17,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+       "items": [
+        "at:Cost~0Center 1/Label 🏷 3",
+        "at:Cost~0Center 1/Version 2"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "reject",
+       "key": "at:Network 0/Purchase Date",
+       "rp": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "save",
+       "what": "step 17",
+       "downloaded": true
+      }
+     ]
+    }
+   ],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "which act \"accepted\" a thing named by items accepted under different names",
+     "reason": "the thing's acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page's chain of C-S6 acts is CV-O3's, not stated per thing)"
+    },
+    {
+     "clause": "the keys a merge or split gives (R-S39)",
+     "reason": "judged through the page's own merge note (\"will be saved as {survivor}\") and the SDD's splitFrom, not recomputed; R-S39 itself is judged by the SDD properties (V-S5, V-S9)"
+    },
+    {
+     "clause": "a different validated reply for a batch already answered",
+     "reason": "not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/200"
+   ],
+   "ms": 46155
+  },
+  {
+   "id": "V-O2",
+   "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+   "n": 1,
+   "pass": 1,
+   "fail": 0,
+   "clauses": {
+    "the request log after load is empty": {
+     "pass": 1,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/200"
+   ],
+   "ms": 46155
+  },
+  {
+   "id": "V-O3",
+   "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+   "n": 1,
+   "pass": 0,
+   "fail": 1,
+   "clauses": {
+    "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+     "pass": 7230,
+     "fail": 0
+    },
+    "a quoted text is a substring of the reliance set": {
+     "pass": 9422,
+     "fail": 32
+    },
+    "PR-O4(b) words outside quoted elements only in decision texts": {
+     "pass": 310,
+     "fail": 0
+    },
+    "no element created from a paste (markup)": {
+     "pass": 29,
+     "fail": 0
+    }
+   },
+   "failures": [
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "ot:Network 0 is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/Cost~0Center 2 is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/Serial Number is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/Cost~0Center is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/Label 🏷 is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/a~1b~0c 2 is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Network 0/a~1b~0c is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Cost~0Center 1/Capacity GB is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Cost~0Center 1/Ports~1Protocols is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Cost~0Center 1/Größe is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-UNKNOWN-KEY",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "at:Cost~0Center 1/Cost~0Center 3 is not a slot in this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-EVIDENCE",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "Thing t1 names evidence ot:Network 0, which is not a line of this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-EVIDENCE",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "Thing t3 names evidence at:Cost~0Center 1/Capacity GB, which is not a line of this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "E-CHK-EVIDENCE",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "Thing t3 names evidence at:Cost~0Center 1/Größe, which is not a line of this batch.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "W-CHK-RANGE-UNRESOLVED",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "relation bfo:BFO_0000176: the domain/range check needs a referentClass not yet mapped.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "W-CHK-RANGE-UNRESOLVED",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "a quoted text is a substring of the reliance set",
+     "seed": "m4-v1.0-vo/V-O/200",
+     "detail": "relation bfo:BFO_0000218: the domain/range check needs a referentClass not yet mapped.",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    }
+   ],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "input values, attributes (title, aria-label), hidden nodes",
+     "reason": "not visible text nodes"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/200"
+   ],
+   "ms": 46155
+  }
+ ],
+ "acts": {
+  "acceptAll": 1,
+  "reconsider": 10,
+  "confirm": 2,
+  "clearConfirm": 1,
+  "relation": 2,
+  "reject": 2,
+  "clear": 1,
+  "rejectThing": 1,
+  "split": 1,
+  "merge": 1,
+  "accept": 2
+ },
+ "pastes": {
+  "valid": 6,
+  "again": 1,
+  "mutated:about": 1,
+  "decides:relation": 1
+ },
+ "saves": {
+  "downloaded": 2,
+  "refused": 0,
+  "pr3": 0,
+  "mismatchRefused": 1
+ },
+ "refusalCodes": {},
+ "observations": {
+  "carriedVerified": 17,
+  "mappingsChecked": 21,
+  "thingsChecked": 6,
+  "exportsChecked": 3,
+  "thingsFromReply": 15,
+  "sameReplyAfterItsSectionWent": 1
+ },
+ "unknownTexts": {},
+ "unknownHtml": {},
+ "quotedMissing": {
+  "E-CHK-UNKNOWN-KEY": 11,
+  "ot:Network 0 is not a slot in this batch.": 1,
+  "at:Network 0/Cost~0Center 2 is not a slot in this batch.": 1,
+  "at:Network 0/Serial Number is not a slot in this batch.": 1,
+  "at:Network 0/Cost~0Center is not a slot in this batch.": 1,
+  "at:Network 0/Label 🏷 is not a slot in this batch.": 1,
+  "at:Network 0/a~1b~0c 2 is not a slot in this batch.": 1,
+  "at:Network 0/a~1b~0c is not a slot in this batch.": 1,
+  "at:Cost~0Center 1/Capacity GB is not a slot in this batch.": 1,
+  "at:Cost~0Center 1/Ports~1Protocols is not a slot in this batch.": 1,
+  "at:Cost~0Center 1/Größe is not a slot in this batch.": 1,
+  "at:Cost~0Center 1/Cost~0Center 3 is not a slot in this batch.": 1,
+  "E-CHK-EVIDENCE": 3,
+  "Thing t1 names evidence ot:Network 0, which is not a line of this batch.": 1,
+  "Thing t3 names evidence at:Cost~0Center 1/Capacity GB, which is not a line of this batch.": 1,
+  "Thing t3 names evidence at:Cost~0Center 1/Größe, which is not a line of this batch.": 1,
+  "W-CHK-RANGE-UNRESOLVED": 2,
+  "relation bfo:BFO_0000176: the domain/range check needs a referentClass not yet mapped.": 1,
+  "relation bfo:BFO_0000218: the domain/range check needs a referentClass not yet mapped.": 1
+ },
+ "fixedTexts": {
+  "fixed": [
+   "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "{q}",
+   "Accept",
+   "Reject",
+   "Clear decision",
+   "Reconsider",
+   "Keep as carried",
+   "Confirm assessed",
+   "Reject thing",
+   "Merge with…",
+   "Split…",
+   "Merge",
+   "Split",
+   "Cancel",
+   "Confirm",
+   "Copy prompt",
+   "Copy repair prompt",
+   "Build repair prompt",
+   "Build prompt",
+   "Check reply",
+   "Save SDD",
+   "Export review details",
+   "No relation",
+   "From the LLM's reply",
+   "From the source schema",
+   "Known from the previous SDD",
+   "Information content: assess its evidence and rationale, then confirm.",
+   "No item of this reply is about this thing, so it will not be saved.",
+   "A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.",
+   "The prompts no longer cover every open item. Build them again.",
+   "The SDD does not record withdrawals. Keep the review details: Export review details.",
+   "A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.",
+   "Accepted by {q}",
+   "Rejected by {q}",
+   "Reconsidering. The acceptance by {q} from the previous SDD is what will be saved unless you decide again.",
+   "Carried. The acceptance by {q} from the previous SDD is what will be saved.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual. Clear decision",
+   "{q} and {q} will be saved as {q}.",
+   "{q} and {q} will be saved as {q}. Clear decision",
+   "Split from {q}",
+   "{q} ({q})",
+   "iceClass — none asserted",
+   "{q} — none asserted",
+   "{q} ({q}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.",
+   "The relation for {q} was cleared: it no longer fits.",
+   "Accepting {q} again saves no relation unless you choose one: the previous SDD's relation {q} ({q}) is not carried into a new acceptance.",
+   "Previous SDD open:",
+   "Rerun plan",
+   "undecided",
+   "·",
+   "—",
+   "→",
+   "Null-equivalents",
+   "Relation",
+   "Your name",
+   "Lines per batch",
+   "Budget (bytes)",
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.",
+   "References and containments",
+   "Carried from the previous SDD",
+   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act."
+  ],
+  "fixedPatterns": [
+   "/^Rejected: \\d+ problem\\(s\\)\\. Nothing from this reply can be used\\.$/",
+   "/^Things \\(\\d+\\)$/",
+   "/^About the record \\(\\d+\\)$/",
+   "/^Not said \\(\\d+\\)$/",
+   "/^Accept all \\d+ validated$/",
+   "/^Accept all \\d+ validated mappings as \\{q\\}\\?$/",
+   "/^(Unchanged|Changed|Added|Removed) \\(\\d+\\)$/",
+   "/^Merge \\{q\\} with$/",
+   "/^Split \\{q\\}$/",
+   "/^Batch \\d+ of \\d+/",
+   "/^(\\{q\\}|—)( · (\\{q\\}|—))* — \\{q\\}$/",
+   "/^\\{q\\}( · \\{q\\}( \\{q\\})*)*$/",
+   "/^\\{q\\}( \\{q\\})* → \\{q\\}( \\{q\\})*$/",
+   "/^\\{q\\} · \\{q\\} · \\{q\\} lines · lines per batch \\{q\\}$/",
+   "/^\\{q\\} lines$/",
+   "/^lines per batch \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the item\\.\\)( Go to \\{q\\})?$/",
+   "/^Go to \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the item\\.( Go to \\{q\\})?$/",
+   "/^Reply \\{q\\} · batch \\d+\\/\\d+ · round \\d+$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the thing\\.\\)( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the thing\\.( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is on the (merge|split)\\.\\)( Go to the (merge|split))?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is beside the previous SDD\\.\\)( Go to the previous SDD)?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}\\)\\.$/",
+   "/^Go to the (merge|split|previous SDD)$/",
+   "/^\\d+ object types? · \\d+ attributes? · \\d+ references? · \\d+ flags?$/",
+   "/^\\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^Previous SDD open: \\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/"
+  ],
+  "pageMessages": [
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt."
+  ],
+  "cs6Messages": [
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge or split names {key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names th:at:Organization/Cost Center in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-UNCONFIRMED",
+    "message": "The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+   },
+   {
+    "code": "E-ACC-ABOUT",
+    "message": "at:Organization/Cost Center is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again."
+   }
+  ]
+ },
+ "counts": {
+  "exportsChecked": 3,
+  "workFilesChecked": 0,
+  "dismissals": 0,
+  "rejectThingScopeC": 0,
+  "rejectThingScopeCItems": 0,
+  "rejectThroughMerge": 0,
+  "sameReplyAfterItsSectionWent": 1,
+  "carriedSessions": 1,
+  "carriedMappingsVerified": 17,
+  "mappingsChecked": 21,
+  "thingsChecked": 6,
+  "thingsFromReply": 15,
+  "multiBatchSessions": 0,
+  "crashed": 0
+ },
+ "sessions": [
+  {
+   "seed": "m4-v1.0-vo/V-O/200",
+   "ok": false,
+   "slots": 21,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 14 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+    },
+    {
+     "t": "relation",
+     "key": "at:Cost~0Center 1/Version 2",
+     "v": "cco:ont00001933"
+    },
+    {
+     "t": "reject",
+     "key": "at:Cost~0Center 1/IP Address 2",
+     "rp": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845"
+    },
+    {
+     "t": "clear",
+     "key": "at:Cost~0Center 1/IP Address 2"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Network 0/Serial Number"
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:about",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+     "items": [
+      "at:Cost~0Center 1/Label 🏷 3",
+      "at:Cost~0Center 1/Version 2"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "reject",
+     "key": "at:Network 0/Purchase Date",
+     "rp": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "step 17",
+     "downloaded": true
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "accept",
+     "key": "at:Cost~0Center 1/Version 2",
+     "rp": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Owner",
+     "rp": "0150c55878db5d075823c4fe0e681081607ac1a6e930fe36edd4e8e4f0716555"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:Cost~0Center 1/Label 🏷 3",
+     "v": ""
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:relation",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "openOtherPrevious"
+    }
+   ]
+  }
+ ]
+}

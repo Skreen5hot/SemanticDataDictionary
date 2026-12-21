@@ -1,0 +1,7 @@
+FAIL  guard control (process): 0 of 2 lines logged: the guard does not record attempts, so an empty guard log proves nothing
+FAIL  guard control (child): 0 of 1 line logged: children are not guarded
+PASS  runner: 1 pass, 0 fail, 0 pending, exit 0
+INCOMPLETE  property suites: incomplete (suite exit 0): "reasons":["V-S1: did not run","V-S2: did not run","V-S4: did not run","V-S5: did not run","V-S6: did not run","V-S7: did not run","V-S8: did not run","V-S9: did not run","V-S10: did not run","below the stated n"]
+SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+PASS  guard log: empty: no network attempt
+H-S1 fail (exit 1): 2 failed, 1 incomplete

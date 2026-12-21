@@ -1,0 +1,2 @@
+::error title=H-S1 properties::no readable results (/home/runner/work/SemanticDataDictionary/SemanticDataDictionary/h-s1-controls/suite-absent/properties.json): ENOENT: no such file or directory, open '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary/h-s1-controls/suite-absent/properties.json'; the property run did not finish
+::notice title=H-S1 properties::{"verdict":"incomplete","violations":0,"incomplete":1,"reasons":["no readable results"]}

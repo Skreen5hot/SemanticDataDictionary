@@ -1,0 +1,1281 @@
+event 4: paste (2449 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 19: paste (2449 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 43: paste (2594 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 71: paste (1553 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 72: paste (3668 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 73: paste (2234 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 74: paste (2542 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 92: paste (3218 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+confirmations after event 94 (block Confirm assessed known:th:at:object-type-attribute~1contract-1~1label-4): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ },
+ {
+  "j": 10,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2",
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ }
+]
+event 96: paste (2549 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 97: Go to the confirmation on block #7 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"c9267871","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thingMerge with…","link":true}
+event 97: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"f225f73e"}
+confirmations after event 97 (goToElse  known:th:at:object-type-attribute~1contract-1~1label-4): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2",
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ }
+]
+event 101: paste (2548 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 102: Go to the confirmation on block #7 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"c9267871","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thingMerge with…","link":true}
+event 102: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"f225f73e"}
+event 105: Go to the confirmation on block #7 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"c9267871","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thingMerge with…","link":true}
+event 105: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"f225f73e"}
+event 107: paste (2542 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 108: Go to the confirmation on block #13 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"62d16aac","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thingMerge with…","link":true}
+event 108: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"f225f73e"}
+confirmations after event 108 (goToElse  known:th:at:object-type-attribute~1contract-1~1label-4): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2",
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 13,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 113: Split dialog lists ["at:object-type-attribute~1contract-1~1serial-number-2","at:object-type-attribute~1contract-1~1ip-address-6"]; checking ["at:object-type-attribute~1contract-1~1serial-number-2"]
+event 114: Split enabled: true
+event 114: after Split: {"message":"","blocks":[{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"a5179748","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"c9267871","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"f225f73e","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"40f6311a","items":["at:object-type-attribute~1contract-1~1ip-address-6"]},{"thing":null,"known":false,"splitFrom":"th:at:object-type-attribute~1contract-1~1label-4","section":"40f6311a","items":["at:object-type-attribute~1contract-1~1serial-number-2"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"62d16aac","items":["at:object-type-attribute~1hardware-3~1ip-address-2-19"]}]}
+confirmations after event 114 (splitGo  ): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 115: Go to the confirmation on block #4 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"a5179748","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thingMerge with…","link":true}
+event 115: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"f225f73e"}
+confirmations after event 115 (goToElse  known:th:at:object-type-attribute~1contract-1~1label-4): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 119: Merge dialog, choosing "t2" (recorded "t2")
+confirmations after event 120 (mergeGo  ): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 7,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 10,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 11,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 13,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 123: Split dialog lists ["at:object-type-attribute~1rack-2~1cost-center-8","at:object-type-attribute~1rack-2~1url-12","at:object-type-attribute~1rack-2~1serial-number-2-13"]; checking ["at:object-type-attribute~1rack-2~1serial-number-2-13","at:object-type-attribute~1rack-2~1cost-center-8"]
+event 124: Split enabled: true
+event 124: after Split: {"message":"","blocks":[{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"a5179748","items":[]},{"thing":null,"known":false,"splitFrom":"t1","section":"ddaf5568","items":["at:object-type-attribute~1rack-2~1cost-center-8","at:object-type-attribute~1rack-2~1serial-number-2-13"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"c9267871","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"f225f73e","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"40f6311a","items":["at:object-type-attribute~1contract-1~1ip-address-6"]},{"thing":null,"known":false,"splitFrom":"th:at:object-type-attribute~1contract-1~1label-4","section":"40f6311a","items":["at:object-type-attribute~1contract-1~1serial-number-2"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"62d16aac","items":["at:object-type-attribute~1hardware-3~1ip-address-2-19"]}]}
+confirmations after event 124 (splitGo  ): [
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+confirmations after event 126 (block Confirm assessed a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2): [
+ {
+  "j": 3,
+  "thing": "t2",
+  "known": false,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 127: Go to the merge on block #8 {"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"section":"c9267871","own":"th:at:object-type-attribute~1contract-1~1label-4 Known from the previous SDD cco:ont00001146 (Sidereal Time Reference System) t2 of Reply 40f6311a is merged into th:at:object-type-attribute~1contract-1~1label-4; the merge is on its block in Reply 40f6311a. Go to the merge","link":true}
+event 127: focus: {"text":"th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"40f6311a","block":"th:at:object-type-attribute~1contract-1~1label-4"}; merge notes: [{"text":"th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"40f6311a","block":"th:at:object-type-attribute~1contract-1~1label-4"}]
+confirmations after event 127 (goToMerge  known:th:at:object-type-attribute~1contract-1~1label-4): [
+ {
+  "j": 3,
+  "thing": "t2",
+  "known": false,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 128: Go to the confirmation on block #12 {"thing":null,"splitFrom":"th:at:object-type-attribute~1contract-1~1label-4","known":false,"section":"40f6311a","own":"Split from th:at:object-type-attribute~1contract-1~1label-4 cco:ont00001146 (Sidereal Time Reference System) Clear decision The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thing","link":true}
+event 128: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"40f6311a"}
+confirmations after event 128 (goToElse  split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|): [
+ {
+  "j": 3,
+  "thing": "t2",
+  "known": false,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 14,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 132: Split dialog lists ["at:object-type-attribute~1contract-1~1name-3","at:object-type-attribute~1contract-1~1label-4","at:object-type-attribute~1contract-1~1email-7"]; checking ["at:object-type-attribute~1contract-1~1email-7","at:object-type-attribute~1contract-1~1label-4"]
+event 133: Split enabled: true
+event 133: after Split: {"message":"","blocks":[{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"a5179748","items":[]},{"thing":null,"known":false,"splitFrom":"t1","section":"ddaf5568","items":["at:object-type-attribute~1rack-2~1cost-center-8","at:object-type-attribute~1rack-2~1serial-number-2-13"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"c9267871","items":[]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"f225f73e","items":[]},{"thing":null,"known":false,"splitFrom":"t1","section":"40f6311a","items":["at:object-type-attribute~1contract-1~1label-4","at:object-type-attribute~1contract-1~1email-7"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"40f6311a","items":["at:object-type-attribute~1contract-1~1ip-address-6"]},{"thing":null,"known":false,"splitFrom":"th:at:object-type-attribute~1contract-1~1label-4","section":"40f6311a","items":["at:object-type-attribute~1contract-1~1serial-number-2"]},{"thing":"th:at:object-type-attribute~1contract-1~1label-4","known":true,"splitFrom":null,"section":"62d16aac","items":["at:object-type-attribute~1hardware-3~1ip-address-2-19"]}]}
+confirmations after event 133 (splitGo  ): [
+ {
+  "j": 3,
+  "thing": "t2",
+  "known": false,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1label-4",
+   "at:object-type-attribute~1contract-1~1email-7"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 13,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 15,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]
+event 134: Go to the confirmation on block #13 {"thing":null,"splitFrom":"th:at:object-type-attribute~1contract-1~1label-4","known":false,"section":"40f6311a","own":"Split from th:at:object-type-attribute~1contract-1~1label-4 cco:ont00001146 (Sidereal Time Reference System) Clear decision The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation Reject thing","link":true}
+event 134: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:object-type-attribute~1contract-1~1label-4","splitFrom":null,"known":true,"section":"40f6311a"}
+confirmations after event 134 (goToElse  split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|): [
+ {
+  "j": 3,
+  "thing": "t2",
+  "known": false,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 4,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "a5179748",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 6,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "ddaf5568",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1rack-2~1cost-center-8",
+   "at:object-type-attribute~1rack-2~1serial-number-2-13"
+  ]
+ },
+ {
+  "j": 8,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "c9267871",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 9,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "f225f73e",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": []
+ },
+ {
+  "j": 11,
+  "thing": null,
+  "known": false,
+  "splitFrom": "t1",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1label-4",
+   "at:object-type-attribute~1contract-1~1email-7"
+  ]
+ },
+ {
+  "j": 12,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [
+   "Evidence and rationale a e ed by Name \"quoted\" \\ back. Thi  record  a review of them; it identifie  no individual. Clear deci ion"
+  ],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [
+   "th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be  aved a  i  not yet determined. Clear deci ion"
+  ],
+  "items": [
+   "at:object-type-attribute~1contract-1~1ip-address-6"
+  ]
+ },
+ {
+  "j": 13,
+  "thing": null,
+  "known": false,
+  "splitFrom": "th:at:object-type-attribute~1contract-1~1label-4",
+  "splitElsewhere": false,
+  "section": "40f6311a",
+  "confirmation": [],
+  "elsewhere": [
+   "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 i  on it  block in Reply f225f73e. Go to the confirmation"
+  ],
+  "goToConf": 1,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1contract-1~1serial-number-2"
+  ]
+ },
+ {
+  "j": 15,
+  "thing": "th:at:object-type-attribute~1contract-1~1label-4",
+  "known": true,
+  "splitFrom": null,
+  "splitElsewhere": false,
+  "section": "62d16aac",
+  "confirmation": [],
+  "elsewhere": [],
+  "goToConf": 0,
+  "mergeNotes": [],
+  "items": [
+   "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+  ]
+ }
+]

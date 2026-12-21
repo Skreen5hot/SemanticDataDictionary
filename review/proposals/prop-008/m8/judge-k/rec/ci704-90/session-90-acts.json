@@ -1,0 +1,1254 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Person 0",
+   "keys": [
+    "ot:Person 0",
+    "at:Person 0/URL 2",
+    "at:Person 0/Capacity GB",
+    "at:Person 0/Ports~1Protocols"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Purchase Date",
+   "keys": [
+    "at:Person 0/Purchase Date"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Email",
+   "keys": [
+    "at:Person 0/Email"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Rack 1",
+   "keys": [
+    "ot:Rack 1",
+    "at:Rack 1/Active 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Notes",
+   "keys": [
+    "at:Rack 1/Notes"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Start",
+   "keys": [
+    "at:Rack 1/Start"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Serial Number",
+   "keys": [
+    "at:Rack 1/Serial Number"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Code",
+   "keys": [
+    "at:Rack 1/Code"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Start 2",
+   "keys": [
+    "at:Rack 1/Start 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Email",
+   "keys": [
+    "at:Rack 1/Email"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Active",
+   "keys": [
+    "at:Rack 1/Active"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/URL",
+   "keys": [
+    "at:Rack 1/URL"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Serial Number",
+   "keys": [
+    "at:Person 0/Serial Number"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/URL",
+   "keys": [
+    "at:Person 0/URL"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/a~1b~0c",
+   "keys": [
+    "at:Rack 1/a~1b~0c"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Status",
+   "keys": [
+    "at:Rack 1/Status"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/Purchase Date",
+   "keys": [
+    "at:Rack 1/Purchase Date"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 1/URL 2",
+   "keys": [
+    "at:Rack 1/URL 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T05:31:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/URL",
+   "decision": "accept",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:16Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Email",
+   "decision": "accept",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Capacity GB",
+   "decision": "accept",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Rack 1",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 1/Serial Number",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 1/Start",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 1/URL",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 1/Code",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 1/Purchase Date",
+   "decision": "accept",
+   "report": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:21Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Person 0/Capacity GB",
+   "decision": "accept",
+   "clears": 20,
+   "by": "Bob",
+   "at": "2026-12-15T05:31:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Serial Number",
+   "decision": "reject",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/URL",
+   "decision": "reject",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Person 0",
+   "decision": "reject",
+   "report": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8",
+   "by": "Bob",
+   "at": "2026-12-15T05:31:21Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Person 0/Serial Number",
+   "decision": "reject",
+   "clears": 28,
+   "by": "Bob",
+   "at": "2026-12-15T05:31:23Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.266Z",
+   "t1": "2026-12-15T05:31:10.332Z",
+   "extra": {
+    "key": "ot:Person 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Person 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.411Z",
+   "t1": "2026-12-15T05:31:10.490Z",
+   "extra": {
+    "key": "at:Person 0/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.567Z",
+   "t1": "2026-12-15T05:31:10.651Z",
+   "extra": {
+    "key": "at:Person 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.714Z",
+   "t1": "2026-12-15T05:31:10.771Z",
+   "extra": {
+    "key": "ot:Rack 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.843Z",
+   "t1": "2026-12-15T05:31:10.900Z",
+   "extra": {
+    "key": "at:Rack 1/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:10.949Z",
+   "t1": "2026-12-15T05:31:11.002Z",
+   "extra": {
+    "key": "at:Rack 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:11.062Z",
+   "t1": "2026-12-15T05:31:11.122Z",
+   "extra": {
+    "key": "at:Rack 1/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:11.187Z",
+   "t1": "2026-12-15T05:31:11.271Z",
+   "extra": {
+    "key": "at:Rack 1/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:11.379Z",
+   "t1": "2026-12-15T05:31:11.532Z",
+   "extra": {
+    "key": "at:Rack 1/Start 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Start 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:11.652Z",
+   "t1": "2026-12-15T05:31:11.801Z",
+   "extra": {
+    "key": "at:Rack 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:11.897Z",
+   "t1": "2026-12-15T05:31:12.050Z",
+   "extra": {
+    "key": "at:Rack 1/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.153Z",
+   "t1": "2026-12-15T05:31:12.238Z",
+   "extra": {
+    "key": "at:Rack 1/URL"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/URL",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.336Z",
+   "t1": "2026-12-15T05:31:12.434Z",
+   "extra": {
+    "key": "at:Person 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.523Z",
+   "t1": "2026-12-15T05:31:12.599Z",
+   "extra": {
+    "key": "at:Person 0/URL"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/URL",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.690Z",
+   "t1": "2026-12-15T05:31:12.755Z",
+   "extra": {
+    "key": "at:Rack 1/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.825Z",
+   "t1": "2026-12-15T05:31:12.900Z",
+   "extra": {
+    "key": "at:Rack 1/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:12.972Z",
+   "t1": "2026-12-15T05:31:13.038Z",
+   "extra": {
+    "key": "at:Rack 1/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:13.097Z",
+   "t1": "2026-12-15T05:31:13.154Z",
+   "extra": {
+    "key": "at:Rack 1/URL 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/URL 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:16.437Z",
+   "t1": "2026-12-15T05:31:16.685Z",
+   "extra": {
+    "key": "at:Person 0/URL",
+    "rp": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/URL",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:16.983Z",
+   "t1": "2026-12-15T05:31:17.236Z",
+   "extra": {
+    "key": "at:Person 0/Email",
+    "rp": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:17.744Z",
+   "t1": "2026-12-15T05:31:18.149Z",
+   "extra": {
+    "key": "at:Person 0/Capacity GB",
+    "rp": "eba98055a2a9ca669bf0d6d1c492fde246313ba11fdf1673fb082a385b8f5ed8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Capacity GB",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:18.579Z",
+   "t1": "2026-12-15T05:31:18.918Z",
+   "extra": {
+    "key": "ot:Rack 1",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:19.267Z",
+   "t1": "2026-12-15T05:31:19.489Z",
+   "extra": {
+    "key": "at:Rack 1/Serial Number",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Serial Number",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:19.682Z",
+   "t1": "2026-12-15T05:31:19.913Z",
+   "extra": {
+    "key": "at:Rack 1/Start",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:20.226Z",
+   "t1": "2026-12-15T05:31:20.467Z",
+   "extra": {
+    "key": "at:Rack 1/URL",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/URL",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:20.724Z",
+   "t1": "2026-12-15T05:31:20.953Z",
+   "extra": {
+    "key": "at:Rack 1/Code",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:21.193Z",
+   "t1": "2026-12-15T05:31:21.423Z",
+   "extra": {
+    "key": "at:Rack 1/Purchase Date",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 1/Purchase Date",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 0",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:21.683Z",
+   "t1": "2026-12-15T05:31:21.859Z",
+   "extra": {
+    "ref": "known:ot:Person 0",
+    "items": [
+     "ot:Person 0",
+     "at:Person 0/Serial Number",
+     "at:Person 0/URL"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Person 0/URL 2",
+     "at:Person 0/Capacity GB",
+     "at:Person 0/Ports~1Protocols"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Person 0",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 1",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:22.355Z",
+   "t1": "2026-12-15T05:31:22.549Z",
+   "extra": {
+    "key": "ot:Rack 1",
+    "rp": "b5df8b46a7002bc7a010cca862a0f81189534c41fd683d545aa70a27df8ab78d"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Bob",
+   "t0": "2026-12-15T05:31:23.159Z",
+   "t1": "2026-12-15T05:31:23.332Z",
+   "extra": {
+    "key": "at:Person 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Serial Number",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  }
+ ]
+}

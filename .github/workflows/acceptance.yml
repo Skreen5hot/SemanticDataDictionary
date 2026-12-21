@@ -1,10 +1,12 @@
-name: Operator acceptance (H-O1, H-O2)
+name: Acceptance (H-S1, H-O1, H-O2, H-O3)
 
 # Runs the independent harnesses on the reference environment (bench/config.json): ubuntu-24.04, Node 22,
-# Chromium via Playwright. H-O2 runs inside a container with networking disabled. After a Pages deploy, H-O1 also
-# runs against the published page.
+# Chromium via Playwright. H-S1 and H-O2 run inside a container with networking disabled. After a Pages deploy, H-O1
+# also runs against the published page.
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
   workflow_run:
@@ -60,6 +62,31 @@ jobs:
             h-o1-results.json
             h-o2-results.json
             h-o3-results.json
+
+  # SDD-service §10 H-S1: the acceptance runner and the property suites V-S1–V-S10 at their stated n, in a clean
+  # container with networking disabled and the network guard preloaded (registrar's review of eb3de95, point 7).
+  # harness/h-s1.sh exits 0 (pass), 1 (fail: a child check, a guard control, or a network attempt) or 3 (incomplete);
+  # only 0 passes the step. The controls first show that each failure mode turns the script red.
+  h-s1:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)
+        run: sh harness/h-s1-controls.sh h-s1-controls
+      - name: H-S1 in a container with networking disabled (full n)
+        run: docker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-${{ github.sha }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h-s1-results
+          path: |
+            h-s1-controls/
+            h-s1-results/
 
   published:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'

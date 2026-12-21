@@ -1,0 +1,338 @@
+event 127: paste (3555 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 130: Split dialog lists ["at:object-type-attribute~1licence-0~1label-2","at:object-type-attribute~1licence-0~1email-3"]; checking ["at:object-type-attribute~1licence-0~1email-3"]
+event 131: Split enabled: true
+event 131: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"613e8b79","items":["at:object-type-attribute~1licence-0~1email-3"]},{"thing":"ot:Licence 0","known":true,"splitFrom":null,"section":"613e8b79","items":["ot:Licence 0","at:object-type-attribute~1licence-0~1notes-1","at:Licence 0/IP Address","at:Licence 0/Active","at:Licence 0/Serial Number"]},{"thing":"th:at:object-type-attribute~1licence-0~1start-0","known":true,"splitFrom":null,"section":"613e8b79","items":["at:Licence 0/URL"]}]}
+event 135: Merge dialog, choosing "th:at:object-type-attribute~1licence-0~1start-0#2" (recorded "th:at:object-type-attribute~1licence-0~1start-0#2")
+event 140: Merge dialog, choosing "ot:Licence 0" (recorded "ot:Licence 0")
+event 143: paste (4163 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 146: Go to the merge on block #5 {"thing":"ot:Licence 0","known":true,"section":"691f8b62","own":"ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) t1 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge","link":true}
+event 146: focus: {"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}; merge notes: [{"text":"th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 will be saved as th:at:object-type-attribute~1licence-0~1start-0. Clear decision","section":"613e8b79","block":"th:at:object-type-attribute~1licence-0~1start-0"},{"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}]
+event 149: Go to the merge on block #5 {"thing":"ot:Licence 0","known":true,"section":"691f8b62","own":"ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) t1 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge","link":true}
+event 149: focus: {"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}; merge notes: [{"text":"th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 will be saved as th:at:object-type-attribute~1licence-0~1start-0. Clear decision","section":"613e8b79","block":"th:at:object-type-attribute~1licence-0~1start-0"},{"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}]
+event 154: Go to the merge on block #4 {"thing":"ot:Licence 0","known":true,"section":"691f8b62","own":"ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) t1 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge","link":true}
+event 154: focus: {"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}; merge notes: [{"text":"th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"th:at:object-type-attribute~1licence-0~1start-0"},{"text":"t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"613e8b79","block":"ot:Licence 0"}]
+event 158: Merge dialog, choosing "th:at:object-type-attribute~1licence-0~1start-0" (recorded "th:at:object-type-attribute~1licence-0~1start-0")
+before event 160 (FAIL  ): {
+ "message": "",
+ "sections": [
+  "613e8b79",
+  "691f8b62"
+ ],
+ "items": [
+  {
+   "key": "at:object-type-attribute~1licence-0~1label-2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1email-3",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1start-0",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-4",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Licence 0/Email 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-5",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:Licence 0",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-1",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/IP Address",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Active",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Serial Number",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/URL",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Status",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/URL 2",
+   "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+   "section": "691f8b62",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  },
+  {
+   "text": "t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  },
+  {
+   "text": "ot:Licence 0 and th:at:object-type-attribute~1licence-0~1start-0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Licence 0",
+   "report": "613e8b79",
+   "attrs": "data-testid=thing data-thing=ot:Licence 0 data-report=613e8b79f4da9a96e8be8ee39e511c99671a1ecfff0fa1b451963fef454091e8 data-known= data-token=k:ot:Licence 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "613e8b79",
+   "own": "ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 are to be merged; the key they will be saved as is not yet determined. Clear decision t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision ot:Licence 0 and th:at:object-type-attribute~1licence-0~1start-0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=t1 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "t1 cco:ont00001365 (Maximum Speed Artifact Function) From the LLM's replya supplierat:object-type-attribute~1licence-0~1start-0Evidence 1 for ot:Licence 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=t2 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "t2 cco:ont00000273 (Communication Interference Artifact Function) From the LLM's replythe purchase of itat:object-type-attribute~1licence-0~1start-0Evidence 2 for ot:Licence 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Licence 0",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=ot:Licence 0 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-known= data-token=k:ot:Licence 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) th:at:object-type-attribute~1licence-0~1start-0#2 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge t1 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge th:at:object-type-attribute~1licence-0~1start-0 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge"
+  }
+ ]
+}
+after event 160: {
+ "message": "",
+ "sections": [
+  "613e8b79",
+  "691f8b62"
+ ],
+ "items": [
+  {
+   "key": "at:object-type-attribute~1licence-0~1label-2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1email-3",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1start-0",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-4",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Licence 0/Email 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-5",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:Licence 0",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-1",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/IP Address",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Active",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Serial Number",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/URL",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": "known:ot:Licence 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/Status",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "691f8b62",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Licence 0/URL 2",
+   "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+   "section": "691f8b62",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  },
+  {
+   "text": "t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  },
+  {
+   "text": "ot:Licence 0 and th:at:object-type-attribute~1licence-0~1start-0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "613e8b79",
+   "block": "ot:Licence 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Licence 0",
+   "report": "613e8b79",
+   "attrs": "data-testid=thing data-thing=ot:Licence 0 data-report=613e8b79f4da9a96e8be8ee39e511c99671a1ecfff0fa1b451963fef454091e8 data-known= data-token=k:ot:Licence 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "613e8b79",
+   "own": "ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) th:at:object-type-attribute~1licence-0~1start-0 and th:at:object-type-attribute~1licence-0~1start-0#2 are to be merged; the key they will be saved as is not yet determined. Clear decision t1 and ot:Licence 0 are to be merged; the key they will be saved as is not yet determined. Clear decision ot:Licence 0 and th:at:object-type-attribute~1licence-0~1start-0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=t1 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "t1 cco:ont00001365 (Maximum Speed Artifact Function) From the LLM's replya supplierat:object-type-attribute~1licence-0~1start-0Evidence 1 for ot:Licence 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=t2 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "t2 cco:ont00000273 (Communication Interference Artifact Function) From the LLM's replythe purchase of itat:object-type-attribute~1licence-0~1start-0Evidence 2 for ot:Licence 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Licence 0",
+   "report": "691f8b62",
+   "attrs": "data-testid=thing data-thing=ot:Licence 0 data-report=691f8b6225cc7a40ad67feaf55e656a73bc6bebc5e921385425132897564fb9b data-known= data-token=k:ot:Licence 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "691f8b62",
+   "own": "ot:Licence 0 Known from the previous SDD cco:ont00000479 (Public Safety Facility) th:at:object-type-attribute~1licence-0~1start-0#2 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge t1 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge th:at:object-type-attribute~1licence-0~1start-0 of Reply 613e8b79 is merged into ot:Licence 0; the merge is on its block in Reply 613e8b79. Go to the merge"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+2026-12-15T14:22:00.651Z pid=2137 fetch ["http://example.invalid/"]
+2026-12-15T14:22:00.651Z pid=2137 net.connect [80,"example.invalid"]

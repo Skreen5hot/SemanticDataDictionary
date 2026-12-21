@@ -14,7 +14,8 @@ import { folderAccess, explainFolderError } from '../vendor/edge-project-store/b
 import { saveFolder, loadFolder } from '../vendor/edge-project-store/browser/handle-store.mjs';
 import { browserBackend } from '../vendor/edge-project-store/src/browser-backend.mjs';
 import { STAGES } from '../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject } from './project-mode.mjs';
+import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT } from './project-mode.mjs';
+import { EARLIER_SDD_TEXT } from './session.mjs';
 
 const HANDLE_KEY = 'sdd-project-folder';
 const WRITE_LABELS = ['SDD', 'record', 'revision'];
@@ -179,7 +180,13 @@ export function createProjectView(ui) {
     // CV-O4: the SDD's own schema version, or a copy of it with the same bytes (every mapping is then carried).
     const own = previous ? sddOf(previous.path)?.schema : null;
     const same = Boolean(own && (own.path === input.path || (own.sha256 && own.sha256 === input.sha256)));
-    try { await begin(await st.pm.startSession({ input, previous }), same ? REOPENED_TEXT : previous ? 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.' : 'New SDD started.'); } catch (e) {
+    try {
+      const work = await st.pm.startSession({ input, previous });
+      // CV-O4 (v1.0): over a version-3 SDD the rerun carries nothing, as New SDD from this does: the draft says so
+      // (EARLIER_SDD_TEXT) and the message is New SDD from this's, never the carried text (J-M4-1).
+      const earlier = Boolean(work.doc.basis.earlierSdd);
+      await begin(work, earlier || !previous ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.');
+    } catch (e) {
       ui.say(`The draft could not start (${fail(e)}: ${e?.message ?? ''}).`); ui.render();
     }
   }
@@ -187,7 +194,9 @@ export function createProjectView(ui) {
   async function onNewFrom(entry) {
     if (!st.pm.rerunTarget(entry)) return;
     const same = st.pm.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
-    try { await begin(await st.pm.newSddFrom(entry), same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
+    // CV-O4 (v1.0): from a version-3 SDD nothing is carried; the draft says so (EARLIER_SDD_TEXT).
+    const earlier = entry.sddVersion === 3;
+    try { await begin(await st.pm.newSddFrom(entry), earlier ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}).`); ui.render();
     }
   }
@@ -209,7 +218,9 @@ export function createProjectView(ui) {
       const d = draftOf(key);
       if (!d) return;
       if (st.work) { st.work = null; ui.setSession(null); }
-      if (!d.diverged && !d.error) { await onContinue(d.files[0]); return; }
+      // CV-O4 (v1.0): an earlier release's draft is shown with why it cannot be continued, and Discard draft; nothing is
+      // replayed into a live session and nothing is written.
+      if (!d.diverged && !d.error && d.resumable) { await onContinue(d.files[0]); return; }
       st.open = { kind, key }; st.view = { draft: d }; ui.render(); return;
     }
     if (st.work) { st.work = null; ui.setSession(null); } // the draft stays in sdd/work/; its row continues it
@@ -267,6 +278,9 @@ export function createProjectView(ui) {
     if (!els.length) return;
     const at = document.activeElement?.closest?.('[data-testid="item"]');
     const el = els.find((x) => at && (at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)) ?? els[0];
+    // CV-O2 (2026-12-19, UAT-3): Next undecided opens the item's review (its toggle keeps it open across renders).
+    const review = el.querySelector(':scope > [data-testid="item-review"]');
+    if (review) review.open = true;
     el.scrollIntoView({ block: 'center' });
     el.focus();
   }
@@ -570,11 +584,19 @@ export function createProjectView(ui) {
         warns: st.findings.map((f) => FINDING_TEXT[f.code] ?? f.code),
         buttons: st.work.stopped ? [h('button', { type: 'button', onclick: onForkSession }, 'Save as a new draft')] : [],
         more: [{ label: 'Export review details', run: () => exportReview(st.work.op, st.work.doc) }, { label: 'Discard draft', run: () => { st.dialog = { kind: 'discard', id: st.open.key }; ui.render(); } }],
-      })];
+      }),
+      // CV-O4 (v1.0): a new SDD from a version-3 SDD carries nothing from it.
+      st.work.doc.basis.earlierSdd ? h('p', { 'data-testid': 'earlier-release-sdd', class: 'note' }, EARLIER_SDD_TEXT) : null];
     }
     const d = st.view?.draft ?? draftOf(st.open.key);
     if (!d) return [h('p', { class: 'note' }, 'This draft is no longer in the project.')];
     const s = schemaOf(d.schemaPath);
+    if (!d.resumable) {
+      return [paneHead('Draft', schemaTitle(s), {
+        warns: draftWarnings(d),
+        buttons: [h('button', { type: 'button', class: 'reject', onclick: () => { st.dialog = { kind: 'discard', id: d.id }; ui.render(); } }, 'Discard draft')],
+      }), h('p', { 'data-testid': 'draft-not-continued', class: 'note' }, DRAFT_NOT_CONTINUED_TEXT[d.files[0].doc.format] ?? DRAFT_NOT_CONTINUED_TEXT['sdd-work/1'])];
+    }
     return [paneHead('Draft', schemaTitle(s), {
       warns: draftWarnings(d),
       meta: d.diverged ? ['Choose one copy to continue; the other is kept until you discard the draft. Nothing is merged.'] : [],
@@ -583,7 +605,8 @@ export function createProjectView(ui) {
     })];
   }
 
-  function reviewBody(op) {
+  /** `sv`: the saved view of a version-4 SDD (CV-O4, UAT-2), or null; its review items then show their row first. */
+  function reviewBody(op, sv = null) {
     const S = op.state;
     return [
       h('div', { class: 'review-part', 'data-testid': 'review-prompts' }, h('h3', {}, `Prompts (${S.prompts.length})`),
@@ -592,12 +615,14 @@ export function createProjectView(ui) {
         S.reports.map((r, i) => h('details', {}, h('summary', {}, `Reply ${i + 1} · `, r.report.status === 'validated' ? 'validated' : `rejected: ${r.report.errors.length} problem(s)`),
           h('pre', { 'data-quoted': true, class: 'q' }, new TextDecoder().decode(S.pastes[r.pasteIdx])),
           [...r.report.errors, ...r.report.warnings].map(ui.problemRow)))),
-      h('div', { class: 'review-part' }, h('h3', {}, 'Items'), h('div', { 'data-testid': 'review-items' }, ui.itemsView(op))),
+      h('div', { class: 'review-part' }, h('h3', {}, 'Items'), h('div', { 'data-testid': 'review-items' }, ui.itemsView(op, sv ? sv.relLine : null))),
     ];
   }
 
-  function sddOnlyBody(sdd) {
+  function sddOnlyBody(sdd, sv = null) {
     return [h('div', { class: 'review-part', 'data-testid': 'review-items' }, (sdd.mappings ?? []).map((m) => h('div', { class: 'item accept', 'data-testid': 'item', 'data-key': m.key },
+      // CV-O4 (2026-12-19, UAT-2): a reference or containment mapping shows first its relationship row's text.
+      sv && (m.kind === 'reference' || m.kind === 'containment') ? sv.relLine(m.key, m.kind, m.relation, m.source) : null,
       h('div', { class: 'item-head' }, h('span', { class: 'mark accept', 'aria-hidden': 'true' }, '✓'), q(m.key, 'key'), ' ', q(m.kind, 'kind'),
         h('span', { class: 'decision', 'data-testid': 'decision' }, m.acceptance ? ['Accepted by ', q(m.acceptance.by ?? '—'), ' · ', q(m.acceptance.at ?? '—')] : '')),
       h('div', { class: 'reply' }, ['recordClass', 'referentClass', 'iceClass', 'relation'].filter((f) => f in m).map((f) => h('div', { class: 'field' }, q(f, 'field-name'), ' ', m[f] === null ? '— none asserted' : q(m[f]))),
@@ -622,11 +647,14 @@ export function createProjectView(ui) {
     });
     if (st.view?.error) return [head, h('p', { class: 'banner' }, `The SDD could not be read (${st.view.error}).`)];
     if (!o) return [head];
+    // CV-O4 (2026-12-19, UAT-2): a version-4 SDD's saved cards and relationship index, from its own bytes, after the
+    // header (and the text that says the view shows what the SDD records) and before the review; none for an earlier one.
+    const sv = ui.savedView ? ui.savedView(o.sdd) : null;
     if (o.review) {
       return [head, o.copies ? h('p', { class: 'note', 'data-testid': 'review-copies' }, `This review is also kept in ${o.copies} other ${o.copies === 1 ? 'copy' : 'copies'}.`) : null,
-        h('div', { 'data-testid': 'review' }, reviewBody(o.review.op))];
+        sv ? sv.sections : null, h('div', { 'data-testid': 'review' }, reviewBody(o.review.op, sv))];
     }
-    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT), sddOnlyBody(o.sdd)];
+    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT), sv ? sv.sections : null, sddOnlyBody(o.sdd, sv)];
   }
 
   function renderPane() {

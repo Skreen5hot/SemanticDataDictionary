@@ -1,0 +1,9 @@
+{"skeletonSha256": "7efcb535f936a6d27dbe0bb57c37e1eb2705f25d385871088517464a971df80b", "batch": "1/1", "mappings": [
+{"key": "ent:#/issues/[]", "recordClass": "cco:ont00000853", "referentClass": "bfo:BFO_0000001", "rationale": "Each record is a descriptive information entity about a Jira issue (a tracked work item). The catalogue has no specific class for an issue or ticket, so the most general referent class, entity, is the only one I can justify."},
+{"key": "att:#/issues/[]/key", "iceClass": "cco:ont00000649", "rationale": "The issue key (such as PROJ-123) is an identifier that designates the issue but is not a name."},
+{"key": "att:#/issues/[]/fields/summary", "iceClass": "cco:ont00000853", "rationale": "The summary is free text that describes the issue."},
+{"key": "att:#/issues/[]/fields/assignee/accountId", "iceClass": "cco:ont00000649", "rationale": "The account ID is a system-assigned identifier for the assignee's user account, not a name."},
+{"key": "att:#/issues/[]/fields/assignee/displayName", "iceClass": "cco:ont00000003", "rationale": "The display name is a name that designates the assignee. It may be a nickname or a shortened form, so I chose the general Designative Name over Proper Name."},
+{"key": "att:#/issues/[]/fields/reporter/accountId", "iceClass": "cco:ont00000649", "rationale": "The account ID is a system-assigned identifier for the reporter's user account, not a name."},
+{"key": "att:#/issues/[]/fields/reporter/displayName", "iceClass": "cco:ont00000003", "rationale": "The display name is a name that designates the reporter. It may be a nickname or a shortened form, so I chose the general Designative Name over Proper Name."},
+{"key": "att:#/issues/[]/fields/reporter/active", "iceClass": null, "rationale": "This is a boolean flag for whether the reporter's account is active. No catalogue class fits an account status value, so no specific classification is asserted."}]}

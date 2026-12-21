@@ -1,0 +1,952 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Person 0",
+   "keys": [
+    "ot:Person 0",
+    "at:object-type-attribute~1person-0~1active-3"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Code",
+   "keys": [
+    "at:Person 0/Code"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Notes",
+   "keys": [
+    "at:Person 0/Notes"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Notes 2",
+   "keys": [
+    "at:Person 0/Notes 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1person-0~1cost-center-0",
+   "keys": [
+    "at:object-type-attribute~1person-0~1cost-center-0"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Owner",
+   "keys": [
+    "at:Person 0/Owner"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Label 🏷",
+   "keys": [
+    "at:Person 0/Label 🏷"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1person-0~1a-b-c-1",
+   "keys": [
+    "at:object-type-attribute~1person-0~1a-b-c-1"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Owner 2",
+   "keys": [
+    "at:Person 0/Owner 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Status",
+   "keys": [
+    "at:Person 0/Status"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:46Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Person 0/Ports~1Protocols",
+   "keys": [
+    "at:Person 0/Ports~1Protocols"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:46Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1person-0~1purchase-date-2",
+   "keys": [
+    "at:object-type-attribute~1person-0~1purchase-date-2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:46Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Person 0",
+   "decision": "accept",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Notes 2",
+   "decision": "accept",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Owner",
+   "decision": "accept",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1person-0~1cost-center-0",
+   "decision": "accept",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:49Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Ports~1Protocols",
+   "decision": "accept",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:49Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Status",
+   "decision": "accept",
+   "report": "35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:52Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:Person 0"
+   },
+   "attributes": [
+    "at:Person 0/Notes",
+    "at:object-type-attribute~1person-0~1purchase-date-2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:53Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:Person 0"
+   },
+   "attributes": [
+    "at:Person 0/Owner 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:53Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "key": "ot:Person 0"
+   },
+   "attributes": [
+    "at:Person 0/Notes",
+    "at:object-type-attribute~1person-0~1purchase-date-2"
+   ],
+   "clears": 18,
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:55Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Notes",
+   "decision": "reject",
+   "report": "0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Notes 2",
+   "decision": "reject",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Owner",
+   "decision": "reject",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1person-0~1a-b-c-1",
+   "decision": "reject",
+   "report": "0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1person-0~1purchase-date-2",
+   "decision": "reject",
+   "report": "0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Person 0",
+   "decision": "reject",
+   "report": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T03:49:56Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:44.645Z",
+   "t1": "2026-12-16T03:49:45.043Z",
+   "extra": {
+    "key": "ot:Person 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Person 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.096Z",
+   "t1": "2026-12-16T03:49:45.159Z",
+   "extra": {
+    "key": "at:Person 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.201Z",
+   "t1": "2026-12-16T03:49:45.261Z",
+   "extra": {
+    "key": "at:Person 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.310Z",
+   "t1": "2026-12-16T03:49:45.379Z",
+   "extra": {
+    "key": "at:Person 0/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Notes 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.424Z",
+   "t1": "2026-12-16T03:49:45.506Z",
+   "extra": {
+    "key": "at:object-type-attribute~1person-0~1cost-center-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1person-0~1cost-center-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.555Z",
+   "t1": "2026-12-16T03:49:45.613Z",
+   "extra": {
+    "key": "at:Person 0/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.667Z",
+   "t1": "2026-12-16T03:49:45.728Z",
+   "extra": {
+    "key": "at:Person 0/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.776Z",
+   "t1": "2026-12-16T03:49:45.857Z",
+   "extra": {
+    "key": "at:object-type-attribute~1person-0~1a-b-c-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1person-0~1a-b-c-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:45.902Z",
+   "t1": "2026-12-16T03:49:45.961Z",
+   "extra": {
+    "key": "at:Person 0/Owner 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Owner 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:46.019Z",
+   "t1": "2026-12-16T03:49:46.090Z",
+   "extra": {
+    "key": "at:Person 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:46.144Z",
+   "t1": "2026-12-16T03:49:46.224Z",
+   "extra": {
+    "key": "at:Person 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:46.272Z",
+   "t1": "2026-12-16T03:49:46.326Z",
+   "extra": {
+    "key": "at:object-type-attribute~1person-0~1purchase-date-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1person-0~1purchase-date-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:48.414Z",
+   "t1": "2026-12-16T03:49:48.489Z",
+   "extra": {
+    "key": "ot:Person 0",
+    "rp": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Person 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:48.558Z",
+   "t1": "2026-12-16T03:49:48.646Z",
+   "extra": {
+    "key": "at:Person 0/Notes 2",
+    "rp": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Notes 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:48.813Z",
+   "t1": "2026-12-16T03:49:49.009Z",
+   "extra": {
+    "key": "at:Person 0/Owner",
+    "rp": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:49.127Z",
+   "t1": "2026-12-16T03:49:49.257Z",
+   "extra": {
+    "key": "at:object-type-attribute~1person-0~1cost-center-0",
+    "rp": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1person-0~1cost-center-0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:49.360Z",
+   "t1": "2026-12-16T03:49:49.463Z",
+   "extra": {
+    "key": "at:Person 0/Ports~1Protocols",
+    "rp": "99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 3",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:52.758Z",
+   "t1": "2026-12-16T03:49:52.806Z",
+   "extra": {
+    "key": "at:Person 0/Status",
+    "rp": "35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Status",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 5",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:53.096Z",
+   "t1": "2026-12-16T03:49:53.356Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Person 0"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Person 0",
+     "name": "Split…",
+     "nth": 1
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      3,
+      0
+     ],
+     "labels": [
+      "at:object-type-attribute~1person-0~1purchase-date-2",
+      "at:Person 0/Notes"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 6",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:53.534Z",
+   "t1": "2026-12-16T03:49:53.748Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Person 0",
+     "split:35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d|ot:Person 0|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Person 0",
+     "name": "Split…",
+     "nth": 1
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Person 0/Owner 2"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 9",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:55.282Z",
+   "t1": "2026-12-16T03:49:56.012Z",
+   "extra": {
+    "conf": [
+     "split:35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d|ot:Person 0|"
+    ],
+    "ref": "split:35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d|ot:Person 0|"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d|ot:Person 0|",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 10",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T03:49:56.414Z",
+   "t1": "2026-12-16T03:49:56.522Z",
+   "extra": {
+    "ref": "known:ot:Person 0",
+    "items": [
+     "at:Person 0/Notes 2",
+     "at:Person 0/Owner",
+     "at:object-type-attribute~1person-0~1a-b-c-1",
+     "ot:Person 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1person-0~1active-3"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Person 0",
+     "name": "Reject thing",
+     "nth": 2
+    }
+   ]
+  }
+ ]
+}

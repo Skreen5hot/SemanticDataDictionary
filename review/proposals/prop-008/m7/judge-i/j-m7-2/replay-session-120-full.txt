@@ -1,0 +1,8 @@
+event 3: paste (6147 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 26: paste (3431 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 57: paste (3431 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 61: paste (3441 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 63: paste (3379 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 71: Split dialog lists ["at:Größe 0/Start","at:Größe 0/Cost~0Center"]; checking ["at:Größe 0/Cost~0Center"]
+event 72: Split enabled: true
+event 72: after Split: {"message":"","blocks":[{"thing":"ot:Größe 0","known":true,"splitFrom":null,"section":"8575aebd","items":["at:object-type-attribute~1gro-e-0~1ip-address-2-6"]},{"thing":null,"known":false,"splitFrom":"ot:Größe 0","section":"8575aebd","items":[]},{"thing":"ot:Größe 0","known":true,"splitFrom":null,"section":"baaa9b78","items":["at:Größe 0/Start"]},{"thing":null,"known":false,"splitFrom":"ot:Größe 0","section":"baaa9b78","items":["at:Größe 0/Cost~0Center"]}]}

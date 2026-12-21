@@ -1,0 +1,277 @@
+Task AJ: CI 26208d3 session 180 on d4084a38, printed by a temporary debug copy of harness/props/v-o10.mjs (deleted), at the first
+observation where the known block's field nodes differ from CV-O2's order. Section hashes are this run's.
+
+{
+ "what": "step 12",
+ "block": "known:th:at:Location 2/Ports~1Protocols",
+ "sec": "17d63455",
+ "T": {
+  "known": "th:at:Location 2/Ports~1Protocols"
+ },
+ "shown": [
+  "at:object-type-attribute~1location-2~1a-b-c-2-6",
+  "at:Location 2/Ports~1Protocols"
+ ],
+ "want": [
+  "at:Location 2/Ports~1Protocols",
+  "at:object-type-attribute~1location-2~1a-b-c-2-6"
+ ],
+ "orders": [
+  [
+   {
+    "known": "th:at:Location 2/Ports~1Protocols"
+   },
+   {
+    "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+    "id": "t3"
+   }
+  ],
+  [
+   {
+    "known": "th:at:Location 2/Ports~1Protocols"
+   },
+   {
+    "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+    "id": "t3"
+   },
+   {
+    "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+    "id": "t2"
+   }
+  ]
+ ],
+ "merges": [
+  {
+   "sec": "17d63455",
+   "things": [
+    {
+     "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+     "id": "t3"
+    },
+    {
+     "known": "th:at:Location 2/Ports~1Protocols"
+    }
+   ]
+  },
+  {
+   "sec": "17d63455",
+   "things": [
+    {
+     "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+     "id": "t2"
+    },
+    {
+     "known": "th:at:Location 2/Ports~1Protocols"
+    }
+   ]
+  }
+ ],
+ "attrs": [
+  {
+   "k": "at:Location 2/Ports~1Protocols",
+   "aboutNow": {
+    "known": "th:at:Location 2/Ports~1Protocols"
+   },
+   "propAbout": "th:at:Location 2/Ports~1Protocols",
+   "propReply": "",
+   "slot": 13
+  },
+  {
+   "k": "at:object-type-attribute~1location-2~1a-b-c-2-6",
+   "aboutNow": {
+    "report": "17d63455f1a5e468664990d78b0ea7e7de29409593fa4f75502b15ed7936a5f3",
+    "id": "t3"
+   },
+   "propAbout": "t3",
+   "propReply": "17d63455",
+   "slot": 17
+  }
+ ],
+ "notes": [
+  [
+   "17d63455",
+   "th:at:Location 2/Ports~1Protocols",
+   "t3 and th:at:Location 2/Ports~1Protocols are to be merged; the key they will be saved as i"
+  ],
+  [
+   "17d63455",
+   "th:at:Location 2/Ports~1Protocols",
+   "t2 and th:at:Location 2/Ports~1Protocols are to be merged; the key they will be saved as i"
+  ]
+ ],
+ "replies": [
+  {
+   "h": "d1455077",
+   "things": [
+    [
+     "t1",
+     "cco:ont00001066",
+     [
+      "ot:object-type~1rack-0-0",
+      "at:object-type-attribute~1rack-0~1owner-4",
+      "at:Rack 0/Größe"
+     ]
+    ],
+    [
+     "t2",
+     "cco:ont00000852",
+     [
+      "at:Location 2/Ports~1Protocols"
+     ]
+    ],
+    [
+     "t3",
+     "cco:ont00001224",
+     [
+      "at:object-type-attribute~1location-2~1a-b-c-2-6"
+     ]
+    ],
+    [
+     "t4",
+     "cco:ont00000256",
+     [
+      "at:object-type-attribute~1location-2~1capacity-gb-2-7"
+     ]
+    ],
+    [
+     "t5",
+     "cco:ont00000475",
+     [
+      "at:object-type-attribute~1location-2~1capacity-gb-3-8"
+     ]
+    ]
+   ],
+   "maps": [
+    [
+     "at:Location 2/Ports~1Protocols",
+     "t2",
+     null
+    ],
+    [
+     "at:Location 2/Serial Number",
+     null,
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1a-b-c-2-6",
+     "t3",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1capacity-gb-2-7",
+     "t4",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1capacity-gb-3-8",
+     "t5",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1status-3-15",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "h": "17d63455",
+   "things": [
+    [
+     "t1",
+     "cco:ont00001066",
+     [
+      "ot:object-type~1rack-0-0",
+      "at:object-type-attribute~1rack-0~1owner-4",
+      "at:Rack 0/Größe"
+     ]
+    ],
+    [
+     "t2",
+     "cco:ont00000852",
+     [
+      "at:Location 2/Ports~1Protocols"
+     ]
+    ],
+    [
+     "t3",
+     "cco:ont00001224",
+     [
+      "at:object-type-attribute~1location-2~1a-b-c-2-6"
+     ]
+    ],
+    [
+     "t4",
+     "cco:ont00000256",
+     [
+      "at:object-type-attribute~1location-2~1capacity-gb-2-7"
+     ]
+    ],
+    [
+     "t5",
+     "cco:ont00000475",
+     [
+      "at:object-type-attribute~1location-2~1capacity-gb-3-8"
+     ]
+    ]
+   ],
+   "maps": [
+    [
+     "at:Location 2/Ports~1Protocols",
+     "t2",
+     null
+    ],
+    [
+     "at:Location 2/Serial Number",
+     null,
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1a-b-c-2-6",
+     "t3",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1capacity-gb-2-7",
+     "t4",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1capacity-gb-3-8",
+     "t5",
+     null
+    ],
+    [
+     "at:object-type-attribute~1location-2~1status-3-15",
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "prev": [
+  [
+   "ot:object-type~1location-2-2",
+   "cco:ont00000519",
+   [
+    "at:object-type-attribute~1location-2~1a-b-c-2-6",
+    "at:object-type-attribute~1location-2~1capacity-gb-3-8",
+    "ot:object-type~1location-2-2"
+   ]
+  ],
+  [
+   "th:at:Location 2/Ports~1Protocols",
+   "cco:ont00001126",
+   [
+    "at:Location 2/Ports~1Protocols"
+   ]
+  ],
+  [
+   "th:at:Location 2/Ports~1Protocols#2",
+   "cco:ont00001167",
+   [
+    "at:Location 2/Ports~1Protocols"
+   ]
+  ]
+ ]
+}

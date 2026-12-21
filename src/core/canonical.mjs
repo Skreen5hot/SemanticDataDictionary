@@ -118,6 +118,9 @@ export function cmp(a, b) {
 
 /** R-S16 (v0.8): the bundled context IRI every artifact this release writes names. */
 export const CONTEXT_IRI = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld';
+/** R-S16 (v1.0, ruled 2026-12-12): the context a SemanticDataDictionary (version 4) is read and written in; every other
+ * artifact keeps CONTEXT_IRI (sdd-v2.jsonld). */
+export const CONTEXT_IRI_SDD = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld';
 /** R-S16 (v0.8): the historical context of artifacts made by releases before v2.0; refused with E-USAGE, never fetched. */
 export const CONTEXT_IRI_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
 

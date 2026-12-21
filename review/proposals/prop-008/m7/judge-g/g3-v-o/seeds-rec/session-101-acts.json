@@ -1,0 +1,875 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+     "id": "t1"
+    },
+    {
+     "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+     "id": "t2"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:07Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1active-4",
+    "at:object-type-attribute~1licence-0~1name-1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:07Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1licence-0-0",
+    "at:object-type-attribute~1licence-0~1ip-address-0",
+    "at:object-type-attribute~1licence-0~1name-1",
+    "at:object-type-attribute~1licence-0~1code-2",
+    "at:object-type-attribute~1licence-0~1capacity-gb-3",
+    "at:object-type-attribute~1licence-0~1active-4"
+   ],
+   "reports": [
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:08Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:08Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1name-1",
+   "relation": "bfo:BFO_0000178",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+   "decision": "accept",
+   "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "decision": "accept",
+   "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:13Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1code-2",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:17Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "relation": "cco:ont00001968",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:19Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "relation": "cco:ont00001828",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-14T16:26:21Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+     "id": "t1"
+    },
+    {
+     "report": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+     "id": "t2"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T16:26:26Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "text": "NULL,null, n/a",
+   "by": "Bob",
+   "at": "2026-12-14T16:26:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1name-1",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:27Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+   "decision": "reject",
+   "report": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+   "by": "Bob",
+   "at": "2026-12-14T16:26:30Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+     "id": "t1"
+    },
+    {
+     "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+     "id": "t2"
+    }
+   ],
+   "clears": 0,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:36Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1active-4",
+    "at:object-type-attribute~1licence-0~1name-1"
+   ],
+   "clears": 1,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:37Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+     "id": "t1"
+    },
+    {
+     "report": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+     "id": "t2"
+    }
+   ],
+   "clears": 10,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:37Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+   "decision": "reject",
+   "clears": 13,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:37Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1ip-address-0",
+    "at:object-type-attribute~1licence-0~1name-1",
+    "at:object-type-attribute~1licence-0~1code-2"
+   ],
+   "reports": [
+    "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+    "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6",
+    "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6"
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T16:26:37Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "merge",
+   "step": 4,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:06.463Z",
+   "t1": "2026-12-14T16:26:07.176Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 5,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:07.241Z",
+   "t1": "2026-12-14T16:26:07.669Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0,
+      3
+     ],
+     "labels": [
+      "at:object-type-attribute~1licence-0~1name-1",
+      "at:object-type-attribute~1licence-0~1active-4"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 7,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:07.820Z",
+   "t1": "2026-12-14T16:26:08.134Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 9,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:08.255Z",
+   "t1": "2026-12-14T16:26:08.419Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1ip-address-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 10,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:08.502Z",
+   "t1": "2026-12-14T16:26:08.680Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+    "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 16,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:11.147Z",
+   "t1": "2026-12-14T16:26:11.202Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1name-1",
+    "v": "bfo:BFO_0000178"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "bfo:BFO_0000178",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1name-1",
+     "nth": 0,
+     "v": "bfo:BFO_0000178"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 17,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:11.314Z",
+   "t1": "2026-12-14T16:26:11.557Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+    "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 20,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:12.975Z",
+   "t1": "2026-12-14T16:26:13.051Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+    "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 21,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:13.146Z",
+   "t1": "2026-12-14T16:26:13.223Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1active-4",
+    "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 25,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:17.762Z",
+   "t1": "2026-12-14T16:26:17.833Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1code-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1code-2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 27,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:19.866Z",
+   "t1": "2026-12-14T16:26:19.916Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1active-4",
+    "v": "cco:ont00001968"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "cco:ont00001968",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "nth": 0,
+     "v": "cco:ont00001968"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 28,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:21.488Z",
+   "t1": "2026-12-14T16:26:21.583Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+    "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 29,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-14T16:26:21.722Z",
+   "t1": "2026-12-14T16:26:22.162Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1active-4",
+    "v": "cco:ont00001828"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "cco:ont00001968",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "cco:ont00001828",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "nth": 0,
+     "v": "cco:ont00001828"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 34,
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:24.536Z",
+   "t1": "2026-12-14T16:26:26.163Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "split:d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1|",
+     "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t1",
+     "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 35,
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:26.549Z",
+   "t1": "2026-12-14T16:26:26.573Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1active-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "cco:ont00001828",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "cco:ont00001828",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "nth": 0,
+     "v": "NULL,null, n/a",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 36,
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:26.756Z",
+   "t1": "2026-12-14T16:26:27.400Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1name-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "bfo:BFO_0000178",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": true
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1name-1",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 38,
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:30.044Z",
+   "t1": "2026-12-14T16:26:30.466Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+    "rp": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:36.461Z",
+   "t1": "2026-12-14T16:26:36.598Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "split:d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1|",
+     "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:37.044Z",
+   "t1": "2026-12-14T16:26:37.183Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "split:d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1|",
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t2",
+     "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:37.257Z",
+   "t1": "2026-12-14T16:26:37.356Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t1",
+     "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd|t2",
+     "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:37.421Z",
+   "t1": "2026-12-14T16:26:37.509Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1ip-address-0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:37.578Z",
+   "t1": "2026-12-14T16:26:37.762Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

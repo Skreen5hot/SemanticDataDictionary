@@ -1,0 +1,5 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:62066/ (Chromium 141.0.7390.37)
+FAIL  J-M8-15 (judge, Task AH): a known thing named again keeps its save-check row on its own block when a later reply has new things whose first evidence is its key's (RV-O4; UI-CONTRACT "A row of the save check", S-Q2; SDD R-S40): after reply B is checked (it names no known thing and changes no decision): the row's block ([section's report, data-thing, data-known, item]); RV-O4 puts it on the known block th:at:Organization/Cost Center: got ["e15ef2b2397ba1d603888bd8c55e1553f3c58e084043681739760b8602ca46b2","t1",false,null], want ["9cd5c78e0cfef8ea19f1c3cb176c89a6bc8146c352f90ef23fd6181a7ff67b69","th:at:Organization/Cost Center",true,null]
+
+1 of 2 H-O1 checks failed

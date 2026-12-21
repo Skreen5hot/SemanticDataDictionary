@@ -1,0 +1,395 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Laptop 0",
+   "keys": [
+    "ot:Laptop 0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:45:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1laptop-0~1owner-0",
+   "keys": [
+    "at:object-type-attribute~1laptop-0~1owner-0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:45:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Laptop 0/Email",
+   "keys": [
+    "at:Laptop 0/Email"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:45:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Laptop 0/IP Address",
+   "keys": [
+    "at:Laptop 0/IP Address"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:45:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1contract-1-1",
+   "keys": [
+    "ot:object-type~1contract-1-1"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:45:59Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Email",
+   "decision": "accept",
+   "report": "1a4e70f24f174b4c644c5bd3c75c0ce994b02cfd75b21441639ba3cb230a8967",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1contract-1-1",
+   "decision": "accept",
+   "report": "1a4e70f24f174b4c644c5bd3c75c0ce994b02cfd75b21441639ba3cb230a8967",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:02Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:Laptop 0/Email#2"
+   },
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:03Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "key": "th:at:Laptop 0/Email#2"
+   },
+   "clears": 7,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Email",
+   "decision": "reject",
+   "report": "1a4e70f24f174b4c644c5bd3c75c0ce994b02cfd75b21441639ba3cb230a8967",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:05Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1owner-0",
+   "decision": "reject",
+   "report": "0242810bf674cf347fc6e0f6ef7ff948d8a694d48af07f31c16ac3d7c4a1152b",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:46:05Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:45:58.754Z",
+   "t1": "2026-12-16T08:45:58.914Z",
+   "extra": {
+    "key": "ot:Laptop 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Laptop 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:45:58.952Z",
+   "t1": "2026-12-16T08:45:59.051Z",
+   "extra": {
+    "key": "at:object-type-attribute~1laptop-0~1owner-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1laptop-0~1owner-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:45:59.088Z",
+   "t1": "2026-12-16T08:45:59.199Z",
+   "extra": {
+    "key": "at:Laptop 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:45:59.251Z",
+   "t1": "2026-12-16T08:45:59.354Z",
+   "extra": {
+    "key": "at:Laptop 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:45:59.404Z",
+   "t1": "2026-12-16T08:45:59.545Z",
+   "extra": {
+    "key": "ot:object-type~1contract-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1contract-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:46:02.356Z",
+   "t1": "2026-12-16T08:46:02.462Z",
+   "extra": {
+    "key": "at:Laptop 0/Email",
+    "rp": "1a4e70f24f174b4c644c5bd3c75c0ce994b02cfd75b21441639ba3cb230a8967"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:46:02.551Z",
+   "t1": "2026-12-16T08:46:02.651Z",
+   "extra": {
+    "key": "ot:object-type~1contract-1-1",
+    "rp": "1a4e70f24f174b4c644c5bd3c75c0ce994b02cfd75b21441639ba3cb230a8967"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1contract-1-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 1",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:46:03.628Z",
+   "t1": "2026-12-16T08:46:03.814Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Laptop 0/Email#2"
+    ],
+    "ref": "known:th:at:Laptop 0/Email#2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Laptop 0/Email#2",
+     "name": "Confirm assessed",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 2",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:46:04.148Z",
+   "t1": "2026-12-16T08:46:04.315Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Laptop 0/Email#2"
+    ],
+    "ref": "known:th:at:Laptop 0/Email#2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Laptop 0/Email#2",
+     "name": "Clear decision",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 4",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:46:05.653Z",
+   "t1": "2026-12-16T08:46:05.793Z",
+   "extra": {
+    "ref": "known:th:at:Laptop 0/Email#2",
+    "items": [
+     "at:object-type-attribute~1laptop-0~1owner-0",
+     "at:Laptop 0/Email"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Laptop 0/Email#2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

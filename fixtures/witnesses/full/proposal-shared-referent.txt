@@ -1,0 +1,448 @@
+{
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00001180",
+      "label": "Organization",
+      "evidence": [
+        "ot:Organization"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t2",
+      "class": "cco:ont00001262",
+      "label": "Person",
+      "evidence": [
+        "ot:Person"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t3",
+      "class": "cco:ont00000192",
+      "label": "Location",
+      "evidence": [
+        "ot:Location"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t4",
+      "class": "cco:ont00000995",
+      "label": "Hardware",
+      "evidence": [
+        "ot:Hardware"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t5",
+      "class": "cco:ont00000420",
+      "label": "Laptop",
+      "evidence": [
+        "ot:Laptop"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t6",
+      "class": "cco:ont00000420",
+      "label": "Server",
+      "evidence": [
+        "ot:Server"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t7",
+      "class": "cco:ont00000420",
+      "label": "Blade Server",
+      "evidence": [
+        "ot:Blade Server"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t8",
+      "class": "cco:ont00000117",
+      "label": "Hard Drive",
+      "evidence": [
+        "ot:Hard Drive"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t9",
+      "class": "cco:ont00000853",
+      "label": "Software",
+      "evidence": [
+        "ot:Software"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t10",
+      "class": "cco:ont00000037",
+      "label": "Scan Event",
+      "evidence": [
+        "ot:Scan Event"
+      ],
+      "rationale": "Witness mapping."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Organization",
+      "referent": "t1",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001180",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Organization/Name",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Organization/Cost Center",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Person",
+      "referent": "t2",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Full Name",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Employee Number",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Email",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Start Date",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Active",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Department",
+      "relation": "cco:ont00001939",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Manager",
+      "relation": "cco:ont00001798",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Location",
+      "referent": "t3",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000192",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Name",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Site Code",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Country",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Address",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Latitude",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Location/Longitude",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Hardware",
+      "referent": "t4",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000995",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Asset Tag",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Serial Number",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Purchase Date",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Purchase Cost",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Status",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Warranty URL",
+      "about": "t4",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Owner",
+      "relation": "cco:ont00001925",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Location",
+      "relation": "bfo:BFO_0000171",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Laptop",
+      "referent": "t4",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000420",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Laptop/Encrypted",
+      "about": "t5",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Laptop/RAM GB",
+      "about": "t5",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Server",
+      "referent": "t6",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000420",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Server/Hostname",
+      "about": "t6",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Server/IP Address",
+      "about": "t6",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Server/Maintenance Window Start",
+      "about": "t6",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Server/Rack Position",
+      "about": "t6",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Server/Ports~1Protocols",
+      "about": "t6",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Blade Server",
+      "referent": "t7",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000420",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Blade Server/Chassis Slot",
+      "about": "t7",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ct:ot:Blade Server",
+      "relation": "bfo:BFO_0000176",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Hard Drive",
+      "referent": "t8",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000117",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hard Drive/Capacity GB",
+      "about": "t8",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ct:ot:Hard Drive",
+      "relation": "bfo:BFO_0000176",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Software",
+      "referent": "t9",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Name",
+      "about": "t9",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Version",
+      "about": "t9",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Last Scanned",
+      "about": "t9",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Vendor Site",
+      "about": "t9",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Installed On",
+      "relation": "bfo:BFO_0000084",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Software/Notes",
+      "about": "t9",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "ot:Scan Event",
+      "referent": "t10",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000037",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Scan Event/Started",
+      "about": "t10",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Scan Event/Items Found",
+      "about": "t10",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    }
+  ]
+}

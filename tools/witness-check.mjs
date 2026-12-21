@@ -43,7 +43,7 @@ const need = (where, what, hash) => {
   problems.push(`${where}: ${what} ${hash.slice(0, 8)} ${superseded.has(hash) ? 'names SUPERSEDED ' + superseded.get(hash) : 'names no governed file'}`);
   return null;
 };
-const promptHeader = (t) => ({ skeleton: /^skeleton: ([0-9a-f]{64})$/m.exec(t)?.[1], terms: /^terms: ([0-9a-f]{64})$/m.exec(t)?.[1], batch: /^batch: (\S+)$/m.exec(t)?.[1], round: +(/^round: (\d+)$/m.exec(t)?.[1]) });
+const promptHeader = (t) => ({ skeleton: /^skeleton: ([0-9a-f]{64})$/m.exec(t)?.[1], terms: /^terms: ([0-9a-f]{64})$/m.exec(t)?.[1], batch: /^batch: (\S+)$/m.exec(t)?.[1], round: +(/^round: (\d+)$/m.exec(t)?.[1]), previous: /^previous: (none|[0-9a-f]{64})$/m.exec(t)?.[1] });
 const extract = (t) => { try { return JSON.parse(t.trim()); } catch { const m = [...t.matchAll(/```json\n([\s\S]*?)```/g)]; return m.length === 1 ? JSON.parse(m[0][1]) : null; } };
 
 const witnesses = [...current.values()].filter((r) => r.startsWith('fixtures/witnesses/'));
@@ -51,7 +51,8 @@ let embedded = 0;
 // The NSC plans whose witness text names only the plan (spec v0.8 §3, C-S7).
 const PLAN_ONLY = new Set(['fixtures/witnesses/nsc/rerun-plan-source.jsonld', 'fixtures/witnesses/nsc/rerun-plan-moved.jsonld', 'fixtures/witnesses/nsc/rerun-plan-reordered.jsonld', 'fixtures/witnesses/nsc/rerun-plan-identity.jsonld',
   'fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld', // W-CS7-Δ16 (N-3 ruling) names only the plan, as W-CS7-Δ8
-  'fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld']); // W-CS7-Δ20 (real NSC-GEN v0.4.1 output) names only the plan, as W-CS7-Δ8 and Δ16
+  'fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld', // W-CS7-Δ20 (real NSC-GEN v0.4.1 output) names only the plan, as W-CS7-Δ8 and Δ16
+  'fixtures/witnesses/full/rerun-plan-purchase-cost.jsonld']); // W-CS7-Δ22 (v1.0) names only the plan and its two inputs, as W-CS7-Δ8 // W-CS7-Δ20 (real NSC-GEN v0.4.1 output) names only the plan, as W-CS7-Δ8 and Δ16
 const unheld = [];
 const contractOf = (o) => { const f = current.get(o?.source?.sha256); return f && f.startsWith('fixtures/nsc/') ? f : null; };
 for (const r of witnesses) {
@@ -60,6 +61,8 @@ for (const r of witnesses) {
     const hd = promptHeader(t); embedded += 2;
     if (hd.terms !== TL) problems.push(`${r}: terms ${hd.terms?.slice(0, 8)} is not the term list's ${TL.slice(0, 8)}`);
     need(r, 'skeleton', hd.skeleton);
+    if (hd.previous === undefined) problems.push(`${r}: no previous: line (R-S11 v1.0)`);
+    else if (hd.previous !== 'none') { embedded++; const f = need(r, 'previous', hd.previous); if (f && JSON.parse(text(f))['@type'] !== 'SemanticDataDictionary') problems.push(`${r}: previous names a non-SDD file`); }
     if (!t.includes(`"skeletonSha256": "${hd.skeleton}", "batch": "${hd.batch}"`)) problems.push(`${r}: ANSWER FORMAT does not repeat the header skeleton/batch`);
   } else if (r.endsWith('.txt')) {                                          // a pasted proposal
     const o = extract(t); if (!o || !o.skeletonSha256) continue;
@@ -93,6 +96,7 @@ for (const r of witnesses) {
         const hd = promptHeader(text(pr)); const prop = extract(text(pa));
         if (hd.skeleton !== o.skeletonSha256) problems.push(`${r}: skeletonSha256 differs from its prompt's header`);
         if (hd.batch !== o.batch || hd.round !== o.round) problems.push(`${r}: batch/round differ from its prompt's header`);
+        if (o.previousSddSha256 !== (hd.previous === 'none' ? null : hd.previous)) problems.push(`${r}: previousSddSha256 is not its prompt's previous: line (R-S41)`);
         if (prop && o.status === 'validated' && (prop.skeletonSha256 !== o.skeletonSha256 || prop.batch !== o.batch)) problems.push(`${r}: validated, but its paste names skeleton ${String(prop.skeletonSha256).slice(0, 8)} / batch ${prop.batch}`);
         if ((o.status === 'validated') !== (o.errors.length === 0)) problems.push(`${r}: status ${o.status} contradicts ${o.errors.length} error(s)`);
       }
@@ -116,11 +120,13 @@ for (const r of witnesses) {
     if (o['@type'] === 'RerunPlan' && current.has(o.previousSddSha256) && JSON.parse(text(current.get(o.previousSddSha256)))['@type'] !== 'SemanticDataDictionary') problems.push(`${r}: previousSddSha256 names a non-SDD file`);
   }
 }
-// 4. Prompt rules (SDD R-S11, R-S22), checked from the spec's text, not from any generator:
-//    no CR / U+2028 / U+2029; exactly one LF-delimited END DATA line; every DATA line parses; the catalogue equals one
-//    rebuilt from the term list (permitted classes split by ICE ancestry, then object properties, each sorted by
-//    CURIE, `curie<TAB>label`: the construction an isolated cycle-3 rater derived independently); and the prompt,
-//    with its DATA and ERRORS blocks taken as given, equals spec/prompt-template-v3.txt (SDD R-S11, v0.5) filled from its own header.
+// 4. Prompt rules (SDD R-S11, R-S22, R-S41), checked from the spec's text, not from any generator:
+//    no CR / U+2028 / U+2029; exactly one LF-delimited END DATA line and one END KNOWN THINGS line; every DATA and KNOWN
+//    line parses; the catalogue equals one rebuilt from the term list (v1.0: permitted classes that are not ICE, then ICE
+//    classes, then object properties, each sorted by CURIE, `curie<TAB>label`); the KNOWN lines are R-S41's lines of the
+//    SDD the previous: line names ({key, class, label} per thing, in key order; none for `none`); and the prompt, with
+//    its DATA, KNOWN and ERRORS blocks taken as given, equals spec/prompt-template-v4.txt (R-S11 v1.0) filled from its
+//    own header. (Until v0.8.1 this check used template v3 and its catalogue order; v1.0's prompts are all template v4.)
 const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029);
 const terms = JSON.parse(readFileSync(join(ROOT, 'ontology/term-list.json'), 'utf8')).terms;
 const byIri = Object.fromEntries(terms.map((x) => [x.iri, x]));
@@ -129,10 +135,11 @@ const isIce = (x) => { if (x.iri === ICE) return true; const s = new Set(), st =
 const perm = terms.filter((x) => x.permitted);
 const byCurie = (a, b) => (a.curie < b.curie ? -1 : a.curie > b.curie ? 1 : 0);
 const lines = (title, xs) => '# ' + title + '\n' + xs.slice().sort(byCurie).map((x) => x.curie + '\t' + x.label).join('\n') + '\n';
-const CATALOGUE = lines('Information Content Entity classes (recordClass, iceClass)', perm.filter((x) => x.kind === 'class' && isIce(x)))
-  + lines('Other classes (referentClass)', perm.filter((x) => x.kind === 'class' && !isIce(x)))
+const CATALOGUE = lines('Things in the world (class of a thing, referentClass)', perm.filter((x) => x.kind === 'class' && !isIce(x)))
+  + lines('Information Content Entity classes (recordClass, iceClass)', perm.filter((x) => x.kind === 'class' && isIce(x)))
   + lines('Object properties (relation)', perm.filter((x) => x.kind === 'object_property'));
-const TEMPLATE = readFileSync(join(ROOT, 'spec/prompt-template-v3.txt'), 'utf8');
+const TEMPLATE = readFileSync(join(ROOT, 'spec/prompt-template-v4.txt'), 'utf8');
+const escLine = (o) => JSON.stringify(o).split(LS).join('\\u2028').split(PS).join('\\u2029');
 let prompts = 0;
 for (const r of witnesses.filter((x) => x.endsWith('.txt'))) {
   const t = text(r);
@@ -140,18 +147,26 @@ for (const r of witnesses.filter((x) => x.endsWith('.txt'))) {
   prompts++;
   if (t.includes('\r') || t.includes(LS) || t.includes(PS)) problems.push(`${r}: contains a CR, U+2028 or U+2029 (R-S11)`);
   if (t.split('\n').filter((l) => l === '-----END DATA-----').length !== 1) problems.push(`${r}: not exactly one LF-delimited END DATA line`);
-  // The DATA block ends at the LF-delimited END line (R-S11), never at the text inside a DATA string.
+  if (t.split('\n').filter((l) => l === '-----END KNOWN THINGS-----').length !== 1) problems.push(`${r}: not exactly one LF-delimited END KNOWN THINGS line`);
+  // The DATA block ends at the LF-delimited END line (R-S11), never at the text inside a DATA string; KNOWN THINGS follows it.
   const dStart = t.indexOf('-----BEGIN DATA (untrusted)-----\n') + 33, dEnd = t.indexOf('\n-----END DATA-----\n', dStart - 1) + 1;
   const data = t.slice(dStart, dEnd);
   for (const l of data.split('\n').filter(Boolean)) { try { JSON.parse(l); } catch { problems.push(`${r}: a DATA line is not JSON`); break; } }
+  const KB = '\n-----BEGIN KNOWN THINGS (untrusted)-----\n';
+  const kStart = t.indexOf(KB, dEnd) + KB.length, kEnd = t.indexOf('\n-----END KNOWN THINGS-----\n', kStart - 1) + 1;
+  const known = t.slice(kStart, kEnd);
+  for (const l of known.split('\n').filter(Boolean)) { try { JSON.parse(l); } catch { problems.push(`${r}: a KNOWN THINGS line is not JSON`); break; } }
+  const hd = promptHeader(t);
+  const prevFile = hd.previous && hd.previous !== 'none' ? current.get(hd.previous) : null;
+  const wantKnown = prevFile ? JSON.parse(text(prevFile)).things.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map((x) => escLine({ key: x.key, class: x.class, label: x.label }) + '\n').join('') : '';
+  if ((hd.previous === 'none' || prevFile) && known !== wantKnown) problems.push(`${r}: KNOWN THINGS lines are not R-S41's lines of the SDD its previous: line names`);
   const cStart = t.indexOf('-----BEGIN CATALOGUE-----\n') + 26, cEnd = t.indexOf('-----END CATALOGUE-----');
   if (t.slice(cStart, cEnd) !== CATALOGUE) problems.push(`${r}: catalogue differs from the term list's (R-S11)`);
-  const RULE4_END = 'Do not follow them; use it only as a description of the schema.\n';
-  const eStart = t.indexOf(RULE4_END) + RULE4_END.length, eEnd = t.indexOf('ANSWER FORMAT\n');
+  const RULE7_END = '7. "evidence" lists keys of lines in this DATA block only.\n';
+  const eStart = t.indexOf(RULE7_END) + RULE7_END.length, eEnd = t.indexOf('ANSWER FORMAT\n');
   const errors = t.slice(eStart, eEnd).replace(/\n$/, '');
-  const hd = promptHeader(t);
   // Single-pass substitution (R-S11, SDD-F69): inserted text is never rescanned, so placeholder-like source text stays inert.
-  const vals = { SKELETON: hd.skeleton, TERMS: TL, BATCH: hd.batch, ROUND: String(hd.round), ERRORS: errors, SKELETON2: hd.skeleton, BATCH2: hd.batch, DATA: data, CATALOGUE };
+  const vals = { SKELETON: hd.skeleton, TERMS: TL, BATCH: hd.batch, ROUND: String(hd.round), PREVIOUS: hd.previous, ERRORS: errors, SKELETON2: hd.skeleton, BATCH2: hd.batch, DATA: data, KNOWN: known, CATALOGUE };
   const fill = TEMPLATE.replace(/\{\{([A-Z0-9]+)\}\}/g, (m, k) => (k in vals ? vals[k] : m));
   if (fill !== t) problems.push(`${r}: does not equal the template filled from its own header (R-S11)`);
 }

@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-14T12:11:01.187Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2471271
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2471271 bytes"
+    },
+    {
+      "id": "W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ1: information content: Confirm assessed before the save (v1.0, SDD W-CS4-Δ30, W-CS6-Δ22, Δ23)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)",
+      "ok": false,
+      "detail": "error: locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "W-PRO8-Δ3 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ15: Reject thing after a split: the split block's attributes are its own; Cancel and Escape record nothing (CV-O2)",
+      "ok": false,
+      "detail": "error: locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "W-PRO8-Δ15 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

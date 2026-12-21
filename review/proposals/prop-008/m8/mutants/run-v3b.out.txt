@@ -1,0 +1,91 @@
+s1-reserve-before-check planted in src/core/check.mjs ; build exit 0
+s2-range-first planted in src/core/accept.mjs ; build exit 0
+s3-agent-hard planted in src/core/accept.mjs ; build exit 0
+s4-retired-dropped planted in src/core/accept.mjs ; build exit 0
+s5-no-thing-ice planted in src/core/check.mjs ; build exit 0
+s6-agent-error planted in src/core/check.mjs ; build exit 0
+s7-confirm-detail planted in src/core/things.mjs ; build exit 0
+s8-key-suffix planted in src/core/things.mjs ; build exit 0
+s9-no-line-limit planted in src/core/prompt.mjs ; build exit 0
+p1-confirm-no-act planted in site/session.mjs ; build exit 0
+p2-chooser-offers-failing planted in site/session.mjs ; build exit 0
+p3-v3-current-engine planted in site/project-mode.mjs ; build exit 0
+s10-uncovered-decisions-order planted in src/core/accept.mjs ; build exit 0
+s11-key-confirm-any planted in src/core/things.mjs ; build exit 0
+s12-reaccepted-also-retired planted in src/core/things.mjs ; build exit 0
+p4-nulleq-no-by-at planted in site/session.mjs ; build exit 0
+p5-recheck-is-latest planted in site/session.mjs ; build exit 0
+s13-unresolved-first-ref planted in src/core/things.mjs ; build exit 0
+p6-scope-decided-only planted in site/session.mjs ; build exit 0
+p7-referent-any-reply planted in site/session.mjs ; build exit 0
+p8-merge-not-anchored planted in site/session.mjs ; build exit 0
+p9-split-first-block planted in site/session.mjs ; build exit 0
+p10-note-key-undetermined planted in site/app.mjs ; build exit 0
+p11-confirm-not-anchored planted in site/session.mjs ; build exit 0
+p12-relation-not-cleared planted in site/session.mjs ; build exit 0
+== clean on 0247356: page 8bad6d0283bba725
+p0-clean runner exit=0 :: 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+p0-clean H-O1 exit=0 :: 102 PASS, 0 FAIL
+p0-clean H-O3 exit=0 :: 19 PASS, 0 FAIL
+p0-clean V-O n=30 exit=0 :: 
+p0-clean V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+s1-reserve-before-check runner exit=1 :: 639 pass, 2 fail, 0 skip (pending)
+s10-uncovered-decisions-order runner exit=1 :: 638 pass, 3 fail, 0 skip (pending)
+s11-key-confirm-any runner exit=1 :: 640 pass, 1 fail, 0 skip (pending)
+s12-reaccepted-also-retired runner exit=1 :: 640 pass, 1 fail, 0 skip (pending)
+s13-unresolved-first-ref runner exit=1 :: 639 pass, 2 fail, 0 skip (pending)
+s2-range-first runner exit=1 :: 638 pass, 3 fail, 0 skip (pending)
+s3-agent-hard runner exit=1 :: 639 pass, 2 fail, 0 skip (pending)
+s4-retired-dropped runner exit=1 :: 637 pass, 4 fail, 0 skip (pending)
+s5-no-thing-ice runner exit=1 :: 627 pass, 14 fail, 0 skip (pending)
+s6-agent-error runner exit=1 :: 633 pass, 8 fail, 0 skip (pending)
+s7-confirm-detail runner exit=1 :: 638 pass, 3 fail, 0 skip (pending)
+s8-key-suffix runner exit=1 :: 633 pass, 8 fail, 0 skip (pending)
+s9-no-line-limit runner exit=1 :: 637 pass, 4 fail, 0 skip (pending)
+p1-confirm-no-act H-O1 exit=1 :: 98 PASS, 4 FAIL :: FAIL  W-PRO8-Δ10: confirmed by one person, accept FAIL  W-PRO8-Δ16: a later reply names a known thi FAIL  W-PRO1-Δ23 (a): a refused save's reason for 
+p1-confirm-no-act H-O3 exit=1 :: 18 PASS, 1 FAIL
+p1-confirm-no-act V-O n=30 exit=1 ::       1 V-O1  FAIL  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered;      1 V-O1 (pins)  FAIL  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or re;      1 pin Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18): FAIL;
+p1-confirm-no-act V-O recorded seeds exit: 704f416=1 5274a24=0 m4-60=1
+p10-note-key-undetermined H-O1 exit=1 :: 95 PASS, 7 FAIL :: FAIL  W-PRO1-Δ21 (b): a different reply with the  FAIL  W-PRO1-Δ22: the same reply checked again ke FAIL  W-PRO8-Δ16: a later reply names a known thi 
+p10-note-key-undetermined H-O3 exit=0 :: 19 PASS, 0 FAIL
+p10-note-key-undetermined V-O n=30 exit=1 ::       1 V-O1  FAIL  V-O1 (K-Q2, CV-O2 2026-12-15): every note of a chain of merges reads the neutral text while any me;      1 V-O1  FAIL  V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be save;      1 V-O1 (pins)  FAIL  V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will ;      1 pin Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a)): FAIL;
+p10-note-key-undetermined V-O recorded seeds exit: 704f416=1 5274a24=1 m4-60=0
+p11-confirm-not-anchored H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO8-Δ20 (a): a Confirm assessed of a kno FAIL  W-PRO8-Δ20 (b): the confirmation cleared: t 
+p11-confirm-not-anchored H-O3 exit=0 :: 19 PASS, 0 FAIL
+p11-confirm-not-anchored V-O n=30 exit=1 ::       1 V-O1  FAIL  V-O1 (Q-M7-1 A; CV-O2 "Where an act on a thing is made"): the section where a merge, a split or a ;
+p11-confirm-not-anchored V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+p12-relation-not-cleared H-O1 exit=1 :: 101 PASS, 1 FAIL :: FAIL  W-PRO8-Δ23: the merge note before and after 
+p12-relation-not-cleared H-O3 exit=0 :: 19 PASS, 0 FAIL
+p12-relation-not-cleared V-O n=30 exit=0 :: 
+p12-relation-not-cleared V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+p2-chooser-offers-failing H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO8-Δ4: the Relation chooser (v1.0, SDD  FAIL  W-PRO1-Δ20 (b): an attribute relation whose 
+p2-chooser-offers-failing H-O3 exit=0 :: 19 PASS, 0 FAIL
+p2-chooser-offers-failing V-O n=30 exit=1 ::       1 V-O3  FAIL  a quoted text is a substring of the reliance set: 165272 pass, 9 fail;
+p2-chooser-offers-failing V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+p3-v3-current-engine H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p3-v3-current-engine H-O3 exit=1 :: 17 PASS, 2 FAIL
+p4-nulleq-no-by-at H-O1 exit=1 :: 98 PASS, 4 FAIL :: FAIL  W-PRO1-Δ24 (a): a null-equivalents edit is  FAIL  W-PRO1-Δ24 (b) Your name changed to "Dana"  FAIL  W-PRO1-Δ25: two null-equivalents edits in a 
+p4-nulleq-no-by-at H-O3 exit=1 :: 18 PASS, 1 FAIL
+p4-nulleq-no-by-at V-O n=30 exit=1 ::       1 V-O1  FAIL  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 727 pass,;      1 V-O1  FAIL  V-O1 acts as performed: each act with the time of the click: 727 pass, 18 fail;
+p4-nulleq-no-by-at V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+p5-recheck-is-latest H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO1-Δ22: the same reply checked again ke FAIL  W-PRO1-Δ26: an earlier reply checked again  
+p5-recheck-is-latest H-O3 exit=0 :: 19 PASS, 0 FAIL
+p5-recheck-is-latest V-O n=30 exit=1 ::       1 V-O1  FAIL  Reject thing rejects the items about the thing: 117 pass, 9 fail;      1 V-O1  FAIL  V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses ;      1 V-O1  FAIL  V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in;      1 V-O1  FAIL  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told ap;      1 V-O1  FAIL  V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note an;
+p5-recheck-is-latest V-O recorded seeds exit: 704f416=1 5274a24=1 m4-60=1
+p6-scope-decided-only H-O1 exit=1 :: 96 PASS, 6 FAIL :: FAIL  W-PRO8-Δ6: Reject thing (v1.0): error: no C FAIL  W-PRO8-Δ14: Reject thing after a merge reac FAIL  W-PRO8-Δ15: Reject thing after a split: the 
+p6-scope-decided-only H-O3 exit=0 :: 19 PASS, 0 FAIL
+p6-scope-decided-only V-O n=30 exit=1 ::       1 V-O1  FAIL  Reject thing rejects the items about the thing: 61 pass, 75 fail;      1 V-O1  FAIL  every SDD saved records exactly the decisions held (CV-O3 v1.0): 2752 pass, 1 fail;      1 V-O1  FAIL  the decisions shown are exactly those held: 14883 pass, 636 fail;      1 V-O1 (pins)  FAIL  Reject thing rejects the items about the thing: 4 pass, 3 fail;      1 V-O1 (pins)  FAIL  Task J (harness self-check): on the pinned scripted session the harness's scope model gives;
+p6-scope-decided-only V-O recorded seeds exit: 704f416=0 5274a24=0 m4-60=0
+p7-referent-any-reply H-O1 exit=1 :: 99 PASS, 3 FAIL :: FAIL  W-PRO8-Δ21 (a): Reject thing reaches a type FAIL  W-PRO8-Δ21 (c): a carried type: Reject thin FAIL  W-PRO8-Δ22 (c): the control, reply-local id 
+p7-referent-any-reply H-O3 exit=0 :: 19 PASS, 0 FAIL
+p7-referent-any-reply V-O n=30 exit=1 ::       1 V-O1  FAIL  V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scop;      1 V-O1  FAIL  an act changes decisions only for the keys it names: 7785 pass, 1 fail;      1 V-O1 (pins)  FAIL  V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside i;      1 V-O1 (pins)  FAIL  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or re;      1 V-O1 (pins)  FAIL  an act changes decisions only for the keys it names: 206 pass, 3 fail;
+p7-referent-any-reply V-O recorded seeds exit: 704f416=0 5274a24=1 m4-60=0
+p8-merge-not-anchored H-O1 exit=1 :: 99 PASS, 3 FAIL :: FAIL  W-PRO1-Δ21 (b): a different reply with the  FAIL  W-PRO8-Δ17: a reply's new thing merged into FAIL  W-PRO8-Δ18: a merge of two known things, th 
+p8-merge-not-anchored H-O3 exit=0 :: 19 PASS, 0 FAIL
+p8-merge-not-anchored V-O n=30 exit=1 ::       1 V-O1 (pins)  FAIL  V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative b;      1 V-O1 (pins)  FAIL  V-O1 (Q-M7-1 A; CV-O2 "Where an act on a thing is made"): the section where a merge, a spli;      1 pin Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18): FAIL;      1 pin Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a)): FAIL;
+p8-merge-not-anchored V-O recorded seeds exit: 704f416=0 5274a24=1 m4-60=1
+p9-split-first-block H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p9-split-first-block H-O3 exit=0 :: 19 PASS, 0 FAIL
+p9-split-first-block V-O n=30 exit=0 :: 
+p9-split-first-block V-O recorded seeds exit: 704f416=1 5274a24=0 m4-60=0
+DONE

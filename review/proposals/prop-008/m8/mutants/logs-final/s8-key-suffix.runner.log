@@ -1,0 +1,20 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 264/272 pass
+   FAIL W-CS6-Δ32: SDD differs from full/sdd-split-suffix.jsonld at byte 9193: got "3\",\n      \"class\": \"cco:ont00001334\",\n  ", want "2\",\n      \"class\": \"cco:ont00001334\",\n  "
+   FAIL W-CS6-Δ60: SDD differs from minimal/sdd-merged-split-ice.jsonld at byte 2635: got "3\",\n      \"class\": \"cco:ont00000965\",\n  ", want "2\",\n      \"class\": \"cco:ont00000965\",\n  "
+   FAIL W-CS6-Δ62 (constructed): SDD differs from the expected SDD (constructed) at byte 1774: got "3\",\n      \"class\": \"cco:ont00001180\",\n  ", want "2\",\n      \"class\": \"cco:ont00001180\",\n  "
+   FAIL W-CS6-Δ62: SDD differs from minimal/sdd-merged-split-reserved.jsonld at byte 1774: got "3\",\n      \"class\": \"cco:ont00001180\",\n  ", want "2\",\n      \"class\": \"cco:ont00001180\",\n  "
+   FAIL W-CS6-Δ87 control (no merge): things = t2 keyed th:at:Organization/Cost Center#2: got ["th:at:Organization/Cost Center#3"], want ["th:at:Organization/Cost Center#2"]
+   FAIL W-CS6-Δ87 (d) a confirmation naming it → no effect (equal to the control): things = t2 keyed th:at:Organization/Cost Center#2: got ["th:at:Organization/Cost Center#3"], want ["th:at:Organization/Cost Center#2"]
+   FAIL W-CS6-Δ89 act 3 (every slot accepted over minimal/sdd-merged-dropped.jsonld): things: got ["ot:Organization","th:at:Organization/Cost Center#3"], want ["ot:Organization","th:at:Organization/Cost Center#2"]
+   FAIL W-CS6-Δ92: Cost Center: got ["th:at:Organization/Cost Center#3",{"round":1,"batch":"1/1","promptSha256":"e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6","proposalSha256":"0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f","checkReportSha256":"8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e"},null], want ["th:at:Organization/Cost Center#2",{"round":1,"batch":"1/1","promptSha256":"e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6","proposalSha256":"0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f","checkReportSha256":"8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e"},null]
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+633 pass, 8 fail, 0 skip (pending)

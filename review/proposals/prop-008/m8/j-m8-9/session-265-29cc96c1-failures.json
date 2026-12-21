@@ -1,0 +1,425 @@
+{
+ "page": "29cc96c1",
+ "harness": "5e235b7",
+ "command": "node harness/props/v-o10.mjs --dist C:/Users/aaron/sdd-wt/pages/29cc96c1/dist --recorded b6cd6c4 --no-pins --sessions 265 --out C:/Users/aaron/AppData/Local/Temp/claude/s/945613247032/scratchpad/b6-265b.json",
+ "failures": [
+  {
+   "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+   "step": 27,
+   "detail": "save step 27: Save SDD saved nothing; after the press, rows of the save check []; the preview before it showed no row: outcomes [\"Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\"], messages [null], links [null]; the notice \"Nothing was saved. ot:Laptop 0: A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again. (E-ACC-THING-ACT; its",
+   "trace": [
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Laptop 0/Start"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "accept",
+     "key": "at:Laptop 0/Purchase Date",
+     "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+   "step": 29,
+   "detail": "save step 29: Save SDD saved nothing; after the press, rows of the save check []; the preview before it showed no row: outcomes [\"Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\"], messages [null], links [null]; the notice \"Nothing was saved. ot:Laptop 0: A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again. (E-ACC-THING-ACT; its",
+   "trace": [
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Laptop 0/Start"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "accept",
+     "key": "at:Laptop 0/Purchase Date",
+     "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+    },
+    {
+     "t": "save",
+     "what": "step 27",
+     "downloaded": false
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+   "step": 32,
+   "detail": "save final: Save SDD saved nothing; after the press, rows of the save check []; the preview before it showed no row: outcomes [\"Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\"], messages [null], links [null]; the notice \"Nothing was saved. ot:Laptop 0: A merge or split names ot:Laptop 0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again. (E-ACC-THING-ACT; its",
+   "trace": [
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "accept",
+     "key": "at:Laptop 0/Purchase Date",
+     "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+    },
+    {
+     "t": "save",
+     "what": "step 27",
+     "downloaded": false
+    },
+    {
+     "t": "save",
+     "what": "step 29",
+     "downloaded": false
+    },
+    {
+     "t": "clear",
+     "key": "at:Laptop 0/Serial Number"
+    },
+    {
+     "t": "relation",
+     "key": "at:Laptop 0/Purchase Date",
+     "v": "cco:ont00001872"
+    }
+   ]
+  }
+ ],
+ "sessionTrace": [
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "name",
+   "n": "Aaron Damiano"
+  },
+  {
+   "t": "rejectThing",
+   "ref": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4|t1",
+   "items": [
+    "at:Laptop 0/Ports~1Protocols",
+    "at:Laptop 0/Purchase Date",
+    "at:Laptop 0/Notes 2",
+    "at:Laptop 0/Start",
+    "ot:Laptop 0"
+   ],
+   "carried": [],
+   "scopeC": [
+    "at:Laptop 0/Notes 3",
+    "at:Laptop 0/Serial Number",
+    "at:Laptop 0/Status"
+   ],
+   "throughMerge": false,
+   "thingAct": true
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "accept",
+   "key": "at:Laptop 0/Purchase Date",
+   "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+  },
+  {
+   "t": "acceptAll"
+  },
+  {
+   "t": "clear",
+   "key": "at:Laptop 0/Serial Number"
+  },
+  {
+   "t": "build",
+   "nb": 1
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "decides:confirmation",
+   "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "mutated:role",
+   "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "nullEq",
+   "key": "at:Laptop 0/Notes"
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "split",
+   "relMayClear": true,
+   "thingAct": true,
+   "conf": {}
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "again",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "rejectThing",
+   "ref": "split:93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1|",
+   "items": [
+    "at:Laptop 0/Start"
+   ],
+   "carried": [],
+   "scopeC": [],
+   "throughMerge": false,
+   "thingAct": true
+  },
+  {
+   "t": "name",
+   "n": ""
+  },
+  {
+   "t": "unnamedAttempt",
+   "ctl": "Reject",
+   "where": "at:Laptop 0/Serial Number"
+  },
+  {
+   "t": "name",
+   "n": "Aaron Damiano"
+  },
+  {
+   "t": "accept",
+   "key": "at:Laptop 0/Start",
+   "rp": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578"
+  },
+  {
+   "t": "clear",
+   "key": "at:Laptop 0/Notes"
+  },
+  {
+   "t": "name",
+   "n": "Name \"quoted\" \\ back"
+  },
+  {
+   "t": "name",
+   "n": ""
+  },
+  {
+   "t": "unnamedAttempt",
+   "ctl": "Reject",
+   "where": "at:Laptop 0/Serial Number"
+  },
+  {
+   "t": "name",
+   "n": "Name \"quoted\" \\ back"
+  },
+  {
+   "t": "relation",
+   "key": "at:Laptop 0/Start",
+   "v": "cco:ont00001934"
+  },
+  {
+   "t": "name",
+   "n": ""
+  },
+  {
+   "t": "unnamedAttempt",
+   "ctl": "Accept",
+   "where": "at:Laptop 0/Start"
+  },
+  {
+   "t": "name",
+   "n": "Name \"quoted\" \\ back"
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "again",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "acceptAll"
+  },
+  {
+   "t": "accept",
+   "key": "at:Laptop 0/Purchase Date",
+   "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+  },
+  {
+   "t": "save",
+   "what": "step 27",
+   "downloaded": false
+  },
+  {
+   "t": "save",
+   "what": "step 29",
+   "downloaded": false
+  },
+  {
+   "t": "clear",
+   "key": "at:Laptop 0/Serial Number"
+  },
+  {
+   "t": "relation",
+   "key": "at:Laptop 0/Purchase Date",
+   "v": "cco:ont00001872"
+  },
+  {
+   "t": "save",
+   "what": "final",
+   "downloaded": false
+  },
+  {
+   "t": "clearThingAct",
+   "relMayClear": true,
+   "thingAct": true,
+   "conf": {}
+  },
+  {
+   "t": "clear",
+   "key": "ot:Laptop 0"
+  },
+  {
+   "t": "clear",
+   "key": "at:Laptop 0/Ports~1Protocols"
+  },
+  {
+   "t": "clear",
+   "key": "at:Laptop 0/Notes 2"
+  },
+  {
+   "t": "acceptAll"
+  },
+  {
+   "t": "save",
+   "what": "final (recovered)",
+   "downloaded": true
+  },
+  {
+   "t": "name",
+   "n": "Aaron Damiano"
+  },
+  {
+   "t": "reconsider",
+   "key": "ot:Laptop 0"
+  },
+  {
+   "t": "reconsider",
+   "key": "at:Laptop 0/Ports~1Protocols"
+  },
+  {
+   "t": "reconsider",
+   "key": "at:Laptop 0/Purchase Date"
+  },
+  {
+   "t": "reconsider",
+   "key": "at:Laptop 0/Notes"
+  },
+  {
+   "t": "reconsider",
+   "key": "at:Laptop 0/Notes 2"
+  },
+  {
+   "t": "reconsider",
+   "key": "at:Laptop 0/Start"
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "merge",
+   "relMayClear": true,
+   "thingAct": true,
+   "conf": {}
+  },
+  {
+   "t": "split",
+   "relMayClear": true,
+   "thingAct": true,
+   "conf": {}
+  },
+  {
+   "t": "merge",
+   "relMayClear": true,
+   "thingAct": true,
+   "conf": {}
+  },
+  {
+   "t": "accept",
+   "key": "at:Laptop 0/Ports~1Protocols",
+   "rp": "802190e90ad35e97e4cb9108531381f454c2e0ef6b380c8359229d85535b174b"
+  },
+  {
+   "t": "accept",
+   "key": "at:Laptop 0/Purchase Date",
+   "rp": "802190e90ad35e97e4cb9108531381f454c2e0ef6b380c8359229d85535b174b"
+  },
+  {
+   "t": "save",
+   "what": "known step 8",
+   "downloaded": false
+  },
+  {
+   "t": "paste",
+   "b": 0,
+   "cls": "valid",
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+  },
+  {
+   "t": "save",
+   "what": "known step 10",
+   "downloaded": false
+  },
+  {
+   "t": "rejectThing",
+   "ref": "known:ot:Laptop 0",
+   "items": [
+    "at:Laptop 0/Purchase Date",
+    "at:Laptop 0/Start"
+   ],
+   "carried": [],
+   "scopeC": [],
+   "throughMerge": false,
+   "thingAct": true
+  }
+ ]
+}

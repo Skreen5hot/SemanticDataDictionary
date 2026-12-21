@@ -1,0 +1,78 @@
+
+V-O1 | V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's: 568 pass, 7 fail; sets b6cd6c4-s265:2 m4-s271:5
+   1× act rejectThing: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:object-type~1location-1-1 · — · — · R-S39 — A merge or split names ot:object-type~1location-1-1, the referent of a type this a
+   1× save known phase final: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:object-type~1location-1-1 · — · — · R-S39 — A merge or split names ot:object-type~1location-1-1, the referent of a type
+   1× act reject: 2 rows of the save check: [{"text":"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information 
+   1× save known  2 rows of the save check: [{"text":"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information 
+   1× act split: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this a
+   1× act rejectThing: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type 
+
+V-O1 | V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's: 67 pass, 3 fail; sets b6cd6c4-s265:3
+   2× save  Save SDD saved nothing; after the press, rows of the save check []; the preview before it showed no row: outcomes ["Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, 
+   1× save final: Save SDD saved nothing; after the press, rows of the save check []; the preview before it showed no row: outcomes ["Save blocked by this card's type mapping. A merge or split names ot:Lapt
+
+V-O1 | V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc: 52 pass, 33 fail; sets b6cd6c4-s265:9 m4-s271:17 m8-o-a:7
+   2× act accept: E-ACC-THING-ACT on ot:Laptop 0: on an item false; item outcomes 0; cards not (iv) with Go to ot:Laptop 0: [["ot:Laptop 0","Save blocked by this card's type mapping. A merge, split or confi
+   2× save known  E-ACC-THING-ACT on ot:Laptop 0: on an item false; item outcomes 0; cards not (iv) with Go to ot:Laptop 0: [["ot:Laptop 0","Save blocked by this card's type mapping. A merge, split or confi
+   1× act rejectThing: E-ACC-THING-ACT on ot:Laptop 0: on an item false; item outcomes 0; cards not (iv) with Go to ot:Laptop 0: [["ot:Laptop 0","Save blocked by this card's type mapping. A merge, split or 
+   1× save known phase final: E-ACC-THING-ACT on ot:Laptop 0: on an item false; item outcomes 0; cards not (iv) with Go to ot:Laptop 0: [["ot:Laptop 0","Save blocked by this card's type mapping. A merge, sp
+   1× act split: E-ACC-THING-ACT on ot:object-type~1location-1-1: on an item false; item outcomes 0; cards not (iv) with Go to ot:object-type~1location-1-1: [["ot:object-type~1location-1-1","Save blocked by
+   1× save known  E-ACC-THING-ACT on ot:object-type~1location-1-1: on an item false; item outcomes 0; cards not (iv) with Go to ot:object-type~1location-1-1: [["ot:object-type~1location-1-1","Save blocked b
+
+V-O1 | V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a: 17 pass, 25 fail; sets b6cd6c4-s265:7 m4-s271:11 m8-o-a:7
+   1× act clear: E-ACC-THING-ACT on th:at:object-type-attribute~1site-1~1notes-7: the row is on block 0 of [{"id":"th:at:object-type-attribute~1site-1~1notes-7","sec":"5c3aa5f219c1ee3b6a9955911557ea267c865f
+   1× act split: E-ACC-THING-ACT on ot:object-type~1location-1-1: the row is on block 0 of [{"id":"ot:object-type~1location-1-1","sec":"f83b174a530de9576b9b956a8d4fe8c398b0682d12cf81872a9b8feaafb1cf5e","mer
+   1× act confirm: E-ACC-THING-ACT on th:at:object-type-attribute~1site-1~1notes-7: the row is on block 0 of [{"id":"th:at:object-type-attribute~1site-1~1notes-7","sec":"5c3aa5f219c1ee3b6a9955911557ea267c86
+   1× act accept: E-ACC-THING-ACT on th:at:object-type-attribute~1site-1~1notes-7: the row is on block 0 of [{"id":"th:at:object-type-attribute~1site-1~1notes-7","sec":"5c3aa5f219c1ee3b6a9955911557ea267c865
+   1× save final: E-ACC-THING-ACT on th:at:object-type-attribute~1site-1~1notes-7: the row is on block 0 of [{"id":"th:at:object-type-attribute~1site-1~1notes-7","sec":"5c3aa5f219c1ee3b6a9955911557ea267c865
+   1× save known  E-ACC-THING-ACT on ot:object-type~1location-1-1: the row is on block 0 of [{"id":"ot:object-type~1location-1-1","sec":"f83b174a530de9576b9b956a8d4fe8c398b0682d12cf81872a9b8feaafb1cf5e","me
+
+V-O3 | an unquoted text is fixed UI text or RV-O1 vocabulary: 426424 pass, 113851 fail; sets b6cd6c4-s265:58677 m4-s271:51164 m8-o-a:4010
+   2214× Key {q} · {q}
+   3894× Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+   512× Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+   406× Information classification: LLM recommends null · Previous SDD — · Selected for saving —
+   952× Relation: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+   50× {q} {q} · {q} {q} · {q} {q}
+
+UNKNOWN / QUOTED-MISSING:
+  14312  Key {q} · {q}
+  13050  Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  12400  Information classification: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  11952  Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  9081  Previous SDD: the acceptance by {q} at {q}, check report {q}
+  5382  Information classification: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  4995  Relation: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  4620  Relation: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  3627  Information classification: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving —
+  3115  Relation: LLM recommends — · Previous SDD null · Selected for saving null
+  2884  Role: LLM recommends null · Previous SDD — · Selected for saving —
+  2835  Role: LLM recommends null · Previous SDD — · Selected for saving null
+  2779  Relation: LLM recommends — · Previous SDD null · Selected for saving —
+  2712  Relation: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  1872  Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  1680  Describes: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  1392  Role: LLM recommends {q} · Previous SDD null · Selected for saving null
+  1320  Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  1287  {q} {q} · {q} {q}
+  1274  Information classification: LLM recommends null · Previous SDD — · Selected for saving null
+  1127  About: LLM recommends null · Previous SDD — · Selected for saving —
+  896  About: LLM recommends null · Previous SDD — · Selected for saving null
+  805  Information classification: LLM recommends null · Previous SDD null · Selected for saving null
+  792  Describes: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving —
+  763  Information classification: LLM recommends null · Previous SDD — · Selected for saving —
+  742  Role: LLM recommends — · Previous SDD null · Selected for saving null
+  679  Role: LLM recommends null · Previous SDD null · Selected for saving null
+  648  Describes: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  612  Relation: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  588  Information classification: LLM recommends — · Previous SDD null · Selected for saving null
+  518  About: LLM recommends — · Previous SDD null · Selected for saving null
+  385  Information classification: LLM recommends null · Previous SDD null · Selected for saving —
+  354  Role: LLM recommends {q} · Previous SDD null · Selected for saving —
+  305  Role: LLM recommends null · Previous SDD {q} · Selected for saving {q}
+  282  Role: LLM recommends null · Previous SDD {q} · Selected for saving null
+  270  About: LLM recommends {q} · Previous SDD null · Selected for saving null
+  256  {q} {q} · {q} {q} · {q} {q}
+  238  About: LLM recommends null · Previous SDD null · Selected for saving null
+  232  Relation: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving —
+  225  About: LLM recommends null · Previous SDD {q} · Selected for saving {q}

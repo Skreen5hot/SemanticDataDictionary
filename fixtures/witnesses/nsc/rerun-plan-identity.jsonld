@@ -1,7 +1,7 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "RerunPlan",
-  "previousSddSha256": "e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947",
+  "previousSddSha256": "a9da03700e46ac3bf0460fc2a1e81823ab0b3f3d48f1072a8afaa926c64797e7",
   "inventorySha256": "c033061f064654cd6eb45e1ff1e3c541ef986fe4a14bd661067b79415463f8f0",
   "unchanged": [
     "att:#/App%20Codes",

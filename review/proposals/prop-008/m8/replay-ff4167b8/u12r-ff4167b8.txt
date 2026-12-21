@@ -1,0 +1,115 @@
+SETUP status: uat-project-1-minimal · 1 schema, 1 SDD, 0 drafts
+U1.1 things heading: Things (2)
+U1.1 name-required: Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.
+U1.1 accept disabled: true
+U1.1 card Organization:
+Organization
+The acts on this thing are on its block, above this card; they are not acts on this card's mappings.
+Information classification Recommended in Reply 8b2e8bcb: Descriptive Information Content Entity Nothing selected.
+Describes Recommended in Reply 8b2e8bcb: an organizational unit (Organization) Nothing selected.
+Current decision Type mapping: undecided.
+Save outcome If saved now, the type mapping is listed as open.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Organization record is
+Decide this type mapping only
+○
+undecided
+Accept
+Reject
+U1.2 previous: Previous SDD open: Minimal Organization, 3 mapping(s), 0 open, 0 retired.
+U1.2 carried section:
+Carried from the previous SDD
+Organization
+Information classification Selected: Descriptive Information Content Entity Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Describes Selected: an organizational unit (Organization) Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Current decision Type mapping: carried from the previous SDD.
+Save outcome Save is blocked elsewhere; nothing is saved until that is decided. Check a reply that validates before saving.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Organization record is
+Decide this type mapping only
+✓
+carried from the previous SDD
+Accepted by Aaron Damiano
+Reconsider
+Name
+Decide this attribute mapping only
+✓
+carried from the previous SDD
+Accepted by Aaron Damiano
+Reconsider
+U1.3 things heading: Things (2)
+U1.3 reply section:
+Reply 94098c62 · batch 1/1 · round 1
+Things (2)
+Structure selected for saving: nothing is written until Save SDD to project.
+Each line shows which thing a source field describes. It adds no ontology relation.
+an organizational unit (Organization)
+Known from the previous SDD
+No field about this thing is shown in this section.
+Details: keys, terms and provenance
+Reject thing
+Merge with…
+Organization
+The acts on this thing are on its block, above this card; they are not acts on this card's mappings.
+Information classification Selected: Descriptive Information Content Entity Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Describes Selected: an organizational unit (Organization) Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Current decision Type mapping: carried from the previous SDD, reconsidered.
+Save outcome If saved now, the type mapping is recorded as carried from the previous SDD.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Organization record is
+Decide this type mapping only
+✓
+carried from the previous SDD
+Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.
+Accept
+Reject
+Keep as carried
+Planned structure: the decisions below do not yet support saving it.
+Each line shows which thing a source field describes. It adds no ontology relation.
+the cost center an organization is charged to (Organization)
+Known from the previous SDD
+Cost Center
+undecided
+Details: keys, terms and provenance
+Reject thing
+Merge with…
+Cost Center
+Decide this attribute mapping only
+○
+undecided
+Accepting at:Organization/Cost Center again saves no relation unless you choose one: the previous SDD's relation bfo:BFO_0000178 (has continuant part) is not carried into a new acceptance.
+Relation
+No relation
+bfo:BFO_0000115 (has member part)
+bfo:BFO_0000129 (member part of)
+bfo:BFO_0000176 (continuant part of)
+bfo:BFO_0000178 (has continuant part)
+cco:ont00001775 (is successor of)
+cco:ont00001782 (has all members located in)
+cco:ont00001794 (has subsidiary)
+cco:ont00001809 (inheres in aggregate)
+cco:ont00001815 (is subsidiary of)
+cco:ont00001832 (has some member located in)
+cco:ont00001836 (aggregate bearer of)
+cco:ont00001928 (is predecessor of)
+cco:o
+U2.1 ot:Organization decision: Accepted by Aaron Damiano
+U2.1 at:Organization/Cost Center decision: Accepted by Dana
+U2.1 at:Organization/Name decision: Accepted by Aaron Damiano
+U2.1 card Organization:
+Organization
+The acts on this thing are on its block, above this card; they are not acts on this card's mappings.
+Information classification Selected: Descriptive Information Content Entity Selected in this session from Reply 94098c62 by Aaron Damiano.
+Describes Selected: an organizational unit (Organization) Selected in this session from Reply 94098c62 by Aaron Damiano.
+Current decision Type mapping: selected in this session from Reply 94098c62 by Aaron Damiano.
+Save outcome If saved now, the type mapping is recorded as you selected it.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Organization record is
+Decide this type mapping only
+✓
+Accepted by Aaron Damiano
+Accept
+Reject
+Clear decision
+U2.2 message: Saved to the project: sdd/sdd-20261221T014040Z-188f2664.jsonld
+U2.2 status: uat-project-1-minimal · 2 schemas, 2 SDDs, 1 draft

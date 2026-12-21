@@ -1,0 +1,12 @@
+::warning title=H-S1 properties incomplete::{"what":"V-S1: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S2: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S4: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S5: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S6: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S7: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S8: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S9: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S10: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"below the stated n","detail":"--scale 0.05"}
+::notice title=H-S1 properties::{"verdict":"incomplete","violations":0,"incomplete":10,"reasons":["V-S1: did not run","V-S2: did not run","V-S4: did not run","V-S5: did not run","V-S6: did not run","V-S7: did not run","V-S8: did not run","V-S9: did not run","V-S10: did not run","below the stated n"],"env":{"node":"v22.23.5","os":"linux 7.0.0-1018-aws x64","cpu":"Intel(R) Xeon(R) 6975P-C","cpuCount":4,"memoryBytes":16464277504,"chromium":null,"jobs":4,"scale":0.05,"runTag":"h-s1-control-guard-silent","workDir":"/tmp/sdd-props-jg7CRg","startedAt":"2026-12-14T16:38:20.379Z","termsSha256":"a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39","cliSha256":"3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c","impl":"src/cli/sdd.mjs","g3Factor":1,"g3":{"contracts":10,"origin":{"nsc-gen-csv":2,"hand":7,"nsc-gen-json":1},"attempts":{"nsc-gen-csv":2,"hand":8,"nsc-gen-json":1},"admitted":{"nsc-gen-csv":2,"hand":7,"nsc-gen-json":1},"refusalCodes":{"NSC-R06":1},"valueKinds":{"string":21,"integer":8,"boolean":11,"object":9,"uri":3,"date":4,"time":6,"datetime":8,"decimal":3,"binary":3},"slotKinds":{"type":20,"attribute":76,"containment":9,"reference":7},"readiness":{"ready":4,"blocked":6},"noArtifact":2,"twoArtifacts":2,"noRecordedDigest":2,"withExtension":6,"entities":{"1":3,"2":5,"3":1,"4":1},"collectionsPerEntity":{"1":8,"2":3,"3":9}},"finishedAt":"2026-12-14T16:38:22.043Z","totalMs":1664,"cliCalls":70,"cliMsSum":6161},"props":{"V-S3":{"n":10,"pass":10,"violated":0,"incomplete":0}}}
+::error title=H-S1 properties::validation is incomplete (V-S1: did not run; V-S2: did not run; V-S4: did not run; …): not a pass, so the release fails until it is resolved

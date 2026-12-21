@@ -1,0 +1,136 @@
+Clicks in page terms (session 268), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 2: with Your name empty, Split… on t1 (disabled; nothing recorded)
+     step 3: with Your name empty, Accept on at:Server 0/Größe (disabled; nothing recorded)
+     step 4: Your name set to "Aaron Damiano"
+  1. step 4, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1ports-protocols-0 (it read ""), pressed Reject
+       at:object-type-attribute~1server-0~1ports-protocols-0: "" -> "Rejected by Aaron Damiano"
+     step 5: pressed Save SDD -> saved (downloaded)
+  2. step 6, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:Server 0/IP Address (it read ""), made a choice in its Relation chooser
+  3. step 7, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1name-1 (it read ""), pressed Accept
+       at:object-type-attribute~1server-0~1name-1: "" -> "Accepted by Aaron Damiano"
+     step 8: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+  4. step 9, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:Server 0/Größe (it read ""), pressed Reject
+       at:Server 0/Größe: "" -> "Rejected by Aaron Damiano"
+     step 10: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 11: Your name set to ""
+     step 11: with Your name empty, Reject on at:Server 0/a~1b~0c (disabled; nothing recorded)
+     step 11: Your name set to "Aaron Damiano"
+  5. step 11, Your name "Aaron Damiano": in section Reply 2be1f286, on the block t1 `{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}} (Calendar Year)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1server-0~1name-1'], pressed Split
+     step 12: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+  6. step 14, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:Server 0/Größe (it read "Rejected by Aaron Damiano"), pressed Reject
+  7. step 15, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:Server 0/IP Address (it read ""), made a choice in its Relation chooser
+  8. step 16, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1name-2-3 (it read ""), made a choice in its Relation chooser
+  9. step 17, Your name "Aaron Damiano": in section Reply 2be1f286, on the block t2 `Physical IT equipment tracked by the asset team (Mine)`, pressed Split…; in the Split dialog checked ['at:Server 0/Größe', 'at:object-type-attribute~1server-0~1status-2', 'at:Server 0/IP Address', 'at:object-type-attribute~1server-0~1email-2-5', 'at:Server 0/URL'], pressed Split
+     step 18: Your name set to ""
+     step 18: with Your name empty, Reject on at:object-type-attribute~1server-0~1email-2-5 (disabled; nothing recorded)
+     step 18: Your name set to "Aaron Damiano"
+     step 18: closed the split dialog with Escape
+ 10. step 20, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1ports-protocols-0 (it read "Rejected by Aaron Damiano"), pressed Clear decision
+       at:object-type-attribute~1server-0~1ports-protocols-0: "Rejected by Aaron Damiano" -> ""
+     step 21: Your name set to ""
+     step 21: with Your name empty, Accept on at:Server 0/URL (disabled; nothing recorded)
+     step 21: Your name set to "Aaron Damiano"
+ 11. step 21, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1active-6 (it read ""), pressed Reject
+       at:object-type-attribute~1server-0~1active-6: "" -> "Rejected by Aaron Damiano"
+ 12. step 22, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:Server 0/IP Address (it read ""), pressed Accept
+       at:Server 0/IP Address: "" -> "Accepted by Aaron Damiano"
+ 13. step 23, Your name "Aaron Damiano": in section Reply 2be1f286, on the block t1 `{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}} (Calendar Year)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+     step 24: Your name set to ""
+     step 24: with Your name empty, Split… on t2 (disabled; nothing recorded)
+     step 24: Your name set to "Aaron Damiano"
+     step 24: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+ 14. step 25, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1status-2 (it read ""), pressed Accept
+       at:object-type-attribute~1server-0~1status-2: "" -> "Accepted by Aaron Damiano"
+ 15. step 26, Your name "Aaron Damiano": in section Reply 2be1f286, on the block t2 `Physical IT equipment tracked by the asset team (Mine)`, pressed Split…; in the Split dialog checked ['at:Server 0/a~1b~0c'], pressed Split
+     step 27: pressed Save SDD -> no download (refused)
+ 16. step 28, Your name "Aaron Damiano": in section Reply 2be1f286, on the item at:object-type-attribute~1server-0~1status-2-4 (it read ""), pressed Reject
+       at:object-type-attribute~1server-0~1status-2-4: "" -> "Rejected by Aaron Damiano"
+     step 29: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 17. step 30, Your name "Aaron Damiano": in section Reply af1b9a0a, on the item at:object-type-attribute~1server-0~1name-2-3 (it read ""), made a choice in its Relation chooser
+     step 31: pressed Save SDD -> no download (refused)
+     step 32: pressed Save SDD -> no download (refused)
+ 18. phase 1, closing, Your name "Aaron Damiano": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 19. phase 1, closing, Your name "Aaron Damiano": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 20. phase 1, closing, Your name "Aaron Damiano": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 21. phase 1, closing, Your name "Aaron Damiano": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 22. phase 1, closing, Your name "Aaron Damiano": in section Reply af1b9a0a, on the item at:Server 0/Größe (it read "Rejected by Aaron Damiano"), pressed Clear decision
+       at:Server 0/Größe: "Rejected by Aaron Damiano" -> ""
+ 23. phase 1, closing, Your name "Aaron Damiano": in section Reply af1b9a0a, on the item at:object-type-attribute~1server-0~1active-6 (it read "Rejected by Aaron Damiano"), pressed Clear decision
+       at:object-type-attribute~1server-0~1active-6: "Rejected by Aaron Damiano" -> ""
+ 24. phase 1, closing, Your name "Aaron Damiano": in section Reply af1b9a0a, on the item at:object-type-attribute~1server-0~1status-2-4 (it read "Rejected by Aaron Damiano"), pressed Clear decision
+       at:object-type-attribute~1server-0~1status-2-4: "Rejected by Aaron Damiano" -> ""
+ 25. phase 1, closing, Your name "Aaron Damiano": pressed Accept all, then Confirm
+       ot:object-type~1server-0-0: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1ports-protocols-0: "" -> "Accepted by Aaron Damiano"
+       at:Server 0/Email: "" -> "Accepted by Aaron Damiano"
+       at:Server 0/Größe: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1name-2-3: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1email-2-5: "" -> "Accepted by Aaron Damiano"
+       at:Server 0/URL: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1active-6: "" -> "Accepted by Aaron Damiano"
+       at:Server 0/a~1b~0c: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1status-2-4: "" -> "Accepted by Aaron Damiano"
+       at:Server 0/Purchase Date: "" -> "Accepted by Aaron Damiano"
+       at:object-type-attribute~1server-0~1version-7: "" -> "Accepted by Aaron Damiano"
+     phase 1, closing: pressed Save SDD -> saved (downloaded)
+  -- phase 2: the SDD saved last in phase 1 is opened as the previous SDD --
+     phase 2: Your name set to "Ж. Тестер 😀"
+ 26. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/Email (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/Email: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 27. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1ports-protocols-0 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1ports-protocols-0: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 28. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1status-2 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1status-2: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 29. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/Größe (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/Größe: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 30. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1name-2-3 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1name-2-3: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 31. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1status-2-4 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1status-2-4: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 32. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1email-2-5 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1email-2-5: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 33. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1active-6 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1active-6: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 34. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/a~1b~0c (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/a~1b~0c: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 35. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/IP Address (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/IP Address: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 36. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/Purchase Date (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/Purchase Date: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 37. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item ot:object-type~1server-0-0 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       ot:object-type~1server-0-0: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1server-0~1version-7: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 38. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:object-type-attribute~1server-0~1name-1 (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:object-type-attribute~1server-0~1name-1: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+ 39. phase 2, Your name "Ж. Тестер 😀": in Known from the previous SDD, on the item at:Server 0/URL (it read "Accepted by Aaron Damiano"), pressed Reconsider
+       at:Server 0/URL: "Accepted by Aaron Damiano" -> "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     phase 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 40. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:object-type-attribute~1server-0~1status-2 (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1server-0~1status-2: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 41. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:object-type-attribute~1server-0~1status-2-4 (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1server-0~1status-2-4: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 42. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:Server 0/a~1b~0c (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:Server 0/a~1b~0c: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 43. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:Server 0/URL (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:Server 0/URL: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 44. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:object-type-attribute~1server-0~1ports-protocols-0 (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1server-0~1ports-protocols-0: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 45. phase 2, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:object-type-attribute~1server-0~1email-2-5 (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1server-0~1email-2-5: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 46. phase 2, step 0, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the item at:object-type-attribute~1server-0~1name-2-3 (it read "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1server-0~1name-2-3: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+ 47. phase 2, step 1, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the known block of th:at:Server 0/URL#2 (Known from the previous SDD; cco:ont00000639 (Mine)), pressed Reject thing
+       at:object-type-attribute~1server-0~1active-6: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Rejected by Ж. Тестер 😀"
+       at:object-type-attribute~1server-0~1ports-protocols-0: "Accepted by Ж. Тестер 😀" -> "Rejected by Ж. Тестер 😀"
+       at:object-type-attribute~1server-0~1name-2-3: "Accepted by Ж. Тестер 😀" -> "Rejected by Ж. Тестер 😀"
+       at:object-type-attribute~1server-0~1email-2-5: "Accepted by Ж. Тестер 😀" -> "Rejected by Ж. Тестер 😀"
+       at:Server 0/Email: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Rejected by Ж. Тестер 😀"
+       at:Server 0/Größe: "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again." -> "Rejected by Ж. Тестер 😀"
+     phase 2, step 3: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 48. phase 2, step 4, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the known block of th:at:Server 0/URL#2 (Known from the previous SDD; cco:ont00000639 (Mine)), pressed Merge with…; in the Merge dialog chose ot:object-type~1server-0-0, pressed Merge
+ 49. phase 2, step 5, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the known block of ot:object-type~1server-0-0 (Known from the previous SDD; cco:ont00000674 (Calendar Year)), pressed Reject thing
+ 50. phase 2, step 6, Your name "Ж. Тестер 😀": in section Reply f5dac7d6, on the known block of ot:object-type~1server-0-0 (Known from the previous SDD; cco:ont00000674 (Calendar Year)), pressed Reject thing

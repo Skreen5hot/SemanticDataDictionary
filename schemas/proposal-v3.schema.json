@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/proposal-v3.schema.json",
+  "title": "SDD proposal (LLM reply), version 3",
+  "description": "Authoritative shape of a proposal object (SDD R-S13). Version 3 (SDD v1.0, prop-008): the reply names first the things its batch is about (R-S36), and a mapping admits referent (type), about and role (attribute) besides version 2's fields. Kind-specific field sets, thing ids, evidence, referents, about and role are checked by C-S4 against the prompt (R-S20, R-S36, R-S37). Human-only field names are admitted here so that R-S10 reports them as E-CHK-HUMAN-FIELD rather than as a shape error; an attribute's relation is human-only by R-S10, a reference's or containment's is not. Member order is not checked.",
+  "type": "object",
+  "required": [
+    "skeletonSha256",
+    "batch",
+    "things",
+    "mappings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "skeletonSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+    },
+    "things": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "class",
+          "label",
+          "evidence",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^t[1-9][0-9]*$"
+          },
+          "class": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "referent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recordClass": {
+            "type": "string"
+          },
+          "referentClass": {
+            "type": "string"
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "enum": [
+              "designates",
+              "describes",
+              "prescribes",
+              null
+            ]
+          },
+          "iceClass": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relation": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "nullEquivalents": true,
+          "acceptance": true,
+          "decision": true,
+          "datatype": true
+        }
+      }
+    }
+  }
+}

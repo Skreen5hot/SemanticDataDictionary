@@ -1,0 +1,6 @@
+=== V-S9/regd-64
+QD1 op 4: Q-D1 shape: 75083012|t17: type ot:object-type~1ticket-9-9 rejected, at:object-type-attribute~1ticket-9~1ip-address-2-25 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Ticket 9/Start 2","exit":1}
+REACH op 7: 4 uncovered; first in decisions order "at:object-type-attribute~1network-19~1cost-center-56", first in key order "at:Network 24/Serial Number 3"; CLI names "at:Network 24/Serial Number 3" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Network 24/Serial Number 3","exit":1}
+=== V-S9/regd-96
+op 3: code E-ACC-MISMATCH; CLI key null; model key undefined; ambiguous []
+QD1 op 5: Q-D1 shape: d4ae6c4e|t2: type ot:object-type~1cost-center-25-25 rejected, at:object-type-attribute~1cost-center-25~1serial-number-172 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","exit":1}

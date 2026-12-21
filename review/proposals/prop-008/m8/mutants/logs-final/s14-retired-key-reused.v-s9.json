@@ -1,0 +1,2568 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 3,
+    "scale": 1,
+    "runTag": "m8-s14-vs9",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd",
+    "startedAt": "2026-12-15T14:27:21.364Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 200,
+      "origin": {
+        "hand": 115,
+        "nsc-gen-csv": 48,
+        "nsc-gen-json": 37
+      },
+      "attempts": {
+        "hand": 118,
+        "nsc-gen-csv": 55,
+        "nsc-gen-json": 43
+      },
+      "admitted": {
+        "hand": 115,
+        "nsc-gen-csv": 48,
+        "nsc-gen-json": 37
+      },
+      "refusalCodes": {
+        "NSC-GEN-E08": 7,
+        "NSC-GEN-E09": 5,
+        "NSC-R06": 3,
+        "NSC-GEN-E05": 1
+      },
+      "valueKinds": {
+        "time": 118,
+        "integer": 182,
+        "decimal": 167,
+        "object": 149,
+        "string": 302,
+        "date": 141,
+        "uri": 131,
+        "boolean": 175,
+        "datetime": 125,
+        "binary": 132
+      },
+      "slotKinds": {
+        "type": 407,
+        "attribute": 1622,
+        "containment": 150,
+        "reference": 156
+      },
+      "readiness": {
+        "blocked": 100,
+        "ready": 100
+      },
+      "noArtifact": 38,
+      "twoArtifacts": 22,
+      "noRecordedDigest": 50,
+      "withExtension": 152,
+      "entities": {
+        "1": 117,
+        "2": 23,
+        "3": 18,
+        "4": 20,
+        "5": 22
+      },
+      "collectionsPerEntity": {
+        "1": 179,
+        "2": 105,
+        "3": 123
+      }
+    },
+    "finishedAt": "2026-12-15T14:42:40.973Z",
+    "totalMs": 919610,
+    "cliCalls": 3981,
+    "cliMsSum": 2719308
+  },
+  "properties": {
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 132,
+      "pass": 130,
+      "fail": 2,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 823,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 482,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 481,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 656,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 152,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 374,
+          "fail": 2
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 374,
+          "fail": 2
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 376,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 374,
+          "fail": 2
+        },
+        "V-S9 (2026-12-14, reproducible from the seed alone): every accepted entry, merge and split carries its own by and at, and no acceptance written takes the act's time (R-S43)": {
+          "pass": 340,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 149,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 257,
+          "fail": 2
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 259,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 42,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 31,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 88,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 19,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 25,
+          "fail": 0
+        },
+        "regression ci-704f416 V-S9 g3/17 (saved inputs): the judge model refuses E-USAGE, exit 2 (a split whose attributes is [] is a malformed decision, R-S39, R-S18)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again",
+          "seed": "m8-s14-vs9/V-S9/27",
+          "detail": "thing th:at:object-type-attribute~1hardware-10~1start-2-70 takes a key the previous SDD retired (R-S39)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27"
+        },
+        {
+          "clause": "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)",
+          "seed": "m8-s14-vs9/V-S9/27",
+          "detail": "th:at:object-type-attribute~1hardware-10~1start-2-70 was retired and keys a thing again",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27"
+        },
+        {
+          "clause": "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)",
+          "seed": "m8-s14-vs9/V-S9/27",
+          "detail": "in both: th:at:object-type-attribute~1hardware-10~1start-2-70",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27"
+        },
+        {
+          "clause": "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/27",
+          "detail": "thing keys [ot:object-type~1licence-12-12, th:at:object-type-attribute~1hardware-10~1start-2-70, th:at:object-type-attribute~1licence-12~1active-91, th:at:object-type-attribute~1licence-12~1serial-number-89, th:ot:object-type~1ticket-11-11] ≠ model [ot:object-type~1licence-12-12, th:at:object-type-attribute~1hardware-10~1start-2-70#2, th:at:object-type-attribute~1licence-12~1active-91, th:at:object-type-attribute~1licence-12~1serial-number-89, th:ot:object-type~1ticket-11-11] | at:object-type-attribute~1hardware-10~1gro-e-68: about/role/relation [\"th:at:object-type-attribute~1hardware-10~1start-2-70\",\"designates\",\"cco:ont00001802\"] ≠ model [\"th:at:object-type-attribute~1hardware-10~1start-2-70#2\",\"designates\",\"cco:ont00001802\"] | at:object-type-attribute~1licence-12~1ip-address-92: about/r",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27"
+        },
+        {
+          "clause": "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again",
+          "seed": "m8-s14-vs9/V-S9/g3/23",
+          "detail": "thing th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name takes a key the previous SDD retired (R-S39)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23"
+        },
+        {
+          "clause": "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)",
+          "seed": "m8-s14-vs9/V-S9/g3/23",
+          "detail": "th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name was retired and keys a thing again",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23"
+        },
+        {
+          "clause": "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)",
+          "seed": "m8-s14-vs9/V-S9/g3/23",
+          "detail": "in both: th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23"
+        },
+        {
+          "clause": "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/g3/23",
+          "detail": "thing keys [ent:#, th:att:#/a~1b~0c, th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name] ≠ model [ent:#, th:att:#/a~1b~0c, th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name#2] | att:#/a~1b~0c: about/role/relation [\"th:att:#/{\\\"key\\\":\\\"ot:Injected\\\",\\\"kind\\\":\\\"type\\\",\\\"name\",\"describes\",\"cco:ont00001993\"] ≠ model [\"th:att:#/{\\\"key\\\":\\\"ot:Injected\\\",\\\"kind\\\":\\\"type\\\",\\\"name#2\",\"describes\",\"cco:ont00001993\"]",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "Task J: every case but the named regressions is reproducible from its seed alone (V-S9, H-S1 as amended 2026-12-14): own attributions on every accepted entry, merge and split, drawn before any run; branch balancing per case. n counts these sequences, the named regressions and the replay of ci-704f416 V-S9 g3/17's saved inputs; the default-time sequences are reported apart, as 'V-S9 default time'.",
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          14,
+          21,
+          29,
+          35,
+          30,
+          23,
+          31,
+          28,
+          16,
+          16,
+          21,
+          16,
+          22,
+          19,
+          39,
+          25,
+          21,
+          15,
+          35,
+          32,
+          41,
+          25,
+          37,
+          23,
+          17,
+          20,
+          23,
+          26,
+          21,
+          32,
+          45,
+          25,
+          27,
+          23,
+          21,
+          24,
+          23,
+          17,
+          15,
+          19,
+          21,
+          15,
+          17,
+          26,
+          19,
+          31,
+          36,
+          38,
+          20,
+          16,
+          19,
+          24,
+          34,
+          28,
+          21,
+          28,
+          28,
+          24,
+          21,
+          21,
+          35,
+          18,
+          21,
+          32,
+          24,
+          39,
+          22,
+          19,
+          32,
+          16,
+          24,
+          17,
+          34,
+          21,
+          36,
+          37,
+          21,
+          24,
+          24,
+          34,
+          25,
+          27,
+          21,
+          29,
+          15,
+          31,
+          36,
+          28,
+          37,
+          27,
+          36,
+          32,
+          31,
+          23,
+          35,
+          22,
+          19,
+          41,
+          30,
+          24,
+          24,
+          21,
+          36,
+          28,
+          23,
+          27,
+          21,
+          33,
+          33,
+          19,
+          21,
+          17,
+          21,
+          29,
+          19,
+          25,
+          17,
+          20,
+          15,
+          25,
+          20,
+          24,
+          15,
+          17,
+          15,
+          29,
+          17,
+          21,
+          21,
+          42,
+          30
+        ],
+        "set": {
+          "sequences": 106,
+          "acts": 851,
+          "refused": 511,
+          "written": 340,
+          "ownAttributions": 18220,
+          "fallbackAttributions": 0,
+          "actsWithFallback": 0,
+          "acceptancesFromAct": 0,
+          "survivors": {
+            "rule (1) referent": 55,
+            "rule (2) previous over new": 25,
+            "rule (3) different at": 22,
+            "rule (3) equal at": 1,
+            "rule (4) new": 18
+          },
+          "mergesTwoUnresolvedKeys": 2,
+          "mergesQM81": 0,
+          "digests": {
+            "0": {
+              "draws": "de9f0330c211e9b83f8be0a9a5869a6e6ad456af33b5e68a43dc96fd1ef57205",
+              "outputs": "dbb2bc9be6673de41b422d14f29d873b2efc66b53f698ce4866e425c89ef6ec8",
+              "commands": 21
+            },
+            "1": {
+              "draws": "18ec0b21d32524bf696e0a40949ef4e794b5512e77ee1815b0ad32026e4d5a60",
+              "outputs": "d8ca4446ca3f3318ca4145332eb9cecffa71a988e71963a71d36a11e382f48a5",
+              "commands": 35
+            },
+            "2": {
+              "draws": "c3d46c2e0e57e5baf0ad1190ad50c1ffb45e57059cc6770016209ad9f72c16a2",
+              "outputs": "0651d85446f2ec07f3e6cab421f6be6750f028818f8efdc56e0c863823adf286",
+              "commands": 14
+            },
+            "3": {
+              "draws": "bad171ecf7e6384edc337d7f60ec02146547df2d810c4850be24b4e03032d7bb",
+              "outputs": "db0c37c1c36dc6ae16bcff1edb9b4b8d714ce6a0ecf2c76a7fdd7a678351ddc1",
+              "commands": 29
+            },
+            "5": {
+              "draws": "7b777b4989ba3de2e20a1333333c04d4815e598d4cbe35535ce62be704e3a0e2",
+              "outputs": "f410c4296984436c69c4eb7711204ea74a8941dae66de2d98d96cad3fb34c693",
+              "commands": 30
+            },
+            "6": {
+              "draws": "cc7fcc14e10f8738fc8dce52445647884a4d60fbe55e561dc1b0092c49e1ad77",
+              "outputs": "d2ecdaf5a9fd405546b944447c5ba27bfccf604df526f97389432db0fabc0ab4",
+              "commands": 31
+            },
+            "7": {
+              "draws": "08c81635fa464c0717c466a0c3dd4f093645e7e6d6f14e7e926028414db43dc7",
+              "outputs": "9fe9a5e400695bca9d4a7254586bc558adf21c8ca881d5a728a2e0f6cfc82482",
+              "commands": 23
+            },
+            "8": {
+              "draws": "9a514647ca738277793145adf41c4aeae08b58d031c8a1ed2cff8de4e30c2cd1",
+              "outputs": "0c199f6508aaeaf81670c282c415a191c297a726e84f1c69fcddee3caee12088",
+              "commands": 28
+            },
+            "10": {
+              "draws": "8e87dbc9faf25a0f9d6af657ed24a17d09e7d5b52b471ba488ddce8756545611",
+              "outputs": "3024bb98c473836f354c57ec83bfbbf7713e938425dc106670c7e235b7afda3b",
+              "commands": 16
+            },
+            "11": {
+              "draws": "d8fc0166e36d1ae8a08a4e271ed500d638667be2a3f7b58d6d2d98b4e6c2d996",
+              "outputs": "6f86d982ecdf762d3c129518f7d79016f05895eb678328b1be67dfa1393a2e3f",
+              "commands": 21
+            },
+            "12": {
+              "draws": "2dc60c76b3394bb2286b821b4cba0d99def9fd35f91f6630f4cb2f1f343d7116",
+              "outputs": "3f8667903331f8abc1fd88a4dd4ede36b658a6d5783cae2262c61eb5637e736c",
+              "commands": 16
+            },
+            "13": {
+              "draws": "c38712c4fd52b67847b2049d95a7b2ba5f3ab4ace6cf45c7b7b0dc3d4165ab2c",
+              "outputs": "b9a87a01499196a09922e3a7c4b2a3fcaddc6415d3e25666def6a06028065ae7",
+              "commands": 16
+            },
+            "15": {
+              "draws": "f5a95d366d47dbfbe933800ff14003ee073b602372b4a303eccf8d5ed396eb9e",
+              "outputs": "50099bb572aed7f0d8b738247995e4c5cef77fdb82cfe33d672a75a20bd47365",
+              "commands": 22
+            },
+            "16": {
+              "draws": "00fcfeba32efbdb684c15da555aa3d994ad65940d3080bce3e6ecde766952ccb",
+              "outputs": "ca395c2d6d144ca03c60ed3faec0413c8bccdee7882d450824dc5972c49f803b",
+              "commands": 39
+            },
+            "17": {
+              "draws": "1d7b8a52f533c3acf3416d9a3dd14e7d98117a2adc499b808abed195e7d2bf3e",
+              "outputs": "0ff695495bb2c948e3f55892cbb2578fe90a11e7390b010545641fb8c07ca331",
+              "commands": 19
+            },
+            "18": {
+              "draws": "eb6ad201bab89c02b83ae143298bbb294863f35c70fe41a758014b06bbd200d3",
+              "outputs": "90ab373d1efbdbd5f24029812f9790cc4468af2c59350484f2a17b7e26b3d0d6",
+              "commands": 25
+            },
+            "20": {
+              "draws": "26c1ff714e7bdd1b3f7a91188c2f28c124545b6a3c6505de4f3f8756f1c2b5b3",
+              "outputs": "d9acd2a6e5dec8e1f80c5332d317dba5d083f7a4697a8f681a7d1a630dec60af",
+              "commands": 21
+            },
+            "21": {
+              "draws": "6f3c1247239cb0f9f54d5545ed5debfbf6cd070d8f3de7dd4e2c6a72f3cb52b4",
+              "outputs": "49d2e3fbe9390d9b4faba6979613ea594118172e6b95e5bb69f88a0738c582fa",
+              "commands": 35
+            },
+            "22": {
+              "draws": "2254d0a3c5f5093873e3a954d5d3306c378b024d551f248892a65cb1d8496187",
+              "outputs": "f4085c09cd773616b71a46f9a03b5b7f6b8b5729acd365ec9e8b1b555a0a69ca",
+              "commands": 15
+            },
+            "23": {
+              "draws": "1bb9ad11f31b8df6f9e8ebc64c3c52ca5a7eea041fdc7b3ef4d8c72da9cebf15",
+              "outputs": "f446273d5f0d09dde57b24f88a03733095eb64f88558f6ceedda6094fde35790",
+              "commands": 32
+            },
+            "25": {
+              "draws": "49b1da36ec0c212005e84428cbe1b55b5219b5f91e39120c8d70902fcf1902c1",
+              "outputs": "748322b8afa603c9221ca56637f1177c0a89694582dae6233532872c11b7c5bf",
+              "commands": 41
+            },
+            "26": {
+              "draws": "ae5974ad138763961cd92ac2dba7758d00d6adaf54159e672d7f3752a99fa983",
+              "outputs": "45d56811c2b76517fbea03641b2e227327c5483ca3a844dd60a0740b704a2577",
+              "commands": 37
+            },
+            "27": {
+              "draws": "2ebef2c721602ebab9e69a774cb0baabca1ce8b3adec7b8a0dde3acf416343f8",
+              "outputs": "4ebd17d29d09208b321fec4a9224721d13db79933a568b98e9d37c055d95e1b2",
+              "commands": 25
+            },
+            "28": {
+              "draws": "47bad92c64af35426ca79a387dddc849d73d218fd50a7eb05ac8af8f0bbdb3ab",
+              "outputs": "7e19793e49035aa768136bf21108f2c7a12e20c42cf1a4023a810f6dabc8b194",
+              "commands": 23
+            },
+            "30": {
+              "draws": "034fb5b64e3cd23c4463b343c71c55bd83178eb304dcb04b1dd2082c523a48a4",
+              "outputs": "512573fe3c6b023fb512a1478e8368854db914f05c0343e00b81e352a98a7e45",
+              "commands": 17
+            },
+            "31": {
+              "draws": "60094c78b7526e6edf1d2804f590c55f0cc322c7dbb551cedc2fb55052a9ec58",
+              "outputs": "aba838e1b0f10c9699aee12a7716cfa7e036ef134411862aac3ced552dd8d7ec",
+              "commands": 20
+            },
+            "32": {
+              "draws": "bda6114ee0bb6d78bbf9276b1bba88a621c2c8273f5518956879de04d1adc96b",
+              "outputs": "e60d0971562b3f9d479798a4511b5897226c0cb06bd36193127679abbfccf5a7",
+              "commands": 23
+            },
+            "33": {
+              "draws": "2683189a40acf0f23d10d6878a4e1c5f2ff7a3d51aa9854bb641dd382463c2e0",
+              "outputs": "1df5e44369c5f962e7a744fc30ffc904f51767c8338bd2232a4fddd6d95e6748",
+              "commands": 26
+            },
+            "35": {
+              "draws": "30a43efb4527dad47223093f727788a2c93a1ab367f0c7f0adc2887f06ec027e",
+              "outputs": "ffed7f0e000514755c62da8f1b6da841f48b6028fa219d0c1dcbc54081b7f9af",
+              "commands": 32
+            },
+            "36": {
+              "draws": "b3135355bf843d8cb5e6cb08423181b12015e11af19718a55139e71392ae1ede",
+              "outputs": "8f016c8fa36ca293ae06c1e9f2c82da94251cf5e312c50b4d5c748baffb0cedd",
+              "commands": 45
+            },
+            "37": {
+              "draws": "5874ccea30511984895c8bf7a9058b0df266e471e1ef420ba2dc990b38d7a70b",
+              "outputs": "30c41672e8232fb721ac73ad6d91f1f862444459d57c9a2ead95b2890e8d900b",
+              "commands": 21
+            },
+            "38": {
+              "draws": "985e4fa2ac73cb392690fbd95ef7f539c971f7bdfe277cc0468d7baa673dd756",
+              "outputs": "83128e7297d9fb837da36b619a22ee262542db85f9d68d3189f355c1e7f02841",
+              "commands": 25
+            },
+            "40": {
+              "draws": "7ce128ce7eabed1d6756c0ceffbc65696f4885498377eb230b58dc3fdb74bfb4",
+              "outputs": "ae02f472cd27ef4a81eb5660554833e9d464c2322d5fbae8b2768f01024575d1",
+              "commands": 27
+            },
+            "41": {
+              "draws": "57bfe0f235e6e6d464a78d93172913a81e1bf15e08ec38b05d15bede9d01ba59",
+              "outputs": "8a2e19948397c88ebf5d0cc17a742d1594850269ee3641d8fcc82eddea3c667d",
+              "commands": 23
+            },
+            "42": {
+              "draws": "b159357f75ca144ca5c04c750c3df8ddf8990d5752d01a353e7f26160b1bebdf",
+              "outputs": "bfb32e72fdfc6d468af687afde80257ecf3ff942a52cbf8645ef445a254a1948",
+              "commands": 21
+            },
+            "43": {
+              "draws": "8f2649946546b234c69c4806b8ccb916383c71af7d862fe0c5e221dd678d1938",
+              "outputs": "13dfa2eefd9853b0b66a3394b9eaf38e3a367b124dfe36d140e0a8c549d83e74",
+              "commands": 24
+            },
+            "45": {
+              "draws": "ff6ff9d9dfaeaada8d99ef41783f81da91173c5594619af91639140f91b9b60b",
+              "outputs": "845486bf89d3c449dd13a2a0b76e298dc4a7da484a465d6e029952e5cf073147",
+              "commands": 23
+            },
+            "46": {
+              "draws": "f8cf0be68771776ff785df908fddacfb1cd73935d280b4bf54024775e9f19986",
+              "outputs": "e6fbb0dda5b3ba3c595a3d6f877d680ae4da949685f32310d25425b32007b00f",
+              "commands": 17
+            },
+            "47": {
+              "draws": "a137143a334ed086c7b7d6c3c33d1b6664591a83e83db9bf4ff60962456b3fee",
+              "outputs": "7222734842420848fa00d66d416fedf143ea2324623505758067ba55ba7c67cf",
+              "commands": 15
+            },
+            "48": {
+              "draws": "66a56abbae9ddbc7e8eeec3766af1fab3fd0e7626a261b00312fc216f4a80650",
+              "outputs": "5175b175123be32e6d207a38416105984e88ec53785c8e21b2128fe3c056f0f3",
+              "commands": 19
+            },
+            "50": {
+              "draws": "ccbf3b4ea30bc83bb190ff86bd83c18df0f6cbbae3b9718ade0b5b5f35490aea",
+              "outputs": "f2501bb4676733f4d88023cabafd8b3013a39fa6b4c37966825de654415495f4",
+              "commands": 21
+            },
+            "51": {
+              "draws": "dfdbd3f0392d89e4e87814114f8ca0ed129e4ca3052b8c3cf7a1c1dcb59f58fd",
+              "outputs": "8a8be23d86ec0afb8b51e06a3659c23f2f82af84a3395a6488cfd86c4732fa49",
+              "commands": 15
+            },
+            "52": {
+              "draws": "6bb6a1ceda998e4211b336f5974e755324965545e1d24c669f392a8b7d4ece34",
+              "outputs": "ef4973171c2c5feefb2c343e3b633013ec050ca66c3ac8be95a1770b98ab3276",
+              "commands": 26
+            },
+            "53": {
+              "draws": "9b96a6dc9d9bd6090f0e3e7938df4ce4f53a19382047079651c1490292d048d3",
+              "outputs": "c4fdcb547f30b3f74afcf52d4526bda9f9621c2c50c6a517a79ccc573d72de0b",
+              "commands": 17
+            },
+            "55": {
+              "draws": "c60aa930a2c3c06715e46d14b9f4c6193cf43e74bb7a85bfeddf4e9893ab5c6d",
+              "outputs": "313b67db952fee0635291fca886d487eba184f8452b66f84c4c82e98fc8d2e0b",
+              "commands": 19
+            },
+            "56": {
+              "draws": "269e44eb4b612912b005d40249c6949b5cc7a26f2d859de752b3a0413e87cd80",
+              "outputs": "b153046250f3693d4f643847402051383f8d0b356c305481dbca649f784aee50",
+              "commands": 36
+            },
+            "57": {
+              "draws": "4e9e59a4e8dcf0dc4ba27ec21b465b60c6e97edc024eac80169a7443c7b75404",
+              "outputs": "9deea7572dfc270c4b9306d05ef527c3bd7f5f3bddd535a98b13daecb486ac08",
+              "commands": 31
+            },
+            "58": {
+              "draws": "23fafa9fe9b6a964de001c56f5e8db8aae88eafb6727f74018d55fc520592be9",
+              "outputs": "75b850d13597dadea0605b5bb69eeacf4b6d44ae51262cf5b2497f0f80f28442",
+              "commands": 38
+            },
+            "60": {
+              "draws": "55d205288388e63322d0ecb20af079253e0375fdc8fad668206335745423fce3",
+              "outputs": "361092a60c789979802e4b19c99865335945ba3989a4c044356b85d750eb0958",
+              "commands": 20
+            },
+            "61": {
+              "draws": "c4b165a18ea53cba6693b869c08e7f24ba16451ab9830b86cc808493d039a3e6",
+              "outputs": "fa878daff66bd4e5623a46eedebd7f31cf3e596207a8ef847a40646ff8f529ad",
+              "commands": 16
+            },
+            "62": {
+              "draws": "e3b1060b9398300551b94e8fc4793d532801c19253ef30509466f4b08228f3b2",
+              "outputs": "c16235ec54f40634953f640d5395d29c2637f4fee91e2b52a5e47f4a495c87ba",
+              "commands": 19
+            },
+            "63": {
+              "draws": "f33a30e9ad5829eb46b5d3b8d81806c0f4dec84fd88ed1900657d141bbf41b9c",
+              "outputs": "152c448145208c7251d15263867d6f482f87adcf6e8401ca7bd4deca6d0c9048",
+              "commands": 34
+            },
+            "65": {
+              "draws": "4b8f868b571f44f757f8481629b36699711bb1125588ff80595f272da2a188d9",
+              "outputs": "450530a58d794882ee431c68d0829a8e95d08dfa642c2aaf2cfad23c64be9d4b",
+              "commands": 28
+            },
+            "66": {
+              "draws": "640132a0b7602d1084f2852c03d2fa327840f6bcea309866fa3cda853f8978a8",
+              "outputs": "44620196e8e4da24b216f2d7d8337c7b738eaba079234971b28a2d92005e0d17",
+              "commands": 24
+            },
+            "67": {
+              "draws": "7f2636544d339197d0db12cf8206015e7c43257cfba1dd48831c8e9598f8cada",
+              "outputs": "52be71d6ebaae9dda5c603047245e876e551e4954e6c6274ca39be5828bc8e64",
+              "commands": 21
+            },
+            "68": {
+              "draws": "20cdaf6242b9c61a2adceb98eeb13fc3d612b5ba9e3deb9b1b2352bb956b2d6d",
+              "outputs": "f02f9fcaa769134144ebcecff3cd53f71d807be8a03e3ad41c4c2246fc7f2293",
+              "commands": 28
+            },
+            "70": {
+              "draws": "ddc68ae32394d61efa7bfb46485485c8a6c60abddaa174603b12a33f2308a1ed",
+              "outputs": "6d6b48f8bf933eec67de3781fa8db7e1bf8fa540be974c6166af401d3f64ea00",
+              "commands": 28
+            },
+            "71": {
+              "draws": "cfadc540218171a7d572d86adc0a1609ded4b658315cb7e3fdc298ee686a3825",
+              "outputs": "d42cebdab6de811c7900fd96c46a1f52cbd526199d10ef76b3475414d8f40189",
+              "commands": 24
+            },
+            "72": {
+              "draws": "00e7a82f873daa65f9c1e3c41eb2be77c2f681edc8f864d18ad3061e8b5fb96f",
+              "outputs": "251e4fd5f4d8195109780e3bf64af1940e600367bf52f9fd2c8b3850574c6e0b",
+              "commands": 35
+            },
+            "73": {
+              "draws": "b04df86678160dd00e517e62b833aa39230b7faf6b64373a8df743658a213aeb",
+              "outputs": "c79fb9752420f75fbe77949d15fcdffe142c5fe72d4700345fcb6c94277d61cf",
+              "commands": 21
+            },
+            "75": {
+              "draws": "d8d5e860b62ade5a0bbd17bab84b2f541d8492ed40a2ac5b35e9e9d5a79b9bf8",
+              "outputs": "de1f287ab0a1b55fadc8b1cf4dc93523a95993783b5a96ee6f3efec9a19375a5",
+              "commands": 21
+            },
+            "76": {
+              "draws": "dde360eb30e00a1e548ab51c985e62d6f4cc5601ec1cf8693306c8d70eb502ed",
+              "outputs": "2d356e470fbc5b5e7f16f0b6abce44a7180e9de5e65d94e968957794c10f1e3e",
+              "commands": 18
+            },
+            "77": {
+              "draws": "f5d41af2ef5efbe0516d6bb09b7137f0783342b27d6c6d1b0a8e01943ce89345",
+              "outputs": "270ee65a51aea99e4b74ef1d206e9a53055c2a0702ab65900cb7a770f3bc7c52",
+              "commands": 21
+            },
+            "78": {
+              "draws": "4a9c00164dd9a80adff3d5fb53042bbf92c04e87986f992e33e1c6fe5b500463",
+              "outputs": "86bea8b539e045416caf2a585cc697f771a8c36887835a6a8a7a3c9d0d846f43",
+              "commands": 32
+            },
+            "80": {
+              "draws": "a18ee79a3a73424eed8cb3b9685ea85e56e9d148a1456a5b0da4712705168c1c",
+              "outputs": "182f726cca1a3f190f6dce3f7b4388f705e158c80dd0b6e8795e813e2a974601",
+              "commands": 39
+            },
+            "81": {
+              "draws": "7c46b17839e0a16b62a1f4e4449410afd272009ee35ad328f70a3bd298be47fe",
+              "outputs": "23f0dc2b8ad682041009009368953c9807c5eea0528ea34063706aac3d490a78",
+              "commands": 24
+            },
+            "82": {
+              "draws": "277c9a0db791aa7d4b72120652f567c86440d9653d6c297a1a90e8f8b891564c",
+              "outputs": "a3e09cd91ae3cf3fad4eb42665f2ebefb541911b95469c42614637e0e51f3f6c",
+              "commands": 22
+            },
+            "83": {
+              "draws": "9fbd873c24e46732fcbb35276891d0c0371c792419ce7d8b2b4bb6bae0957ff3",
+              "outputs": "3323b52df06eadd00fe3d72be322a04c82388276f06742600aa4d1bcb009f55f",
+              "commands": 32
+            },
+            "85": {
+              "draws": "272989063831a4300c8d86ebf2a88493803ff71a1c28d45eab0b52e1f6579332",
+              "outputs": "9b548b7daa382fc5329a44caac5c889764973c09ed409da88596ef0e244a03a4",
+              "commands": 19
+            },
+            "86": {
+              "draws": "94983ce9d52562510b6fd567bb18dfdc182ecba5a5ddc904ae11e7a3a2eaec38",
+              "outputs": "e2da01f950861399572461a3e7076691165db08030dd505d879e1743c382034b",
+              "commands": 34
+            },
+            "87": {
+              "draws": "9bd27accfe2a780640028ca4a2f2161355be9382d2c90bdd879642e7a5637a59",
+              "outputs": "58eb0e3061965775fe0222650e087caef318f762733251e04621c113cb061b75",
+              "commands": 16
+            },
+            "88": {
+              "draws": "82a9c6bb8bf81422471de5d7bcbf70702691b7ee9d7c0124e394a0f3799277da",
+              "outputs": "fb4eae043636654f42b324924d2fe9f5b10ac66b2cf37c5c9bee022f4ce29abf",
+              "commands": 24
+            },
+            "90": {
+              "draws": "5d6e59984eb44cf21b6ad608b8323c35bcfa2f397bf13d256e745cacc3299443",
+              "outputs": "b73899d16aceb90082640f366bd6ae4c56163b95c5a67efe117d318c7f0dba92",
+              "commands": 17
+            },
+            "91": {
+              "draws": "a9fe825a84f89c8cb8c3e949c23707fafeab4fe46fbfa8aa0c7e3b109ac59d36",
+              "outputs": "c87dfb0d41bc3cf31dfd24e8c34b83c583a28dd10cc6885b5380ae31d7509053",
+              "commands": 21
+            },
+            "92": {
+              "draws": "0263753c06c049fa2e9960bdc6844bdb78fa025743d659070dce96a032210c81",
+              "outputs": "0a6457890cc8c454fa6466cedd9a03821ef74437df10eff2d4a61c7bb099967c",
+              "commands": 36
+            },
+            "93": {
+              "draws": "b42add639c0ff78d8197b6142e0c621d803321c2135835dad28bff016582cac4",
+              "outputs": "9328c62cdd7b0346ab0963d49f93d316d5200c881ae348ccb095e8111f46b4d6",
+              "commands": 37
+            },
+            "95": {
+              "draws": "e1de508985096bbec32db67ed4f88993b5599ae17929999ab20dc104e4758ae5",
+              "outputs": "5b609352a33f8ada28676165d9d0d469b577fa246429fca83310e12ab296769a",
+              "commands": 21
+            },
+            "96": {
+              "draws": "51e3a81a0bbeddc012ecb6b80ecc49c1452aa93548e78149bed482a38cc50da7",
+              "outputs": "1d3f80a900ec8c2d1fe15a9b1484fd96796006f8b5dc3fd8325c4adb44ded73d",
+              "commands": 24
+            },
+            "97": {
+              "draws": "97d5f4a0bb87b86ef4a1447d81dc9e9cbc9f10f3b6a2f27009c890fb28aa5d83",
+              "outputs": "2307f2866603bd58966dad991da46613900045e6315fb67cdb998da593d50524",
+              "commands": 24
+            },
+            "98": {
+              "draws": "08b67e0acef37cb77b1a4eaa9920643f35c521a815124ea5d0f0aa95302cd41a",
+              "outputs": "f8e809f8ffe6e4f4db04ad0195c27e8ad391663a5b8479e0516471d8e98b4e95",
+              "commands": 34
+            },
+            "g3-1": {
+              "draws": "7ef70faef3a72b7de9720fb804f6c5fbe325c4847b445fe48996ba880a77692c",
+              "outputs": "fe980d3c70717ea4294dd4df6c0d821429da38f1f40d45319f24eee6ee1e41f9",
+              "commands": 25
+            },
+            "g3-0": {
+              "draws": "d3fa6f78fffc95be2d1a70dc29749bdecf5989a5bf684fb2ada2b1083c77d717",
+              "outputs": "558db7a486feaad33a28e3447d3ad48631c15cc6579c412a1b6c4f0eb3629095",
+              "commands": 27
+            },
+            "g3-3": {
+              "draws": "e2d4d29bd918fb63312057e54f791e059cb9089ab123468ede2606823e6e030a",
+              "outputs": "a11fbb6358332367c2abac2ffcff3e2b9f724d0e5f86ba8e052d2cd8f7ae6caf",
+              "commands": 21
+            },
+            "g3-2": {
+              "draws": "9148fa23e3d6785371b826d7818a89d0eaec2798592f52bff8172a058e756843",
+              "outputs": "36dcedbbd01f5968dfab9773ce2b7f48d025dd3f07af175897b8862e2ef435cd",
+              "commands": 29
+            },
+            "g3-7": {
+              "draws": "d0a3f4c5844e0b8784742cb5194f4f0776f16d85f1abcc12dfd8a7fe6ee1e903",
+              "outputs": "d991a2a2a1ab77f10046d6eece912be5c39dc1e5a9a4feb0a87aa967c6d50477",
+              "commands": 15
+            },
+            "g3-5": {
+              "draws": "d816e380555b53170e57443180be704d9d39c3e001818d101862b2c5e70146ac",
+              "outputs": "e405bd75ade0e12574e94b8451af5fe9bc672cbe5a8799f884074c531689c845",
+              "commands": 31
+            },
+            "g3-6": {
+              "draws": "12de3bd36d6b9dbd25933d34b816d3ea0dfb96ee5fa2e2c109edaaa5ae994d1e",
+              "outputs": "1ec57f6190141ce7f39808db5d80dbccdb1ec0f5308d9ee1cf9160380c7ee8e6",
+              "commands": 36
+            },
+            "g3-8": {
+              "draws": "0fea495413b4ebd6180b1db50c54708b106edf331f1dcc6931b9bab4fbdf2da9",
+              "outputs": "4bfd787feb65b97c5ddf57ddb3d1b3d6224094c752e177e1787ed9cb24d18f16",
+              "commands": 28
+            },
+            "g3-10": {
+              "draws": "8eb6819d87152928c4b4e871f628e918ece9c1a22e1e4db74771d8fbdf9ec1f8",
+              "outputs": "d6fdf135dd584a50ca08c668c23561af1d3493a5e056d62635a31466fcb5de00",
+              "commands": 37
+            },
+            "g3-11": {
+              "draws": "4c2b1f727bee73f160d51feae553c1614a5c7e2e4a7f6eb430e52538f913ffcd",
+              "outputs": "c91004e8f99bdf08b8da41bd2677c71b06fa4dc21b7dc6d69bbb05c708cbb00b",
+              "commands": 27
+            },
+            "g3-12": {
+              "draws": "9f27ad1510abff237c6547e1648978d6a6e2bb2ed785c8915920eb75ab3116b3",
+              "outputs": "c34d0ad4b5f35ddf29adad37a5ba660970f92f9c899fa014adb4727149a4a5a1",
+              "commands": 36
+            },
+            "g3-13": {
+              "draws": "2097d7041cdf3f6d73bbbb15c0e486b576112e44462185ebfcd16ce5f7f0eb3e",
+              "outputs": "bcb6c9eba2a33d4ea075758c4355d6f204befc25750c725a7c588672d7669680",
+              "commands": 32
+            },
+            "g3-15": {
+              "draws": "c2501b37b23ceee77561c0b8110e53de53b9e334ab1f677176a750d8af2b5acb",
+              "outputs": "87e63509119b9ce8749736dcd68fad289c04165c8d69755d54471a6815c0e65f",
+              "commands": 31
+            },
+            "g3-17": {
+              "draws": "787d8677814a07ef5c9d7921f74638fa353b89abc19bf2a19317e99536eef328",
+              "outputs": "1b91ee78d3926c2c4dd13b0d6128f43d079c06e7899d8efa6123c3fc540ef234",
+              "commands": 23
+            },
+            "g3-16": {
+              "draws": "15a628486cd310abb34d6001e699d29cd03b1b05c6aa6ced0c303ff84cf04314",
+              "outputs": "7a1fd864c76ba61eb3e7ad3f0880a2fd39cc2eb9e7f54bd620fdd1a0a2d65216",
+              "commands": 35
+            },
+            "g3-18": {
+              "draws": "b0803402b66124bf8213aa86c3c52b6b34381e314910e673346dfe13245be6a3",
+              "outputs": "e86d7c779eb5d544b277d3eb630afa668c30a109775c1eae83b4e94f1b640f42",
+              "commands": 22
+            },
+            "g3-21": {
+              "draws": "32120d18ee12d515c58c96a2c94821360b45356d11cb204dc73a718289761dd1",
+              "outputs": "4aac47d7cd9674243e78c078fffef7216f57dcd33c3e9611cbfff6ec9e74ccee",
+              "commands": 19
+            },
+            "g3-20": {
+              "draws": "f6c58fb012d0ec639930df7fe51d54b6737caf3444e8c5eb7ff14f486c945631",
+              "outputs": "74a50c2b1a3a5f5011865a003c326b67340abe065843a2cb5c5db720bafe0d62",
+              "commands": 41
+            },
+            "g3-22": {
+              "draws": "8c3a93f08b10f45b542a24f4c8315cce716c988ceabaa12789afe20cd2bdef65",
+              "outputs": "c3fdc50638eb0538a766b0c969bfc971b4fb1d83a042f949187329834d9d15a1",
+              "commands": 30
+            },
+            "g3-23": {
+              "draws": "031454a806d21eeb5a01e041c9954c33acc07fbe86966d46c8d548cb3fcc5576",
+              "outputs": "17a3f1e6fd84e1e2885718d0e15b7a1e0f7f22bd12ed459c485487b4f64e6197",
+              "commands": 24
+            },
+            "g3-25": {
+              "draws": "312f438585e5483d69c71047faed246b6c03012d922a3bacefb2d611fb0fa0c0",
+              "outputs": "0ad1d005853c2f74938e597891cfbbd38e0ccc36d6b178ef9d3bdd30b5d2c5a9",
+              "commands": 24
+            },
+            "g3-27": {
+              "draws": "be5764e5f28999d86e7c529984e47527ab513847edd72ea7428ef2edaf55cb7b",
+              "outputs": "ec133006a0ea1fbebd8e91821e2631b1ef2d59b174ce2f9d2891d327e30a9f30",
+              "commands": 21
+            },
+            "g3-26": {
+              "draws": "ff060c7feffa8fdb9b0929c453b1b702da126b7371da8a50e0f25921dbfdf5ab",
+              "outputs": "ea45706c28b2cf01d8f3a0427b4c39b2652c36f6d87459a449e84e6d9723f48b",
+              "commands": 36
+            },
+            "g3-28": {
+              "draws": "2b36fd79a26e432e3c5670aef5a659425fc63fe906122efe4ddf7e885d13acfe",
+              "outputs": "6292c807325f722d4d602ec062465a89ef38a57250b6d25c4de1e4d45c820971",
+              "commands": 28
+            },
+            "regl-620b-67": {
+              "draws": "69103097a00238d1ca4810b7d9fdfd8d8ee1d7a43c32de8c1f618a4c68d50e9f",
+              "outputs": "b5dd0261bb56e5565394d154296db93f3f6f114125f8be937ae1e623f4eccbde",
+              "commands": 21
+            },
+            "regl-620b-73": {
+              "draws": "80afd70ee27c76e9d66bd9c0ca7616cb203a00bbfa81f6f7a5914d088d330c0d",
+              "outputs": "c7e691d9303c1f0c5f13cf1e19e1b9965bb72d8f9deefa15e37b7b6149dbfbcb",
+              "commands": 30
+            }
+          },
+          "digestDraws": "f9184c576a4fed2693df0a90395f51920ee60e7cbf2ead98cde23c2ce5fb311a",
+          "digestOutputs": "8a14c096ddd3c25d033887b317978953ca6848a06d87e9c49b4953ee6afe690d",
+          "digestCases": 106
+        },
+        "stats": {
+          "attributions": {
+            "decisions": 23755,
+            "reports": 12830,
+            "uncovered": 206,
+            "merges": 722,
+            "splits": 390,
+            "malformed": 57
+          },
+          "f3": {
+            "merge": 22,
+            "split": 24,
+            "confirmation": 44,
+            "reportForm": 49
+          },
+          "regressions": 28,
+          "branches": {
+            "referent+non": 231,
+            "two-referents": 86,
+            "previous+new": 124,
+            "two-previous-equal-at": 21,
+            "two-previous-different-at": 88,
+            "two-new-different-candidate": 137,
+            "two-new-equal-candidate": 36,
+            "chain": 83,
+            "same-thing-twice": 67,
+            "bad-reference": 6
+          },
+          "splits": {
+            "valid": 415,
+            "invalid": 42,
+            "takesMergedNewKey": 13,
+            "takesMergedPreviousKeyWithSuffix": 0,
+            "inMergeAct": 229,
+            "ofCarried": 103
+          },
+          "acts": 1246,
+          "written": 453,
+          "refusals": {
+            "E-ACC-RANGE": 74,
+            "E-ACC-ABOUT": 52,
+            "E-ACC-THING-ACT": 195,
+            "E-USAGE": 92,
+            "E-ACC-RELATION": 137,
+            "E-ACC-UNCOVERED": 107,
+            "E-ACC-MISMATCH": 37,
+            "E-ACC-UNCONFIRMED": 18
+          },
+          "ambiguous": {
+            "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 17,
+            "more than one E-ACC-THING-ACT failure": 54,
+            "the split of … leaves it no evidence": 3,
+            "the split of … Event … leaves it no evidence": 1,
+            "the split of … … 2 leaves it no evidence": 2,
+            "the split of … … Date leaves it no evidence": 1,
+            "the split of … … leaves it no evidence": 2,
+            "the split of … 🖥 … GB #2 leaves it no evidence": 2,
+            "the split of … … Number 2 leaves it no evidence": 1,
+            "the split of … … Number leaves it no evidence": 1
+          },
+          "readings": {
+            "F2: attribute relation range judged, owner unmapped": 63,
+            "Q-D1 C: an accepted attribute about a rejected type's reply referent": 599,
+            "Q-D1 C: an accepted attribute about a rejected type's known referent": 14
+          },
+          "keyFromMovedEvidence": 2,
+          "mergedIntoDangling": 0,
+          "mutations": {
+            "referent-unknown": 34,
+            "role": 27,
+            "referent-class": 28,
+            "about": 32,
+            "thing-id": 21,
+            "referent-shared": 21,
+            "evidence": 22,
+            "referent-claim (wrong type before the right one)": 1,
+            "referent-claim (wrong type after the right one)": 1
+          },
+          "swapChecks": 109,
+          "reopenedReturned": 17,
+          "restorations": 38,
+          "reruns": 175,
+          "hashNames": 2410,
+          "variants": {
+            "drop-previous": 21,
+            "wrong-known": 24,
+            "no-known": 25,
+            "changed-class": 23,
+            "substitute": 29
+          },
+          "known": {
+            "bound": 454,
+            "withKnown": 139
+          },
+          "confirmations": {
+            "entries": 2911,
+            "earlierAct": 103,
+            "duplicates": 345,
+            "mergedOnly": 91,
+            "malformed": 37
+          },
+          "relations": {
+            "a": 626,
+            "b": 120,
+            "c": 653,
+            "err": 353,
+            "misplaced": 607
+          },
+          "namedAgain": 46
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m8-s14-vs9/V-S9/0",
+        "m8-s14-vs9/V-S9/1",
+        "m8-s14-vs9/V-S9/2",
+        "m8-s14-vs9/V-S9/3",
+        "m8-s14-vs9/V-S9/5",
+        "m8-s14-vs9/V-S9/6",
+        "m8-s14-vs9/V-S9/7",
+        "m8-s14-vs9/V-S9/8",
+        "m8-s14-vs9/V-S9/10",
+        "m8-s14-vs9/V-S9/11",
+        "m8-s14-vs9/V-S9/12",
+        "m8-s14-vs9/V-S9/13",
+        "m8-s14-vs9/V-S9/15",
+        "m8-s14-vs9/V-S9/16",
+        "m8-s14-vs9/V-S9/17",
+        "m8-s14-vs9/V-S9/18",
+        "m8-s14-vs9/V-S9/20",
+        "m8-s14-vs9/V-S9/21",
+        "m8-s14-vs9/V-S9/22",
+        "m8-s14-vs9/V-S9/23",
+        "m8-s14-vs9/V-S9/25",
+        "m8-s14-vs9/V-S9/26",
+        "m8-s14-vs9/V-S9/27",
+        "m8-s14-vs9/V-S9/28",
+        "m8-s14-vs9/V-S9/30",
+        "m8-s14-vs9/V-S9/31",
+        "m8-s14-vs9/V-S9/32",
+        "m8-s14-vs9/V-S9/33",
+        "m8-s14-vs9/V-S9/35",
+        "m8-s14-vs9/V-S9/36",
+        "m8-s14-vs9/V-S9/37",
+        "m8-s14-vs9/V-S9/38",
+        "m8-s14-vs9/V-S9/40",
+        "m8-s14-vs9/V-S9/41",
+        "m8-s14-vs9/V-S9/42",
+        "m8-s14-vs9/V-S9/43",
+        "m8-s14-vs9/V-S9/45",
+        "m8-s14-vs9/V-S9/46",
+        "m8-s14-vs9/V-S9/47",
+        "m8-s14-vs9/V-S9/48",
+        "m8-s14-vs9/V-S9/50",
+        "m8-s14-vs9/V-S9/51",
+        "m8-s14-vs9/V-S9/52",
+        "m8-s14-vs9/V-S9/53",
+        "m8-s14-vs9/V-S9/55",
+        "m8-s14-vs9/V-S9/56",
+        "m8-s14-vs9/V-S9/57",
+        "m8-s14-vs9/V-S9/58",
+        "m8-s14-vs9/V-S9/60",
+        "m8-s14-vs9/V-S9/61",
+        "m8-s14-vs9/V-S9/62",
+        "m8-s14-vs9/V-S9/63",
+        "m8-s14-vs9/V-S9/65",
+        "m8-s14-vs9/V-S9/66",
+        "m8-s14-vs9/V-S9/67",
+        "m8-s14-vs9/V-S9/68",
+        "m8-s14-vs9/V-S9/70",
+        "m8-s14-vs9/V-S9/71",
+        "m8-s14-vs9/V-S9/72",
+        "m8-s14-vs9/V-S9/73",
+        "m8-s14-vs9/V-S9/75",
+        "m8-s14-vs9/V-S9/76",
+        "m8-s14-vs9/V-S9/77",
+        "m8-s14-vs9/V-S9/78",
+        "m8-s14-vs9/V-S9/80",
+        "m8-s14-vs9/V-S9/81",
+        "m8-s14-vs9/V-S9/82",
+        "m8-s14-vs9/V-S9/83",
+        "m8-s14-vs9/V-S9/85",
+        "m8-s14-vs9/V-S9/86",
+        "m8-s14-vs9/V-S9/87",
+        "m8-s14-vs9/V-S9/88",
+        "m8-s14-vs9/V-S9/90",
+        "m8-s14-vs9/V-S9/91",
+        "m8-s14-vs9/V-S9/92",
+        "m8-s14-vs9/V-S9/93",
+        "m8-s14-vs9/V-S9/95",
+        "m8-s14-vs9/V-S9/96",
+        "m8-s14-vs9/V-S9/97",
+        "m8-s14-vs9/V-S9/98",
+        "m8-s14-vs9/V-S9/g3/0",
+        "m8-s14-vs9/V-S9/g3/1",
+        "m8-s14-vs9/V-S9/g3/2",
+        "m8-s14-vs9/V-S9/g3/3",
+        "m8-s14-vs9/V-S9/g3/5",
+        "m8-s14-vs9/V-S9/g3/6",
+        "m8-s14-vs9/V-S9/g3/7",
+        "m8-s14-vs9/V-S9/g3/8",
+        "m8-s14-vs9/V-S9/g3/10",
+        "m8-s14-vs9/V-S9/g3/11",
+        "m8-s14-vs9/V-S9/g3/12",
+        "m8-s14-vs9/V-S9/g3/13",
+        "m8-s14-vs9/V-S9/g3/15",
+        "m8-s14-vs9/V-S9/g3/16",
+        "m8-s14-vs9/V-S9/g3/17",
+        "m8-s14-vs9/V-S9/g3/18",
+        "m8-s14-vs9/V-S9/g3/20",
+        "m8-s14-vs9/V-S9/g3/21",
+        "m8-s14-vs9/V-S9/g3/22",
+        "m8-s14-vs9/V-S9/g3/23",
+        "m8-s14-vs9/V-S9/g3/25",
+        "m8-s14-vs9/V-S9/g3/26",
+        "m8-s14-vs9/V-S9/g3/27",
+        "m8-s14-vs9/V-S9/g3/28",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "ci-704f416/V-S9/g3/17 (saved inputs)",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73",
+        "m8-s14-vs9/V-S9/netguard"
+      ],
+      "ms": 918407
+    },
+    "V-S9 default time": {
+      "id": "V-S9 default time",
+      "statement": "V-S9 (2026-12-14) default times: the same property over a separate, named set of sequences that leave some entries, merges and splits without their own by and at, so that they take the act's (R-S43); judged on the SDD as written: each acceptance.at taken from the act has the fixed form and lies within the command's run, from its start to its exit (UTC, to the second); every attribution that falls back to the act in one act has the same at; rule (3) from the acceptance.at values the previous SDD holds. Draws a function of the seed alone.",
+      "n": 26,
+      "pass": 23,
+      "fail": 3,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 173,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 102,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 100,
+          "fail": 2
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 135,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 35,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 76,
+          "fail": 1
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 76,
+          "fail": 1
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 77,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 76,
+          "fail": 1
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 26,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 54,
+          "fail": 1
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 55,
+          "fail": 0
+        },
+        "V-S9 default time: each acceptance.at taken from the act has the fixed form, the act's by, and lies within the command's run, from its start to its exit (UTC, to the second)": {
+          "pass": 55,
+          "fail": 0
+        },
+        "V-S9 default time: every attribution that falls back to the act in one act has the same at": {
+          "pass": 55,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 21,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 6,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 9,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 4,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again",
+          "seed": "m8-s14-vs9/V-S9/9",
+          "detail": "thing th:ot:object-type~1organization-0-0 takes a key the previous SDD retired (R-S39)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9"
+        },
+        {
+          "clause": "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)",
+          "seed": "m8-s14-vs9/V-S9/9",
+          "detail": "th:ot:object-type~1organization-0-0 was retired and keys a thing again",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9"
+        },
+        {
+          "clause": "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)",
+          "seed": "m8-s14-vs9/V-S9/9",
+          "detail": "in both: th:ot:object-type~1organization-0-0",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9"
+        },
+        {
+          "clause": "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/9",
+          "detail": "thing keys [ot:object-type~1new-1, ot:object-type~1organization-0-0, th:ot:object-type~1organization-0-0] ≠ model [ot:object-type~1new-1, ot:object-type~1organization-0-0, th:ot:object-type~1organization-0-0#2] | at:object-type-attribute~1organization-0~1gro-e-9: about/role/relation [\"th:ot:object-type~1organization-0-0\",\"designates\",null] ≠ model [\"th:ot:object-type~1organization-0-0#2\",\"designates\",null]",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9"
+        },
+        {
+          "clause": "(model) the refusal names the first failing key in key order (R-S18, R-S39)",
+          "seed": "m8-s14-vs9/V-S9/g3/14",
+          "detail": "key \"th:att:#/Emoji%20😀%20rack%20🖥️,%20math%20𝔘𝔫,%20CJK%20ext%20𠜎\", want \"th:att:#/Emoji%20😀%20rack%20🖥️,%20math%20𝔘𝔫,%20CJK%20ext%20𠜎#2\"",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\040-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\039-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\057-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\043-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\042-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\049-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\058-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\040-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\039-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\057-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\043-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\042-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\049-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14\\058-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"th:att:#/Emoji%20😀%20rack%20🖥️,%20math%20𝔘𝔫,%20CJK%20ext%20𠜎\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names th:att:#/Emoji%20😀%20rack%20🖥️,%20math%20𝔘𝔫,%20CJK%20ext%20𠜎 in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-14"
+        },
+        {
+          "clause": "(model) the refusal names the first failing key in key order (R-S18, R-S39)",
+          "seed": "m8-s14-vs9/V-S9/g3/29",
+          "detail": "key \"th:att:#/Code\", want \"th:att:#/Code#3\"",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\027-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\005-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\004-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\025-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\028-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\027-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\005-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\004-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\025-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29\\028-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"th:att:#/Code\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names th:att:#/Code in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-29"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "The set V-S9 default time: case indices i with i mod 5 = 4 (G1 and G3 alike), 26 of 132 sequences (at least 10 and at least one in ten at the stated n)."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          21,
+          26,
+          34,
+          33,
+          36,
+          33,
+          37,
+          30,
+          24,
+          22,
+          34,
+          25,
+          24,
+          23,
+          21,
+          23,
+          15,
+          26,
+          28,
+          23,
+          20,
+          22,
+          34,
+          25,
+          21,
+          17
+        ],
+        "set": {
+          "sequences": 26,
+          "acts": 212,
+          "refused": 135,
+          "written": 77,
+          "ownAttributions": 2311,
+          "fallbackAttributions": 1943,
+          "actsWithFallback": 55,
+          "acceptancesFromAct": 276,
+          "survivors": {
+            "rule (1) referent": 13,
+            "rule (2) previous over new": 3,
+            "rule (3) different at": 3,
+            "rule (3) equal at": 2,
+            "rule (4) new": 7
+          },
+          "mergesTwoUnresolvedKeys": 0,
+          "mergesQM81": 0,
+          "digests": {
+            "4": {
+              "draws": "8ca80a26b0e38980229005ee1f4a92053188f5b86dc41b044e0ad0ed5e41c0c3",
+              "outputs": "dfdd1de277f406a8467c4d2597dc0fe70c0a676b255c64c34a774952de7149ff",
+              "commands": 21
+            },
+            "9": {
+              "draws": "e1dc1c9cb30e0150839e61a5a3f329373b38c0a3f8a511cfab32c5ad004d5f87",
+              "outputs": "4a4330bb49f8928a8b1a1745dee5898a1f8d6bba693160691b1fb0e10ff7b291",
+              "commands": 26
+            },
+            "14": {
+              "draws": "228db597f9981996113ed49cc74c81b45c515f3d92c4723625d76cf27f2ad495",
+              "outputs": "9413d2fc8c5ffa7e330eb2d3aac62737cbc8f9bf89b3902195fc4ba2267c6387",
+              "commands": 34
+            },
+            "19": {
+              "draws": "f01192b7c5e8a2f4d780be887a6ea19b51eb926d07a4aa8f8fc2c69248acd7a0",
+              "outputs": "046b7ed28f0281ee4ff8eafda746c4845de20741d966b63015da8559f5626f65",
+              "commands": 33
+            },
+            "24": {
+              "draws": "3d5e1c74e6bca213b1e1e7543aeb90237911d40f8b13b1cd9d6d7c1419146a93",
+              "outputs": "67084ebc5bc20b7f722b8e60f9bab90ac44b441979776d5f8b64d1fa0c8c9c72",
+              "commands": 36
+            },
+            "29": {
+              "draws": "6eec22c5e69a8b78e08fffd9da6df6b45c465ace58d3ba487caa47228aac9f39",
+              "outputs": "f1aeebba87d2624c2b4b9d3279929c2f9edf59d558c7eb7b43b59578aa6c7b81",
+              "commands": 33
+            },
+            "34": {
+              "draws": "5fd2c96091d55fe01ae3991cb62165fccf6757654876d5f3ccbb96e5899fd8f1",
+              "outputs": "8353459aec9bf68a5abe05b0e5bd5c37c2ba1618df7237283bfb9dab34ca7f42",
+              "commands": 37
+            },
+            "39": {
+              "draws": "8b41c615353ec1db051f01eb9d4763c6ab991bba5760dec2f0c30f2532aafa77",
+              "outputs": "6a3c7dadcaddb421c9a6352d9bd88f294389d376e4ccdfcab2e37a4d6390338e",
+              "commands": 30
+            },
+            "44": {
+              "draws": "2098778b21982fdea29d057c1bfb12e1b00782d2282a59665e8cfd5ea2eed0c6",
+              "outputs": "1cc40390c96fca991895626bafa757aa2a415181b43ed0b4a67a1edc5766eb09",
+              "commands": 24
+            },
+            "49": {
+              "draws": "2790658d2499fc061ced8e8c6b310476b8fd1c73941a9ac073dc8c9402ee3ab3",
+              "outputs": "0a5a1c7d614ffa91cb44c602002f85db9bfddedaabfcae82ee43c2a89ac247a4",
+              "commands": 22
+            },
+            "54": {
+              "draws": "1339649c661f9509b23e0803671dfd9967f575a8fb06cce6d69d9d38746b465d",
+              "outputs": "547e7ae236560cf3d025cba16b8b9293a5abd7f92358fc7cfeb103bf36966233",
+              "commands": 34
+            },
+            "59": {
+              "draws": "886c713c93ef0446ed5eb07edfee745b2c3499a57c87de789c73234056074f95",
+              "outputs": "4904ce3f20d29742326fb43ae6238a150b011e7cad771c46a8938491aef3b5be",
+              "commands": 25
+            },
+            "64": {
+              "draws": "817e6f2272c71fce73162399c2e71d14aa1dec8e297913a59719865b8248f480",
+              "outputs": "39690b2e99ff11a300ad80bf2e5c530c725609ae913578359a8bb922cb7cba11",
+              "commands": 24
+            },
+            "69": {
+              "draws": "46eb16ef78e5a83d8dec355741e515c90187c6ee6f589c2d808bf12a763c088f",
+              "outputs": "66a61492fdb413d84ea4c2f196ee67b4075bf5509ab7f395c1c9144d3f2e6be9",
+              "commands": 23
+            },
+            "74": {
+              "draws": "032ae733fc4104918c40490297683fdd22c2b1ba1e9e0e8ecd10da7b8504006d",
+              "outputs": "adcb87f755b4d0fa2cd11e031b07ee24b311a792ffccc0bd09b01f99b51179b9",
+              "commands": 21
+            },
+            "79": {
+              "draws": "dc923eca7a150b37e5fbc80eb2d451068ca00a0318c3a6fe44b983c84c8b3d09",
+              "outputs": "c8087f351f7a49a969aeedb85781a24208375cd5e6c353d0fd1d02da171426bb",
+              "commands": 23
+            },
+            "84": {
+              "draws": "6e52838471c7ea523e012a115db6802d4ffe52c1cdccb5ff48b040cae95381e0",
+              "outputs": "845b541371e68139ecc0ffbe08a0170568b31abf4697c088f9736c63012c8b3b",
+              "commands": 15
+            },
+            "89": {
+              "draws": "49a13a7e555e3664418d5cd3e71e7f0fa2cdedd47e07d396a09ad14084fb1c9f",
+              "outputs": "0eba2d3bd12b83cc8de0a1e2eb66bf4d121b2d6fa7cc0e68b14d7a1806659203",
+              "commands": 26
+            },
+            "94": {
+              "draws": "9e265f725a4aa3fb41683b3d530342ebdf03994b141da45f18c89fd1a36b5be0",
+              "outputs": "77e233e96bef129eea6162d9d7e71b3ef104d6419b540f423298640e98f9946a",
+              "commands": 28
+            },
+            "99": {
+              "draws": "ee713649a7aa88eb0c661930e1a608703784cdd58785f80bf0df29e074a12e33",
+              "outputs": "273be1151e25c1a474c1293501dc7aa8e43b89922207fcb6df3971047e04792f",
+              "commands": 23
+            },
+            "g3-4": {
+              "draws": "640933052208ddd34479df0c8d5fcd31ed9b9fd27e0a73f75bcc4eb2005ae9e4",
+              "outputs": "75c93f29d8b9636597d50cf8c85232aaf31ae69ae538161d8b67cd65d4c7a901",
+              "commands": 20
+            },
+            "g3-9": {
+              "draws": "4f1df9aacbc1cccf831f0fb45c5d15f943c3877ab6d924fd3c85ba8f97f49427",
+              "outputs": "7f75ed98f48aefc4bc98aa89d4bbe5df4503844bc78f477d6a0b00d16dd8fad8",
+              "commands": 22
+            },
+            "g3-14": {
+              "draws": "d16db7551398407bf28bbb1249570300b511a742e7796eceb60205a5266975d6",
+              "outputs": "062f0534f21b16f6e0c79464348b0a6dcb663263579aecc485a5c3ba393aba4e",
+              "commands": 34
+            },
+            "g3-19": {
+              "draws": "420fdfbae52fdd1d0eee8773a2d51932414b2b8a75c3f356ba00ae45f357c5ed",
+              "outputs": "7278efcf578a1e810b738c9720ccb40b4c9afc461ced60c2f5456b43f80178b8",
+              "commands": 25
+            },
+            "g3-24": {
+              "draws": "77ea83b6d41471cd0753cabacf0104392182472898b2510d2684d9f978f27886",
+              "outputs": "553a78ebe79c7a9a8df47635c4bdf6505e91f4530d85244411ea04915766848c",
+              "commands": 21
+            },
+            "g3-29": {
+              "draws": "823798ef0c3b2caa7013742390166a25eea22ad9f134f75e92c142cff62ab560",
+              "outputs": "5bacbb61e3218148a4b18d1d7b7efb96acf15cbbdef403bdd5cdbc7463cac8d6",
+              "commands": 17
+            }
+          },
+          "digestDraws": "de609b55294a11c361a1d0f00fe68a017c68ffac87310da2e63e3221e303f6fe",
+          "digestOutputs": "cbccfbc5a7680860d3083a7bbd83266f748d86a75a584f4b3ad05bfe6ae90a58",
+          "digestCases": 26
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m8-s14-vs9/V-S9/4",
+        "m8-s14-vs9/V-S9/9",
+        "m8-s14-vs9/V-S9/14",
+        "m8-s14-vs9/V-S9/19",
+        "m8-s14-vs9/V-S9/24",
+        "m8-s14-vs9/V-S9/29",
+        "m8-s14-vs9/V-S9/34",
+        "m8-s14-vs9/V-S9/39",
+        "m8-s14-vs9/V-S9/44",
+        "m8-s14-vs9/V-S9/49",
+        "m8-s14-vs9/V-S9/54",
+        "m8-s14-vs9/V-S9/59",
+        "m8-s14-vs9/V-S9/64",
+        "m8-s14-vs9/V-S9/69",
+        "m8-s14-vs9/V-S9/74",
+        "m8-s14-vs9/V-S9/79",
+        "m8-s14-vs9/V-S9/84",
+        "m8-s14-vs9/V-S9/89",
+        "m8-s14-vs9/V-S9/94",
+        "m8-s14-vs9/V-S9/99",
+        "m8-s14-vs9/V-S9/g3/4",
+        "m8-s14-vs9/V-S9/g3/9",
+        "m8-s14-vs9/V-S9/g3/14",
+        "m8-s14-vs9/V-S9/g3/19",
+        "m8-s14-vs9/V-S9/g3/24",
+        "m8-s14-vs9/V-S9/g3/29",
+        "m8-s14-vs9/V-S9/netguard"
+      ],
+      "ms": 918407
+    },
+    "V-S5 (v1.0, G4 sequences)": {
+      "id": "V-S5 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) the known binding (substituted, dropped or changed previous SDDs; a later act without --known or with the wrong one: E-ACC-MISMATCH), confirmations (R-S38's entry; malformed entries E-USAGE with R-S39's detail), E-ACC-RANGE messages, R-S35's v1.0 checks on every SDD written.",
+      "n": 157,
+      "pass": 153,
+      "fail": 4,
+      "clauses": {
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 4069,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 1183,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives": {
+          "pass": 73,
+          "fail": 1
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 450,
+          "fail": 3
+        },
+        "(v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43)": {
+          "pass": 419,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 453,
+          "fail": 0
+        },
+        "(v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)": {
+          "pass": 362,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "(v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations)": {
+          "pass": 57,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry": {
+          "pass": 35,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 14,
+          "fail": 0
+        },
+        "each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18's retired message": {
+          "pass": 11,
+          "fail": 0
+        },
+        "(v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message": {
+          "pass": 3,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/9",
+          "detail": "th:ot:object-type~1organization-0-0 both in things and retiredThings (V-S9)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\012-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\011-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\047-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\016-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\015-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\031-sdd.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\007-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9\\048-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\9"
+        },
+        {
+          "clause": "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives",
+          "seed": "m8-s14-vs9/V-S9/22",
+          "detail": "message \"The range of cco:ont00001819 (caused by) does not admit th:at:object-type-attribute~1scan-event-7~1label-2-24, whose class is cco:ont00000295 (Wetness) in this SDD. Decide the relation or the thing again.\" (key \"at:object-type-attribute~1scan-event-7~1label-2-24\"), want \"The range of cco:ont00001819 (caused by) does not admit th:at:object-type-attribute~1scan-event-7~1label-2-24#3, whose class is cco:ont00000295 (Wetness) in this SDD. Decide the relation or the thing again.\"",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\024-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\025-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\024-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22\\025-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-RANGE\",\"key\":\"at:object-type-attribute~1scan-event-7~1label-2-24\",\"field\":\"relation\",\"value\":\"cco:ont00001819\",\"rule\":\"R-S35\",\"message\":\"The range of cco:ont00001819 (caused by) does not admit th:at:object-type-attribute~1scan-event-7~1label-2-24, whose class is cco:ont00000295 (Wetness) in this SDD. Decide the relation or the thing again.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\22"
+        },
+        {
+          "clause": "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/27",
+          "detail": "th:at:object-type-attribute~1hardware-10~1start-2-70 both in things and retiredThings (V-S9)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\041-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\034-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\033-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\021-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27\\042-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\27"
+        },
+        {
+          "clause": "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)",
+          "seed": "m8-s14-vs9/V-S9/g3/23",
+          "detail": "th:att:#/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name both in things and retiredThings (V-S9)",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\006-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\005-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\020-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23\\024-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-7ceHWd\\V-S9\\g3-23"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "m8-s14-vs9/V-S9/0",
+        "m8-s14-vs9/V-S9/1",
+        "m8-s14-vs9/V-S9/2",
+        "m8-s14-vs9/V-S9/3",
+        "m8-s14-vs9/V-S9/4",
+        "m8-s14-vs9/V-S9/5",
+        "m8-s14-vs9/V-S9/6",
+        "m8-s14-vs9/V-S9/7",
+        "m8-s14-vs9/V-S9/8",
+        "m8-s14-vs9/V-S9/9",
+        "m8-s14-vs9/V-S9/10",
+        "m8-s14-vs9/V-S9/11",
+        "m8-s14-vs9/V-S9/12",
+        "m8-s14-vs9/V-S9/13",
+        "m8-s14-vs9/V-S9/14",
+        "m8-s14-vs9/V-S9/15",
+        "m8-s14-vs9/V-S9/16",
+        "m8-s14-vs9/V-S9/17",
+        "m8-s14-vs9/V-S9/18",
+        "m8-s14-vs9/V-S9/19",
+        "m8-s14-vs9/V-S9/20",
+        "m8-s14-vs9/V-S9/21",
+        "m8-s14-vs9/V-S9/22",
+        "m8-s14-vs9/V-S9/23",
+        "m8-s14-vs9/V-S9/24",
+        "m8-s14-vs9/V-S9/25",
+        "m8-s14-vs9/V-S9/26",
+        "m8-s14-vs9/V-S9/27",
+        "m8-s14-vs9/V-S9/28",
+        "m8-s14-vs9/V-S9/29",
+        "m8-s14-vs9/V-S9/30",
+        "m8-s14-vs9/V-S9/31",
+        "m8-s14-vs9/V-S9/32",
+        "m8-s14-vs9/V-S9/33",
+        "m8-s14-vs9/V-S9/34",
+        "m8-s14-vs9/V-S9/35",
+        "m8-s14-vs9/V-S9/36",
+        "m8-s14-vs9/V-S9/37",
+        "m8-s14-vs9/V-S9/38",
+        "m8-s14-vs9/V-S9/39",
+        "m8-s14-vs9/V-S9/40",
+        "m8-s14-vs9/V-S9/41",
+        "m8-s14-vs9/V-S9/42",
+        "m8-s14-vs9/V-S9/43",
+        "m8-s14-vs9/V-S9/44",
+        "m8-s14-vs9/V-S9/45",
+        "m8-s14-vs9/V-S9/46",
+        "m8-s14-vs9/V-S9/47",
+        "m8-s14-vs9/V-S9/48",
+        "m8-s14-vs9/V-S9/49",
+        "m8-s14-vs9/V-S9/50",
+        "m8-s14-vs9/V-S9/51",
+        "m8-s14-vs9/V-S9/52",
+        "m8-s14-vs9/V-S9/53",
+        "m8-s14-vs9/V-S9/54",
+        "m8-s14-vs9/V-S9/55",
+        "m8-s14-vs9/V-S9/56",
+        "m8-s14-vs9/V-S9/57",
+        "m8-s14-vs9/V-S9/58",
+        "m8-s14-vs9/V-S9/59",
+        "m8-s14-vs9/V-S9/60",
+        "m8-s14-vs9/V-S9/61",
+        "m8-s14-vs9/V-S9/62",
+        "m8-s14-vs9/V-S9/63",
+        "m8-s14-vs9/V-S9/64",
+        "m8-s14-vs9/V-S9/65",
+        "m8-s14-vs9/V-S9/66",
+        "m8-s14-vs9/V-S9/67",
+        "m8-s14-vs9/V-S9/68",
+        "m8-s14-vs9/V-S9/69",
+        "m8-s14-vs9/V-S9/70",
+        "m8-s14-vs9/V-S9/71",
+        "m8-s14-vs9/V-S9/72",
+        "m8-s14-vs9/V-S9/73",
+        "m8-s14-vs9/V-S9/74",
+        "m8-s14-vs9/V-S9/75",
+        "m8-s14-vs9/V-S9/76",
+        "m8-s14-vs9/V-S9/77",
+        "m8-s14-vs9/V-S9/78",
+        "m8-s14-vs9/V-S9/79",
+        "m8-s14-vs9/V-S9/80",
+        "m8-s14-vs9/V-S9/81",
+        "m8-s14-vs9/V-S9/82",
+        "m8-s14-vs9/V-S9/83",
+        "m8-s14-vs9/V-S9/84",
+        "m8-s14-vs9/V-S9/85",
+        "m8-s14-vs9/V-S9/86",
+        "m8-s14-vs9/V-S9/87",
+        "m8-s14-vs9/V-S9/88",
+        "m8-s14-vs9/V-S9/89",
+        "m8-s14-vs9/V-S9/90",
+        "m8-s14-vs9/V-S9/91",
+        "m8-s14-vs9/V-S9/92",
+        "m8-s14-vs9/V-S9/93",
+        "m8-s14-vs9/V-S9/94",
+        "m8-s14-vs9/V-S9/95",
+        "m8-s14-vs9/V-S9/96",
+        "m8-s14-vs9/V-S9/97",
+        "m8-s14-vs9/V-S9/98",
+        "m8-s14-vs9/V-S9/99",
+        "m8-s14-vs9/V-S9/g3/0",
+        "m8-s14-vs9/V-S9/g3/1",
+        "m8-s14-vs9/V-S9/g3/2",
+        "m8-s14-vs9/V-S9/g3/3",
+        "m8-s14-vs9/V-S9/g3/4",
+        "m8-s14-vs9/V-S9/g3/5",
+        "m8-s14-vs9/V-S9/g3/6",
+        "m8-s14-vs9/V-S9/g3/7",
+        "m8-s14-vs9/V-S9/g3/8",
+        "m8-s14-vs9/V-S9/g3/9",
+        "m8-s14-vs9/V-S9/g3/10",
+        "m8-s14-vs9/V-S9/g3/11",
+        "m8-s14-vs9/V-S9/g3/12",
+        "m8-s14-vs9/V-S9/g3/13",
+        "m8-s14-vs9/V-S9/g3/14",
+        "m8-s14-vs9/V-S9/g3/15",
+        "m8-s14-vs9/V-S9/g3/16",
+        "m8-s14-vs9/V-S9/g3/17",
+        "m8-s14-vs9/V-S9/g3/18",
+        "m8-s14-vs9/V-S9/g3/19",
+        "m8-s14-vs9/V-S9/g3/20",
+        "m8-s14-vs9/V-S9/g3/21",
+        "m8-s14-vs9/V-S9/g3/22",
+        "m8-s14-vs9/V-S9/g3/23",
+        "m8-s14-vs9/V-S9/g3/24",
+        "m8-s14-vs9/V-S9/g3/25",
+        "m8-s14-vs9/V-S9/g3/26",
+        "m8-s14-vs9/V-S9/g3/27",
+        "m8-s14-vs9/V-S9/g3/28",
+        "m8-s14-vs9/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73"
+      ],
+      "ms": 918407
+    },
+    "V-S6 (v1.0, G4 sequences)": {
+      "id": "V-S6 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.",
+      "n": 157,
+      "pass": 157,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)": {
+          "pass": 453,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)": {
+          "pass": 453,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "m8-s14-vs9/V-S9/0",
+        "m8-s14-vs9/V-S9/1",
+        "m8-s14-vs9/V-S9/2",
+        "m8-s14-vs9/V-S9/3",
+        "m8-s14-vs9/V-S9/4",
+        "m8-s14-vs9/V-S9/5",
+        "m8-s14-vs9/V-S9/6",
+        "m8-s14-vs9/V-S9/7",
+        "m8-s14-vs9/V-S9/8",
+        "m8-s14-vs9/V-S9/9",
+        "m8-s14-vs9/V-S9/10",
+        "m8-s14-vs9/V-S9/11",
+        "m8-s14-vs9/V-S9/12",
+        "m8-s14-vs9/V-S9/13",
+        "m8-s14-vs9/V-S9/14",
+        "m8-s14-vs9/V-S9/15",
+        "m8-s14-vs9/V-S9/16",
+        "m8-s14-vs9/V-S9/17",
+        "m8-s14-vs9/V-S9/18",
+        "m8-s14-vs9/V-S9/19",
+        "m8-s14-vs9/V-S9/20",
+        "m8-s14-vs9/V-S9/21",
+        "m8-s14-vs9/V-S9/22",
+        "m8-s14-vs9/V-S9/23",
+        "m8-s14-vs9/V-S9/24",
+        "m8-s14-vs9/V-S9/25",
+        "m8-s14-vs9/V-S9/26",
+        "m8-s14-vs9/V-S9/27",
+        "m8-s14-vs9/V-S9/28",
+        "m8-s14-vs9/V-S9/29",
+        "m8-s14-vs9/V-S9/30",
+        "m8-s14-vs9/V-S9/31",
+        "m8-s14-vs9/V-S9/32",
+        "m8-s14-vs9/V-S9/33",
+        "m8-s14-vs9/V-S9/34",
+        "m8-s14-vs9/V-S9/35",
+        "m8-s14-vs9/V-S9/36",
+        "m8-s14-vs9/V-S9/37",
+        "m8-s14-vs9/V-S9/38",
+        "m8-s14-vs9/V-S9/39",
+        "m8-s14-vs9/V-S9/40",
+        "m8-s14-vs9/V-S9/41",
+        "m8-s14-vs9/V-S9/42",
+        "m8-s14-vs9/V-S9/43",
+        "m8-s14-vs9/V-S9/44",
+        "m8-s14-vs9/V-S9/45",
+        "m8-s14-vs9/V-S9/46",
+        "m8-s14-vs9/V-S9/47",
+        "m8-s14-vs9/V-S9/48",
+        "m8-s14-vs9/V-S9/49",
+        "m8-s14-vs9/V-S9/50",
+        "m8-s14-vs9/V-S9/51",
+        "m8-s14-vs9/V-S9/52",
+        "m8-s14-vs9/V-S9/53",
+        "m8-s14-vs9/V-S9/54",
+        "m8-s14-vs9/V-S9/55",
+        "m8-s14-vs9/V-S9/56",
+        "m8-s14-vs9/V-S9/57",
+        "m8-s14-vs9/V-S9/58",
+        "m8-s14-vs9/V-S9/59",
+        "m8-s14-vs9/V-S9/60",
+        "m8-s14-vs9/V-S9/61",
+        "m8-s14-vs9/V-S9/62",
+        "m8-s14-vs9/V-S9/63",
+        "m8-s14-vs9/V-S9/64",
+        "m8-s14-vs9/V-S9/65",
+        "m8-s14-vs9/V-S9/66",
+        "m8-s14-vs9/V-S9/67",
+        "m8-s14-vs9/V-S9/68",
+        "m8-s14-vs9/V-S9/69",
+        "m8-s14-vs9/V-S9/70",
+        "m8-s14-vs9/V-S9/71",
+        "m8-s14-vs9/V-S9/72",
+        "m8-s14-vs9/V-S9/73",
+        "m8-s14-vs9/V-S9/74",
+        "m8-s14-vs9/V-S9/75",
+        "m8-s14-vs9/V-S9/76",
+        "m8-s14-vs9/V-S9/77",
+        "m8-s14-vs9/V-S9/78",
+        "m8-s14-vs9/V-S9/79",
+        "m8-s14-vs9/V-S9/80",
+        "m8-s14-vs9/V-S9/81",
+        "m8-s14-vs9/V-S9/82",
+        "m8-s14-vs9/V-S9/83",
+        "m8-s14-vs9/V-S9/84",
+        "m8-s14-vs9/V-S9/85",
+        "m8-s14-vs9/V-S9/86",
+        "m8-s14-vs9/V-S9/87",
+        "m8-s14-vs9/V-S9/88",
+        "m8-s14-vs9/V-S9/89",
+        "m8-s14-vs9/V-S9/90",
+        "m8-s14-vs9/V-S9/91",
+        "m8-s14-vs9/V-S9/92",
+        "m8-s14-vs9/V-S9/93",
+        "m8-s14-vs9/V-S9/94",
+        "m8-s14-vs9/V-S9/95",
+        "m8-s14-vs9/V-S9/96",
+        "m8-s14-vs9/V-S9/97",
+        "m8-s14-vs9/V-S9/98",
+        "m8-s14-vs9/V-S9/99",
+        "m8-s14-vs9/V-S9/g3/0",
+        "m8-s14-vs9/V-S9/g3/1",
+        "m8-s14-vs9/V-S9/g3/2",
+        "m8-s14-vs9/V-S9/g3/3",
+        "m8-s14-vs9/V-S9/g3/4",
+        "m8-s14-vs9/V-S9/g3/5",
+        "m8-s14-vs9/V-S9/g3/6",
+        "m8-s14-vs9/V-S9/g3/7",
+        "m8-s14-vs9/V-S9/g3/8",
+        "m8-s14-vs9/V-S9/g3/9",
+        "m8-s14-vs9/V-S9/g3/10",
+        "m8-s14-vs9/V-S9/g3/11",
+        "m8-s14-vs9/V-S9/g3/12",
+        "m8-s14-vs9/V-S9/g3/13",
+        "m8-s14-vs9/V-S9/g3/14",
+        "m8-s14-vs9/V-S9/g3/15",
+        "m8-s14-vs9/V-S9/g3/16",
+        "m8-s14-vs9/V-S9/g3/17",
+        "m8-s14-vs9/V-S9/g3/18",
+        "m8-s14-vs9/V-S9/g3/19",
+        "m8-s14-vs9/V-S9/g3/20",
+        "m8-s14-vs9/V-S9/g3/21",
+        "m8-s14-vs9/V-S9/g3/22",
+        "m8-s14-vs9/V-S9/g3/23",
+        "m8-s14-vs9/V-S9/g3/24",
+        "m8-s14-vs9/V-S9/g3/25",
+        "m8-s14-vs9/V-S9/g3/26",
+        "m8-s14-vs9/V-S9/g3/27",
+        "m8-s14-vs9/V-S9/g3/28",
+        "m8-s14-vs9/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73"
+      ],
+      "ms": 918407
+    }
+  }
+}

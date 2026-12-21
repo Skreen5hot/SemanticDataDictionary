@@ -1,0 +1,938 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Network 0",
+   "keys": [
+    "ot:Network 0"
+   ],
+   "by": "",
+   "at": "2026-12-14T00:46:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-0~1version-2-3",
+   "keys": [
+    "at:object-type-attribute~1network-0~1version-2-3"
+   ],
+   "by": "",
+   "at": "2026-12-14T00:46:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Code",
+   "keys": [
+    "at:Network 0/Code"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:35Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "keys": [
+    "at:object-type-attribute~1network-0~1cost-center-1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:35Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-0~1owner-2",
+   "keys": [
+    "at:object-type-attribute~1network-0~1owner-2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Network 0",
+   "decision": "reject",
+   "report": "db105da2bb458af11a96c7568916719670e2e1435f9ea690f9752adea117a255",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "decision": "accept",
+   "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:50Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 0/Code",
+   "decision": "accept",
+   "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:50Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Network 0/Code"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:51Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Network 0/Code",
+   "relation": "cco:ont00001894",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:53Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:Network 0/Email"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T00:46:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 0/Code",
+   "decision": "accept",
+   "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:04Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d",
+     "id": "t2"
+    },
+    {
+     "report": "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d",
+     "id": "t1"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T00:47:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "decision": "reject",
+   "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Email",
+   "keys": [
+    "at:Network 0/Email"
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T00:47:11Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "relation": "cco:ont00001921",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:11Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "text": "NULL,null, n/a",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:12Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+     "id": "t1"
+    },
+    {
+     "key": "th:at:Network 0/Email"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T00:47:13Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "decision": "reject",
+   "clears": 13,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:14Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1network-0~1cost-center-1",
+   "relation": "bfo:BFO_0000171",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:18Z"
+  },
+  {
+   "act": "keepCarried",
+   "key": "at:object-type-attribute~1network-0~1owner-2",
+   "by": "Bob",
+   "at": "2026-12-14T00:47:19Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Network 0/Code",
+   "decision": "accept",
+   "clears": 11,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:19Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+     "id": "t1"
+    },
+    {
+     "key": "th:at:Network 0/Email"
+    }
+   ],
+   "clears": 17,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:23Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Network 0/Code"
+   ],
+   "clears": 8,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:24Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d",
+     "id": "t2"
+    },
+    {
+     "report": "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d",
+     "id": "t1"
+    }
+   ],
+   "clears": 12,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:24Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Network 0",
+   "decision": "reject",
+   "clears": 5,
+   "by": "Bob",
+   "at": "2026-12-14T00:47:24Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T00:46:27.584Z",
+   "t1": "2026-12-14T00:46:27.845Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Network 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T00:46:27.892Z",
+   "t1": "2026-12-14T00:46:28.018Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1network-0~1version-2-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 1,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:35.666Z",
+   "t1": "2026-12-14T00:46:35.911Z",
+   "extra": {
+    "ref": "db105da2bb458af11a96c7568916719670e2e1435f9ea690f9752adea117a255|t1",
+    "items": [
+     "ot:Network 0"
+    ],
+    "carried": [
+     "at:object-type-attribute~1network-0~1cost-center-1",
+     "at:object-type-attribute~1network-0~1owner-2",
+     "at:Network 0/Code"
+    ],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "db105da2bb458af11a96c7568916719670e2e1435f9ea690f9752adea117a255|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 7,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:49.889Z",
+   "t1": "2026-12-14T00:46:50.253Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1",
+    "rp": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 8,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:50.516Z",
+   "t1": "2026-12-14T00:46:50.701Z",
+   "extra": {
+    "key": "at:Network 0/Code",
+    "rp": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 9,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:50.978Z",
+   "t1": "2026-12-14T00:46:51.525Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "known:th:at:Network 0/Email"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      2
+     ],
+     "labels": [
+      "at:Network 0/Code"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 11,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:53.651Z",
+   "t1": "2026-12-14T00:46:53.777Z",
+   "extra": {
+    "key": "at:Network 0/Code",
+    "v": "cco:ont00001894"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001894",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Network 0/Code",
+     "nth": 0,
+     "v": "cco:ont00001894"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 13,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T00:46:55.885Z",
+   "t1": "2026-12-14T00:46:56.162Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Network 0/Email"
+    ],
+    "ref": "known:th:at:Network 0/Email"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Network 0/Email",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 18,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:04.835Z",
+   "t1": "2026-12-14T00:47:05.082Z",
+   "extra": {
+    "key": "at:Network 0/Code",
+    "rp": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001894",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "cco:ont00001894",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 20,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:07.599Z",
+   "t1": "2026-12-14T00:47:08.175Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "split:6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2|",
+     "known:th:at:Network 0/Email",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t1",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 21,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:08.438Z",
+   "t1": "2026-12-14T00:47:08.594Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1",
+    "rp": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 23,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:10.952Z",
+   "t1": "2026-12-14T00:47:11.119Z",
+   "extra": {
+    "key": "at:Network 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 24,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:11.386Z",
+   "t1": "2026-12-14T00:47:11.474Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1",
+    "v": "cco:ont00001921"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": "cco:ont00001921",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "v": "cco:ont00001921"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 25,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:11.753Z",
+   "t1": "2026-12-14T00:47:12.212Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": "cco:ont00001921",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": "cco:ont00001921",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "v": "NULL,null, n/a"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 27,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:13.210Z",
+   "t1": "2026-12-14T00:47:13.856Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "split:6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2|",
+     "known:th:at:Network 0/Email",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 2,
+     "label": "th:at:Network 0/Email"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 28,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:14.188Z",
+   "t1": "2026-12-14T00:47:14.330Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": "cco:ont00001921",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+     "rel": "cco:ont00001921",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 31,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:17.975Z",
+   "t1": "2026-12-14T00:47:18.087Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1cost-center-1",
+    "v": "bfo:BFO_0000171"
+   },
+   "item": [
+    {
+     "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+     "rel": "cco:ont00001921",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+     "rel": "bfo:BFO_0000171",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "nth": 0,
+     "v": "bfo:BFO_0000171"
+    }
+   ]
+  },
+  {
+   "kind": "keep",
+   "step": 33,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:18.918Z",
+   "t1": "2026-12-14T00:47:19.169Z",
+   "extra": {
+    "key": "at:object-type-attribute~1network-0~1owner-2"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1network-0~1owner-2",
+     "nth": 0,
+     "name": "Keep as carried"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 34,
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:19.547Z",
+   "t1": "2026-12-14T00:47:19.735Z",
+   "extra": {
+    "key": "at:Network 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": "cco:ont00001894",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+     "rel": "cco:ont00001894",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Code",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:23.582Z",
+   "t1": "2026-12-14T00:47:23.765Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "split:6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2|",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:23.933Z",
+   "t1": "2026-12-14T00:47:24.107Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "split:6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2|",
+     "known:th:at:Network 0/Email",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:24.248Z",
+   "t1": "2026-12-14T00:47:24.657Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t1",
+     "6cbf33d950b32fd9e8a35f929b86719884d572d367c2337346ed09d12d92d15b|t2",
+     "known:th:at:Network 0/Email",
+     "6d49f11850f15d05ba9293fb854b10abc9fef5c7f3bc8c4a42b421860310014d|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t1",
+     "280cb68405c57515c50c92ad739406dfc5aaa4c676cfded7881363120bbac641|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T00:47:24.776Z",
+   "t1": "2026-12-14T00:47:25.029Z",
+   "extra": {
+    "key": "ot:Network 0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Network 0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  }
+ ]
+}

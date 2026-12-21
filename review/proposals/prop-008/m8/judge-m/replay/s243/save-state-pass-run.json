@@ -1,0 +1,80 @@
+{
+ "what": "known step 3",
+ "notes": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8 and th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1version-8.",
+   "976ccb38",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8"
+  ]
+ ],
+ "held": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8 and th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1version-8.",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8"
+  ]
+ ],
+ "things": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+   [
+    "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+    "at:object-type-attribute~1ports-protocols-0~1version-8",
+    "ot:object-type~1ports-protocols-0-0"
+   ]
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   [
+    "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+    "at:object-type-attribute~1ports-protocols-0~1version-8",
+    "ot:object-type~1ports-protocols-0-0"
+   ]
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+   [
+    "at:object-type-attribute~1ports-protocols-0~1version-8"
+   ]
+  ]
+ ],
+ "retired": [
+  "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2"
+ ],
+ "maps": [
+  [
+   "at:object-type-attribute~1ports-protocols-0~1ip-address-1",
+   null,
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1version-8",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1email-5",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1code-7",
+   "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1name-11",
+   null,
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1start-4",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+   "accepted"
+  ],
+  [
+   "at:object-type-attribute~1ports-protocols-0~1a-b-c-3",
+   null,
+   "accepted"
+  ]
+ ]
+}

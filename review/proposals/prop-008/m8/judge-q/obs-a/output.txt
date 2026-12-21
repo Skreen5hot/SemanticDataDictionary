@@ -1,0 +1,13 @@
+page sha256 7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e
+[none] after Split and Reject thing: Purchase Cost "Rejected by Aaron Damiano"; Purchase Date ""
+[none] Save SDD: nothing downloaded; notice "Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the split.) Go to the split"; problem rows [{"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit.","block":"Split from t11"}]
+[none] link "Go to the split"
+[none] Go to the split focuses {"at":"DIV","splitFrom":"t11","thing":null,"inView":true,"buttons":["Clear decision","Reject thing"]}
+[clear-split] after Split and Reject thing: Purchase Cost "Rejected by Aaron Damiano"; Purchase Date ""
+[clear-split] Save SDD: nothing downloaded; notice "Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the split.) Go to the split"; problem rows [{"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit.","block":"Split from t11"}]
+[clear-split] after Clear decision on the split: Purchase Date ""; Purchase Cost "Rejected by Aaron Damiano"
+[clear-split] Save SDD again: downloaded; {"things":[],"purchaseMappings":[],"open":["at:Hardware/Purchase Cost","at:Hardware/Purchase Date"]}
+[reject-split-thing] after Split and Reject thing: Purchase Cost "Rejected by Aaron Damiano"; Purchase Date ""
+[reject-split-thing] Save SDD: nothing downloaded; notice "Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the split.) Go to the split"; problem rows [{"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit.","block":"Split from t11"}]
+[reject-split-thing] after Reject thing on Split from t11: Purchase Date "Rejected by Aaron Damiano"
+[reject-split-thing] Save SDD again: nothing downloaded; notice "Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the split.) Go to the split"; problem rows [{"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit.","block":"Split from t11"}]

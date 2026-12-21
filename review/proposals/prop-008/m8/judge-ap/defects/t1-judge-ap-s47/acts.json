@@ -1,0 +1,78 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 18, the first export after the failure",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1network-0~1gro-e-4",
+   "decision": "reject",
+   "report": "03cb60aea0a48239bd088a0080ac3b35e40db3494b711c6c7ed3251e19326ebd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1network-0~1purchase-date-1",
+   "decision": "reject",
+   "report": "03cb60aea0a48239bd088a0080ac3b35e40db3494b711c6c7ed3251e19326ebd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1network-0~1purchase-date-1",
+   "decision": "reject",
+   "clears": 1,
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:09:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1network-0~1cost-center-8",
+   "decision": "accept",
+   "report": "03cb60aea0a48239bd088a0080ac3b35e40db3494b711c6c7ed3251e19326ebd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:09:47Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1network-0~1capacity-gb-0",
+   "relation": "cco:ont00001892",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:10:04Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "54787c15a170d035ece8e46985e143e950f888cb4cfa851e63f583e777c29190",
+    "id": "t3"
+   },
+   "attributes": [
+    "at:object-type-attribute~1network-0~1gro-e-4"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:10:10Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1network-0~1cost-center-8",
+   "decision": "accept",
+   "clears": 3,
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:10:12Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1network-0~1notes-7",
+   "relation": "cco:ont00001786",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:10:24Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1network-0~1purchase-date-1",
+   "relation": "cco:ont00001996",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:10:25Z"
+  }
+ ]
+}

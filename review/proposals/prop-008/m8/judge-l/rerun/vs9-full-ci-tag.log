@@ -1,0 +1,67 @@
+13:01:32 OS-3 property run h-s1-620b72b1f35b99cd169cb41f753006936689e5ed, work dir C:\Users\aaron\AppData\Local\Temp\sdd-props-VInqGW
+13:01:34 V-S9 start
+13:17:32 V-S9: n=132 pass=132 fail=0 (958 s)
+
+V-S9: n=132 pass=132 fail=0
+  ok   G4: a correct reply with things validates (R-S36, R-S37): 825 pass, 0 fail
+  ok   every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40): 382 pass, 0 fail
+  ok   `things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9): 382 pass, 0 fail
+  ok   every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves): 382 pass, 0 fail
+  ok   (model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42): 382 pass, 0 fail
+  ok   V-S9 (2026-12-14, reproducible from the seed alone): every accepted entry, merge and split carries its own by and at, and no acceptance written takes the act's time (R-S43): 340 pass, 0 fail
+  ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 453 pass, 0 fail
+  ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 452 pass, 0 fail
+  ok   a refused act writes nothing (R-S23): 617 pass, 0 fail
+  ok   R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again: 263 pass, 0 fail
+  ok   a carried thing is byte-identical to its previous record (R-S40): 263 pass, 0 fail
+  ok   R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD): 77 pass, 0 fail
+  ok   C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed): 135 pass, 0 fail
+  ok   G4 mutations (R-S36, R-S37): each is rejected with its code on its key: 149 pass, 0 fail
+  ok   every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32): 33 pass, 0 fail
+  ok   every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message: 33 pass, 0 fail
+  ok   a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1): 27 pass, 0 fail
+  ok   R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT: 15 pass, 0 fail
+  ok   regression ci-704f416 V-S9 g3/17 (saved inputs): the judge model refuses E-USAGE, exit 2 (a split whose attributes is [] is a malformed decision, R-S39, R-S18): 1 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+
+V-S9 default time: n=26 pass=26 fail=0
+  ok   G4: a correct reply with things validates (R-S36, R-S37): 137 pass, 0 fail
+  ok   every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40): 70 pass, 0 fail
+  ok   `things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9): 70 pass, 0 fail
+  ok   every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves): 70 pass, 0 fail
+  ok   (model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42): 70 pass, 0 fail
+  ok   G4 mutations (R-S36, R-S37): each is rejected with its code on its key: 25 pass, 0 fail
+  ok   R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again: 47 pass, 0 fail
+  ok   a carried thing is byte-identical to its previous record (R-S40): 47 pass, 0 fail
+  ok   V-S9 default time: each acceptance.at taken from the act has the fixed form, the act's by, and lies within the command's run, from its start to its exit (UTC, to the second): 56 pass, 0 fail
+  ok   V-S9 default time: every attribution that falls back to the act in one act has the same at: 56 pass, 0 fail
+  ok   a refused act writes nothing (R-S23): 113 pass, 0 fail
+  ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 66 pass, 0 fail
+  ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 66 pass, 0 fail
+  ok   every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message: 8 pass, 0 fail
+  ok   R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD): 20 pass, 0 fail
+  ok   C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed): 22 pass, 0 fail
+  ok   every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32): 7 pass, 0 fail
+  ok   a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1): 3 pass, 0 fail
+  ok   R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT: 2 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+
+V-S5 (v1.0, G4 sequences): n=157 pass=157 fail=0
+  ok   (v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41): 3453 pass, 0 fail
+  ok   (v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41): 1136 pass, 0 fail
+  ok   (v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42): 452 pass, 0 fail
+  ok   (v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43): 416 pass, 0 fail
+  ok   (v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38): 452 pass, 0 fail
+  ok   (v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits): 348 pass, 0 fail
+  ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 121 pass, 0 fail
+  ok   (v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations): 58 pass, 0 fail
+  ok   (v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives: 55 pass, 0 fail
+  ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 9 pass, 0 fail
+  ok   (v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message: 5 pass, 0 fail
+  ok   (v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry: 33 pass, 0 fail
+  ok   each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18's retired message: 4 pass, 0 fail
+
+V-S6 (v1.0, G4 sequences): n=157 pass=157 fail=0
+  ok   (v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43): 452 pass, 0 fail
+  ok   no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on): 452 pass, 0 fail
+exit 0

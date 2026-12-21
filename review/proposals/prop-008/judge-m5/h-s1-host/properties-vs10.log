@@ -1,0 +1,18 @@
+21:40:38 OS-3 property run m5-h-s1-host, work dir C:\Users\aaron\AppData\Local\Temp\sdd-props-rhSmn3
+21:40:39 V-S10 start
+21:42:25 V-S10 run 0 done
+21:42:28 V-S10 run 1 done
+21:44:09 V-S10 run 2 done
+21:44:12 V-S10 run 3 done
+21:44:12 V-S10: n=5 pass=5 fail=0 (213 s)
+
+V-S10: n=5 pass=5 fail=0
+  ok   two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples): 1 pass, 0 fail
+  ok   group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list: 1 pass, 0 fail
+  ok   every group-(c) property is admitted for every pair, so (a), (b) and (c) partition the admitted properties of every pair (R-S42): 1 pass, 0 fail
+  ok   C-S4 agrees with the oracle on every sampled triple (E-CHK-RANGE, W-CHK-RANGE-AGENT or nothing): 4 pass, 0 fail
+  ok   W-CHK-RANGE-AGENT's message states what the term list does not state (R-S21, extra): 4 pass, 0 fail
+  ok   R-S35 agrees: C-S6 writes an SDD whose relations are all pass or Agent cases only (no refusal): 4 pass, 0 fail
+  ok   R-S35 agrees: every error triple is refused E-ACC-RANGE, naming the first failing key in key order, with the side and type R-S35 gives: 52 pass, 0 fail
+  ok   R-S17 R6 agrees: a carried reference is unchanged exactly when its relation is pass or Agent cases only against the classes as carried: 8 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail

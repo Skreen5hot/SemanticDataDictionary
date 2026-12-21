@@ -1,0 +1,10 @@
+{"skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d", "batch": "1/1", "things": [
+{"id": "t1", "class": "cco:ont00000300", "label": "a team", "evidence": ["ent:#", "att:#/Team%20ID", "att:#/Team%20Name"], "rationale": "Each row has a team ID and a team name, so each record is about one team; nothing says whether its members are people or organizations, so it is classed as a group of agents."},
+{"id": "t2", "class": "cco:ont00000958", "label": "the applications a team is responsible for", "evidence": ["att:#/App%20Codes"], "rationale": "The App Codes column holds codes for applications; software is information, and the codes imply it, but no more specific class is supported, so the general Information Content Entity class is used. A person should check that the codes stand for software."},
+{"id": "t3", "class": "cco:ont00001017", "label": "the maintainer of a team's applications", "evidence": ["att:#/Maintainer"], "rationale": "The column holds a maintainer's name as text; it could be a person, a team or an organization, so it is classed as an agent."}],
+"mappings": [
+{"key": "ent:#", "referent": "t1", "referentClass": "cco:ont00000300", "recordClass": "cco:ont00000853", "rationale": "Each row describes one team."},
+{"key": "att:#/Team%20ID", "about": "t1", "role": "designates", "iceClass": "cco:ont00000923", "rationale": "The integer identifies the team and is the row's provisional identity."},
+{"key": "att:#/Team%20Name", "about": "t1", "role": "designates", "iceClass": "cco:ont00001014", "rationale": "The value is the name of the team."},
+{"key": "att:#/App%20Codes", "about": "t2", "role": "designates", "iceClass": "cco:ont00000077", "rationale": "The value holds codes that identify the applications associated with the team."},
+{"key": "att:#/Maintainer", "about": "t3", "role": "designates", "iceClass": "cco:ont00000003", "rationale": "The value names the agent that maintains the team's applications."}]}

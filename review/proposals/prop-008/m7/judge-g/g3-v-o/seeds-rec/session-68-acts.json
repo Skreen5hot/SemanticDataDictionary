@@ -1,0 +1,748 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "ot:object-type~1ports-protocols-2-2",
+   "decision": "accept",
+   "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:06Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+    "at:Ports~1Protocols 2/Version",
+    "at:Ports~1Protocols 2/Owner",
+    "at:object-type-attribute~1ports-protocols-2~1label-5",
+    "at:Ports~1Protocols 2/IP Address 2",
+    "at:Ports~1Protocols 2/Code",
+    "ct:ot:object-type~1ports-protocols-2-2"
+   ],
+   "reports": [
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:07Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ports~1Protocols 2/IP Address 2",
+   "decision": "reject",
+   "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:08Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Scan Event 0",
+    "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+    "at:object-type-attribute~1scan-event-0~1label-2-7",
+    "at:Scan Event 0/IP Address",
+    "at:object-type-attribute~1scan-event-0~1notes-1",
+    "at:object-type-attribute~1scan-event-0~1label-6",
+    "at:Scan Event 0/Status"
+   ],
+   "reports": [
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+    "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ports~1Protocols 2/IP Address 2",
+   "decision": "accept",
+   "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:15Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Ports~1Protocols 2/Owner",
+    "at:Ports~1Protocols 2/Version"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T16:26:16Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Server 1",
+    "at:Server 1/Email",
+    "at:Server 1/Name",
+    "at:object-type-attribute~1server-1~1version-2",
+    "at:Server 1/Capacity GB",
+    "at:object-type-attribute~1server-1~1gro-e-3",
+    "at:Server 1/Status",
+    "at:Server 1/Notes"
+   ],
+   "reports": [
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-14T16:26:17Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1scan-event-0~1label-2-7",
+   "decision": "accept",
+   "clears": 3,
+   "by": "Dana Reviewer",
+   "at": "2026-12-14T16:26:20Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Ports~1Protocols 2/Version",
+   "relation": "cco:ont00001833",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:30Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+   "decision": "accept",
+   "report": "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T16:26:35Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ports~1Protocols 2/Code",
+   "decision": "accept",
+   "clears": 1,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:38Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ports~1Protocols 2/IP Address 2",
+   "decision": "accept",
+   "clears": 4,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "decision": "reject",
+   "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+   "by": "Bob",
+   "at": "2026-12-14T16:26:38Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ct:ot:object-type~1ports-protocols-2-2",
+   "decision": "accept",
+   "clears": 1,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1ports-protocols-2-2",
+   "decision": "reject",
+   "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+   "by": "Bob",
+   "at": "2026-12-14T16:26:38Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Ports~1Protocols 2/Owner",
+    "at:Ports~1Protocols 2/Version"
+   ],
+   "clears": 5,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:48Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:object-type~1ports-protocols-2-2",
+   "decision": "reject",
+   "clears": 14,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:48Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "decision": "reject",
+   "clears": 12,
+   "by": "Bob",
+   "at": "2026-12-14T16:26:49Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b",
+    "id": "t2"
+   },
+   "by": "Bob",
+   "at": "2026-12-14T16:26:49Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1label-2-7",
+    "ot:object-type~1ports-protocols-2-2",
+    "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+    "at:Ports~1Protocols 2/IP Address 2",
+    "at:Ports~1Protocols 2/Code",
+    "ct:ot:object-type~1ports-protocols-2-2"
+   ],
+   "reports": [
+    "b11510b525d6642f622af7faba1adf54b71177b5379afb00f20e648c1fc8c9bb",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e",
+    "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T16:26:50Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "accept",
+   "step": 3,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:06.317Z",
+   "t1": "2026-12-14T16:26:06.517Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-2-2",
+    "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-2-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 6,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:06.958Z",
+   "t1": "2026-12-14T16:26:07.174Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 9,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:08.092Z",
+   "t1": "2026-12-14T16:26:08.268Z",
+   "extra": {
+    "key": "ct:ot:object-type~1ports-protocols-2-2",
+    "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:object-type~1ports-protocols-2-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 10,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:08.406Z",
+   "t1": "2026-12-14T16:26:08.538Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/IP Address 2",
+    "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 11,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:08.667Z",
+   "t1": "2026-12-14T16:26:08.761Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/Code",
+    "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 16,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:12.489Z",
+   "t1": "2026-12-14T16:26:12.727Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 20,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:15.441Z",
+   "t1": "2026-12-14T16:26:15.516Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/IP Address 2",
+    "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 21,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T16:26:15.738Z",
+   "t1": "2026-12-14T16:26:16.584Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f|t1",
+     "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t1",
+     "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      2
+     ],
+     "labels": [
+      "at:Ports~1Protocols 2/Version",
+      "at:Ports~1Protocols 2/Owner"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 23,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-14T16:26:17.413Z",
+   "t1": "2026-12-14T16:26:18.233Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 25,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-14T16:26:20.784Z",
+   "t1": "2026-12-14T16:26:20.967Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1label-2-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1label-2-7",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 30,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:30.371Z",
+   "t1": "2026-12-14T16:26:30.482Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/Version",
+    "v": "cco:ont00001833"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001833",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Ports~1Protocols 2/Version",
+     "nth": 0,
+     "v": "cco:ont00001833"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 32,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T16:26:34.934Z",
+   "t1": "2026-12-14T16:26:35.900Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+    "rp": "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 35,
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:38.268Z",
+   "t1": "2026-12-14T16:26:38.435Z",
+   "extra": {
+    "ref": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+    "items": [
+     "ot:object-type~1ports-protocols-2-2",
+     "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1scan-event-0~1label-2-7",
+     "at:Ports~1Protocols 2/IP Address 2",
+     "at:Ports~1Protocols 2/Code",
+     "ct:ot:object-type~1ports-protocols-2-2"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:48.402Z",
+   "t1": "2026-12-14T16:26:48.551Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "split:780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1|",
+     "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f|t1",
+     "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t1",
+     "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:48.837Z",
+   "t1": "2026-12-14T16:26:48.999Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-2-2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-2-2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:49.221Z",
+   "t1": "2026-12-14T16:26:49.335Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:49.468Z",
+   "t1": "2026-12-14T16:26:49.729Z",
+   "extra": {
+    "conf": [
+     "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+    ],
+    "ref": "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-14T16:26:49.998Z",
+   "t1": "2026-12-14T16:26:50.466Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

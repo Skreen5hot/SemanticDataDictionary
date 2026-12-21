@@ -1,0 +1,784 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Purchase Date",
+   "keys": [
+    "at:Network 0/Purchase Date"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:20Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Owner",
+   "keys": [
+    "at:Network 0/Owner"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Label 🏷 2",
+   "keys": [
+    "at:Network 0/Label 🏷 2"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Version",
+   "keys": [
+    "at:Network 0/Version"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/IP Address",
+   "keys": [
+    "at:Network 0/IP Address"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ct:ot:Network 0",
+   "keys": [
+    "ct:ot:Network 0"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Cost~0Center 1",
+   "keys": [
+    "ot:Cost~0Center 1",
+    "at:Cost~0Center 1/IP Address 2"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Label 🏷 3",
+   "keys": [
+    "at:Cost~0Center 1/Label 🏷 3"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Version 2",
+   "keys": [
+    "at:Cost~0Center 1/Version 2"
+   ],
+   "by": "",
+   "at": "2026-12-13T21:38:22Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845",
+    "id": "t4"
+   },
+   "by": "Alice",
+   "at": "2026-12-13T21:38:28Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "report": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845",
+    "id": "t4"
+   },
+   "clears": 9,
+   "by": "Alice",
+   "at": "2026-12-13T21:38:28Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Cost~0Center 1/Version 2",
+   "relation": "cco:ont00001933",
+   "by": "Alice",
+   "at": "2026-12-13T21:38:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/IP Address 2",
+   "decision": "reject",
+   "report": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845",
+   "by": "Alice",
+   "at": "2026-12-13T21:38:30Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Cost~0Center 1/IP Address 2",
+   "decision": "reject",
+   "clears": 12,
+   "by": "Alice",
+   "at": "2026-12-13T21:38:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Serial Number",
+   "keys": [
+    "at:Network 0/Serial Number"
+   ],
+   "by": "Alice",
+   "at": "2026-12-13T21:38:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Label 🏷 3",
+   "decision": "reject",
+   "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Version 2",
+   "decision": "reject",
+   "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 0/Purchase Date",
+   "decision": "reject",
+   "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:39Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:Network 0"
+   },
+   "attributes": [
+    "at:Network 0/Serial Number"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:39Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+    "id": "t3"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:42Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+     "id": "t1"
+    },
+    {
+     "key": "ot:Network 0"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:43Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Version 2",
+   "decision": "accept",
+   "report": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:43Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 0/Owner",
+   "decision": "accept",
+   "report": "0150c55878db5d075823c4fe0e681081607ac1a6e930fe36edd4e8e4f0716555",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:38:48Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:20.926Z",
+   "t1": "2026-12-13T21:38:21.037Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:21.134Z",
+   "t1": "2026-12-13T21:38:21.228Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:21.327Z",
+   "t1": "2026-12-13T21:38:21.425Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Label 🏷 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:21.524Z",
+   "t1": "2026-12-13T21:38:21.721Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:21.815Z",
+   "t1": "2026-12-13T21:38:21.957Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:22.053Z",
+   "t1": "2026-12-13T21:38:22.186Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:Network 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:22.280Z",
+   "t1": "2026-12-13T21:38:22.377Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Cost~0Center 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:22.472Z",
+   "t1": "2026-12-13T21:38:22.583Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Label 🏷 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-13T21:38:22.680Z",
+   "t1": "2026-12-13T21:38:22.784Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Version 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 1,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:28.056Z",
+   "t1": "2026-12-13T21:38:28.228Z",
+   "extra": {
+    "conf": [
+     "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+    ],
+    "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": 2,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:28.900Z",
+   "t1": "2026-12-13T21:38:29.060Z",
+   "extra": {
+    "conf": [
+     "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+    ],
+    "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845|t4",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 3,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:29.679Z",
+   "t1": "2026-12-13T21:38:29.796Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Version 2",
+    "v": "cco:ont00001933"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001933",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Cost~0Center 1/Version 2",
+     "nth": 0,
+     "v": "cco:ont00001933"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 4,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:30.318Z",
+   "t1": "2026-12-13T21:38:30.448Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/IP Address 2",
+    "rp": "7837578dbe647abc44a9e1b50631f867caa8e6b936eb4fad59e5312425007845"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/IP Address 2",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 6,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:31.293Z",
+   "t1": "2026-12-13T21:38:31.429Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/IP Address 2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/IP Address 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 7,
+   "by": "Alice",
+   "t0": "2026-12-13T21:38:31.899Z",
+   "t1": "2026-12-13T21:38:32.029Z",
+   "extra": {
+    "key": "at:Network 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 14,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:38.354Z",
+   "t1": "2026-12-13T21:38:38.492Z",
+   "extra": {
+    "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+    "items": [
+     "at:Cost~0Center 1/Label 🏷 3",
+     "at:Cost~0Center 1/Version 2"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 15,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:38.995Z",
+   "t1": "2026-12-13T21:38:39.151Z",
+   "extra": {
+    "key": "at:Network 0/Purchase Date",
+    "rp": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Purchase Date",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 16,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:39.653Z",
+   "t1": "2026-12-13T21:38:40.067Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t2",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t4",
+     "known:ot:Network 0",
+     "known:ot:Cost~0Center 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Network 0",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Network 0/Serial Number"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 18,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:42.151Z",
+   "t1": "2026-12-13T21:38:42.309Z",
+   "extra": {
+    "conf": [
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3"
+    ],
+    "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 19,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:42.807Z",
+   "t1": "2026-12-13T21:38:43.215Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t2",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t3",
+     "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t4",
+     "known:ot:Network 0",
+     "split:e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|ot:Network 0|",
+     "known:ot:Cost~0Center 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "ot:Network 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 20,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:43.710Z",
+   "t1": "2026-12-13T21:38:43.876Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Version 2",
+    "rp": "e079f097c495dfe2dee8ab5aae493724e007394f13adbd61475996d679d4e3e3"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001933",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001933",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Version 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 24,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:48.143Z",
+   "t1": "2026-12-13T21:38:48.298Z",
+   "extra": {
+    "key": "at:Network 0/Owner",
+    "rp": "0150c55878db5d075823c4fe0e681081607ac1a6e930fe36edd4e8e4f0716555"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 26,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:38:50.364Z",
+   "t1": "2026-12-13T21:38:50.505Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Label 🏷 3",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Cost~0Center 1/Label 🏷 3",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  }
+ ]
+}

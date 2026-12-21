@@ -1,0 +1,536 @@
+{
+ "runs": 177,
+ "unitsBefore": 29,
+ "unitsAfter": 12,
+ "minimal": [
+  [
+   {
+    "t": "load",
+    "i": 0
+   }
+  ],
+  [
+   {
+    "t": "file",
+    "sel": "input[aria-label=\"Open schema\"]",
+    "name": "schema.json",
+    "mime": "application/json",
+    "b64": "4648 base64 chars",
+    "i": 1
+   }
+  ],
+  [
+   {
+    "t": "build",
+    "lines": "",
+    "i": 2
+   }
+  ],
+  [
+   {
+    "t": "paste",
+    "text": "{\"skeletonSha256\":\"1b92e8395c361b7769f2ce9599dc34abe4f372700d902f19b9a03abb9b26478a\",\"batch\":\"1/1\",\"things\":[{\"id\":\"t1\",\"class\":\"cco:ont00001348\",\"label\":\"\\\\\",\"evidence\":[\"ot:Licence 0\",\"at:Licence 0/Name\"],\"rationale\":\"The records of ot:Licence 0 are about this.\"},{\"id\":\"t2\",\"evidence\":[\"at:Licence 0/Name\"],\"class\":\"cco:ont00000782\",\"label\":\"a supplier\",\"rationale\":\"Evidence 1 for ot:Licence 0.\"}],\"mappings\":[{\"key\":\"ot:Licence 0\",\"referent\":\"t1\",\"referentClass\":\"cco:ont00001348\",\"recordClass\":\"cco:ont00001022\",\"rationale\":\"Records of ot:Licence 0.\"},{\"key\":\"at:Licence 0/a~1b~0c\",\"about\":\"t1\",\"role\":\"prescribes\",\"iceClass\":\"cco:ont00000419\",\"rationale\":\"Column at:Licence 0/a~1b~0c.\"},{\"key\":\"at:Licence 0/Owner\",\"about\":\"record\",\"role\":null,\"iceClass\":\"cco:ont00000390\",\"rationale\":\"Column at:Licence 0/Owner.\"},{\"key\":\"at:object-type-attribute~1licence-0~1active-0\",\"about\":\"t2\",\"role\":\"describes\",\"iceClass\":\"cco:ont00000686\",\"rationale\":\"Column at:object-type-attribute~1licence-0~1active-0.\"},{\"key\":\"at:Licence 0/Name\",\"about\":\"t1\",\"role\":\"describes\",\"iceClass\":\"cco:ont00001340\",\"rationale\":\"Column at:Licence 0/Name.\"},{\"key\":\"at:Licence 0/Purchase Date\",\"about\":\"t1\",\"role\":\"designates\",\"iceClass\":\"cco:ont00000969\",\"rationale\":\"Column at:Licence 0/Purchase Date.\"},{\"key\":\"at:Licence 0/Name 2\",\"about\":\"t2\",\"role\":\"describes\",\"iceClass\":\"cco:ont00000029\",\"rationale\":\"Column at:Licence 0/Name 2.\"},{\"key\":\"at:object-type-attribute~1licence-0~1capacity-gb-1\",\"about\":\"t2\",\"role\":\"prescribes\",\"iceClass\":\"cco:ont00000398\",\"rationale\":\"Column at:object-type-attribute~1licence-0~1capacity-gb-1.\"},{\"key\":\"at:object-type-attribute~1licence-0~1notes-2\",\"relation\":\"cco:ont00001775\",\"rationale\":\"Reference at:object-type-attribute~1licence-0~1notes-2.\"}]}",
+    "i": 4
+   }
+  ],
+  [
+   {
+    "t": "name",
+    "n": "Alice",
+    "i": 6
+   }
+  ],
+  [
+   {
+    "t": "item",
+    "key": "at:Licence 0/Purchase Date",
+    "nth": 0,
+    "name": "Accept",
+    "i": 11
+   }
+  ],
+  [
+   {
+    "t": "build",
+    "lines": "",
+    "i": 13
+   }
+  ],
+  [
+   {
+    "t": "paste",
+    "text": "{\n  \"skeletonSha256\": \"1b92e8395c361b7769f2ce9599dc34abe4f372700d902f19b9a03abb9b26478a\",\n  \"batch\": \"1/1\",\n  \"things\": [\n    {\n      \"id\": \"t1\",\n      \"class\": \"cco:ont00001348\",\n      \"label\": \"\\\\\",\n      \"evidence\": [\n        \"ot:Licence 0\",\n        \"at:object-type-attribute~1licence-0~1active-0\"\n      ],\n      \"rationale\": \"The records of ot:Licence 0 are about this.\"\n    },\n    {\n      \"id\": \"t2\",\n      \"evidence\": [\n        \"at:object-type-attribute~1licence-0~1active-0\"\n      ],\n      \"class\": \"cco:ont00001126\",\n      \"label\": \"a supplier\",\n      \"rationale\": \"Evidence 1 for ot:Licence 0.\"\n    }\n  ],\n  \"mappings\": [\n    {\n      \"key\": \"ot:Licence 0\",\n      \"referent\": \"t1\",\n      \"referentClass\": \"cco:ont00001348\",\n      \"recordClass\": \"cco:ont00001022\",\n      \"rationale\": \"Records of ot:Licence 0.\"\n    },\n    {\n      \"key\": \"at:Licence 0/a~1b~0c\",\n      \"about\": \"t1\",\n      \"role\": \"prescribes\",\n      \"iceClass\": \"cco:ont00000419\",\n      \"rationale\": \"Column at:Licence 0/a~1b~0c.\"\n    },\n    {\n      \"key\": \"at:Licence 0/Owner\",\n      \"about\": \"record\",\n      \"role\": null,\n      \"iceClass\": \"cco:ont00000390\",\n      \"rationale\": \"Column at:Licence 0/Owner.\"\n    },\n    {\n      \"key\": \"at:object-type-attribute~1licence-0~1active-0\",\n      \"about\": \"t2\",\n      \"role\": \"describes\",\n      \"iceClass\": \"cco:ont00000686\",\n      \"rationale\": \"Column at:object-type-attribute~1licence-0~1active-0.\"\n    },\n    {\n      \"key\": \"at:Licence 0/Name\",\n      \"about\": \"t1\",\n      \"role\": \"prescribes\",\n      \"iceClass\": \"cco:ont00001340\",\n      \"rationale\": \"Column at:Licence 0/Name.\"\n    },\n    {\n      \"key\": \"at:Licence 0/Name 2\",\n      \"about\": \"t2\",\n      \"role\": \"describes\",\n      \"iceClass\": \"cco:ont00000029\",\n      \"rationale\": \"Column at:Licence 0/Name 2.\"\n    },\n    {\n      \"key\": \"at:object-type-attribute~1licence-0~1capacity-gb-1\",\n      \"about\": \"t2\",\n      \"role\": \"prescribes\",\n      \"iceClass\": \"cco:ont00000398\",\n      \"rationale\": \"Column at:object-type-attribute~1licence-0~1capacity-gb-1.\"\n    },\n    {\n      \"key\": \"at:object-type-attribute~1licence-0~1notes-2\",\n      \"relation\": \"cco:ont00001775\",\n      \"rationale\": \"Reference at:object-type-attribute~1licence-0~1notes-2.\"\n    }\n  ]\n}\n",
+    "i": 17
+   }
+  ],
+  [
+   {
+    "t": "block",
+    "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1",
+    "name": "Split…",
+    "i": 25
+   },
+   {
+    "t": "splitPick",
+    "js": [
+     0
+    ],
+    "labels": [
+     "at:Licence 0/a~1b~0c"
+    ],
+    "i": 26
+   },
+   {
+    "t": "splitGo",
+    "i": 27
+   }
+  ],
+  [
+   {
+    "t": "block",
+    "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t2",
+    "name": "Split…",
+    "i": 50
+   },
+   {
+    "t": "splitPick",
+    "js": [
+     0
+    ],
+    "labels": [
+     "at:Licence 0/Name 2"
+    ],
+    "i": 51
+   },
+   {
+    "t": "splitGo",
+    "i": 52
+   }
+  ],
+  [
+   {
+    "t": "block",
+    "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t2",
+    "name": "Merge with…",
+    "i": 61
+   },
+   {
+    "t": "mergePick",
+    "j": 0,
+    "label": "t1",
+    "i": 62
+   },
+   {
+    "t": "mergeGo",
+    "i": 63
+   }
+  ],
+  [
+   {
+    "t": "block",
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "name": "Reject thing",
+    "i": 65
+   }
+  ]
+ ],
+ "final": {
+  "pressed": true,
+  "blocksWithRef": 2,
+  "block": {
+   "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+   "vis": true,
+   "label": "",
+   "cls": "cco:ont00001348 (Three-Dimensional Position)",
+   "items": [
+    {
+     "key": "at:Licence 0/a~1b~0c",
+     "dec": ""
+    }
+   ],
+   "buttons": [
+    "Clear decision",
+    "Reject thing"
+   ]
+  },
+  "left": [],
+  "before": {
+   "blocks": [
+    {
+     "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1",
+     "vis": true,
+     "label": "\\",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/Purchase Date",
+       "dec": "Accepted by Alice"
+      }
+     ],
+     "buttons": [
+      "Reject thing",
+      "Merge with…"
+     ]
+    },
+    {
+     "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t2",
+     "vis": true,
+     "label": "a supplier",
+     "cls": "cco:ont00000782 (Factory)",
+     "items": [],
+     "buttons": [
+      "Reject thing",
+      "Merge with…"
+     ]
+    },
+    {
+     "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1",
+     "vis": true,
+     "label": "\\",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "ot:Licence 0",
+       "dec": ""
+      },
+      {
+       "key": "at:object-type-attribute~1licence-0~1active-0",
+       "dec": ""
+      },
+      {
+       "key": "at:Licence 0/Name",
+       "dec": ""
+      },
+      {
+       "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+       "dec": ""
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing",
+      "Merge with…",
+      "Split…"
+     ]
+    },
+    {
+     "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+     "vis": true,
+     "label": "",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/a~1b~0c",
+       "dec": ""
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing"
+     ]
+    },
+    {
+     "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+     "vis": true,
+     "label": "",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/Name 2",
+       "dec": ""
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "key": "at:Licence 0/Purchase Date",
+     "dec": "Accepted by Alice",
+     "block": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1"
+    },
+    {
+     "key": "ot:Licence 0",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1active-0",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:Licence 0/Name",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:Licence 0/a~1b~0c",
+     "dec": "",
+     "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+    },
+    {
+     "key": "at:Licence 0/Name 2",
+     "dec": "",
+     "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+    },
+    {
+     "key": "at:Licence 0/Owner",
+     "dec": "",
+     "block": null
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1notes-2",
+     "dec": "",
+     "block": null
+    }
+   ],
+   "merges": [
+    "t2 and t1 will be saved as ot:Licence 0. Clear decision"
+   ],
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "name": "Alice"
+  },
+  "after": {
+   "blocks": [
+    {
+     "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1",
+     "vis": true,
+     "label": "\\",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/Purchase Date",
+       "dec": "Accepted by Alice"
+      }
+     ],
+     "buttons": [
+      "Reject thing",
+      "Merge with…"
+     ]
+    },
+    {
+     "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t2",
+     "vis": true,
+     "label": "a supplier",
+     "cls": "cco:ont00000782 (Factory)",
+     "items": [],
+     "buttons": [
+      "Reject thing",
+      "Merge with…"
+     ]
+    },
+    {
+     "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1",
+     "vis": true,
+     "label": "\\",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "ot:Licence 0",
+       "dec": ""
+      },
+      {
+       "key": "at:object-type-attribute~1licence-0~1active-0",
+       "dec": ""
+      },
+      {
+       "key": "at:Licence 0/Name",
+       "dec": ""
+      },
+      {
+       "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+       "dec": ""
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing",
+      "Merge with…",
+      "Split…"
+     ]
+    },
+    {
+     "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+     "vis": true,
+     "label": "",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/a~1b~0c",
+       "dec": "Rejected by Alice"
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing"
+     ]
+    },
+    {
+     "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+     "vis": true,
+     "label": "",
+     "cls": "cco:ont00001348 (Three-Dimensional Position)",
+     "items": [
+      {
+       "key": "at:Licence 0/Name 2",
+       "dec": ""
+      }
+     ],
+     "buttons": [
+      "Clear decision",
+      "Reject thing"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "key": "at:Licence 0/Purchase Date",
+     "dec": "Accepted by Alice",
+     "block": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1"
+    },
+    {
+     "key": "ot:Licence 0",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1active-0",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:Licence 0/Name",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+     "dec": "",
+     "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+    },
+    {
+     "key": "at:Licence 0/a~1b~0c",
+     "dec": "Rejected by Alice",
+     "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+    },
+    {
+     "key": "at:Licence 0/Name 2",
+     "dec": "",
+     "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+    },
+    {
+     "key": "at:Licence 0/Owner",
+     "dec": "",
+     "block": null
+    },
+    {
+     "key": "at:object-type-attribute~1licence-0~1notes-2",
+     "dec": "",
+     "block": null
+    }
+   ],
+   "merges": [
+    "t2 and t1 will be saved as ot:Licence 0. Clear decision"
+   ],
+   "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "name": "Alice"
+  },
+  "fails": true,
+  "log": [
+   {
+    "i": 1,
+    "t": "file",
+    "okStep": true
+   },
+   {
+    "i": 2,
+    "t": "build",
+    "okStep": true
+   },
+   {
+    "i": 4,
+    "t": "paste",
+    "okStep": true
+   },
+   {
+    "i": 6,
+    "t": "name",
+    "okStep": true
+   },
+   {
+    "i": 11,
+    "t": "item",
+    "okStep": true
+   },
+   {
+    "i": 13,
+    "t": "build",
+    "okStep": true
+   },
+   {
+    "i": 17,
+    "t": "paste",
+    "okStep": true
+   },
+   {
+    "i": 25,
+    "t": "block",
+    "okStep": true
+   },
+   {
+    "i": 26,
+    "t": "splitPick",
+    "okStep": true
+   },
+   {
+    "i": 27,
+    "t": "splitGo",
+    "okStep": true
+   },
+   {
+    "i": 50,
+    "t": "block",
+    "okStep": true
+   },
+   {
+    "i": 51,
+    "t": "splitPick",
+    "okStep": true
+   },
+   {
+    "i": 52,
+    "t": "splitGo",
+    "okStep": true
+   },
+   {
+    "i": 61,
+    "t": "block",
+    "okStep": true
+   },
+   {
+    "i": 62,
+    "t": "mergePick",
+    "okStep": true
+   },
+   {
+    "i": 63,
+    "t": "mergeGo",
+    "okStep": true
+   },
+   {
+    "i": 65,
+    "t": "block",
+    "okStep": true
+   }
+  ]
+ }
+}

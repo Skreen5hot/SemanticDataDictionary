@@ -1,0 +1,51 @@
+event 3: paste (5397 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 14: no visible Reconsider on at:Person 0/URL 2 #0
+event 25: paste (5397 characters): Rejected: 15 problem(s). Nothing from this reply can be used.
+event 27: paste (3810 characters): Rejected: 3 problem(s). Nothing from this reply can be used.
+event 29: paste (3880 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 31: paste (3903 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 33: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 35: paste (4174 characters): Rejected: 13 problem(s). Nothing from this reply can be used.
+event 37: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 47: paste (5397 characters): Rejected: 15 problem(s). Nothing from this reply can be used.
+event 50: not replayed: nullEqNoop
+event 53: paste (3810 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 63: not replayed: mergeOn
+event 65: not replayed: mergePick
+event 66: not replayed: mergeGo
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-vo-go]').first()[22m
+[2m    - locator resolved to <button type="button" data-vo-go="">Clear decision</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="backdrop">…</div> from <div id="dialog-host">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="backdrop">…</div> from <div id="dialog-host">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    57 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <div class="backdrop">…</div> from <div id="dialog-host">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at C:\Users\aaron\sdd-wt\m7judgeI\review\proposals\prop-008\m7\judge-h\replay-vo.mjs:42:50 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.2.1

@@ -1,0 +1,26 @@
+Case: S9 "another name". Set seed rc-vo-bf8223607c577cd537e6b125d3da624ad78df049, session 123, step 29. Page ff4167b8.
+Classification: HARNESS on the S9 point. The page is right to leave the three items. The session also involves
+cross-section merges, so it is S2 family as well.
+
+Clicks (clicks.txt):
+- Step 3: Reject thing on t2 in section Reply a0d298d5 rejects, by "Eve <b>x</b>" on report a0d298d5:
+  - at:Organization 0/Email
+  - at:Organization 0/Email 2
+  - at:Organization 0/Code (Code again at step 16)
+- Cross-section merges (acts.json acts 14 and 16; the Merge dialog shows only "t1"):
+  - step 18: a0d298d5|t1 with 01074d0f|t1;
+  - step 24: 4473376e|t2 with a0d298d5|t1.
+- Steps 19, 20 and 27 paste further validated replies. The latest that covers the three items is d03e33c9, which
+  proposes them about its own t1 and t2.
+- Step 29, Your name "Bob": Reject thing on t1 in section Reply a0d298d5. The three items stay "Rejected by Eve <b>x</b>"
+  and get no act. at:Organization 0/Start (accepted on 01074d0f) is rejected by Bob, act 18.
+
+What the spec requires: CV-O2 "The proposal shown for an item" and "Scope across sections". A rejected item is about
+what the latest validated reply that covers it says. Here that reply is d03e33c9, about d03e33c9's things, which are
+not a0d298d5|t1 or anything merged into it ("the same id in another report is another thing"). So Reject thing does
+not reach the three items, and S9's "with another name, it is a new decision" does not apply.
+
+Harness defect: the one described in t1-judge-ap-s47/spec.txt. The model took the item's `about` from the reply it
+was rejected on.
+
+Under S2 B the cross-section merges cannot be made, so this case also goes with the reversal.

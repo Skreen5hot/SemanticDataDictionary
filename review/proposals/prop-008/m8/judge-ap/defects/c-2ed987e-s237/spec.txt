@@ -1,0 +1,42 @@
+Case (c): Reject thing reaches an attribute that a merge reopened. Set seed
+rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa, session 237, phase 2 step 3. Page ff4167b8.
+Classification: PAGE.
+Cross-section merge: none. Phase 2's merge, at step 2, joins two known things: the known block of th:at:Café 0/Email,
+merged with ot:object-type~1cafe-0-0. It is act 29. Phase 1's cross-section merge was undone before phase 1's last
+save.
+
+Clicks (clicks.txt, clicks 75-76):
+- Phase 2 step 2, in section Reply e8d9aa35, on the known block of th:at:Café 0/Email, Merge with..., chose
+  ot:object-type~1cafe-0-0, pressed Merge. at:Café 0/Email (carried, reconsidered, no decision) changes to "Open after
+  the merge: the previous SDD's acceptance by Dana Reviewer is about First line Second line Fourth line after a blank
+  (Act of Advising), which the merge puts into a licence agreement (Carrier Air Wing). ..." This is right (CV-O3).
+- Phase 2 step 3, in section Reply e8d9aa35, on the known block of ot:object-type~1cafe-0-0, pressed Reject thing. The
+  page changes at:Café 0/Email from "Open after the merge: ..." to "Reconsidering. The acceptance by Dana Reviewer
+  from the previous SDD is what will be saved unless you decide again."
+
+The page's acts for that click (acts.json, acts 30-35, all at 05:11:01Z) name the following, and nothing for
+at:Café 0/Email:
+- at:Café 0/Label 🏷
+- at:Café 0/Notes
+- at:Café 0/Notes 2
+- ...~1cafe-0~1a-b-c-1
+- ...~1cafe-0~1version-0
+- ot:object-type~1cafe-0-0
+So a decision changes with no act. Act 36, a later Reject thing at phase 2 step 7 after a new paste, is not part of
+this case.
+
+What the spec requires: CV-O2, "Reject thing follows what would be saved" (second settlement S10): "A carried
+attribute that a merge or split reopens (CV-O3, A carried item that a merge or split reopens) is written to `open`,
+about no thing, and (b) does not reach it." Also, in Reject thing's scope, after a split (Q-M8-6 C): "A moved carried
+attribute with no decision in this session is reopened ... and written to `open`, about no thing, so neither Reject
+thing on T nor Reject thing on the split's block reaches it."
+
+So at:Café 0/Email should keep its "Open after the merge: ..." text. Reject thing should record nothing for it.
+
+The same family is also seen in:
+- 7a63e30 s176
+- judge-af s22
+- m8-p-a
+- judge-ap2 s12, s86 and s113
+
+judge-ap2 s12 is in c-judge-ap2-s12.

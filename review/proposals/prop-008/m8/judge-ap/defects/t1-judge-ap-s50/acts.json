@@ -1,0 +1,100 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 14, the first export after the failure",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1licence-0-0",
+   "keys": [
+    "ot:object-type~1licence-0-0",
+    "at:object-type-attribute~1licence-0~1version-2-6",
+    "at:Licence 0/Cost~0Center",
+    "at:object-type-attribute~1licence-0~1serial-number-7"
+   ],
+   "by": "",
+   "at": "2026-12-21T05:09:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1version-0"
+   ],
+   "by": "",
+   "at": "2026-12-21T05:09:35Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1active-2-2",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1active-2-2"
+   ],
+   "by": "",
+   "at": "2026-12-21T05:09:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Email 2",
+   "keys": [
+    "at:Licence 0/Email 2"
+   ],
+   "by": "",
+   "at": "2026-12-21T05:09:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1url-2-5",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1url-2-5"
+   ],
+   "by": "",
+   "at": "2026-12-21T05:09:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1active-2-2",
+   "decision": "accept",
+   "report": "ae1dd43baaf2922f16480ddc0c95f05917975241f95e1f91031599dcdad2d069",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:51Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1url-2-5",
+   "decision": "reject",
+   "report": "ae1dd43baaf2922f16480ddc0c95f05917975241f95e1f91031599dcdad2d069",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:53Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1active-2-2",
+   "relation": "cco:ont00001975",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:10:06Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1active-2-2",
+   "decision": "accept",
+   "clears": 5,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:10:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "decision": "reject",
+   "report": "d7faf2ac11cf5ec57f8db4e02ff998d2731c5df1431373df3d6a0dc6feec1cd4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:10:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1active-2-2",
+   "decision": "reject",
+   "report": "ae1dd43baaf2922f16480ddc0c95f05917975241f95e1f91031599dcdad2d069",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:10:26Z"
+  }
+ ]
+}

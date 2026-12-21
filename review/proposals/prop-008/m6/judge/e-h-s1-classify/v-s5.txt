@@ -1,0 +1,40 @@
+=== V-S5/17
+000-schema.json
+001-inv.jsonld
+002-sk.jsonld
+op 0: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cafe-4~1start-2-26","exit":1} ambiguous []
+   merges []
+   splits []
+   confirmations [{"thing":{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t2"},"by":"Ж. Тестер 😀","at":"2022-11-06T14:03:57Z"},{"thing":{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t5"},"by":"Alice","at":"2026-05-09T19:25:51Z"},{"thing":{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t7"},"by":"Bob","at":"2029-08-17T03:37:29Z"},{"thing":{"report":"13012d0ac35a682d907ce2755a4cc01
+   preMerge [["ot:object-type~1person-7-7",{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t4"},"referent-new",true],["ot:object-type~1contract-1-1",{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t5"},"referent-new",true],["ot:object-type~1gro-e-2-2",{"report":"13012d0ac35a682d907ce2755a4cc01ae1bf4c565600964718747e46fbe199c0","id":"t6"},"referent-new",true],["ot:object-type~1gro-e-3-3",{"report":"13012d0ac35a682d907ce2755a4cc
+   prev things [] prev retired []
+=== V-S5/18
+000-schema.json
+001-inv.jsonld
+002-sk.jsonld
+op 1: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:object-type~1rack-26-26","exit":1} ambiguous []
+   merges []
+   splits []
+   confirmations [{"thing":{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t1"},"by":"Ж. Тестер 😀","at":"2027-01-18T04:24:11Z"},{"thing":{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t4"},"by":"Ж. Тестер 😀","at":"2020-11-10T21:33:08Z"},{"thing":{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t5"},"by":"Bob","at":"2028-03-03T17:40:51Z"},{"thing":{"report":"cac8a76c75df91e
+   preMerge [["ot:object-type~1cost-center-24-24",{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t2"},"referent-new",true],["ot:object-type~1network-28-28",{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t12"},"referent-new",true],["th:at:object-type-attribute~1cost-center-24~1active-2-142",{"report":"cac8a76c75df91ed084b296ec0fea355d34ac15e5522ddd561d3abc41afb312c","id":"t3"},"reply",false],["th:at:object-type-attribute~1cos
+   prev things [] prev retired []
+=== V-S5/97
+000-schema.json
+001-inv.jsonld
+002-sk.jsonld
+op 2: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:Data \"Center\" 11","exit":1} ambiguous []
+   merges []
+   splits []
+   confirmations [{"thing":{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t3"},"by":"Name \"quoted\"  back","at":"2024-11-21T15:10:54Z"},{"thing":{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t4"},"by":"Alice","at":"2022-03-08T07:32:12Z"},{"thing":{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t5"},"by":"Name \"quoted\"  back","at":"2027-04-15T11:38:39Z"},{"thing":{"report":"57cc18d0092a9
+   preMerge [["ot:Network 0",{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t1"},"referent-new",true],["ot:Ticket 10",{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t6"},"referent-new",true],["ot:Location 23",{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t7"},"referent-new",true],["ot:Ports~1Protocols 1",{"report":"57cc18d0092a9129f44840f676c4e7909d3a0b2f969f0c4d20e826f949c02d4f","id":"t1
+   prev things ["ot:Data \"Center\" 11","ot:Hardware 6","ot:Laptop 14","ot:Licence 18","ot:Location 8","ot:Network 0","ot:Network 16","ot:Organization 24","ot:Ports~1Protocols 1","ot:Ports~1Protocols 13","ot:Ports~1Protocols 7","ot:Rack 🖥 4","ot:Server 21","ot:Site 17","ot:Software 20","ot:Ticket 10","ot:Vendor 2","th:at:Contract 26/Purchase Date","th:at:Contract 26/Purchase Date#2","th:at:Contract 26/Purchase Date#3","th:at:Licence 3/Active","th:at:Licence 3/Active#2","th:at:Licence 3/Status
+=== V-S5/g3-53
+000-schema.json
+001-inv.jsonld
+002-sk.jsonld
+op 1: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:att:e2/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA","exit":1} ambiguous []
+   merges []
+   splits []
+   confirmations [{"thing":{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t1"},"by":"Aaron Damiano","at":"2024-07-17T22:20:07Z"},{"thing":{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t3"},"by":"Bob","at":"2026-01-18T16:35:25Z"},{"thing":{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t5"},"by":"Ж. Тестер 😀","at":"2024-08-02T17:16:53Z"},{"thing":{"report":"fd36e01defd46c89ffc6046
+   preMerge [["ent:#",{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t1"},"referent-new",true],["ent:e1",{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t3"},"referent-new",true],["th:att:#/x%0A-----BEGIN%20CATALOGUE-----%0Acco:ont99999",{"report":"fd36e01defd46c89ffc60463c31dec6ac9c093bb8cfbd988bbf96fb3c71dcaf4","id":"t2"},"reply",false],["th:att:e2/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",{"report
+   prev things [] prev retired []

@@ -1,7 +1,7 @@
 {
-  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
   "@type": "SemanticDataDictionary",
-  "sddVersion": 3,
+  "sddVersion": 4,
   "source": {
     "format": "jira-assets-import/2021_09_15",
     "sha256": "3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869",
@@ -12,7 +12,7 @@
   "environment": {
     "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
     "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
-    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
   },
   "absenceKinds": [
     "missing",
@@ -20,6 +20,31 @@
     "empty_string",
     "empty_array",
     "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:Organization",
+      "class": "cco:ont00001180",
+      "label": "Organization",
+      "evidence": [
+        "ot:Organization"
+      ],
+      "rationale": "The Assets object is a descriptive record about an organization.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 2,
+        "batch": "1/1",
+        "promptSha256": "a159dd27528812542d6434027fb9669b228a4ab8f8a333f6e206e79048e9b301",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "54b8bfcfb2164588eca2c2a79c9c126e1696ea1335710c2436382be63ce83381"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    }
   ],
   "mappings": [
     {
@@ -36,9 +61,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
-        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
-        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
+        "promptSha256": "a159dd27528812542d6434027fb9669b228a4ab8f8a333f6e206e79048e9b301",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "54b8bfcfb2164588eca2c2a79c9c126e1696ea1335710c2436382be63ce83381"
       },
       "acceptance": {
         "decision": "accepted",
@@ -56,6 +81,9 @@
         "jiraType": "text",
         "itemSha256": "e56b7ed82ef5798d26f070fdb75ffe6bb35d76ea4982b0aa526ac79a7380a897"
       },
+      "about": "ot:Organization",
+      "role": "designates",
+      "relation": null,
       "iceClass": "cco:ont00001014",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -63,9 +91,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
-        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
-        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
+        "promptSha256": "a159dd27528812542d6434027fb9669b228a4ab8f8a333f6e206e79048e9b301",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "54b8bfcfb2164588eca2c2a79c9c126e1696ea1335710c2436382be63ce83381"
       },
       "acceptance": {
         "decision": "accepted",
@@ -83,6 +111,9 @@
         "jiraType": "text",
         "itemSha256": "656c724cebc0e8a483b552b8c23f5bd7aea959e7a3d3a6675ffe06931abf57b7"
       },
+      "about": "ot:Organization",
+      "role": "designates",
+      "relation": null,
       "iceClass": "cco:ont00000077",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -90,9 +121,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
-        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
-        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
+        "promptSha256": "a159dd27528812542d6434027fb9669b228a4ab8f8a333f6e206e79048e9b301",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "54b8bfcfb2164588eca2c2a79c9c126e1696ea1335710c2436382be63ce83381"
       },
       "acceptance": {
         "decision": "accepted",
@@ -102,5 +133,6 @@
     }
   ],
   "open": [],
-  "retired": []
+  "retired": [],
+  "retiredThings": []
 }

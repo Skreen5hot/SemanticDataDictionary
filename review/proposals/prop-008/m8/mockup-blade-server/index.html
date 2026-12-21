@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blade Server card: mockup for review</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5f5e58; --line: #dedbd2; --card: #ffffff;
+  --accent: #2d5b8a; --ok: #2e6b3a; --bad: #9b2c2c; --quote: #f1efe8; --quote-fg: #2a2925;
+  --llm: #6a4c93; --prev: #5f5e58; --sel: #2d5b8a; --bad-bg: #fbeeee;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171716; --fg: #e9e7e1; --muted: #a3a097; --line: #3a3934; --card: #201f1d;
+    --accent: #8bb4dd; --ok: #8fc79a; --bad: #e79a9a; --quote: #2b2a27; --quote-fg: #ece9e1;
+    --llm: #c3a8e6; --prev: #a3a097; --sel: #8bb4dd; --bad-bg: #3a2424; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 32px 0 4px; }
+.lede, .note { color: var(--muted); }
+.lede { max-width: 75ch; margin: 0 0 12px; }
+.banner { border: 1px dashed var(--muted); border-radius: 6px; padding: 8px 12px; margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+.q { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: var(--quote); color: var(--quote-fg); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+button { font: inherit; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: default; }
+button.reject, button.plain { background: transparent; color: var(--accent); }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* value states */
+.v { display: inline-block; border-radius: 5px; padding: 1px 7px; }
+.v.llm { border: 1px dashed var(--llm); color: var(--llm); }
+.v.prev { border: 1px solid var(--line); background: var(--quote); color: var(--prev); }
+.v.sel { border: 1px solid var(--sel); border-left: 4px solid var(--sel); font-weight: 600; }
+.v.none { color: var(--muted); font-style: italic; }
+.src { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+/* card */
+.card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; margin: 12px 0 0; }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.card-head h3 { margin: 0; font-size: 1.2rem; }
+.card-head .sub { color: var(--muted); font-size: 14px; }
+.pill { margin-left: auto; font-size: 13px; font-weight: 600; border-radius: 12px; padding: 1px 10px; border: 1px solid var(--muted); color: var(--muted); }
+.pill.blocked { border-color: var(--bad); color: var(--bad); background: var(--bad-bg); }
+
+.glance { display: grid; grid-template-columns: 2.2em 15em 1fr; gap: 6px 8px; margin: 12px 0 4px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.glance .n { color: var(--muted); font-weight: 700; text-align: right; }
+.glance .k { color: var(--muted); }
+.glance .val { font-weight: 600; }
+.glance .val .src { font-weight: 400; }
+.glance .blocked { color: var(--bad); }
+
+.mapping { border: 1px solid var(--line); border-radius: 6px; margin: 12px 0 0; padding: 10px 12px; }
+.mapping.blocked { border-color: var(--bad); }
+.m-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.m-head h4 { margin: 0; font-size: 1rem; }
+.m-head .kind { color: var(--muted); font-size: 13px; }
+.m-head .state { margin-left: auto; font-size: 13px; font-weight: 600; }
+
+table.vals { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 14px; }
+table.vals th, table.vals td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--line); }
+table.vals thead th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+table.vals thead th.c-llm { color: var(--llm); }
+table.vals thead th.c-sel { color: var(--sel); }
+table.vals tbody th { color: var(--muted); font-weight: 600; width: 11em; }
+
+.diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; font-size: 15px; }
+.node { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; background: var(--bg); }
+.node .cls { display: block; font-size: 12px; color: var(--muted); }
+.node.bad { border-color: var(--bad); }
+.node.bad .cls { color: var(--bad); font-weight: 600; }
+.arrow { color: var(--muted); white-space: nowrap; }
+.arrow b { color: var(--fg); }
+.context { font-size: 14px; margin: 4px 0; }
+
+.outcome { margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; border-left: 4px solid var(--muted); background: var(--bg); font-size: 14px; }
+.outcome.ok { border-left-color: var(--ok); }
+.outcome.blocked { border-left-color: var(--bad); background: var(--bad-bg); }
+.outcome b.h { display: block; }
+.outcome ol { margin: 4px 0 0; padding-left: 20px; }
+
+.controls { margin: 10px 0 0; border-top: 1px dashed var(--line); padding-top: 8px; }
+.controls .for { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.ctl { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 10px; align-items: center; margin: 6px 0 0; font-size: 14px; }
+.ctl button { justify-self: start; }
+.ctl .eff { color: var(--muted); }
+.thing-acts { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.thing-acts a, .go { color: var(--accent); }
+
+details { margin: 12px 0 0; font-size: 13px; }
+details summary { cursor: pointer; color: var(--muted); }
+details table { border-collapse: collapse; margin: 6px 0; }
+details td, details th { text-align: left; vertical-align: top; padding: 3px 8px; border-top: 1px solid var(--line); }
+details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+.why { margin: 24px 0 0; font-size: 14px; }
+.why table { border-collapse: collapse; width: 100%; }
+.why th, .why td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--line); }
+.why thead th { border-top: 0; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Blade Server card: mockup for review</h1>
+<p class="lede">The values below are the real ones from the UAT project <span class="q">uat-project-2-it-assets</span> and its fixtures, with the term list's labels. The two states come from replaying the candidate's own session code in Node.</p>
+<div class="banner"><b>Mockup only.</b> Nothing here is clickable, and this is not the page. Times marked "today" are examples. Nothing in this mockup changes what a mapping means, what a decision covers, attribution, or the saved file. <b>Accept</b> and <b>Reject</b> select what Save will record; only <b>Save SDD to project</b> writes. Approved 2026-12-18 (D1–D4, with the registrar's four clarifications).</div>
+
+<div class="legend" aria-label="How values are marked">
+  <span><span class="v llm">dashed</span> recommended by the LLM in a reply</span>
+  <span><span class="v prev">grey</span> accepted in the previous SDD</span>
+  <span><span class="v sel">solid, bold</span> selected for saving now, with where it came from</span>
+</div>
+
+<!-- ============================ STATE 1 ============================ -->
+<h2>State 1: a fresh proposal</h2>
+<p class="note">A new SDD for <i>Synthetic IT Asset Register</i>, with no previous SDD. Reply <span class="q">6060198e</span> (batch 1/1, round 1) has been checked, and nothing is decided yet.</p>
+
+<section class="card" aria-label="Blade Server, state 1">
+  <div class="card-head">
+    <h3>Blade Server</h3>
+    <span class="sub">Jira object type · its records are listed inside Server entries</span>
+    <span class="pill">2 mappings undecided</span>
+  </div>
+
+  <div class="glance" role="list" aria-label="At a glance">
+    <span class="n">1</span><span class="k">Information classification</span>
+    <span class="val"><span class="v llm">Descriptive Information Content Entity</span><span class="src">Recommended. Nothing selected yet.</span></span>
+    <span class="n">2</span><span class="k">Describes</span>
+    <span class="val"><span class="v llm">Blade Server, a Computer</span><span class="src">Recommended. Nothing selected yet.</span></span>
+    <span class="n">3</span><span class="k">Relationship to Server</span>
+    <span class="val"><span class="v llm">Blade Server is continuant part of Server</span><span class="src">Recommended. Nothing selected yet.</span></span>
+    <span class="n">4</span><span class="k">Current decision</span>
+    <span class="val">None. Both mappings are undecided.</span>
+    <span class="n">5</span><span class="k">Save outcome</span>
+    <span class="val">Nothing about Blade Server would be recorded. Both mappings would be listed as open.</span>
+  </div>
+
+  <!-- type mapping -->
+  <div class="mapping">
+    <div class="m-head"><h4>What a Blade Server record is</h4><span class="kind">type mapping</span><span class="state">○ undecided</span></div>
+    <table class="vals">
+      <thead><tr><th></th><th class="c-llm">LLM recommends</th><th>Previous SDD</th><th class="c-sel">Selected for saving</th></tr></thead>
+      <tbody>
+        <tr><th>Information classification</th><td><span class="v llm">Descriptive Information Content Entity</span></td><td><span class="v none">no previous SDD</span></td><td><span class="v none">nothing selected</span></td></tr>
+        <tr><th>Describes</th><td><span class="v llm">Blade Server, a Computer</span></td><td><span class="v none">no previous SDD</span></td><td><span class="v none">nothing selected</span></td></tr>
+      </tbody>
+    </table>
+    <p class="thing-acts">The thing <b>Blade Server</b> (Computer): <a href="#">Merge with…</a> · <a href="#">Split…</a>. These are acts on the thing, not on this mapping. They are unchanged.</p>
+    <div class="controls">
+      <div class="for">Decide this type mapping only</div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the classification and referent recommended in Reply 6060198e, as your acceptance. Nothing is written until <b>Save SDD to project</b>, which also saves the thing <i>Blade Server</i>.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this mapping: Save will list it as open. Attributes about Blade Server can then not be accepted.</span></div>
+    </div>
+  </div>
+
+  <!-- containment mapping -->
+  <div class="mapping">
+    <div class="m-head"><h4>Relationship to Server</h4><span class="kind">containment mapping</span><span class="state">○ undecided</span></div>
+    <div class="diagram" aria-label="Blade Server is continuant part of Server">
+      <span class="node">Blade Server<span class="cls">Computer</span></span>
+      <span class="arrow">── <b>continuant part of</b> ──▶</span>
+      <span class="node">Server<span class="cls">Computer (recommended)</span></span>
+    </div>
+    <p class="context note">Reads from the contained type to its container: each Blade Server is continuant part of the Server whose entry lists it.</p>
+    <table class="vals">
+      <thead><tr><th></th><th class="c-llm">LLM recommends</th><th>Previous SDD</th><th class="c-sel">Selected for saving</th></tr></thead>
+      <tbody>
+        <tr><th>Relation</th><td><span class="v llm">continuant part of</span></td><td><span class="v none">no previous SDD</span></td><td><span class="v none">nothing selected</span></td></tr>
+      </tbody>
+    </table>
+    <p class="context">Server is classified, as recommended, as <span class="v llm">Computer</span>, which is not selected yet. <a class="go" href="#">Go to Server's type mapping</a></p>
+    <div class="controls">
+      <div class="for">Decide this containment only</div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the relation recommended in Reply 6060198e, "Blade Server is continuant part of Server", as your acceptance. Nothing is written until Save.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this containment: Save will list it as open.</span></div>
+    </div>
+  </div>
+
+  <div class="outcome">
+    <b class="h">Save outcome</b>
+    Nothing about Blade Server would be recorded: both mappings are undecided, and would be listed as open. If you accept the containment and both types as recommended, this relation passes the save check, because a Computer is a continuant.
+    <div class="src">Preview: worked out with Save's own validation after your last decision. Nothing is written, no decision is recorded, and no name or time changes. <b>Save SDD to project</b> validates again.</div>
+  </div>
+
+  <details>
+    <summary>Details: keys, terms and provenance</summary>
+    <table>
+      <tr><th>Type mapping</th><td><span class="q">ot:Blade Server</span>: recordClass <span class="q">cco:ont00000853</span> (Descriptive Information Content Entity), referentClass <span class="q">cco:ont00000420</span> (Computer), referent <span class="q">t7</span> (token <span class="q">r0:t7</span>, evidence <span class="q">ot:Blade Server</span>)</td></tr>
+      <tr><th>Containment</th><td><span class="q">ct:ot:Blade Server</span>: relation <span class="q">bfo:BFO_0000176</span> (continuant part of; domain and range <span class="q">bfo:BFO_0000002</span>, continuant). Source: child <span class="q">ot:Blade Server</span>, container <span class="q">ot:Server</span>, selector <span class="q">servers.blades</span></td></tr>
+      <tr><th>Reply</th><td>Reply <span class="q">6060198e</span> · batch 1/1 · round 1. Rationale on each mapping: <span class="q">Witness mapping.</span></td></tr>
+    </table>
+  </details>
+</section>
+
+<!-- ============================ STATE 2 ============================ -->
+<h2>State 2: a carried acceptance reconsidered, and the save blocked</h2>
+<p class="note">This is the UAT case. Rerun from the current SDD (27 Oct). <b>Reconsider</b> Server, which reconsiders both its containments too. Reply <span class="q">8d7ad880</span> (batch 1/1, round 1) is checked. <b>Accept</b> on Server. <b>Save</b> is refused. Then <b>Reject</b>, then <b>Clear decision</b>, on Blade Server's containment. The card is in Reply 8d7ad880's section, where the containment is decided; the type mapping is decided under <i>Carried from the previous SDD</i>, and the card links to it.</p>
+
+<section class="card" aria-label="Blade Server, state 2">
+  <div class="card-head">
+    <h3>Blade Server</h3>
+    <span class="sub">Jira object type · its records are listed inside Server entries</span>
+    <span class="pill blocked">Save blocked</span>
+  </div>
+
+  <div class="glance" role="list" aria-label="At a glance">
+    <span class="n">1</span><span class="k">Information classification</span>
+    <span class="val"><span class="v sel">Descriptive Information Content Entity</span><span class="src">Carried from the previous SDD: accepted 27 Oct 2026 by Aaron Damiano</span></span>
+    <span class="n">2</span><span class="k">Describes</span>
+    <span class="val"><span class="v sel">Blade Server, a Computer</span><span class="src">Carried from the previous SDD: accepted 27 Oct 2026 by Aaron Damiano</span></span>
+    <span class="n">3</span><span class="k">Relationship to Server</span>
+    <span class="val">New recommendation: <span class="v llm">No relation</span><br>
+      Currently selected from the previous SDD: <span class="v sel">Blade Server is continuant part of Server</span><span class="src">Carried: accepted 27 Oct 2026 by Aaron Damiano. This is not a new acceptance.</span></span>
+    <span class="n">4</span><span class="k">Current decision</span>
+    <span class="val">Nothing new is accepted for Blade Server. Both mappings are carried. You rejected the containment, then cleared that rejection.</span>
+    <span class="n">5</span><span class="k">Save outcome</span>
+    <span class="val blocked">Save blocked: Server's selected classification, <i>process</i>, is incompatible with "continuant part of", which only relates continuants.<span class="src">Preview; Save validates again.</span></span>
+  </div>
+
+  <!-- type mapping -->
+  <div class="mapping">
+    <div class="m-head"><h4>What a Blade Server record is</h4><span class="kind">type mapping</span><span class="state">✓ carried, unchanged</span></div>
+    <table class="vals">
+      <thead><tr><th></th><th class="c-llm">LLM recommends</th><th>Previous SDD</th><th class="c-sel">Selected for saving</th></tr></thead>
+      <tbody>
+        <tr><th>Information classification</th><td><span class="v none">not in this reply</span></td><td><span class="v prev">Descriptive Information Content Entity</span></td><td><span class="v sel">Descriptive Information Content Entity</span><span class="src">= previous SDD, carried</span></td></tr>
+        <tr><th>Describes</th><td><span class="v none">not in this reply</span></td><td><span class="v prev">Blade Server, a Computer</span></td><td><span class="v sel">Blade Server, a Computer</span><span class="src">= previous SDD, carried</span></td></tr>
+      </tbody>
+    </table>
+    <p class="src">Previous acceptance: Aaron Damiano, 27 Oct 2026 18:00 UTC.</p>
+    <div class="controls">
+      <div class="for">This type mapping's controls</div>
+      <p class="eff">They are under <i>Carried from the previous SDD</i>: <a class="go" href="#">Go to the type mapping</a>. There, <b>Reconsider</b> opens it for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried mapping stays selected.</p>
+    </div>
+  </div>
+
+  <!-- containment mapping -->
+  <div class="mapping blocked">
+    <div class="m-head"><h4>Relationship to Server</h4><span class="kind">containment mapping</span><span class="state">✓ carried · being reconsidered</span></div>
+    <div class="diagram" aria-label="Blade Server is continuant part of Server; Server is selected as a process">
+      <span class="node">Blade Server<span class="cls">Computer</span></span>
+      <span class="arrow">── <b>continuant part of</b> ──▶</span>
+      <span class="node bad">Server<span class="cls">process (selected) ⚠</span></span>
+    </div>
+    <p class="context note">Reads from the contained type to its container: each Blade Server is continuant part of the Server whose entry lists it.</p>
+    <table class="vals">
+      <thead><tr><th></th><th class="c-llm">LLM recommends</th><th>Previous SDD</th><th class="c-sel">Selected for saving</th></tr></thead>
+      <tbody>
+        <tr><th>Relation</th><td><span class="v llm">No relation</span><span class="src">Reply 8d7ad880</span></td><td><span class="v prev">continuant part of</span><span class="src">accepted 27 Oct 2026 by Aaron Damiano</span></td><td><span class="v sel">continuant part of</span><span class="src">= previous SDD, carried. This is not a new acceptance.</span></td></tr>
+      </tbody>
+    </table>
+    <p class="context">Server's selected classification is <span class="v sel">process</span>, from <b>your acceptance today, 14:02</b>, of Reply 8d7ad880. The previous SDD had <span class="v prev">Computer</span>. <a class="go" href="#">Go to Server's type mapping</a></p>
+
+    <div class="outcome blocked" role="status">
+      <b class="h">Save blocked by this mapping</b>
+      "Continuant part of" relates a continuant to a continuant. Server is now selected as a <i>process</i>, which is not a continuant, so "Blade Server is continuant part of Server" cannot be saved.
+      <div>What to review, in this order:</div>
+      <ol>
+        <li><b>Server's classification first.</b> Is a Server a <i>process</i>, as the new reply says, or a <i>Computer</i>, as the previous SDD says? If <i>process</i> was not what you meant, <b>Clear decision</b> on Server's type mapping: Server stays <i>Computer</i>, and this carried relation is valid again.</li>
+        <li><b>If Server is a process,</b> this relationship must be decided again, because "continuant part of" cannot hold:
+          <ul>
+            <li><b>Reject</b> it: no relation is recorded, and Save lists it as open for a later decision.</li>
+            <li>Or <b>Accept</b> the reply's <b>No relation</b>, but only if you judge that a blade server and the server that lists it are not related at all. That is a statement of meaning, not a way to pass the check.</li>
+          </ul></li>
+      </ol>
+      <div class="src">Also affected: Hard Drive's containment in Server has the same conflict. If you change only this one, the save stops at Hard Drive next.</div>
+      <div class="src">Preview: worked out with Save's own validation after your last decision. Nothing is written, no decision is recorded, and no name or time changes. <b>Save SDD to project</b> validates again.</div>
+    </div>
+
+    <div class="controls">
+      <div class="for">Decide this containment only</div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the relation recommended in Reply 8d7ad880, <b>No relation</b>, as your acceptance, in place of the carried one. Choose it only if no relation holds. Nothing is written until Save.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this containment: Save will list it as open, and will not record the carried relation.</span></div>
+      <div class="ctl"><button class="plain">Keep as carried</button><span class="eff">Stops reconsidering and keeps the carried "continuant part of", with its 27 Oct attribution, selected. The save stays blocked while Server is a process.</span></div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Details: keys, terms, provenance and the check's row</summary>
+    <table>
+      <tr><th>Type mapping</th><td><span class="q">ot:Blade Server</span>: recordClass <span class="q">cco:ont00000853</span> (Descriptive Information Content Entity), referentClass <span class="q">cco:ont00000420</span> (Computer). Carried: provenance round 1, batch 1/1, check report <span class="q">6060198e…</span>, prompt <span class="q">763cad07…</span>. Acceptance <span class="q">accepted</span> by <span class="q">Aaron Damiano</span> at <span class="q">2026-10-27T18:00:00Z</span></td></tr>
+      <tr><th>Containment</th><td><span class="q">ct:ot:Blade Server</span>. Selected (carried): relation <span class="q">bfo:BFO_0000176</span> (continuant part of; domain and range <span class="q">bfo:BFO_0000002</span>, continuant), accepted at <span class="q">2026-10-27T18:00:00Z</span>. Recommended in Reply <span class="q">8d7ad880</span> (batch 1/1, round 1): <span class="q">sdd:NoRelation</span>. Source: child <span class="q">ot:Blade Server</span>, container <span class="q">ot:Server</span>, selector <span class="q">servers.blades</span></td></tr>
+      <tr><th>Server</th><td><span class="q">ot:Server</span>: referentClass <span class="q">bfo:BFO_0000015</span> (process), referent <span class="q">t1</span> in Reply <span class="q">8d7ad880</span>, accepted in this session. Previous SDD: <span class="q">cco:ont00000420</span> (Computer)</td></tr>
+      <tr><th>Check's row</th><td><span class="q">E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35</span>: The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.</td></tr>
+    </table>
+  </details>
+</section>
+
+<!-- ============================ CONTROLS ============================ -->
+<section class="why">
+  <h2>What each control affects</h2>
+  <table>
+    <thead><tr><th>Control</th><th>Mapping it decides</th><th>What Save will record</th></tr></thead>
+    <tbody>
+      <tr><td><b>Accept</b> in "What a Blade Server record is"</td><td><span class="q">ot:Blade Server</span> only</td><td>Selects for saving the classification and referent recommended in the reply shown on the panel, as your acceptance. Save records them, with the thing.</td></tr>
+      <tr><td><b>Accept</b> in "Relationship to Server"</td><td><span class="q">ct:ot:Blade Server</span> only</td><td>Selects for saving the relation recommended in the reply shown on the panel, as your acceptance, in place of any carried relation. Save records it.</td></tr>
+      <tr><td><b>Reject</b> (either panel)</td><td>That panel's mapping only</td><td>Selects nothing: Save lists the mapping as open and does not record a carried value.</td></tr>
+      <tr><td><b>Clear decision</b> (either panel)</td><td>That panel's mapping only</td><td>Undoes your decision in this session. A carried mapping has its previous-SDD value, with its attribution, selected again. Otherwise the mapping is undecided again.</td></tr>
+      <tr><td><b>Keep as carried</b></td><td>That panel's mapping only</td><td>Keeps the previous SDD's value, with its original attribution, selected. Reconsidering stops.</td></tr>
+      <tr><td><b>Reconsider</b></td><td>That panel's mapping. On a type, also the containments that connect to it, as today.</td><td>Opens the mapping for a new decision. Next: build a replacement prompt, then check the reply. No reply is fetched for you. Until you decide, the carried value stays selected.</td></tr>
+      <tr><td><b>Merge with…</b>, <b>Split…</b></td><td>The thing Blade Server, not a mapping</td><td>Unchanged from today.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Each mapping has one place with its controls. Where a card shows a mapping that is decided elsewhere, it shows the values and links to that place.</p>
+</section>
+</main>
+</body>
+</html>

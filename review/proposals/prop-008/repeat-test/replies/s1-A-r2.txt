@@ -1,0 +1,6 @@
+{"skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d", "batch": "1/1", "mappings": [
+{"key": "ent:#", "recordClass": "cco:ont00000853", "referentClass": "cco:ont00001180", "rationale": "Each row of teams.csv is a descriptive record about one team, which is best modelled as an organization."},
+{"key": "att:#/Team%20ID", "iceClass": "cco:ont00000649", "rationale": "The integer is an identifier for the team that is not a name, and nothing says it is arbitrary or follows a particular scheme, so the general non-name identifier class is used."},
+{"key": "att:#/Team%20Name", "iceClass": "cco:ont00001014", "rationale": "The value is the team's name, which is a proper name, and nothing indicates it is a legal name or an abbreviation."},
+{"key": "att:#/App%20Codes", "iceClass": null, "rationale": "The codes most likely identify applications the team has, not the team itself, and with no description or format the data does not justify a specific class."},
+{"key": "att:#/Maintainer", "iceClass": null, "rationale": "The string could be a person's name, a contact, or another team, and without a description no specific information content class can be justified."}]}

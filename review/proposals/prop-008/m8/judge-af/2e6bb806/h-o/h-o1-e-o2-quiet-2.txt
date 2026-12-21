@@ -1,0 +1,5 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:56914/ (Chromium 141.0.7390.37)
+PASS  E-O2: paste-to-rows ≤ 1 s (full fixture)
+
+ok: all 2 H-O1 checks pass

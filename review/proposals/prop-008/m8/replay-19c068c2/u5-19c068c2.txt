@@ -1,0 +1,117 @@
+U5.0 status: uat-project-2-it-assets · 2 schemas, 1 SDD, 0 drafts
+U5.1 headings: ["Saved record types (10)"]
+U5.2 Person:
+Person
+	Saved value	Accepted by
+Information classification	Descriptive Information Content Entity	Aaron Damiano, 2026-10-27T18:00:00Z
+Describes	Person (Person)	Aaron Damiano, 2026-10-27T18:00:00Z
+Relationships between the things described
+Outgoing (2)
+Department: Person → is affiliated with → Organization
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Manager: Person → is supervised by → Person, in the Manager role
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Incoming (2)
+Manager: Person → is supervised by → Person, in the Manager role
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Owner: Hardware → is used by → Person
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Details: keys, terms and provenance
+U5.2 after Organization link: focus ot:Organization | title in view true
+U5.2 Organization card incoming: Relationships between the things described
+Incoming (1)
+Department: Person → is affiliated with → Organization
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+U5.3 Hardware:
+Hardware
+	Saved value	Accepted by
+Information classification	Descriptive Information Content Entity	Aaron Damiano, 2026-10-27T18:00:00Z
+Describes	Hardware (Material Artifact)	Aaron Damiano, 2026-10-27T18:00:00Z
+Relationships between the things described
+Outgoing (2)
+Owner: Hardware → is used by → Person
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Location: Hardware → located in → Location
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Incoming (1)
+Installed On: Software → generically depends on → Hardware
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Details: keys, terms and provenance
+U5.4 Blade:
+Blade Server
+	Saved value	Accepted by
+Information classification	Descriptive Information Content Entity	Aaron Damiano, 2026-10-27T18:00:00Z
+Describes	Blade Server (Computer)	Aaron Damiano, 2026-10-27T18:00:00Z
+Relationships between the things described
+Outgoing (1)
+Containment: Blade Server → continuant part of → Server
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Details: keys, terms and provenance
+U5.4 after Server link: focus ot:Server | title in view true
+U5.4 Server card:
+Server
+	Saved value	Accepted by
+Information classification	Descriptive Information Content Entity	Aaron Damiano, 2026-10-27T18:00:00Z
+Describes	Server (Computer)	Aaron Damiano, 2026-10-27T18:00:00Z
+Relationships between the things described
+Incoming (2)
+Containment: Blade Server → continuant part of → Server
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Containment: Hard Drive → continuant part of → Server
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Details: keys, terms and provenance
+U5.4 Laptop/Scan: Relationships between the things described
+No relationships mapped | Relationships between the things described
+No relationships mapped
+U5.5 details:
+Details: keys, terms and provenance
+Key: ct:ot:Blade Server
+Child: ot:Blade Server
+Container: ot:Server
+Selector: servers.blades
+Saved relation: bfo:BFO_0000176 (continuant part of)
+Saved provenance.round: 1
+Saved provenance.batch: 1/1
+Saved provenance.promptSha256: 763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30
+Saved provenance.proposalSha256: faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b
+Saved provenance.checkReportSha256: 6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc
+Saved acceptance.decision: accepted
+Saved acceptance.by: Aaron Damiano
+Saved acceptance.at: 2026-10-27T18:00:00Z
+U5.6 index:
+Relationship index (7)
+Department: Person → is affiliated with → Organization
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Manager: Person → is supervised by → Person, in the Manager role
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Owner: Hardware → is used by → Person
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Location: Hardware → located in → Location
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Containment: Blade Server → continuant part of → Server
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Containment: Hard Drive → continuant part of → Server
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+Installed On: Software → generically depends on → Hardware
+Aaron Damiano, 2026-10-27T18:00:00Z
+Details: keys, terms and provenance
+U5.6 review first lines: ["Department: Person → is affiliated with → Organization","Manager: Person → is supervised by → Person, in the Manager role","Owner: Hardware → is used by → Person","Location: Hardware → located in → Location","Containment: Blade Server → continuant part of → Server","Containment: Hard Drive → continuant part of → Server","Installed On: Software → generically depends on → Hardware"]
+U5.7 status: uat-project-2-it-assets · 2 schemas, 1 SDD, 0 drafts | same: true
+errors 0 

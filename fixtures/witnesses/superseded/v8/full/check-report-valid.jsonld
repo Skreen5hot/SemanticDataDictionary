@@ -1,0 +1,22 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e",
+  "proposalSha256": "3c151d36038a3481dd13cb6102bb69170b490524dafbc7b4b977a641c5a5c55a",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-ICE-REFERENT",
+      "key": "ot:Software",
+      "field": "referentClass",
+      "value": "cco:ont00000853",
+      "rule": "R-S5",
+      "message": "referentClass cco:ont00000853 (Descriptive Information Content Entity) is information content; check the record is about information."
+    }
+  ]
+}

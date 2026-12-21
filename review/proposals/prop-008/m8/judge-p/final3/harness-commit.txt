@@ -1,0 +1,1 @@
+8feae62 Task P: V-O harness defect found on m8-p-b session 222: a Clear decision's merge chain broken by a known thing; the reliance prompt call retried and recorded clean

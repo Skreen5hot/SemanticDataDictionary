@@ -1,0 +1,1576 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Scan Event 0",
+   "keys": [
+    "ot:Scan Event 0",
+    "at:Scan Event 0/Start",
+    "at:Scan Event 0/Cost~0Center",
+    "ct:ot:Scan Event 0",
+    "at:Site 1/Purchase Date 3"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Owner",
+   "keys": [
+    "at:Scan Event 0/Owner"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Active",
+   "keys": [
+    "at:Scan Event 0/Active"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Version",
+   "keys": [
+    "at:Scan Event 0/Version"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Notes 2",
+   "keys": [
+    "at:Scan Event 0/Notes 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/IP Address",
+   "keys": [
+    "at:Scan Event 0/IP Address"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Serial Number",
+   "keys": [
+    "at:Scan Event 0/Serial Number"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/a~1b~0c",
+   "keys": [
+    "at:Scan Event 0/a~1b~0c"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Name",
+   "keys": [
+    "at:Scan Event 0/Name"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Purchase Date",
+   "keys": [
+    "at:Site 1/Purchase Date"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Ports~1Protocols",
+   "keys": [
+    "at:Site 1/Ports~1Protocols"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/IP Address 2",
+   "keys": [
+    "at:Site 1/IP Address 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/a~1b~0c 2",
+   "keys": [
+    "at:Site 1/a~1b~0c 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Email",
+   "keys": [
+    "at:Site 1/Email"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Start",
+   "keys": [
+    "at:Site 1/Start"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Notes 3",
+   "keys": [
+    "at:Site 1/Notes 3"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Purchase Date 2",
+   "keys": [
+    "at:Site 1/Purchase Date 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 1/Version 2",
+   "keys": [
+    "at:Site 1/Version 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Notes",
+   "keys": [
+    "at:Scan Event 0/Notes"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Site 1",
+   "keys": [
+    "ot:Site 1"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:34Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Notes",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Active",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:39Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/IP Address",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:39Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Cost~0Center",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:40Z"
+  },
+  {
+   "act": "decide",
+   "key": "ct:ot:Scan Event 0",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:40Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Site 1",
+   "decision": "accept",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/Purchase Date",
+   "decision": "accept",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:41Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+     "id": "t2"
+    },
+    {
+     "key": "th:at:Site 1/Email"
+    }
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:42Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:Site 1/Email"
+   },
+   "attributes": [
+    "at:Scan Event 0/Name",
+    "at:Scan Event 0/Serial Number"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:43Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:Scan Event 0/Name"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Owner",
+   "decision": "accept",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Active",
+   "decision": "reject",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Name",
+   "decision": "reject",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Notes",
+   "decision": "reject",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Owner",
+   "decision": "reject",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Version",
+   "decision": "reject",
+   "report": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/Purchase Date",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/IP Address 2",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/Ports~1Protocols",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/Purchase Date 2",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 1/a~1b~0c 2",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ct:ot:Scan Event 0",
+   "decision": "accept",
+   "clears": 24,
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Site 1",
+   "decision": "reject",
+   "report": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:48Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Scan Event 0/Name"
+    },
+    {
+     "key": "th:at:Site 1/Email"
+    }
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/Notes",
+   "decision": "reject",
+   "report": "b257d3c28be5205ad5e6cea40a63b22c350c0f8a663c9e9685285093fc417af5",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:59:57Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:30.479Z",
+   "t1": "2026-12-16T08:59:30.568Z",
+   "extra": {
+    "key": "ot:Scan Event 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Scan Event 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:30.663Z",
+   "t1": "2026-12-16T08:59:30.797Z",
+   "extra": {
+    "key": "at:Scan Event 0/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:30.886Z",
+   "t1": "2026-12-16T08:59:30.962Z",
+   "extra": {
+    "key": "at:Scan Event 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:31.057Z",
+   "t1": "2026-12-16T08:59:31.147Z",
+   "extra": {
+    "key": "at:Scan Event 0/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:31.219Z",
+   "t1": "2026-12-16T08:59:31.504Z",
+   "extra": {
+    "key": "at:Scan Event 0/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Notes 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:31.599Z",
+   "t1": "2026-12-16T08:59:31.680Z",
+   "extra": {
+    "key": "at:Scan Event 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:31.744Z",
+   "t1": "2026-12-16T08:59:31.814Z",
+   "extra": {
+    "key": "at:Scan Event 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:31.900Z",
+   "t1": "2026-12-16T08:59:31.982Z",
+   "extra": {
+    "key": "at:Scan Event 0/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:32.071Z",
+   "t1": "2026-12-16T08:59:32.346Z",
+   "extra": {
+    "key": "at:Scan Event 0/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:32.433Z",
+   "t1": "2026-12-16T08:59:32.518Z",
+   "extra": {
+    "key": "at:Site 1/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:32.594Z",
+   "t1": "2026-12-16T08:59:32.882Z",
+   "extra": {
+    "key": "at:Site 1/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:32.989Z",
+   "t1": "2026-12-16T08:59:33.066Z",
+   "extra": {
+    "key": "at:Site 1/IP Address 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/IP Address 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:33.169Z",
+   "t1": "2026-12-16T08:59:33.514Z",
+   "extra": {
+    "key": "at:Site 1/a~1b~0c 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/a~1b~0c 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:33.614Z",
+   "t1": "2026-12-16T08:59:33.684Z",
+   "extra": {
+    "key": "at:Site 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:33.782Z",
+   "t1": "2026-12-16T08:59:33.870Z",
+   "extra": {
+    "key": "at:Site 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:33.971Z",
+   "t1": "2026-12-16T08:59:34.052Z",
+   "extra": {
+    "key": "at:Site 1/Notes 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Notes 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:34.150Z",
+   "t1": "2026-12-16T08:59:34.249Z",
+   "extra": {
+    "key": "at:Site 1/Purchase Date 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Purchase Date 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:34.346Z",
+   "t1": "2026-12-16T08:59:34.433Z",
+   "extra": {
+    "key": "at:Site 1/Version 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Version 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:34.519Z",
+   "t1": "2026-12-16T08:59:34.788Z",
+   "extra": {
+    "key": "at:Scan Event 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:34.872Z",
+   "t1": "2026-12-16T08:59:34.964Z",
+   "extra": {
+    "key": "ot:Site 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Site 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:38.760Z",
+   "t1": "2026-12-16T08:59:38.954Z",
+   "extra": {
+    "key": "at:Scan Event 0/Notes",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:39.158Z",
+   "t1": "2026-12-16T08:59:39.280Z",
+   "extra": {
+    "key": "at:Scan Event 0/Active",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:39.489Z",
+   "t1": "2026-12-16T08:59:39.666Z",
+   "extra": {
+    "key": "at:Scan Event 0/IP Address",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/IP Address",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:39.945Z",
+   "t1": "2026-12-16T08:59:40.251Z",
+   "extra": {
+    "key": "at:Scan Event 0/Cost~0Center",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Cost~0Center",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:40.478Z",
+   "t1": "2026-12-16T08:59:40.785Z",
+   "extra": {
+    "key": "ct:ot:Scan Event 0",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:Scan Event 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:41.008Z",
+   "t1": "2026-12-16T08:59:41.201Z",
+   "extra": {
+    "key": "ot:Site 1",
+    "rp": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Site 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:41.488Z",
+   "t1": "2026-12-16T08:59:41.730Z",
+   "extra": {
+    "key": "at:Site 1/Purchase Date",
+    "rp": "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 1/Purchase Date",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 0",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:42.008Z",
+   "t1": "2026-12-16T08:59:42.884Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|t1",
+     "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|t2",
+     "known:th:at:Scan Event 0/Name",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t1",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t2",
+     "known:ot:Site 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:Site 1/Email"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 1",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:43.548Z",
+   "t1": "2026-12-16T08:59:44.191Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|t1",
+     "known:th:at:Site 1/Email",
+     "known:th:at:Scan Event 0/Name",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t1",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t2",
+     "known:ot:Site 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Site 1/Email",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      2
+     ],
+     "labels": [
+      "at:Scan Event 0/Serial Number",
+      "at:Scan Event 0/Name"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 2",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:44.673Z",
+   "t1": "2026-12-16T08:59:45.102Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Scan Event 0/Name"
+    ],
+    "ref": "known:th:at:Scan Event 0/Name"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Scan Event 0/Name",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 3",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:45.844Z",
+   "t1": "2026-12-16T08:59:46.051Z",
+   "extra": {
+    "key": "at:Scan Event 0/Owner",
+    "rp": "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 4",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:47.278Z",
+   "t1": "2026-12-16T08:59:47.628Z",
+   "extra": {
+    "ref": "known:th:at:Scan Event 0/Name",
+    "items": [
+     "at:Scan Event 0/Active",
+     "at:Site 1/Purchase Date",
+     "at:Scan Event 0/Notes",
+     "at:Scan Event 0/Owner",
+     "at:Scan Event 0/Version",
+     "at:Scan Event 0/Name"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Scan Event 0/Name",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 5",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:48.112Z",
+   "t1": "2026-12-16T08:59:48.307Z",
+   "extra": {
+    "ref": "known:ot:Site 1",
+    "items": [
+     "at:Site 1/Purchase Date 2",
+     "at:Site 1/Purchase Date",
+     "ot:Site 1",
+     "at:Site 1/Ports~1Protocols",
+     "at:Site 1/IP Address 2",
+     "at:Site 1/a~1b~0c 2"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Scan Event 0/Start",
+     "ct:ot:Scan Event 0",
+     "at:Site 1/Version 2",
+     "at:Site 1/Purchase Date 3"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Site 1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 9",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:55.607Z",
+   "t1": "2026-12-16T08:59:56.240Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|t1",
+     "known:th:at:Site 1/Email",
+     "split:4f191cd5922f2eaab2845c0136a72366650fca7ab5a35ddded51a4f1a929aca4|th:at:Site 1/Email|",
+     "known:th:at:Scan Event 0/Name",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t1",
+     "331edd40b858e9ab788401393ec0079f7c9db9bddd1b39545910d7fccc9f315e|t2",
+     "known:ot:Site 1",
+     "b257d3c28be5205ad5e6cea40a63b22c350c0f8a663c9e9685285093fc417af5|t1",
+     "b257d3c28be5205ad5e6cea40a63b22c350c0f8a663c9e9685285093fc417af5|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Scan Event 0/Name",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 3,
+     "label": "th:at:Site 1/Email"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 10",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:59:57.090Z",
+   "t1": "2026-12-16T08:59:57.310Z",
+   "extra": {
+    "key": "at:Scan Event 0/Notes",
+    "rp": "b257d3c28be5205ad5e6cea40a63b22c350c0f8a663c9e9685285093fc417af5"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Notes",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 13",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T09:00:02.680Z",
+   "t1": "2026-12-16T09:00:03.014Z",
+   "extra": {
+    "key": "at:Scan Event 0/Notes",
+    "rp": "b257d3c28be5205ad5e6cea40a63b22c350c0f8a663c9e9685285093fc417af5"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Notes",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  }
+ ]
+}

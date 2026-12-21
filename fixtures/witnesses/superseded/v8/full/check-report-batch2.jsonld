@@ -1,0 +1,38 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "batch": "2/2",
+  "round": 1,
+  "promptSha256": "d03c81d455493bd1537599f4a4f3bdef0219015baf3270c35fb5efcac91737ef",
+  "proposalSha256": "ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-RANGE-UNRESOLVED",
+      "key": "ct:ot:Hard Drive",
+      "field": "relation",
+      "value": "bfo:BFO_0000176",
+      "rule": "R-S8",
+      "message": "relation bfo:BFO_0000176: the domain/range check needs a referentClass not yet mapped."
+    },
+    {
+      "code": "W-CHK-ICE-REFERENT",
+      "key": "ot:Software",
+      "field": "referentClass",
+      "value": "cco:ont00000853",
+      "rule": "R-S5",
+      "message": "referentClass cco:ont00000853 (Descriptive Information Content Entity) is information content; check the record is about information."
+    },
+    {
+      "code": "W-CHK-RANGE-UNRESOLVED",
+      "key": "at:Software/Installed On",
+      "field": "relation",
+      "value": "bfo:BFO_0000084",
+      "rule": "R-S8",
+      "message": "relation bfo:BFO_0000084: the domain/range check needs a referentClass not yet mapped."
+    }
+  ]
+}

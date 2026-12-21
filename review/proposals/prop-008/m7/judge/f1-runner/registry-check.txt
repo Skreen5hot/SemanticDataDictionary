@@ -1,0 +1,1 @@
+ok: 547 registry rows recompute (current and superseded), the term-list hash matches, all 545 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule

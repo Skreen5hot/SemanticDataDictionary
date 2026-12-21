@@ -29,6 +29,10 @@ export function ancestors(curie) {
   const out = new Set(); anc.set(curie, out);
   const t = TERMS.get(curie); if (!t) return out;
   for (const s of t.superclasses || []) { const c = iriToCurie(s); out.add(c); for (const x of ancestors(c)) out.add(x); }
+  // and the term list's `bfo_ancestors` (ADR-009): the named-superclass chain stops at a BFO class that is not a term of
+  // the list (bfo:BFO_0000144, process profile), which lost bfo:BFO_0000003 (occurrent) for 74 classes (judge's M5 fix,
+  // V-S10 seed m5-v1.0-1; tools/lib/nsc-spec.mjs had it since rc.3)
+  for (const b of t.bfo_ancestors || []) out.add(iriToCurie(b));
   return out;
 }
 export const isOrDescends = (c, d) => c === d || ancestors(c).has(d);

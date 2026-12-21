@@ -1,0 +1,19 @@
+Case (unclassified): the Split dialog refuses with "Choose some but not all of the attributes about this thing." Pinned
+seed m8-p-a, session 25, step 16. Page ff4167b8.
+Classification: S2 FAMILY, goes with the reversal. The failure needs a cross-section merge.
+
+The cross-section merge is at step 7 (acts.json act 3 of the export at step 18): Merge with... on t3 in section Reply
+d64eb29e, chose "t1". The act joins d64eb29e|t3 with 45b8bd90|t1, a thing of another section. The page then shows the
+merge note on d64eb29e's t1 block, with two blocks for t1.
+
+Step 16, in section Reply d64eb29e, on the block t3 `a team (Civilian Role)` (it holds three attributes: a-b-c-2-5,
+a-b-c-3-6 and purchase-date-3), Split... with only ...~1purchase-date-3 checked, then Split:
+- The page shows "Choose some but not all of the attributes about this thing." That text is not in RV-O1's vocabulary.
+- It makes no split. No split act is exported.
+
+What the spec requires, for a block not in a cross-section merge: SDD R-S39 (spec/sdd-service.md): a split's
+`attributes` "MUST be a proper, non-empty subset of the attributes about the thing in the SDD being written (else
+E-ACC-THING-ACT)". One of three is such a subset.
+
+Here the thing split is a thing that a cross-section merge took. Under S2 B that merge cannot be made, so this case
+goes with the reversal.

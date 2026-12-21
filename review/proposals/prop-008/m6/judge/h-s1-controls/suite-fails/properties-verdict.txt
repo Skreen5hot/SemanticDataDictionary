@@ -1,0 +1,13 @@
+::error title=V-S3 violation::{"clause":"planted failing clause (H-S1 control)","seed":"h-s1-control-suite-fails/V-S3/g3/0","detail":"planted"}
+::warning title=H-S1 properties incomplete::{"what":"V-S1: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S2: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S4: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S5: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S6: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S7: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S8: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S9: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"V-S10: did not run"}
+::warning title=H-S1 properties incomplete::{"what":"below the stated n","detail":"--scale 0.05"}
+::notice title=H-S1 properties::{"verdict":"violated","violations":1,"incomplete":10,"reasons":["V-S1: did not run","V-S2: did not run","V-S4: did not run","V-S5: did not run","V-S6: did not run","V-S7: did not run","V-S8: did not run","V-S9: did not run","V-S10: did not run","below the stated n"],"env":{"node":"v25.2.1","os":"win32 10.0.19045 x64","cpu":"AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ","cpuCount":8,"memoryBytes":10646876160,"chromium":null,"jobs":8,"scale":0.05,"runTag":"h-s1-control-suite-fails","workDir":"C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-YrcO5U","startedAt":"2026-12-13T12:05:22.056Z","termsSha256":"a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39","cliSha256":"3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c","impl":"src/cli/sdd.mjs","g3Factor":1,"g3":{"contracts":10,"origin":{"hand":6,"nsc-gen-json":4},"attempts":{"hand":7,"nsc-gen-json":4},"admitted":{"hand":6,"nsc-gen-json":4},"refusalCodes":{"NSC-R06":1},"valueKinds":{"decimal":9,"uri":8,"datetime":10,"time":9,"date":6,"integer":10,"string":12,"binary":8,"boolean":6,"object":2},"slotKinds":{"type":22,"attribute":80,"reference":9,"containment":12},"readiness":{"blocked":6,"ready":4},"noArtifact":0,"twoArtifacts":2,"noRecordedDigest":3,"withExtension":10,"entities":{"1":4,"2":3,"3":1,"4":1,"5":1},"collectionsPerEntity":{"1":13,"2":1,"3":8}},"finishedAt":"2026-12-13T12:05:36.273Z","totalMs":14218,"cliCalls":70,"cliMsSum":67787},"props":{"V-S3":{"n":10,"pass":9,"violated":1,"incomplete":0}}}
+::error title=H-S1 properties::1 case(s) violate a property: the release fails

@@ -1,0 +1,350 @@
+event 4: paste (4853 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 6: paste (4816 characters): Rejected: 6 problem(s). Nothing from this reply can be used.
+event 8: paste (4782 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 16: Split dialog lists ["at:Größe 0/URL","at:object-type-attribute~1gro-e-0~1a-b-c-1","at:object-type-attribute~1gro-e-0~1active-3"]; checking ["at:object-type-attribute~1gro-e-0~1active-3","at:object-type-attribute~1gro-e-0~1a-b-c-1"]
+event 17: Split enabled: true
+event 17: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"f75dbd71","items":["at:object-type-attribute~1gro-e-0~1a-b-c-1","at:object-type-attribute~1gro-e-0~1active-3"]}]}
+event 21: Merge dialog, choosing "t2" (recorded "t2")
+before event 22 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "f75dbd71"
+ ],
+ "items": [
+  {
+   "key": "ot:Größe 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Größe 0/URL",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1a-b-c-1",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1active-3",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1cafe-1-1",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1start-4",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1status-5",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/IP Address",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1name-6",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Purchase Date 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1purchase-date-0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1owner-2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Größe 0/Capacity GB",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/URL 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1capacity-gb-2-7",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1name-2-8",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Purchase Date 3",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Cost~0Center",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t1 cco:ont00000711 (Semi-automatic Pistol) From the LLM's replyPath like C:\\Assets\\export\\ and a literal \\n and \\u2028 escape textot:Größe 0 at:Größe 0/URLThe records of ot:Größe 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t1",
+   "section": "f75dbd71",
+   "own": "Split from t1 cco:ont00000711 (Semi-automatic Pistol) Clear decision Reject thing"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t2 cco:ont00001382 (Electronic Cash) From the LLM's replyFinance cost center codeat:Größe 0/Capacity GBEvidence 1 for ot:Größe 0. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t3 cco:ont00000547 (Telescope) From the LLM's replyFinance cost center codeot:object-type~1cafe-1-1The records of ot:object-type~1cafe-1-1 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t4 cco:ont00001140 (Flywheel) From the LLM's replythe purchase of itat:Café 1/Purchase Date 2 at:object-type-attribute~1cafe-1~1start-4Evidence 1 for ot:object-type~1cafe-1-1. Reject thingMerge with…"
+  }
+ ]
+}
+after event 22: {
+ "message": "",
+ "sections": [
+  "f75dbd71"
+ ],
+ "items": [
+  {
+   "key": "ot:Größe 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Größe 0/URL",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1a-b-c-1",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1active-3",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1cafe-1-1",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1start-4",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1status-5",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/IP Address",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1name-6",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Purchase Date 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1purchase-date-0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1owner-2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Größe 0/Capacity GB",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/URL 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-0~1capacity-gb-2-7",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1cafe-1~1name-2-8",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Purchase Date 3",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Cost~0Center",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "f75dbd71",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "f75dbd71",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t1 cco:ont00000711 (Semi-automatic Pistol) From the LLM's replyPath like C:\\Assets\\export\\ and a literal \\n and \\u2028 escape textot:Größe 0 at:Größe 0/URLThe records of ot:Größe 0 are about this. t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject "
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t1",
+   "section": "f75dbd71",
+   "own": "Split from t1 cco:ont00000711 (Semi-automatic Pistol) Clear decision Reject thing"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t3 cco:ont00000547 (Telescope) From the LLM's replyFinance cost center codeot:object-type~1cafe-1-1The records of ot:object-type~1cafe-1-1 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "f75dbd71",
+   "own": "t4 cco:ont00001140 (Flywheel) From the LLM's replythe purchase of itat:Café 1/Purchase Date 2 at:object-type-attribute~1cafe-1~1start-4Evidence 1 for ot:object-type~1cafe-1-1. Reject thingMerge with…"
+  }
+ ]
+}

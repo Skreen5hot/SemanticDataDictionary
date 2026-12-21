@@ -1,0 +1,5 @@
+NODE_OPTIONS=--import=file:///C:/Users/aaron/AppData/Local/Temp/tmp.pmOEfpg514/guard-silent/harness/netguard.mjs
+node v25.2.1
+MINGW64_NT-10.0-19045 x86_64
+scale 0.05, seed h-s1-control-guard-silent, suites V-S3
+network interfaces:

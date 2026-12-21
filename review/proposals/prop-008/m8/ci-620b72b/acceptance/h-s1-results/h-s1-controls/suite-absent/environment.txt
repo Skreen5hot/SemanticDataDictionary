@@ -1,0 +1,9 @@
+NODE_OPTIONS=--import=file:///tmp/tmp.JJOJRiMTck/suite-absent/harness/netguard.mjs
+node v22.23.5
+Linux x86_64
+scale 0.05, seed h-s1-control-suite-absent, suites V-S3
+network interfaces:
+    lo
+  eth0
+  ens1
+docker0

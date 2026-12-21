@@ -1,0 +1,78 @@
+10/300  V-O1 1/10  V-O2 10/10  V-O3 10/10  157 s
+20/300  V-O1 7/20  V-O2 20/20  V-O3 20/20  225 s
+30/300  V-O1 12/30  V-O2 30/30  V-O3 30/30  339 s
+40/300  V-O1 18/40  V-O2 40/40  V-O3 40/40  444 s
+50/300  V-O1 22/50  V-O2 50/50  V-O3 50/50  580 s
+60/300  V-O1 26/60  V-O2 60/60  V-O3 60/60  712 s
+70/300  V-O1 32/70  V-O2 70/70  V-O3 70/70  826 s
+80/300  V-O1 39/80  V-O2 80/80  V-O3 80/80  928 s
+90/300  V-O1 43/90  V-O2 90/90  V-O3 90/90  1037 s
+100/300  V-O1 47/100  V-O2 100/100  V-O3 100/100  1179 s
+110/300  V-O1 52/110  V-O2 110/110  V-O3 110/110  1289 s
+120/300  V-O1 57/120  V-O2 120/120  V-O3 120/120  1422 s
+130/300  V-O1 63/130  V-O2 130/130  V-O3 130/130  1541 s
+140/300  V-O1 70/140  V-O2 140/140  V-O3 140/140  1615 s
+150/300  V-O1 75/150  V-O2 150/150  V-O3 150/150  1719 s
+160/300  V-O1 81/160  V-O2 160/160  V-O3 160/160  1834 s
+170/300  V-O1 89/170  V-O2 170/170  V-O3 170/170  1959 s
+180/300  V-O1 94/180  V-O2 180/180  V-O3 180/180  2075 s
+190/300  V-O1 100/190  V-O2 190/190  V-O3 190/190  2144 s
+200/300  V-O1 105/200  V-O2 200/200  V-O3 200/200  2246 s
+210/300  V-O1 111/210  V-O2 210/210  V-O3 210/210  2350 s
+220/300  V-O1 117/220  V-O2 220/220  V-O3 220/220  2470 s
+230/300  V-O1 120/230  V-O2 230/230  V-O3 230/230  2574 s
+240/300  V-O1 127/240  V-O2 240/240  V-O3 240/240  2667 s
+250/300  V-O1 131/250  V-O2 250/250  V-O3 250/250  2787 s
+260/300  V-O1 135/260  V-O2 260/260  V-O3 260/260  2908 s
+270/300  V-O1 143/270  V-O2 270/270  V-O3 270/270  3023 s
+280/300  V-O1 146/280  V-O2 280/280  V-O3 280/280  3138 s
+290/300  V-O1 150/290  V-O2 290/290  V-O3 290/290  3273 s
+300/300  V-O1 155/300  V-O2 300/300  V-O3 300/300  3432 s
+
+V-O1 155/300 · V-O2 300/300 · V-O3 300/300 · crashed 0 · 3433 s · CLI calls 2925
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 50618 pass, 0 fail
+  V-O1  FAIL  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 802 pass, 7 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 1813 pass, 0 fail
+  V-O1  FAIL  the page validates a reply exactly when the CLI does (reliance): 1800 pass, 13 fail
+  V-O1  pass  the decisions shown are exactly those held: 99047 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 7225 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 21147 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 43791 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 300 pass, 0 fail
+  V-O1  FAIL  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 274 pass, 26 fail
+  V-O1  pass  Reject thing rejects the items about the thing: 738 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 2603 pass, 0 fail
+  V-O1  pass  V-O1 the save: no save gives "This save would not record your decisions as made, on {key}.": 873 pass, 0 fail
+  V-O1  FAIL  every SDD saved records exactly the decisions held (CV-O3 v1.0): 29967 pass, 39 fail
+  V-O1  FAIL  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 9341 pass, 1 fail
+  V-O1  FAIL  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 3752 pass, 154 fail
+  V-O1  FAIL  V-O1 acts as performed: each act with the time of the click: 3707 pass, 199 fail
+  V-O1  pass  each thing a saved mapping names has its reply's class and label: 870 pass, 0 fail
+  V-O1  pass  no saved thing classed as information content without a confirmation: 1129 pass, 0 fail
+  V-O1  pass  confirmations change only on Confirm assessed: 1970 pass, 0 fail
+  V-O1  FAIL  V-O1 acts as performed: an act on an item names the reply it was made on: 744 pass, 1 fail
+  V-O1  pass  a confirmation is the name and time of its Confirm assessed act: 198 pass, 0 fail
+  V-O1  pass  a prompt built over a previous SDD names it: 29 pass, 0 fail
+  V-O1  pass  a merge is recorded as a merge note: 114 pass, 0 fail
+  V-O1  pass  a merge changes no decision: 1945 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order: 188 pass, 0 fail
+  V-O1  pass  a refused save shows its refusal: 319 pass, 0 fail
+  V-O1  pass  each carried mapping not decided again is byte-identical: 403 pass, 0 fail
+  V-O1  pass  a split is recorded as a split block: 199 pass, 0 fail
+  V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 199 pass, 0 fail
+  V-O1  pass  a split changes no decision: 3362 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 299 pass, 0 fail
+  V-O1  pass  Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected: 249 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 49 pass, 0 fail
+  V-O1  FAIL  V-O1 acts as performed: every Clear decision with the act it clears: 2001 pass, 6 fail
+  V-O1  pass  no relation outside the chooser's candidates at the act: 224 pass, 0 fail
+  V-O1  pass  a session whose previous SDD is not the one its prompts name saves nothing: 20 pass, 0 fail
+  V-O1  pass  V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text and no act: 1 pass, 0 fail
+  V-O1  pass  after a rejected paste the next save is byte-identical (PR-O3(a)): 6 pass, 0 fail
+  V-O1  pass  Reject thing reconsiders a carried item about the thing that no validated reply covers: 9 pass, 0 fail
+  V-O1  pass  Reject thing changes an item only to Rejected or Reconsidering: 4 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 300 pass, 0 fail
+  V-O3  pass  an unquoted text is fixed UI text or RV-O1 vocabulary: 906373 pass, 0 fail
+  V-O3  pass  a quoted text is a substring of the reliance set: 1071222 pass, 0 fail
+  V-O3  pass  no element created from a paste (markup): 5852 pass, 0 fail
+  V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 27715 pass, 0 fail

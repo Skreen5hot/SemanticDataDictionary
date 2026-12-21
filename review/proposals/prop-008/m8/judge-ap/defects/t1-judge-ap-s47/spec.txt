@@ -1,0 +1,30 @@
+T1 through Reject thing, the fresh seed judge-ap-ff4167b8. Sessions 47, 50 and 63 share one cause, so this file covers
+all three; each session's clicks and acts are in its own directory.
+  s47 step 15: at:object-type-attribute~1network-0~1gro-e-4
+  s50 step 10: at:object-type-attribute~1licence-0~1url-2-5
+  s63 step 24: at:Licence 0/Purchase Date, at:Licence 0/URL
+Classification: HARNESS. The page is right. No cross-section merge before the failing click; s47 makes one later, at
+step 20.
+
+The pattern in each session:
+- The item is rejected by Reject thing or Reject in an earlier reply's section: s47 Reply 03cb60ae step 3, s50 Reply
+  ae1dd43b step 2, s63 Reply ba240371 step 3.
+- A later validated reply is pasted: s47 at step 9 (Reply 54787c15), s50 at steps 4 and 7, s63 at steps 6, 8, 15, 16
+  and 19.
+- Then Reject thing is pressed on a block of the EARLIER section, a reply thing (not a known thing).
+- The page leaves the item unchanged and records no act for it.
+
+What the spec requires: CV-O2, "The proposal shown for an item": for an item that is not accepted in this session,
+the proposal shown is "that of the latest validated reply that covers it (the reply it is shown with, above), a
+rejected item included".
+
+"Scope across sections" says an attribute is "currently about T when the proposal currently shown for it has T as its
+`about`". It also says: "A reply's thing is named by its reply's report and its id: the same id in another report is
+another thing, and Reject thing on one never reaches the items currently about the other." The repeat rule says the
+same: "A rejected item shows the latest validated reply that covers it."
+
+So each item is currently about a thing of the later reply. Reject thing on the earlier reply's block does not reach
+it, and no act is right.
+
+Harness defect (mine): for a decided item the model took its `about` from the reply the item was rejected on, not from
+the reply it now shows. So it counted the item as reached and as "same name, another reply".

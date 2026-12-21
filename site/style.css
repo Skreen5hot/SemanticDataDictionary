@@ -133,3 +133,166 @@ body.project-open #message { margin-left: 312px; max-width: 900px; bottom: 36px;
   .sidebar { position: static; height: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
   body.project-open #message { margin-left: 12px; }
 }
+/* v1.0: things first */
+.things { margin: 8px 0 16px; }
+.thing { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; background: var(--card); }
+.thing.split { border-left-style: dashed; }
+.thing-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 600; }
+.thing-items { margin-top: 8px; padding-left: 12px; border-left: 1px solid var(--line); }
+.tag { color: var(--muted); font-weight: 400; }
+.about-group { margin: 8px 0 16px; }
+.relation select { font: inherit; max-width: 100%; }
+.choices { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.thing:focus { outline: 2px solid var(--accent); }
+/* UAT-1 (2026-12-18), the mapping card: CV-O2. The three value states differ by more than color, as in the approved
+   mockup (m8/mockup-blade-server): the LLM's recommendation a dashed outline in its own hue; the previous SDD's value a
+   grey fill with muted text; the value selected for saving a solid accent border, a thicker left edge and bold text.
+   A cell that holds no value (no reply, no previous SDD, nothing selected) is plain, muted and italic. */
+:root { --llm: #6a4c93; --prev: #5f5e58; --sel: #2d5b8a; }
+@media (prefers-color-scheme: dark) { :root { --llm: #c3a8e6; --prev: #a3a097; --sel: #8bb4dd; } }
+.type-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; background: var(--card); }
+.card-title { font-size: 1rem; color: var(--fg); }
+.card-contained { margin: 0 0 8px; color: var(--muted); }
+.glance { display: grid; gap: 6px; margin: 8px 0 12px; padding: 8px; border-left: 3px solid var(--accent); }
+.answer-label { font-weight: 600; }
+.answer-label::after { content: ':'; }
+.item-title { font-size: .95rem; color: var(--fg); }
+/* Readable names in the card are quoted elements in the body font, with no chip (as in the sidebar). Keys and CURIEs
+   in an item's details, and the rows of RV-O4, keep the code look. */
+.type-card .q, .mapping-view .q, .card-item .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; }
+.card-item .item-details .q, .card-item .problem-row .q, .type-card .item-details .q, .type-card .problem-row .q {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg); padding: 0 4px; }
+/* The value states. */
+.answer-recommended, .answer-selected, table.values .value { display: inline-block; border-radius: 5px; padding: 1px 7px; }
+.answer-recommended, table.values td.col-llm:has(.value-source) .value { border: 1px dashed var(--llm); color: var(--llm); }
+table.values td.col-previous:has(.value-source) .value { border: 1px solid var(--line); background: var(--quote); color: var(--prev); }
+.answer-selected, .card-item.accept table.values td.col-selected .value, .mapping-view table.values td.col-selected .value {
+  border: 1px solid var(--sel); border-left: 4px solid var(--sel); font-weight: 700; }
+.answer-nothing, table.values td.col-llm:not(:has(.value-source)) .value, table.values td.col-previous:not(:has(.value-source)) .value,
+.card-item:not(.accept) table.values td.col-selected .value { color: var(--muted); font-style: italic; padding-left: 0; }
+table.values { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
+table.values th, table.values td { text-align: left; vertical-align: top; padding: 4px 6px; }
+table.values thead th.col-llm { color: var(--llm); }
+table.values thead th.col-selected { color: var(--sel); }
+table.values .value-source, .glance .value-source { display: block; font-weight: 400; font-size: .85em; color: var(--muted); margin-top: 2px; }
+.glance .value-source { display: inline; margin-left: 4px; }
+.relation-line { font-weight: 600; margin: 6px 0 2px; }
+.end-type { margin: 0 0 2px; color: var(--muted); }
+.item-controls { margin-top: 8px; }
+.controls-heading { margin: 0 0 4px; font-size: .9rem; }
+/* Each control on its own row: the button at its natural width, its effect line beside it. */
+.item-controls > .acts { display: block; }
+.control { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 10px; align-items: center; margin: 6px 0 0; }
+.control > button { justify-self: start; }
+.control:has(> [data-for="keep"]) > button, .control:has(> [data-for="reconsider"]) > button { background: transparent; color: var(--accent); }
+.effect { margin: 0; font-size: .85em; color: var(--muted); }
+.item-details { margin-top: 8px; }
+.item-details > summary { cursor: pointer; color: var(--muted); }
+.item-outcome { margin-top: 8px; padding: 8px; border-left: 4px solid var(--bad); }
+.outcome-head { font-weight: 700; margin: 0 0 4px; }
+.mapping-view { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; }
+.preview-note { font-size: .85em; }
+/* UAT-2 (2026-12-19, CV-O4): a saved SDD's cards and relationship index, read-only. Names in the body font (as the
+   type cards); keys and CURIEs in the details keep the code look; an end is a link to its node's card. */
+.saved-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; background: var(--card); outline: none;
+  scroll-margin: 12px 0 40px; } /* a focused card is never left under the fixed status bar (26px) */
+.saved-card:focus { box-shadow: 0 0 0 3px var(--accent); }
+.saved-card-title { font-size: 1rem; color: var(--fg); font-weight: 600; margin: 0 0 4px; } /* as the approved card's .card-title */
+.saved-card .q, .relationship-index .q, .item > .rel-text .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0;
+  overflow-wrap: break-word; } /* names break between words, not inside one; the details' keys and hashes still break anywhere */
+.saved-card .item-details .q, .relationship-index .item-details .q {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg); padding: 0 4px; overflow-wrap: anywhere; }
+table.saved-values { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
+table.saved-values th, table.saved-values td { text-align: left; vertical-align: top; padding: 4px 6px; }
+table.saved-values tbody th { font-weight: 600; width: 13em; }
+.connections h5 { margin: 10px 0 4px; font-size: .9rem; color: var(--fg); font-weight: 600; } /* as the approved card's .controls-heading */
+.connections h6 { margin: 6px 0 2px; font-size: .85rem; color: var(--fg); font-weight: 600; }
+.rel-row { border-left: 3px solid var(--line); padding: 4px 8px; margin: 4px 0; }
+.rel-text { margin: 0; font-weight: 600; }
+.rel-row .accepted-by { font-size: .85em; color: var(--muted); }
+/* Accepted by: the name and the time each unbroken; a narrow pane wraps between them, never inside either. */
+.saved-card .accepted-by .q, .relationship-index .accepted-by .q { white-space: nowrap; }
+.rel-end.unresolved { font-weight: 400; font-style: italic; color: var(--muted); }
+.relationship-index { margin: 0 0 16px; }
+.saved-cards > h3, .relationship-index > h3 { color: var(--fg); } /* as the approved card's group headings (h3) */
+/* UAT-3 (2026-12-19), merge clarity: CV-O2 *The planned structure*. The figure is drawn by the page in HTML and CSS: the
+   thing node above, each field node below it, joined to it by a line whose arrowhead is at the thing node. The lines
+   are drawing only (aria-hidden); they are not relations and are never saved. */
+.item-controls > .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.secondary { background: transparent; color: var(--accent); }
+.thing.draft.has-merge { display: grid; grid-template-columns: minmax(0, max-content) minmax(16em, 1fr); column-gap: 16px; align-items: start; }
+.thing.draft.has-merge > * { grid-column: 1 / -1; }
+.thing.draft.has-merge > .structure { grid-column: 1; grid-row: 1; }
+.thing.draft.has-merge > .merge-place { grid-column: 2; grid-row: 1; }
+@media (max-width: 760px) { .thing.draft.has-merge { display: block; } }
+.structure { margin: 0 0 8px; padding: 8px 12px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); width: fit-content; max-width: 100%; }
+.structure-head p { margin: 0; }
+.structure-caption { font-weight: 600; font-size: .9rem; }
+.structure-caption.selected { color: var(--ok); }
+.structure-legend { font-size: .8rem; color: var(--muted); margin-bottom: 8px !important; }
+.structure-graph { margin-top: 6px; }
+.structure-thing { display: block; text-align: left; background: var(--card); color: var(--fg); border: 2px solid var(--accent); border-radius: 6px;
+  padding: 4px 12px; font-weight: 600; max-width: 100%; }
+.structure-thing-line { display: block; }
+.structure-merged { display: block; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.structure-thing .tag { display: block; font-size: .8rem; }
+.structure-thing .q, .structure-field .q, .merge-status .q, .merge-not-ready .q, .refusal-text .q, .dialog-merge .choice-body .q,
+.dialog-merge .dialog-title .q, .dialog-merge-effect .q {
+  font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; overflow-wrap: break-word; }
+/* The lines: a rail from the arrowhead under the thing node down to the last field, a stub to each field node. */
+.structure-fields { position: relative; margin-left: 20px; padding-top: 12px; }
+.structure-fields::before { content: ''; position: absolute; left: -5px; top: 0; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--accent); }
+.structure-fields::after { content: ''; position: absolute; left: 0; top: 8px; height: 5px; border-left: 2px solid var(--accent); }
+.structure-branch { position: relative; padding: 4px 0 4px 26px; }
+.structure-link { position: absolute; left: 0; top: 0; width: 22px; height: 50%; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+.structure-branch:not(:last-child)::before { content: ''; position: absolute; left: 0; top: 50%; bottom: 0; border-left: 2px solid var(--accent); }
+.structure-field { display: inline-flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; text-align: left; background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; max-width: 100%; }
+.structure-field-name { font-weight: 600; }
+.structure-field-status { font-size: .85em; color: var(--muted); }
+.structure-field.selected { border-color: var(--ok); }
+.structure-field.selected .structure-field-status { color: var(--ok); }
+.structure-field.rejected { border-color: var(--bad); }
+.structure-field.rejected .structure-field-status { color: var(--bad); }
+.structure-field.undecided { border-style: dashed; }
+.structure-empty { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.structure-thing:focus-visible, .structure-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The merge's place, beside the figure. */
+.merge-place { display: grid; gap: 8px; margin: 0 0 8px; }
+.merge-note { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 8px 12px; background: var(--card); }
+.merge-note:focus { outline: 2px solid var(--accent); }
+.merge-status { margin: 0 0 6px; font-weight: 600; color: var(--fg); }
+.merge-not-ready { margin: 0 0 4px; font-weight: 600; color: var(--bad); }
+.merge-note .control { grid-template-columns: max-content 1fr; }
+.merge-details, .thing-details, .refusal-details, .dialog-merge-details { margin-top: 6px; }
+.merge-details > summary, .thing-details > summary, .refusal-details > summary, .dialog-merge-details > summary { cursor: pointer; color: var(--muted); }
+.thing-details .detail, .merge-details .detail { margin: 4px 0; }
+/* The mapping review: the title opens the comparison, the effect lines and the details. */
+.item-review > summary { cursor: pointer; list-style-position: inside; }
+.item-review > summary > h4 { display: inline; margin: 0; font-size: .95rem; color: var(--fg); }
+.item-review[open] > summary { margin-bottom: 4px; }
+.item-review-body { padding: 4px 0 4px 12px; border-left: 2px solid var(--line); margin: 4px 0 6px; }
+.effects { margin: 6px 0; display: grid; gap: 2px; }
+/* A refused save for a merge not ready to save. */
+div.refusal .refusal-text { margin: 0; }
+/* The readable Merge dialog. */
+.dialog-merge { max-width: 40em; }
+.dialog-title { font-weight: 600; }
+.merge-choice .choice { align-items: flex-start; }
+.choice-body > span { display: block; }
+.choice-thing { font-weight: 600; }
+.choice-fields, .choice-reply { font-size: .9em; color: var(--muted); }
+.dialog-merge-effect { font-weight: 600; }
+.dialog-merge-no-accept { color: var(--muted); }
+
+/* J-M8-10 (2026-12-19): every dialog fits the viewport; a long choice list scrolls inside it, and the title, texts,
+   buttons and details stay reachable (the dialog itself scrolls if they alone exceed it). */
+.backdrop { overflow: hidden; }
+.dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow-y: auto; box-sizing: border-box; }
+.dialog > * { flex: 0 0 auto; }
+.dialog > .choices { flex: 0 1 auto; min-height: 4.5em; overflow-y: auto; overscroll-behavior: contain; }
+.merge-choice .choice { display: flex; flex-wrap: nowrap; gap: 8px; }
+.merge-choice .choice > input { flex: none; margin-top: 4px; }
+.merge-choice .choice-body { flex: 1 1 auto; min-width: 0; }
+.dialog > .choices { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 0; }

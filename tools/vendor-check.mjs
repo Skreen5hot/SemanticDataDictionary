@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES = [['edge-project-store', 'EPS'], ['nsc', 'NSC validator'], ['sdd-v1.2.0', 'SDD v1.2.0 (sdd-work/1 replay)'],
-  ['sdd-v2.0.0-rc.2', 'SDD v2.0.0-rc.2 (sdd-work/2 replay, with its resources)'], ['nsc-gen', 'NSC-GEN (test only, G3)']];
+  ['sdd-v2.0.0-rc.2', 'SDD v2.0.0-rc.2 (sdd-work/2 replay, with its resources)'], ['sdd-v2.0.0', 'SDD v2.0.0 (sdd-work/3 replay, with its resources; prop-008 M3)'], ['nsc-gen', 'NSC-GEN (test only, G3)']];
 const COMMIT = /commit `([0-9a-f]{40})`/;
 const ROW = /^\| `([^`]+)` \| `([0-9a-f]{64})` \| ([0-9]+) \|$/;
 

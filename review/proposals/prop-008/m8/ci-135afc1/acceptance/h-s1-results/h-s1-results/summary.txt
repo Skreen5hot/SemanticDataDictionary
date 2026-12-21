@@ -1,0 +1,7 @@
+PASS  guard control (process): a guarded fetch and net.connect are logged, 2 of 2 lines
+PASS  guard control (child): a fetch in a child node process is logged, 1 of 1 line
+PASS  runner: 641 pass, 0 fail, 0 pending, exit 0
+PASS  property suites: every suite ran at the stated n and passed
+SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+PASS  guard log: empty: no network attempt
+H-S1 pass (exit 0): 0 failed, 0 incomplete

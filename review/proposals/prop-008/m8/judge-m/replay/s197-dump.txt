@@ -1,0 +1,658 @@
+event 4: paste (2838 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 6: paste (4446 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 17: paste (3219 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 20: Split dialog lists ["at:object-type-attribute~1ticket-2~1status-9","at:object-type-attribute~1ticket-2~1start-11","at:object-type-attribute~1ticket-2~1label-12","at:object-type-attribute~1ticket-2~1status-2-15","at:object-type-attribute~1ticket-2~1code-18"]; checking ["at:object-type-attribute~1ticket-2~1label-12","at:object-type-attribute~1ticket-2~1status-9","at:object-type-attribute~1ticket-2~1status-2-15","at:object-type-attribute~1ticket-2~1start-11"]
+event 21: Split enabled: true
+event 21: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"5beee579","items":["at:object-type-attribute~1ticket-2~1status-9","at:object-type-attribute~1ticket-2~1start-11","at:object-type-attribute~1ticket-2~1label-12","at:object-type-attribute~1ticket-2~1status-2-15"]}]}
+event 28: paste (3655 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 34: paste (1959 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 48: paste (3247 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 50: paste (1989 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 68: paste (2527 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 79: paste (4058 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 86: paste (1989 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 90: paste (3212 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 92: paste (3236 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 136: paste (2559 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 137: paste (1852 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 138: paste (3564 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 144: Split dialog lists ["at:object-type-attribute~1ticket-2~1cost-center-2-10","at:object-type-attribute~1ticket-2~1label-12","at:object-type-attribute~1ticket-2~1label-2-13","at:object-type-attribute~1ticket-2~1code-18"]; checking ["at:object-type-attribute~1ticket-2~1code-18","at:object-type-attribute~1ticket-2~1label-12"]
+event 145: Split enabled: true
+event 145: after Split: {"message":"","blocks":[{"thing":"th:ot:object-type~1ticket-2-2","known":true,"splitFrom":null,"section":"2e28715b","items":["at:object-type-attribute~1ports-protocols-0~1code-2-2"]},{"thing":"ot:object-type~1gro-e-1-1","known":true,"splitFrom":null,"section":"42c8065c","items":["ot:object-type~1gro-e-1-1","at:object-type-attribute~1gro-e-1~1owner-8","at:object-type-attribute~1gro-e-1~1cost-center-7"]},{"thing":"th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2","known":true,"splitFrom":null,"section":"42c8065c","items":["at:object-type-attribute~1gro-e-1~1ip-address-6"]},{"thing":"ot:object-type~1ticket-2-2","known":true,"splitFrom":null,"section":"683ff631","items":["ot:object-type~1ticket-2-2","at:object-type-attribute~1ticket-2~1cost-center-2-10","at:object-type-attribute~1ticket-2~1label-2-13"]},{"thing":null,"known":false,"splitFrom":"ot:object-type~1ticket-2-2","section":"683ff631","items":["at:object-type-attribute~1ticket-2~1label-12","at:object-type-attribute~1ticket-2~1code-18"]},{"thing":"th:at:object-type-attribute~1ports-protocols-0~1code-3-4","known":true,"splitFrom":null,"section":"683ff631","items":["at:object-type-attribute~1ticket-2~1status-9"]}]}
+event 149: Merge dialog, choosing "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2" (recorded "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2")
+event 154: Merge dialog, choosing "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2" (recorded "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2")
+event 159: Merge dialog, choosing "th:at:object-type-attribute~1ports-protocols-0~1code-3-4" (recorded "th:at:object-type-attribute~1ports-protocols-0~1code-3-4")
+before event 160 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "2e28715b",
+  "42c8065c",
+  "683ff631"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1ports-protocols-0-0",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1url-0",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1serial-number-5",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-2-2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-1",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1email-19",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-4-20",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:object-type~1gro-e-1-1",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1cost-center-7",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1ip-address-6",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1status-21",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1ip-address-2-22",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1start-11",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-2-15",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-3-16",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1notes-17",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1ticket-2-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-10",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-2-13",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-12",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "split:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-18",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "split:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-9",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1url-14",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1active-23",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1owner-2-24",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:ot:object-type~1ticket-2-2 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1code-3-4. Clear decision",
+   "section": "2e28715b",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+  },
+  {
+   "text": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1code-3-4. Clear decision",
+   "section": "683ff631",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t1 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t1 cco:ont00000048 (Random Wire Antenna) From the LLM's replyPhysical IT equipment tracked by the asset teamot:object-type~1ports-protocols-0-0The records of ot:object-type~1ports-protocols-0-0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t2 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t2 cco:ont00001008 (Biological Weapon) From the LLM's replya supplierat:object-type-attribute~1ports-protocols-0~1code-3-4 at:object-type-attribute~1ports-protocols-0~1serial-number-5Evidence 1 for ot:object-type~1ports-protocols-0-0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t3 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t3 cco:ont00000602 (ITF Barcode) From the LLM's replya supplierat:object-type-attribute~1ports-protocols-0~1code-3-4Evidence 2 for ot:object-type~1ports-protocols-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 Known from the previous SDD cco:ont00001008 (Biological Weapon) th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 of Reply 683ff631 is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 683ff631. Go to the merge th:ot:object-type~1ticket-2-2 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1code-3-4. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "42c8065c",
+   "attrs": "data-testid=thing data-thing=t1 data-report=42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "42c8065c",
+   "own": "t1 cco:ont00001364 (Interval Measurement Information Content Entity) From the LLM's replya licence agreementat:object-type-attribute~1gro-e-1~1ip-address-6Evidence 1 for ot:object-type~1gro-e-1-1. No item of this reply is about this thing, so it will not be saved. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "ot:object-type~1gro-e-1-1",
+   "report": "42c8065c",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1gro-e-1-1 data-report=42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b data-known= data-token=k:ot:object-type~1gro-e-1-1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "42c8065c",
+   "own": "ot:object-type~1gro-e-1-1 Known from the previous SDD cco:ont00000379 (Act of Representative Communication) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+   "report": "42c8065c",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 data-report=42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 data-merged-into=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "42c8065c",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 Known from the previous SDD cco:ont00000602 (ITF Barcode) th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4 of Reply 683ff631 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=t1 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-token=r2:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "t1 cco:ont00000746 (Combustion Engine) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1url-14 at:object-type-attribute~1ticket-2~1start-11Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1ticket-2-2",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1ticket-2-2 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-known= data-token=k:ot:object-type~1ticket-2-2 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "ot:object-type~1ticket-2-2 Known from the previous SDD cco:ont00001346 (Legal Instrument) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-split-from=ot:object-type~1ticket-2-2 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:object-type~1ticket-2-2",
+   "section": "683ff631",
+   "own": "Split from ot:object-type~1ticket-2-2 cco:ont00001346 (Legal Instrument) Clear decision Reject thing"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 Known from the previous SDD cco:ont00001008 (Biological Weapon) th:ot:object-type~1ticket-2-2 of Reply 2e28715b is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 2e28715b. Go to the merge th:at:object-type-attribute~1ports-protocols-0~1code-3-4 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1code-3-4. Clear decision Reject thingMerge with…"
+  }
+ ]
+}
+after event 160: {
+ "message": "",
+ "sections": [
+  "2e28715b",
+  "42c8065c",
+  "683ff631"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1ports-protocols-0-0",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1url-0",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1serial-number-5",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-2-2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-1",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1email-19",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-4-20",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "2e28715b",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1ip-address-6",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1gro-e-1-1",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1cost-center-7",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": "known:ot:object-type~1gro-e-1-1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1status-21",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1gro-e-1~1ip-address-2-22",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "42c8065c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1start-11",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-2-15",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-3-16",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1notes-17",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1ticket-2-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-10",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-2-13",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-12",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "split:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-18",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "split:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1status-9",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1url-14",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1active-23",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1owner-2-24",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "683ff631",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:ot:object-type~1ticket-2-2 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "2e28715b",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+  },
+  {
+   "text": "t1 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "42c8065c",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+  },
+  {
+   "text": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "683ff631",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t1 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t1 cco:ont00000048 (Random Wire Antenna) From the LLM's replyPhysical IT equipment tracked by the asset teamot:object-type~1ports-protocols-0-0The records of ot:object-type~1ports-protocols-0-0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t2 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t2 cco:ont00001008 (Biological Weapon) From the LLM's replya supplierat:object-type-attribute~1ports-protocols-0~1code-3-4 at:object-type-attribute~1ports-protocols-0~1serial-number-5Evidence 1 for ot:object-type~1ports-protocols-0-0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=t3 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "t3 cco:ont00000602 (ITF Barcode) From the LLM's replya supplierat:object-type-attribute~1ports-protocols-0~1code-3-4Evidence 2 for ot:object-type~1ports-protocols-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "report": "2e28715b",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 data-report=2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "2e28715b",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 Known from the previous SDD cco:ont00001008 (Biological Weapon) th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 of Reply 683ff631 is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 683ff631. Go to the merge t1 of Reply 42c8065c is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 42c8065c. Go to the merge th:ot:object-type~1ticket-2-2 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 are to be merged; th"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "report": "42c8065c",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 data-report=42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "42c8065c",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 Known from the previous SDD cco:ont00001008 (Biological Weapon) th:ot:object-type~1ticket-2-2 of Reply 2e28715b is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 2e28715b. Go to the merge th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 of Reply 683ff631 is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 683ff631. Go to the merge t1 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4 are to be merged; the "
+  },
+  {
+   "thing": "ot:object-type~1gro-e-1-1",
+   "report": "42c8065c",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1gro-e-1-1 data-report=42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b data-known= data-token=k:ot:object-type~1gro-e-1-1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "42c8065c",
+   "own": "ot:object-type~1gro-e-1-1 Known from the previous SDD cco:ont00000379 (Act of Representative Communication) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t1",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=t1 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-token=r2:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "t1 cco:ont00000746 (Combustion Engine) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1url-14 at:object-type-attribute~1ticket-2~1start-11Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1ticket-2-2",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1ticket-2-2 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-known= data-token=k:ot:object-type~1ticket-2-2 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "ot:object-type~1ticket-2-2 Known from the previous SDD cco:ont00001346 (Legal Instrument) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-split-from=ot:object-type~1ticket-2-2 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:object-type~1ticket-2-2",
+   "section": "683ff631",
+   "own": "Split from ot:object-type~1ticket-2-2 cco:ont00001346 (Legal Instrument) Clear decision Reject thing"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "report": "683ff631",
+   "attrs": "data-testid=thing data-thing=th:at:object-type-attribute~1ports-protocols-0~1code-3-4 data-report=683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723 data-known= data-token=k:th:at:object-type-attribute~1ports-protocols-0~1code-3-4 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "683ff631",
+   "own": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4 Known from the previous SDD cco:ont00001008 (Biological Weapon) th:ot:object-type~1ticket-2-2 of Reply 2e28715b is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 2e28715b. Go to the merge t1 of Reply 42c8065c is merged into th:at:object-type-attribute~1ports-protocols-0~1code-3-4; the merge is on its block in Reply 42c8065c. Go to the merge th:at:object-type-attribute~1ports-protocols-0~1code-3-4 and th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2 are to be merged; the "
+  }
+ ]
+}

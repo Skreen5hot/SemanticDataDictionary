@@ -2,13 +2,16 @@
 // (draft 2019-09) and schemas/proposal-v1.schema.json (draft 2020-12). Pure.
 //
 // Supported: boolean schemas, $ref (local "#/..." pointers only), type, enum, const, minLength, maxLength,
-// pattern, required, properties, additionalProperties, items (single schema), minItems, if/then/else.
+// pattern, required, properties, additionalProperties, items (single schema), minItems, if/then/else; v1.0 (prop-008):
+// uniqueItems (schemas/proposal-v3.schema.json: a thing's evidence, R-S36) and allOf, anyOf, oneOf (the v4 artifact
+// schemas; no input schema of the core uses them).
 // Annotation-only keywords (title, description, $schema, $id, contentMediaType, contentEncoding) are ignored.
 //
 // Errors: {pointer, keyword, detail}, in a deterministic traversal order:
 //   per instance node: type (stops the node on failure), enum, const, minLength, maxLength, pattern,
 //   required (in the schema's array order), if/then/else (only the nested errors of then/else are reported,
-//   never an umbrella error, R-S3), properties/additionalProperties (in instance key order), minItems, items.
+//   never an umbrella error, R-S3), properties/additionalProperties (in instance key order), minItems, uniqueItems,
+//   items, allOf (each branch's errors), anyOf, oneOf (one umbrella error each; branches are evaluated silently).
 
 import { esc } from './canonical.mjs';
 
@@ -119,9 +122,19 @@ export function validate(schema, instance, { firstOnly = false } = {}) {
     }
     if (Array.isArray(v)) {
       if (typeof s.minItems === 'number' && v.length < s.minItems) fail({ pointer: ptr, keyword: 'minItems', detail: v.length });
+      if (s.uniqueItems === true && v.some((x, i) => v.slice(0, i).some((y) => deepEqual(x, y)))) {
+        fail({ pointer: ptr, keyword: 'uniqueItems', detail: null });
+      }
       if (s.items !== undefined && !Array.isArray(s.items)) {
         v.forEach((item, i) => { if (!walk(s.items, item, ptr + '/' + i, sink)) ok = false; });
       }
+    }
+    if (Array.isArray(s.allOf)) for (const sub of s.allOf) if (!walk(sub, v, ptr, sink)) ok = false;
+    if (Array.isArray(s.anyOf) && !s.anyOf.some((sub) => walk(sub, v, ptr, () => {}))) {
+      fail({ pointer: ptr, keyword: 'anyOf', detail: null });
+    }
+    if (Array.isArray(s.oneOf) && s.oneOf.filter((sub) => walk(sub, v, ptr, () => {})).length !== 1) {
+      fail({ pointer: ptr, keyword: 'oneOf', detail: null });
     }
     return ok;
   }

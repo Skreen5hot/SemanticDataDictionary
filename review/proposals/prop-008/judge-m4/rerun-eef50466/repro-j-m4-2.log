@@ -1,0 +1,15 @@
+### split
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. split held: {"splits":["Split from t1"],"merges":[],"confirmations":[]}
+3. the same reply pasted again (identical bytes): {"splits":["Split from t1"],"merges":[],"confirmations":[]}
+4. Save SDD: things [{"key":"ot:Organization","class":"cco:ont00001180","splitFrom":null,"confirmation":null},{"key":"th:at:Organization/Name","class":"cco:ont00001180","splitFrom":"ot:Organization","confirmation":null}]
+### merge
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. merge held: {"splits":[],"merges":["t2 and t1 will be saved as ot:Organization. Clear decision"],"confirmations":[]}
+3. the same reply pasted again (identical bytes): {"splits":[],"merges":["t2 and t1 will be saved as ot:Organization. Clear decision"],"confirmations":[]}
+4. Save SDD: things [{"key":"ot:Organization","class":"cco:ont00001180","splitFrom":null,"confirmation":null}]
+### confirm
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. confirm held: {"splits":[],"merges":[],"confirmations":["Evidence and rationale assessed by Dana. This records a review of them; it identifies no individual. Clear decision"]}
+3. the same reply pasted again (identical bytes): {"splits":[],"merges":[],"confirmations":["Evidence and rationale assessed by Dana. This records a review of them; it identifies no individual. Clear decision"]}
+4. Save SDD: things [{"key":"ot:Organization","class":"cco:ont00001180","splitFrom":null,"confirmation":null},{"key":"th:at:Organization/Cost Center","class":"cco:ont00000965","splitFrom":null,"confirmation":{"by":"Dana","at":"2026-12-13T01:48:17Z"}}]

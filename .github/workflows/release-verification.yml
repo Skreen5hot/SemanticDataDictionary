@@ -1,7 +1,7 @@
 name: Release verification (V-S properties, envelopes)
 
 # Milestone 4 on the reference environment (bench/config.json): ubuntu-24.04, Node 22, Chromium via Playwright.
-# Runs the independent property suite (OS-3: G1/K1 and G3, V-S1–V-S8 at the stated n) and the SDD §8 envelopes (OS-6).
+# Runs the independent property suite (OS-3: G1/K1, G3 and G4, V-S1–V-S10 at the stated n) and the SDD §8 envelopes (OS-6).
 # Results are uploaded as artifacts and summarised as run annotations (::notice::), which are publicly readable.
 on:
   push:
@@ -37,13 +37,14 @@ jobs:
         run: |
           node bench/run.mjs --runs 5 | tee bench-out.json
           node -e "const o=JSON.parse(require('fs').readFileSync('bench/results.jsonl','utf8').trim().split('\n').pop()); console.log('::notice title=bench::'+JSON.stringify(o))"
-      - name: Properties V-S1–V-S8 (OS-3, full n; G1 and G3)
+      - name: Properties V-S1–V-S10 (OS-3, full n; G1, G3 and G4)
         run: node harness/props/v-s.mjs --seed rc-${{ github.sha }} --out vs-results.json
-      # The run fails the job on any failed case (it exits 1). The verdict tells a violation (a completed case broke a
-      # property) from an incomplete case (a harness exception); either one fails the release (M3 point 9).
+      # The run fails the job on any failed case (it exits 1). The verdict tells a violation (exit 1: a completed case
+      # broke a property) from an incomplete run (exit 3: a harness exception, a suite that did not run, a clause not
+      # judged, or below the stated n); only a pass (exit 0) passes the release (M3 point 9; review of eb3de95, point 7).
       - name: Property verdict
         if: always()
-        run: node tools/props-verdict.mjs vs-results.json --title properties
+        run: node tools/props-verdict.mjs vs-results.json --title properties --expect V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10 --require-full
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -53,7 +54,8 @@ jobs:
             bench/results.jsonl
             os1-judge.txt
 
-  # OO-2: browser properties V-O1–V-O3 over n = 300 G2 sessions (SDD-operator §9), on the same reference environment.
+  # OO-2: browser properties V-O1–V-O3 of SDD-operator v1.0 over n = 300 sessions (SDD-operator §9), on the same
+  # reference environment, by harness/props/v-o10.mjs (the v1.0 page; harness/props/v-o.mjs judged the pre-v1.0 page).
   browser-properties:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -70,14 +72,12 @@ jobs:
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Properties V-O1–V-O3 (OO-2, n = 300)
-        run: node harness/props/v-o.mjs --n 300 --seed rc-vo-${{ github.sha }} --out v-o-results.json --shots v-o-shots --jobs 3
+        run: node harness/props/v-o10.mjs --n 300 --seed rc-vo-${{ github.sha }} --out v-o-results.json --jobs 3
       - name: Browser property verdict
         if: always()
-        run: node tools/props-verdict.mjs v-o-results.json --title "browser properties"
+        run: node tools/props-verdict.mjs v-o-results.json --title "browser properties" --expect V-O1,V-O2,V-O3 --require-full
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: browser-properties
-          path: |
-            v-o-results.json
-            v-o-shots/
+          path: v-o-results.json

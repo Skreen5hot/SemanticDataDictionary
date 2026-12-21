@@ -1,0 +1,188 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Person 0",
+   "keys": [
+    "ot:Person 0",
+    "at:Person 0/Notes",
+    "at:Person 0/Start"
+   ],
+   "by": "",
+   "at": "2026-12-14T18:33:05Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Notes",
+   "decision": "accept",
+   "report": "af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T18:33:08Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Person 0/Notes",
+   "decision": "accept",
+   "clears": 1,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T18:33:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Person 0",
+   "decision": "reject",
+   "report": "83dd452059912e4f7c3487356f45e0f4767d46fe99d127e723d937688678e6d8",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T18:33:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Person 0/Start",
+   "decision": "accept",
+   "report": "83dd452059912e4f7c3487356f45e0f4767d46fe99d127e723d937688678e6d8",
+   "by": "Alice",
+   "at": "2026-12-14T18:33:13Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T18:33:05.394Z",
+   "t1": "2026-12-14T18:33:05.485Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Person 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 0,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T18:33:08.004Z",
+   "t1": "2026-12-14T18:33:08.112Z",
+   "extra": {
+    "key": "at:Person 0/Notes",
+    "rp": "af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 4,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T18:33:09.480Z",
+   "t1": "2026-12-14T18:33:09.555Z",
+   "extra": {
+    "key": "at:Person 0/Notes",
+    "rp": "af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 7,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T18:33:10.810Z",
+   "t1": "2026-12-14T18:33:10.861Z",
+   "extra": {
+    "ref": "af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709|t1",
+    "items": [],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 17,
+   "by": "Alice",
+   "t0": "2026-12-14T18:33:13.606Z",
+   "t1": "2026-12-14T18:33:13.669Z",
+   "extra": {
+    "key": "at:Person 0/Start",
+    "rp": "83dd452059912e4f7c3487356f45e0f4767d46fe99d127e723d937688678e6d8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Person 0/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+H-O3 against http://127.0.0.1:59408/ (Chromium 141.0.7390.37)
+FAIL  W-PRJ-Δ15: two null-equivalents entries in a project: two acts in the work file, each with its name and its own window; the SDD saved holds the latest; the saved SDD's review details hold the work file's acts (CV-O3, CV-O4, V-O1; J-M6-1, J-M6-2): the work file holds, after the three Accepts, exactly two null-equivalents acts: [["decide","ot:Organization","accept","2026-12-14T00:12:33Z"],["decide","at:Organization/Name","accept","2026-12-14T00:12:33Z"],["decide","at:Organization/Cost Center","accept","2026-12-14T00:12:33Z"],["setNullEquivalents","at:Organization/Cost Center","TBD, N/A"]]: got 4, want 5
+
+1 of 1 H-O3 checks failed

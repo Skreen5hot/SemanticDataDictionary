@@ -1,0 +1,105 @@
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	﻿2026-12-14T17:49:53.1911691Z ##[group]Run node harness/props/v-o10.mjs --n 300 --seed rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6 --out v-o-results.json --jobs 3
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:49:53.1912560Z ^[[36;1mnode harness/props/v-o10.mjs --n 300 --seed rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6 --out v-o-results.json --jobs 3^[[0m
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:49:53.1949937Z shell: /usr/bin/bash -e {0}
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:49:53.1950356Z ##[endgroup]
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:50:26.5845001Z 10/300  V-O1 10/10  V-O2 10/10  V-O3 10/10  33 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:51:07.5762007Z 20/300  V-O1 20/20  V-O2 20/20  V-O3 20/20  74 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:51:54.9335632Z 30/300  V-O1 30/30  V-O2 30/30  V-O3 30/30  121 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:52:24.9526781Z 40/300  V-O1 40/40  V-O2 40/40  V-O3 40/40  151 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:53:20.7771990Z 50/300  V-O1 50/50  V-O2 50/50  V-O3 50/50  207 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:53:59.7021603Z 60/300  V-O1 60/60  V-O2 60/60  V-O3 60/60  246 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:54:57.4371364Z 70/300  V-O1 70/70  V-O2 70/70  V-O3 70/70  304 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:55:37.3111793Z 80/300  V-O1 80/80  V-O2 80/80  V-O3 80/80  344 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:56:15.7876350Z 90/300  V-O1 90/90  V-O2 90/90  V-O3 90/90  382 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:56:43.2792712Z 100/300  V-O1 99/100  V-O2 100/100  V-O3 100/100  410 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:57:29.5587591Z 110/300  V-O1 109/110  V-O2 110/110  V-O3 110/110  456 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:57:54.0030538Z 120/300  V-O1 119/120  V-O2 120/120  V-O3 120/120  481 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:58:38.2907096Z 130/300  V-O1 129/130  V-O2 130/130  V-O3 130/130  525 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T17:59:23.6141439Z 140/300  V-O1 139/140  V-O2 140/140  V-O3 140/140  570 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:00:04.2209011Z 150/300  V-O1 149/150  V-O2 150/150  V-O3 150/150  611 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:00:57.1635151Z 160/300  V-O1 159/160  V-O2 160/160  V-O3 160/160  664 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:01:35.2164389Z 170/300  V-O1 169/170  V-O2 170/170  V-O3 170/170  702 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:02:16.8950448Z 180/300  V-O1 179/180  V-O2 180/180  V-O3 180/180  743 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:02:53.8079735Z 190/300  V-O1 189/190  V-O2 190/190  V-O3 190/190  780 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:03:18.6077988Z 200/300  V-O1 199/200  V-O2 200/200  V-O3 200/200  805 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:03:58.6676173Z 210/300  V-O1 209/210  V-O2 210/210  V-O3 210/210  845 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:04:40.8239146Z 220/300  V-O1 219/220  V-O2 220/220  V-O3 220/220  887 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:05:49.3449015Z 230/300  V-O1 229/230  V-O2 230/230  V-O3 230/230  956 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:06:24.1647226Z 240/300  V-O1 239/240  V-O2 240/240  V-O3 240/240  991 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:07:12.2351526Z 250/300  V-O1 249/250  V-O2 250/250  V-O3 250/250  1039 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:07:54.7753118Z 260/300  V-O1 259/260  V-O2 260/260  V-O3 260/260  1081 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:08:28.9244252Z 270/300  V-O1 269/270  V-O2 270/270  V-O3 270/270  1115 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:08:56.1832921Z 280/300  V-O1 279/280  V-O2 280/280  V-O3 280/280  1143 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:09:43.8631656Z 290/300  V-O1 289/290  V-O2 290/290  V-O3 290/290  1190 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.4752683Z 300/300  V-O1 299/300  V-O2 300/300  V-O3 300/300  1240 s
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.5998363Z 
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.5999742Z V-O1 299/300 · V-O2 300/300 · V-O3 300/300 · crashed 0 · 1240 s · CLI calls 2836
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6001060Z   V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 60401 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6002206Z   V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 752 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6002961Z   V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 1731 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6003565Z   V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 1731 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6004188Z   V-O1  FAIL  the decisions shown are exactly those held: 96999 pass, 26 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6004750Z   V-O1  pass  acceptorName changes only on the name act: 7149 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6005147Z   V-O1  pass  relations change only on the Relation act: 23577 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6006472Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading: 1406 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6008013Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name: 8786 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6008835Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 8786 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6009426Z   V-O1  FAIL  an act changes decisions only for the keys it names: 41616 pass, 2 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6009979Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name: 7380 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6011157Z   V-O1  FAIL  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 2632 pass, 8 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6012199Z   V-O1  pass  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 8760 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6013201Z   V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 3730 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6013960Z   V-O1  pass  V-O1 acts as performed: each act with the time of the click: 3730 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6014732Z   V-O1  pass  V-O1 the save: no save gives "This save would not record your decisions as made, on {key}.": 892 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6015290Z   V-O1  FAIL  every SDD saved records exactly the decisions held (CV-O3 v1.0): 32037 pass, 14 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6015928Z   V-O1  pass  V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing: 1170 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6016481Z   V-O1  pass  a merge is recorded as a merge note: 128 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6017016Z   V-O1  pass  a merge changes no decision: 1942 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6017615Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made: 2066 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6018365Z   V-O1  pass  each thing a saved mapping names has its reply's class and label: 916 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6018933Z   V-O1  pass  V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with: 5401 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6019476Z   V-O1  pass  no saved thing classed as information content without a confirmation: 1079 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6019977Z   V-O1  pass  a confirmation is the name and time of its Confirm assessed act: 139 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6021438Z   V-O1  pass  a split is recorded as a split block: 173 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6022049Z   V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 173 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6022499Z   V-O1  pass  a split changes no decision: 2794 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6022866Z   V-O1  pass  Accept all N decides exactly N undecided items: 306 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6023449Z   V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 306 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6024250Z   V-O1  pass  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 306 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6025066Z   V-O1  pass  V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing: 34 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6025613Z   V-O1  pass  a prompt built over a previous SDD names it: 29 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6026069Z   V-O1  pass  V-O1 acts as performed: an act on an item names the reply it was made on: 715 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6026636Z   V-O1  pass  a refused save shows its refusal: 326 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6027221Z   V-O1  pass  Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected: 241 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6027795Z   V-O1  pass  Reject thing rejects the items about the thing: 718 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6028194Z   V-O1  pass  confirmations change only on Confirm assessed: 1359 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6028737Z   V-O1  pass  V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one: 215 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6029344Z   V-O1  pass  V-O1 acts as performed: every Clear decision with the act it clears: 2111 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6029870Z   V-O1  pass  a session whose previous SDD is not the one its prompts name saves nothing: 22 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6030569Z   V-O1  pass  V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order: 189 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6031067Z   V-O1  pass  no relation outside the chooser's candidates at the act: 231 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6031527Z   V-O1  pass  each carried mapping not decided again is byte-identical: 327 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6032050Z   V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 46 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6032588Z   V-O1  pass  after a rejected paste the next save is byte-identical (PR-O3(a)): 8 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6033748Z   V-O1  pass  V-O1 (Task G; CV-O2, SDD R-S39 rules (1) and (4)): a merge note of two things of one reply names, once a mapping accepted on that reply names each thing (so that both are things of the act), the survivor R-S39 gives for the decisions held, a thing being a referent only while its type is accepted on that reply: 172 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6034898Z   V-O1  pass  V-O1 (CV-O2, 2026-12-14): a save commits an uncommitted null-equivalents entry first and includes it: 7 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6035658Z   V-O1  pass  Reject thing reconsiders a carried item about the thing that no validated reply covers: 4 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6036357Z   V-O1  pass  V-O1 (Task G; CV-O2, CV-O3, SDD R-S39): at a save, each merge note names as its survivor the key the SDD written gives the merged thing: 7 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6036910Z   V-O2  pass  the request log after load is empty: 300 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6037307Z   V-O3  pass  an unquoted text is fixed UI text or RV-O1 vocabulary: 936242 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6037733Z   V-O3  pass  a quoted text is a substring of the reliance set: 1120016 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6038126Z   V-O3  pass  no element created from a paste (markup): 5932 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6038561Z   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 27841 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-14T18:10:33.6350054Z ##[error]Process completed with exit code 1.
+browser-properties	Browser property verdict	﻿2026-12-14T18:10:33.6392347Z ##[group]Run node tools/props-verdict.mjs v-o-results.json --title "browser properties" --expect V-O1,V-O2,V-O3 --require-full
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6393058Z ^[[36;1mnode tools/props-verdict.mjs v-o-results.json --title "browser properties" --expect V-O1,V-O2,V-O3 --require-full^[[0m
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6430482Z shell: /usr/bin/bash -e {0}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6430698Z ##[endgroup]
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6836377Z ##[error]{"clause":"an act changes decisions only for the keys it names","seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100","detail":"act rejectThing: at:Person 0/Notes \"Accepted by Ж. Тестер 😀\" → \"Carried. The acceptance by Alice from the previous SDD is what will be saved.\""}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6839838Z ##[error]{"clause":"an act changes decisions only for the keys it names","seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100","detail":"act rejectThing: ot:Person 0 \"Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.\" → \"Rejected by Ж. Тестер 😀\""}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6842982Z ##[error]{"clause":"the decisions shown are exactly those held","seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100","detail":"step 7: at:Person 0/Notes reads \"Carried. The acceptance by Alice from the previous SDD is what will be saved.\", held \"Accepted by Ж. Тестер 😀\""}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6845540Z ##[error]{"clause":"the decisions shown are exactly those held","seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100","detail":"step 8: at:Person 0/Notes reads \"Carried. The acceptance by Alice from the previous SDD is what will be saved.\", held \"Accepted by Ж. Тестер 😀\""}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6848050Z ##[error]{"clause":"the decisions shown are exactly those held","seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100","detail":"step 9: at:Person 0/Notes reads \"Carried. The acceptance by Alice from the previous SDD is what will be saved.\", held \"Accepted by Ж. Тестер 😀\""}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6853312Z ##[notice]{"verdict":"violated","violations":1,"incomplete":0,"reasons":[],"env":{"node":"v22.23.5","os":"linux 7.0.0-1020-azure x64","cpuCount":4,"pageSha256":"b7a1c04f49af71d6666e871aa64479d520114d16ec2c702ba7f13627f9cc82eb","startedAt":"2026-12-14T17:49:53.483Z","chromium":"141.0.7390.37","finishedAt":"2026-12-14T18:10:33.508Z","runtimeSeconds":1240},"seed":"rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6","n":300,"cli":{"calls":2836,"netguardLogLines":0},"props":{"V-O1":{"n":300,"pass":299,"violated":1,"incomplete":0},"V-O2":{"n":300,"pass":300,"violated":0,"incomplete":0},"V-O3":{"n":300,"pass":300,"violated":0,"incomplete":0}}}
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6855695Z ##[error]1 case(s) violate a property: the release fails
+browser-properties	Browser property verdict	2026-12-14T18:10:33.6890578Z ##[error]Process completed with exit code 1.

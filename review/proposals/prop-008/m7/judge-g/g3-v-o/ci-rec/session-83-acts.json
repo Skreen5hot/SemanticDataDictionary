@@ -1,0 +1,385 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Laptop 0",
+    "at:Laptop 0/a~1b~0c",
+    "at:Laptop 0/Code",
+    "at:Laptop 0/Status"
+   ],
+   "reports": [
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72"
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T16:27:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Code",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Status",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/a~1b~0c",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Code",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/a~1b~0c",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Laptop 0/Code",
+   "text": "none",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:47Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Laptop 0/Code",
+   "text": "unknown , ? ,  —",
+   "by": "Bob",
+   "at": "2026-12-14T16:27:50Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Laptop 0/Status"
+   ],
+   "reports": [
+    "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90"
+   ],
+   "by": "Bob",
+   "at": "2026-12-14T16:27:52Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Status",
+   "decision": "accept",
+   "clears": 10,
+   "by": "Bob",
+   "at": "2026-12-14T16:27:53Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "acceptAll",
+   "step": 1,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:45.819Z",
+   "t1": "2026-12-14T16:27:45.981Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 3,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:46.828Z",
+   "t1": "2026-12-14T16:27:47.175Z",
+   "extra": {
+    "ref": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72|t1",
+    "items": [
+     "ot:Laptop 0",
+     "at:Laptop 0/a~1b~0c",
+     "at:Laptop 0/Code"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Laptop 0/Status"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 4,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:47.258Z",
+   "t1": "2026-12-14T16:27:47.396Z",
+   "extra": {
+    "ref": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90|t1",
+    "items": [
+     "ot:Laptop 0",
+     "at:Laptop 0/a~1b~0c",
+     "at:Laptop 0/Code"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Laptop 0/Status"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 5,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:47.490Z",
+   "t1": "2026-12-14T16:27:47.597Z",
+   "extra": {
+    "key": "at:Laptop 0/a~1b~0c",
+    "rp": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/a~1b~0c",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 6,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:47.811Z",
+   "t1": "2026-12-14T16:27:48.133Z",
+   "extra": {
+    "key": "at:Laptop 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "none",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Laptop 0/Code",
+     "nth": 0,
+     "v": "none",
+     "mode": "save"
+    },
+    {
+     "t": "save"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAllCancel",
+   "step": 7,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:49.427Z",
+   "t1": "2026-12-14T16:27:49.800Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Cancel"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 9,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:50.150Z",
+   "t1": "2026-12-14T16:27:50.164Z",
+   "extra": {
+    "key": "at:Laptop 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "none",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "unknown , ? ,  —",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Laptop 0/Code",
+     "nth": 0,
+     "v": "unknown , ? ,  —",
+     "mode": "enter"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 13,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:52.013Z",
+   "t1": "2026-12-14T16:27:52.104Z",
+   "extra": {
+    "ref": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90|t1",
+    "items": [
+     "ot:Laptop 0",
+     "at:Laptop 0/a~1b~0c",
+     "at:Laptop 0/Code"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Laptop 0/Status"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 16,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:52.299Z",
+   "t1": "2026-12-14T16:27:52.446Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 18,
+   "by": "Bob",
+   "t0": "2026-12-14T16:27:53.185Z",
+   "t1": "2026-12-14T16:27:53.246Z",
+   "extra": {
+    "key": "at:Laptop 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Status",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  }
+ ]
+}

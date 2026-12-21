@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT } from '../../site/project-mode.mjs';
-import { createSession } from '../../site/session.mjs';
+import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT, DRAFT_NOT_CONTINUED_TEXT } from '../../site/project-mode.mjs';
+import { createSession, EARLIER_SDD_TEXT, DRAFT_V3_TEXT, CONFIRMATION_TEXT, replyToken, thingsHeading } from '../../site/session.mjs';
 import { relationRangeFailure } from '../core/accept.mjs';
 import { buildSlots } from '../core/skeleton.mjs';
 import { indexTerms } from '../core/terms.mjs';
@@ -21,14 +21,17 @@ import { indexTerms } from '../core/terms.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
 const text = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const resourcesAt = (dir) => ({
-  template: text(`${dir}spec/prompt-template-v3.txt`),
-  proposalSchema: JSON.parse(text(`${dir}schemas/proposal-v2.schema.json`)),
+// v1.0 (M4): the current release reads template v4 and proposal schema v3; the pinned engines (rc.2, v2.0.0) read v3 and v2.
+const resourcesAt = (dir, template = 'prompt-template-v3.txt', proposal = 'proposal-v2.schema.json') => ({
+  template: text(`${dir}spec/${template}`),
+  proposalSchema: JSON.parse(text(`${dir}schemas/${proposal}`)),
   atlassianSchema: JSON.parse(text(`${dir}vendor/atlassian/assets-import-schema-2021_09_15.json`)),
   termList: JSON.parse(text(`${dir}ontology/term-list.json`)),
 });
-// As the page bundles them (tools/build-site.mjs): the current resources, and rc.2's pinned ones for sdd-work/2 replay.
-const RESOURCES = { ...resourcesAt(''), pinned: { 'sdd-v2.0.0-rc.2': resourcesAt('vendor/sdd-v2.0.0-rc.2/') } };
+// As the page bundles them (tools/build-site.mjs): the current resources, and the pinned engines' own for replay
+// (rc.2's for sdd-work/2, v2.0.0's for sdd-work/3).
+const RESOURCES = { ...resourcesAt('', 'prompt-template-v4.txt', 'proposal-v3.schema.json'),
+  pinned: { 'sdd-v2.0.0-rc.2': resourcesAt('vendor/sdd-v2.0.0-rc.2/'), 'sdd-v2.0.0': resourcesAt('vendor/sdd-v2.0.0/') } };
 const SCHEMA = new Uint8Array(read('fixtures/jira-assets/minimal-organization.json'));
 const SCHEMA_V2 = new Uint8Array(read('fixtures/jira-assets/minimal-organization-v2.json'));
 const PASTE = text('fixtures/witnesses/minimal/proposal-pasted.txt');
@@ -97,8 +100,8 @@ await test('M3-2: the first SDD from a schema in source/ is committed with the �
   return all(
     expect(eq(c.map((x) => x.path), [added.path]), `candidates ${JSON.stringify(c)}`),
     expect(sameBytes(bytes, SDD_WITNESS), 'the SDD is not minimal/sdd.jsonld byte for byte (format unchanged, §2)'),
-    // SDD-operator W-PRJ-N (N-4): tool `sdd` 2.0.0 (1.2.0 before).
-    expect(TOOL_VERSION === '2.0.0' && rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '2.0.0' }), `record ${JSON.stringify(rec)}`),
+    // SDD-operator W-PRJ-N (v1.0): tool `sdd` 3.0.0 (2.0.0 from N-4, 1.2.0 before).
+    expect(TOOL_VERSION === '3.0.0' && rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.0.0' }), `record ${JSON.stringify(rec)}`),
     expect(eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: added.path, sha256: added.sha256 }]), `inputs ${JSON.stringify(rec.inputs)}`),
     expect(JSON.parse(Buffer.from(bytes).toString()).source.sha256 === rec.inputs[0].sha256, 'SDD source.sha256 ≠ the structure input (§2 cross-check)'),
     expect(r.stages.sdd.status === 'ok' && r.stages.sdd.heads.length === 1, `sdd stage ${JSON.stringify(r.stages.sdd)}`),
@@ -627,7 +630,7 @@ await test('prop-006 Q3 condition 1: a project written by the M3 build still sho
   );
 });
 
-await test('prop-007 N-2 (prop-009: sdd-work/3): new sessions are sdd-work/3 and commit sddVersion 3; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed', async () => {
+await test('prop-007 N-2 (v1.0: sdd-work/4): new sessions are sdd-work/4 and commit sddVersion 4; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed', async () => {
   const frozen = JSON.parse(text('src/test/fixtures/m3-build-project.json'));
   const W1 = 'sdd/work/session-m3build00001.json';
   const doc = JSON.parse(Buffer.from(frozen.files[W1], 'base64').toString('utf8'));
@@ -642,14 +645,14 @@ await test('prop-007 N-2 (prop-009: sdd-work/3): new sessions are sdd-work/3 and
   let refused = null;
   const file = (await p.listSessions()).sessions.find((s) => s.id === 'm3draft00001').files[0];
   try { await p.resumeSession(file); } catch (e) { refused = e.code; }
-  // A new session on the same schema: sdd-work/2, and the SDD it commits is version 3.
+  // A new session on the same schema: sdd-work/4 (v1.0), and the SDD it commits is version 4.
   const s = await p.startSession({ input: { path: doc.basis.structure.path } });
   relay(s);
   const sdd = JSON.parse(Buffer.from(sddOf(s)).toString('utf8'));
   return all(
     expect(d && d.error === null && d.slots === 3 && d.decided === 3 && d.resumable === false, `draft ${JSON.stringify(d && { slots: d.slots, decided: d.decided, error: d.error, resumable: d.resumable })}`),
     expect(refused === 'EARLIER-FORMAT', `resume: ${refused}`),
-    expect(s.doc.format === 'sdd-work/3' && WORK_FORMAT === 'sdd-work/3' && sdd.sddVersion === 3, `format ${s.doc.format}, sddVersion ${sdd.sddVersion}`),
+    expect(s.doc.format === 'sdd-work/4' && WORK_FORMAT === 'sdd-work/4' && sdd.sddVersion === 4, `format ${s.doc.format}, sddVersion ${sdd.sddVersion}`),
     expect(sameBytes(sddOf(s), Buffer.from(SDD_WITNESS)), 'the committed SDD is minimal/sdd.jsonld (at masked)'),
   );
 });
@@ -810,7 +813,7 @@ await test('W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (
   return all(
     expect(bulk.ok && bulk.keys.length === 5, `bulk ${JSON.stringify(bulk)}`),
     expect(sameBytes(bytes, NSC_SDD), 'the SDD is not nsc/sdd.jsonld byte for byte'),
-    expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '2.0.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
+    expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.0.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
     expect(e1.name === CONTRACT_ID && target1 === e1.schema.path, `before v2: name ${e1.name}, target ${target1}`),
     expect(e2.schema?.path === v1.path && e2.schema?.newest === v2.path && p.rerunTarget(e2) === v2.path, `after v2 ${JSON.stringify(e2.schema)}`),
     expect(d.doc.basis.structure.path === v2.path && d.doc.basis.previous.path === out.sdd.path, `draft basis ${JSON.stringify(d.doc.basis)}`),
@@ -895,7 +898,9 @@ await test('W-PRJ-Δ7 (AC5): the frozen rc.2 project: every committed review reb
   return all(
     expect(problems.length === 0, problems.join('; ')),
     expect(eq(Object.keys(counts).sort(), Object.keys(RC2.draftCounts).sort()) && Object.entries(RC2.draftCounts).every(([k, v]) => eq(counts[k], v)), `drafts ${JSON.stringify(counts)}`),
-    expect(drafts.every((d) => d.error === null && d.resumable === true && d.findings.every((f) => f.code !== 'D5-TOOL-CHANGED')), `draft findings ${JSON.stringify(drafts.map((d) => [d.error, d.findings]))}`),
+    // v1.0 (CV-O4): a sdd-work/2 draft is listed with its counts but is not continued; it was started by tool 2.0.0, which
+    // D5 reports now that the tool is 3.0.0 (until rc.3 both were 2.0.0 and the drafts were resumable).
+    expect(drafts.every((d) => d.error === null && d.resumable === false && d.findings.some((f) => f.code === 'D5-TOOL-CHANGED' && f.was.version === '2.0.0' && f.now.version === '3.0.0')), `draft findings ${JSON.stringify(drafts.map((d) => [d.error, d.resumable, d.findings]))}`),
     expect(sdds.length === 3, `sdds ${sdds.length}`),
     expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'),
   );
@@ -913,9 +918,10 @@ await test('prop-009 §4.3: sdd-work/2 replay depends only on rc.2\'s pinned res
   };
   const withPinned = await run(changed); // the current template changed; the pinned resources supplied
   const { pinned: _a, ...unpinned } = RESOURCES;
-  const sameContent = await run(unpinned); // no pinned resources, but the current ones are rc.2's: they may replay
-  const { pinned: _b, ...unpinnedChanged } = changed;
-  const neither = await run(unpinnedChanged); // no pinned resources and other current ones: no rc.2 engine
+  // v1.0: the current resources (template v4, proposal schema v3) are not rc.2's, so without the pinned ones nothing
+  // replays (until rc.3 the current ones were rc.2's content and could replay).
+  const sameContent = await run({ ...resourcesAt('vendor/sdd-v2.0.0-rc.2/') }); // rc.2's content as current, unpinned
+  const neither = await run(unpinned); // no pinned resources and v1.0's current ones: no rc.2 engine
   return all(
     expect(withPinned.review && withPinned.draftErrors.every((e) => e === null), `with pinned resources ${JSON.stringify(withPinned)}`),
     expect(sameContent.review && sameContent.draftErrors.every((e) => e === null), `with rc.2's content unpinned ${JSON.stringify(sameContent)}`),
@@ -923,47 +929,32 @@ await test('prop-009 §4.3: sdd-work/2 replay depends only on rc.2\'s pinned res
   );
 });
 
-await test('W-PRJ-Δ8 (AC5): each rc.2 draft resumed and saved with no new act gives the bytes rc.2 saved (draftSaves); its file becomes sdd-work/3 with its acts unchanged', async () => {
+// W-PRJ-Δ8 and prop-009 §4.3's continuation (v0.10: an rc.2 draft resumed, its file becoming sdd-work/3) are superseded by
+// CV-O4 v1.0 (revised 2026-12-12, question 12): a sdd-work/2 draft is listed with its counts and can be discarded, but not
+// continued; it says the v1.2 draft's text. Restated here.
+await test('W-PRJ-Δ8 (v1.0, CV-O4): each rc.2 draft is listed with rc.2\'s counts and is not continued (EARLIER-FORMAT, the v1.2 draft text); nothing is written; Discard draft removes only its file', async () => {
   const problems = [];
-  for (const [workPath, b64] of Object.entries(RC2.draftSaves)) {
+  for (const workPath of Object.keys(RC2.draftSaves)) {
     const backend = rc2Backend();
+    const before = hashTree(backend.tree);
     const p = await pm(backend);
-    const before = frozenDoc(workPath);
-    const listed = (await p.listDrafts(await p.evaluate())).drafts.find((d) => d.id === before.session);
-    const file = (await p.listSessions()).sessions.find((x) => x.id === before.session).files[0];
-    const s = await p.resumeSession(file);
-    const decided = s.op.items().filter((it) => it.decision).length;
-    const bytes = s.op.buildSdd().bytes;
-    const out = await p.commitSdd(s, { sddBytes: bytes, confirmedHeads: s.doc.basis.heads });
-    const after = await docAt(backend, workPath);
-    if (!sameBytes(await backend.read(out.sdd.path), Buffer.from(b64, 'base64'))) problems.push(`${workPath}: saved bytes differ from rc.2's`);
-    if (decided !== listed.decided || decided !== RC2.draftCounts[workPath].decided) problems.push(`${workPath}: ${decided} decided, rc.2 listed ${RC2.draftCounts[workPath].decided}`);
-    if (before.format !== 'sdd-work/2' || after.format !== 'sdd-work/3') problems.push(`${workPath}: format ${before.format} -> ${after.format}`);
-    if (!eq(after.acts, before.acts)) problems.push(`${workPath}: acts changed`);
-    if (after.status !== 'committed' || after.session !== before.session || !eq(after.basis, before.basis)) problems.push(`${workPath}: session ${JSON.stringify([after.status, after.session])}`);
+    const doc = frozenDoc(workPath);
+    const listed = (await p.listDrafts(await p.evaluate())).drafts.find((d) => d.id === doc.session);
+    const file = (await p.listSessions()).sessions.find((x) => x.id === doc.session).files[0];
+    let refused = null;
+    try { await p.resumeSession(file); } catch (e) { refused = e; }
+    if (!listed || listed.resumable !== false || listed.decided !== RC2.draftCounts[workPath].decided) problems.push(`${workPath}: listed ${JSON.stringify(listed && [listed.resumable, listed.decided])}`);
+    if (!refused || refused.code !== 'EARLIER-FORMAT' || refused.message !== DRAFT_NOT_CONTINUED_TEXT['sdd-work/2'] || refused.message !== DRAFT_NOT_CONTINUED_TEXT['sdd-work/1']) problems.push(`${workPath}: resume ${refused && refused.code}`);
+    if (!eq(hashTree(backend.tree), before)) problems.push(`${workPath}: something was written`);
+    await p.discardDraft(doc.session);
+    const after = hashTree(backend.tree);
+    const gone = Object.keys(before).filter((k) => !(k in after));
+    if (!eq(gone, [workPath]) || Object.keys(after).some((k) => after[k] !== before[k])) problems.push(`${workPath}: discard removed ${JSON.stringify(gone)}`);
   }
-  return expect(problems.length === 0, problems.join('; '));
+  return expect(problems.length === 0 && Object.keys(RC2.draftSaves).length > 0, problems.join('; '));
 });
 
-await test('prop-009 §4.3: an rc.2 draft continued with a new act is written as sdd-work/3 at its first write, every earlier act unchanged', async () => {
-  const backend = rc2Backend();
-  const p = await pm(backend);
-  const [workPath] = Object.entries(RC2.draftCounts).find(([, c]) => c.slots === 3 && c.undecided === 0); // D3, the rerun with carried mappings
-  const before = frozenDoc(workPath);
-  const s = await p.resumeSession((await p.listSessions()).sessions.find((x) => x.id === before.session).files[0]);
-  const unwritten = await docAt(backend, workPath);
-  s.act('reconsider', 'at:Organization/Name', T9(1));
-  await s.save();
-  const after = await docAt(backend, workPath);
-  const { drafts } = await p.listDrafts(await p.evaluate());
-  return all(
-    expect(unwritten.format === 'sdd-work/2', 'resuming alone wrote the file'),
-    expect(after.format === 'sdd-work/3' && eq(after.acts.slice(0, before.acts.length), before.acts) && eq(after.acts.at(-1), ['reconsider', 'at:Organization/Name', T9(1)]), `after ${JSON.stringify([after.format, after.acts.length])}`),
-    expect(drafts.find((d) => d.id === before.session)?.error === null, 'the converted draft is not listed'),
-  );
-});
-
-await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> the SDD is W-CS6-Δ19\'s (open [Name], the other two byte-identical); the previous SDD is unchanged; sdd-work/3; the export holds the acts', async () => {
+await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> minimal/sdd-withdrawn.jsonld (W-CS6-Δ19); the previous SDD is unchanged; sdd-work/4 (v1.0); the export holds the acts', async () => {
   const backend = await newProject();
   const p = await pm(backend);
   await p.addSchema(SCHEMA);
@@ -976,7 +967,9 @@ await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> the SDD i
   const rec = s.act('reconsider', 'at:Organization/Name', T9(1));
   s.act('buildPromptSet', '');
   const promptKeys = s.op.state.promptSets.at(-1).keys;
-  s.act('checkPaste', replyTo(s.op, [{ ...pastedMapping('at:Organization/Name'), rationale: 'Reconsidered witness mapping.' }]));
+  // v1.0: the reply is the issued minimal/proposal-name.txt (W-PRO1-Δ9); the prompt is minimal/prompt-name.txt.
+  const promptBytes = s.op.state.prompts.at(-1).bytes;
+  s.act('checkPaste', text('fixtures/witnesses/minimal/proposal-name.txt'));
   s.act('setName', 'Dana');
   s.act('decide', 'at:Organization/Name', 'reject', T9(2));
   const built = s.op.buildSdd();
@@ -990,11 +983,13 @@ await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> the SDD i
   return all(
     expect(carriedFirst, 'the rerun\'s items are not all carried with Reconsider only'),
     expect(rec.ok && eq(rec.keys, ['at:Organization/Name']) && eq(promptKeys, ['at:Organization/Name']), `reconsider ${JSON.stringify(rec)}; prompt keys ${JSON.stringify(promptKeys)}`),
+    expect(sameBytes(promptBytes, read('fixtures/witnesses/minimal/prompt-name.txt')), 'the prompt is not minimal/prompt-name.txt'),
+    expect(sameBytes(await backend.read(second.sdd.path), read('fixtures/witnesses/minimal/sdd-withdrawn.jsonld')), 'not minimal/sdd-withdrawn.jsonld'),
     expect(eq(sdd.open, ['at:Organization/Name']) && eq(sdd.mappings, prev.mappings.filter((m) => m.key !== 'at:Organization/Name')), 'not W-CS6-Δ19\'s SDD'),
     expect(eq(built.withdrawn, ['at:Organization/Name']), `withdrawn ${JSON.stringify(built.withdrawn)}`),
     expect(sameBytes(await backend.read(first.sdd.path), prevBefore), 'the previous SDD changed'),
-    expect(work.format === 'sdd-work/3' && work.acts.some((a) => a[0] === 'reconsider'), `work ${work.format}`),
-    expect(material.format === 'sdd-relay-material/2' && eq(acts, [['reconsider', 'at:Organization/Name', null, '', T9(1)], ['decide', 'at:Organization/Name', 'reject', 'Dana', T9(2)]]), `acts ${JSON.stringify(material.acts)}`),
+    expect(work.format === 'sdd-work/4' && work.acts.some((a) => a[0] === 'reconsider'), `work ${work.format}`),
+    expect(material.format === 'sdd-relay-material/3' && eq(acts, [['reconsider', 'at:Organization/Name', null, '', T9(1)], ['decide', 'at:Organization/Name', 'reject', 'Dana', T9(2)]]), `acts ${JSON.stringify(material.acts)}`),
     expect(material.replies.length === 1 && material.prompts.length === 1 && material.checkReports[0].status === 'validated', 'prompts, replies, reports'),
     expect(o.review !== null && o.review.file.name === s.name, 'the saved SDD does not show its review'),
   );
@@ -1035,7 +1030,10 @@ await test('W-PRJ-Δ7 (amended): the frozen rc.2 SDD that fails R-S35 (ct:ot:Har
     expect(work.format === 'sdd-work/2' && work.status === 'committed', `work ${work.format} ${work.status}`),
     expect(createHash('sha256').update(inventoryBytes).digest('hex') === sdd.source.inventorySha256, 'the inventory is not the one the SDD names'),
     expect(failure !== null && failure.key === 'ct:ot:Hard Drive', `R-S35 on the committed SDD: ${JSON.stringify(failure)}`),
-    expect(!refused.bytes && refused.rows?.length === 1 && refused.rows[0].code === 'E-ACC-RANGE' && refused.rows[0].key === 'ct:ot:Hard Drive' && refused.rows[0].rule === 'R-S35', `the current engine: ${JSON.stringify(refused.rows ?? refused.message ?? 'built')}`),
+    // v1.0: the current engine does not rebuild it either; it does not even validate rc.2's replies, which name no
+    // things (SDD R-S36), so it saves nothing (until rc.3 it refused the save with E-ACC-RANGE on ct:ot:Hard Drive).
+    // The R-S35 failure itself is (1) above.
+    expect(!refused.bytes && current.state.reports.length === 2 && current.state.reports.every((r) => r.report.status === 'rejected'), `the current engine: ${JSON.stringify(refused.rows ?? refused.message ?? 'built')}`),
     expect(o.review !== null && `sdd/work/${o.review.file.name}` === x.review && o.sha256 === x.sha256 && !o.mismatch, `open: review ${Boolean(o.review)} mismatch ${o.mismatch}`),
     expect(o.review === null || typeof o.review.op.reconsider === 'undefined', 'not replayed by the rc.2 engine'),
     expect(o.review === null || eq(itemsOf(o.review.op), x.items), 'items differ from rc.2\'s'),
@@ -1043,6 +1041,263 @@ await test('W-PRJ-Δ7 (amended): the frozen rc.2 SDD that fails R-S35 (ct:ot:Har
     expect(o.review === null || sameBytes(o.review.op.buildSdd().bytes, sddBytes), 'not rebuilt byte for byte'),
     expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'),
   );
+});
+
+// ---------- v1.0 (M4): the frozen v2.0.0 project (sdd-work/3, sddVersion 3), and things in a project ----------
+const V200 = JSON.parse(text('src/test/fixtures/v200-build-project.json'));
+const v200Backend = () => memoryBackend({ tree: treeFrom(V200.files) });
+// The frozen project's files are dated 2026-12-12; what this release adds is dated after them.
+let clock200 = Date.parse('2026-12-13T10:00:00Z');
+const after200 = { now: () => new Date((clock200 += 1000)) };
+
+await test('W-PRJ-Δ10: the frozen v2.0.0 project: every committed SDD shows its review, rebuilt byte for byte by the pinned v2.0.0 engine, read-only; Export review details is v2.0.0\'s (sdd-relay-material/2); opening writes nothing', async () => {
+  const backend = v200Backend();
+  const before = hashTree(backend.tree);
+  const p = await pm(backend);
+  const r = await p.evaluate();
+  const problems = [];
+  for (const x of V200.sdds) {
+    const o = await p.openSdd(x.path, r);
+    if (!o.review || `sdd/work/${o.review.file.name}` !== x.review || o.sha256 !== x.sha256 || o.mismatch) { problems.push(`${x.path}: no review`); continue; }
+    if (o.review.file.doc.format !== 'sdd-work/3' || o.sdd.sddVersion !== 3) problems.push(`${x.path}: ${o.review.file.doc.format} ${o.sdd.sddVersion}`);
+    if (typeof o.review.op.review !== 'undefined' || typeof o.review.op.reconsider !== 'function') problems.push(`${x.path}: not replayed by the v2.0.0 engine`);
+    if (!eq(itemsOf(o.review.op), x.items)) problems.push(`${x.path}: items ${JSON.stringify(itemsOf(o.review.op))}`);
+    if (!sameBytes(o.review.op.buildSdd().bytes, Buffer.from(V200.files[x.path], 'base64'))) problems.push(`${x.path}: not rebuilt byte for byte`);
+    const m = p.relayMaterial({ doc: o.review.file.doc, op: o.review.op });
+    if (!eq(JSON.parse(JSON.stringify(m)), x.relayMaterial)) problems.push(`${x.path}: the review details differ from v2.0.0's (${m.format})`);
+  }
+  const { sdds } = await p.listSdds(r);
+  return all(expect(problems.length === 0, problems.join('; ')),
+    expect(sdds.length === 3 && sdds.every((x) => x.sddVersion === 3) && sdds.find((x) => x.current)?.path === V200.current, `sdds ${JSON.stringify(sdds.map((x) => [x.path, x.current, x.sddVersion]))}`),
+    expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'));
+});
+
+await test('W-PRJ-Δ10: New SDD from the current version-3 SDD (after Add schema of a newer version) -> a draft on the newer version, every item open, nothing carried, no previous SDD, the earlier-release text; its prompt reads previous: none', async () => {
+  const backend = v200Backend();
+  const p = await pm(backend, after200);
+  const added = await p.addSchema(SCHEMA_V2);
+  const r = await p.evaluate();
+  const entry = (await p.listSdds(r)).sdds.find((x) => x.path === V200.current);
+  const s = await p.newSddFrom(entry);
+  const slots = s.op.state.skeleton.slots.map((x) => x.key);
+  const shown = s.op.items();
+  s.act('buildPromptSet', '');
+  const prompt = s.op.state.prompts.at(-1).text;
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  return all(
+    expect(entry && entry.sddVersion === 3 && entry.schema?.newest === added.path, `entry ${JSON.stringify(entry)}`),
+    expect(s.doc.basis.structure.path === added.path && s.doc.basis.previous === null && s.op.state.previous === null, 'the draft opened a previous SDD, or not the newer version'),
+    expect(s.doc.basis.earlierSdd && s.doc.basis.earlierSdd.path === V200.current && s.doc.basis.earlierSdd.sddVersion === 3, `basis ${JSON.stringify(s.doc.basis)}`),
+    expect(EARLIER_SDD_TEXT === 'This SDD was saved by an earlier release (sddVersion 3). A new SDD from it reopens every item: no acceptance in it is carried, and every item must be decided again.', 'the earlier-release text'),
+    expect(shown.length === 0 && eq(s.op.openKeys(), slots) && s.op.carried().size === 0, `items ${JSON.stringify(shown.map((it) => [it.key, it.decision]))}`),
+    expect(prompt.split('\n').includes('previous: none'), 'the prompt names a previous SDD'),
+    expect(work.format === 'sdd-work/4', `work ${work.format}`));
+});
+
+await test('W-PRJ-Δ11: the frozen v2.0.0 project\'s drafts are listed with v2.0.0\'s counts; opening one is refused with the sdd-work/3 text and writes nothing; Discard draft is available', async () => {
+  const backend = v200Backend();
+  const before = hashTree(backend.tree);
+  const p = await pm(backend);
+  const r = await p.evaluate();
+  const { drafts } = await p.listDrafts(r);
+  const counts = Object.fromEntries(drafts.map((d) => [`sdd/work/${d.files[0].name}`, { session: d.id, slots: d.slots, decided: d.decided, undecided: d.undecided }]));
+  const refusals = [];
+  for (const d of drafts) {
+    try { await p.resumeSession(d.files[0]); refusals.push(null); } catch (e) { refusals.push([e.code, e.message]); }
+  }
+  const unchanged = eq(hashTree(backend.tree), before);
+  const [first] = Object.keys(V200.draftCounts);
+  await p.discardDraft(V200.draftCounts[first].session);
+  const after = hashTree(backend.tree);
+  return all(
+    expect(eq(Object.keys(counts).sort(), Object.keys(V200.draftCounts).sort()) && Object.entries(V200.draftCounts).every(([k, v]) => eq(counts[k], v)), `drafts ${JSON.stringify(counts)}`),
+    expect(drafts.every((d) => d.error === null && d.resumable === false), JSON.stringify(drafts.map((d) => [d.error, d.resumable]))),
+    expect(refusals.every((x) => x && x[0] === 'EARLIER-FORMAT' && x[1] === DRAFT_V3_TEXT && x[1] === DRAFT_NOT_CONTINUED_TEXT['sdd-work/3']), JSON.stringify(refusals)),
+    expect(DRAFT_V3_TEXT === "This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.", 'the text'),
+    expect(unchanged, 'listing or opening a draft wrote something'),
+    expect(eq(Object.keys(before).filter((k) => !(k in after)), [first]), 'Discard draft removed another file'));
+});
+
+await test('W-PRJ-Δ12: W-PRO8-Δ1\'s acts in a project -> minimal/sdd-thing-ice.jsonld except at; sdd-work/4; reopened: Things (2), t2 confirmed by Aaron Damiano, every item with who decided it; the export holds the confirm act', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', '');
+  const chk = s.act('checkPaste', text('fixtures/witnesses/minimal/proposal-thing-ice.txt'));
+  s.act('setName', 'Aaron Damiano');
+  for (const k of KEYS) s.act('decide', k, 'accept', AT);
+  const refused = s.op.buildSdd();
+  s.act('confirmThing', replyToken(chk.reportId, 't2'), AT);
+  const bytes = sddOf(s);
+  const out = await p.commitSdd(s, { sddBytes: bytes, confirmedHeads: s.doc.basis.heads });
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const o = await p.openSdd(out.sdd.path, await p.evaluate());
+  const g = o.review ? o.review.op.review().groups[0] : null;
+  const t2 = g ? g.blocks.find((b) => b.name === 't2') : null;
+  const material = o.review ? p.relayMaterial({ doc: o.review.file.doc, op: o.review.op }) : null;
+  const confirm = material ? material.acts.filter((a) => a.act === 'confirm') : [];
+  return all(
+    expect(!refused.bytes && refused.rows?.[0]?.code === 'E-ACC-UNCONFIRMED', `before Confirm assessed: ${JSON.stringify(refused.rows)}`),
+    expect(sameBytes(bytes, read('fixtures/witnesses/minimal/sdd-thing-ice.jsonld')), 'not minimal/sdd-thing-ice.jsonld (every at is the witnesses\')'),
+    expect(work.format === 'sdd-work/4' && work.acts.some((a) => a[0] === 'confirmThing'), `work ${work.format}`),
+    expect(o.review !== null && thingsHeading(g.thingsCount) === 'Things (2)', 'reopened: no review, or not Things (2)'),
+    expect(t2 && t2.confirmation && CONFIRMATION_TEXT.join(t2.confirmation.by) === 'Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual.', `t2 ${JSON.stringify(t2 && t2.confirmation)}`),
+    expect(o.review !== null && o.review.op.items().every((it) => it.decision && it.decision.by === 'Aaron Damiano'), 'an item without who decided it'),
+    expect(material && material.format === 'sdd-relay-material/3' && confirm.length === 1 && confirm[0].by === 'Aaron Damiano' && confirm[0].at === AT, `export ${JSON.stringify(confirm)}`));
+});
+
+// J-M6-1, J-M6-2 (V-O1, "Acts as performed"; the judge's M6 findings on 16090c6): in a project, each null-equivalents
+// edit is an act of the work file (sdd-work/4) with the time of the edit, two edits in a row on one item included; the
+// export gives each with the name in Your name and that time; a resumed session replays them to the same acts.
+await test('J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row on one item are two acts of the work file, each with its time; the export holds each with its name and time; the resumed session the same', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s);
+  const CC = KEYS[2], T1 = '2026-12-13T10:00:01Z', T2 = '2026-12-13T10:00:02Z', T3 = '2026-12-13T10:00:03Z';
+  s.act('setNullEquivalents', CC, ' N/A , -, ', T1);
+  s.act('setNullEquivalents', CC, 'TBD, N/A', T2);
+  s.act('setName', 'Dana');
+  s.act('setNullEquivalents', KEYS[1], 'none', T3);
+  await s.save();
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const ne = work.acts.filter((a) => a[0] === 'setNullEquivalents');
+  const want = [
+    { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: 'Aaron Damiano', at: T1 },
+    { act: 'setNullEquivalents', key: CC, text: 'TBD, N/A', by: 'Aaron Damiano', at: T2 },
+    { act: 'setNullEquivalents', key: KEYS[1], text: 'none', by: 'Dana', at: T3 },
+  ];
+  const exported = p.relayMaterial(s).acts.filter((a) => a.act === 'setNullEquivalents');
+  const p2 = await pm(backend);
+  const { sessions } = await p2.listSessions();
+  const r = await p2.resumeSession(sessions[0].files[0]);
+  const resumed = r.op.reviewDetails().acts.filter((a) => a.act === 'setNullEquivalents');
+  const v = JSON.parse(Buffer.from(sddOf(r)).toString());
+  return all(
+    expect(work.format === 'sdd-work/4' && eq(ne, [['setNullEquivalents', CC, ' N/A , -, ', T1], ['setNullEquivalents', CC, 'TBD, N/A', T2], ['setNullEquivalents', KEYS[1], 'none', T3]]), `work ${JSON.stringify(ne)}`),
+    expect(eq(exported, want), `export ${JSON.stringify(exported)}`),
+    expect(eq(resumed, want), `resumed ${JSON.stringify(resumed)}`),
+    expect(eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['N/A', 'TBD']) && eq(v.mappings.find((m) => m.key === KEYS[1]).nullEquivalents, ['none']), 'the SDD\'s nullEquivalents'));
+});
+
+// ---------- The registrar's rulings of 2026-12-14 (Q-D3, option A; CV-O2, CV-O3, CV-O4) ----------
+const THINGS_PASTE = text('fixtures/witnesses/minimal/proposal-things.txt');
+const T14 = (n) => `2026-12-14T09:00:${String(n).padStart(2, '0')}Z`;
+const maskAt = (b) => Buffer.from(b).toString('utf8').replace(/"at": "[0-9TZ:-]+"/g, '"at": "MASK"');
+const startMinimal = async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', '');
+  return { backend, p, s };
+};
+const resumed = async (backend) => {
+  const p2 = await pm(backend);
+  const { sessions } = await p2.listSessions();
+  return { p2, r: await p2.resumeSession(sessions[0].files[0]) };
+};
+
+await test('W-PRJ-Δ16: a merge an earlier page made with no name, continued with this page: the note and the three Accepts are shown; the save is refused with the unnamed-act text and the draft is unchanged; Clear decision and the merge by name -> minimal/sdd-merged-new.jsonld, each at its own act\'s', async () => {
+  const { backend, s } = await startMinimal();
+  const c = s.act('checkPaste', THINGS_PASTE);
+  const t1 = replyToken(c.reportId, 't1'), t2 = replyToken(c.reportId, 't2');
+  // Page 96c1b02e offered Merge with… with Your name empty: its work file holds that merge as it was made, with no name.
+  s.op.state.replaying = true;
+  s.act('mergeThings', t2, t1, T14(1));
+  s.op.state.replaying = false;
+  s.act('setName', 'Aaron Damiano');
+  KEYS.forEach((k, i) => s.act('decide', k, 'accept', T14(2 + i)));
+  await s.save();
+  const unnamedInWork = (await docAt(backend, `sdd/work/${s.name}`)).acts.findIndex((a) => a[0] === 'mergeThings') < (await docAt(backend, `sdd/work/${s.name}`)).acts.findIndex((a) => a[0] === 'setName');
+  const { p2, r } = await resumed(backend);
+  const t1Block = r.op.review().groups[0].blocks.find((b) => b.name === 't1');
+  const note = t1Block ? t1Block.mergeNotes.map((m) => `${m.a} and ${m.b} will be saved as ${m.survivor}.`) : null;
+  const decided = itemsOf(r.op).map(([k, d, by]) => [k, d, by]);
+  const before = JSON.stringify((await docAt(backend, `sdd/work/${r.name}`)).acts);
+  const refused = r.op.buildSdd();
+  await r.save();
+  const after = JSON.stringify((await docAt(backend, `sdd/work/${r.name}`)).acts);
+  r.act('clearMerge', t2, t1, T14(5));
+  r.act('mergeThings', t2, t1, T14(6));
+  const ok = r.op.buildSdd();
+  const v = ok.bytes ? JSON.parse(Buffer.from(ok.bytes).toString('utf8')) : null;
+  const out = ok.bytes ? await p2.commitSdd(r, { sddBytes: ok.bytes, confirmedHeads: r.doc.basis.heads }) : null;
+  return all(
+    expect(unnamedInWork, 'the work file does not hold the merge before the name'),
+    expect(eq(note, ['t2 and t1 will be saved as ot:Organization.']), `note ${JSON.stringify(note)}`),
+    expect(eq(decided, KEYS.map((k) => [k, 'accept', 'Aaron Damiano'])), `items ${JSON.stringify(decided)}`),
+    expect(!refused.bytes && refused.message === 'Nothing was saved. A Merge act was made with no name (t2 and t1), and an SDD records who made each decision. Clear it and make it again with your name.'
+      && refused.unnamed && refused.unnamed.place.kind === 'merge', `refusal ${JSON.stringify(refused)}`),
+    expect(before === after, `the refused save changed the draft's acts: ${before} ${after}`),
+    expect(ok.bytes && maskAt(ok.bytes) === maskAt(read('fixtures/witnesses/minimal/sdd-merged-new.jsonld')), `after the merge by name: ${ok.message}`),
+    expect(v && v.things.every((t) => t.acceptance.at === T14(6)) && eq(v.mappings.map((m) => m.acceptance.at), [T14(2), T14(3), T14(4)]), `at ${JSON.stringify(v && [v.things, v.mappings.map((m) => m.acceptance)])}`),
+    expect(out && out.sdd && out.sdd.path.startsWith('sdd/'), `commit ${JSON.stringify(out)}`));
+});
+
+await test('Q-D3 in a project: an act the session refuses for want of a name is not written to the work file, so the continued draft does not make it', async () => {
+  const { backend, s } = await startMinimal();
+  s.act('checkPaste', PASTE);
+  const tries = [s.act('decide', KEYS[0], 'accept', T14(1)), s.act('acceptAll', 3, T14(2))];
+  s.act('setName', 'Aaron Damiano');
+  s.act('decide', KEYS[1], 'accept', T14(3));
+  await s.save();
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const { r } = await resumed(backend);
+  const items = itemsOf(r.op).map(([k, d, by]) => [k, d, by]);
+  return all(
+    expect(tries.every((x) => x && x.message === 'Type your name first.'), `tries ${JSON.stringify(tries)}`),
+    expect(eq(work.acts.filter((a) => ['decide', 'acceptAll'].includes(a[0])), [['decide', KEYS[1], 'accept', T14(3)]]), `work ${JSON.stringify(work.acts)}`),
+    expect(eq(items, [[KEYS[0], null, null], [KEYS[1], 'accept', 'Aaron Damiano'], [KEYS[2], null, null]]), `continued ${JSON.stringify(items)}`));
+});
+
+// ---------- UAT-1 (2026-12-18; CV-O3 *A pure preview*, V-O1 *The preview*; W-PRO1-Δ34 (b)) ----------
+/** Every file of a memory backend's tree, path -> sha256 of its bytes. */
+const filesOf = (backend) => {
+  const out = {};
+  const walk = (node, pre) => { for (const [k, v] of node.entries) { if (v.type === 'dir') walk(v, `${pre}${k}/`); else out[`${pre}${k}`] = createHash('sha256').update(v.bytes).digest('hex'); } };
+  walk(backend.tree, '');
+  return out;
+};
+await test('UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card model write no file, start no autosave and record no act (the work file and every project file byte-identical); Save validates again: Reject, Clear decision and Accept, then the commit, equal minimal/sdd.jsonld except at, each acceptance at its own Accept', async () => {
+  let card;
+  try { card = await import('../../site/card.mjs'); } catch (e) { return `no site/card.mjs: ${e.message}`; }
+  const { backend, p, s } = await startMinimal();
+  s.act('checkPaste', PASTE);
+  s.act('setName', 'Aaron Damiano');
+  KEYS.forEach((k, i) => s.act('decide', k, 'accept', T14(i + 1)));
+  await s.save();
+  const before = filesOf(backend);
+  const acts0 = JSON.stringify(s.doc.acts);
+  const work0 = s.lastWritten;
+  const previews = [];
+  for (let i = 0; i < 3; i++) { previews.push(s.op.preview()); card.cardModel(s.op, { save: 'Save SDD to project' }); }
+  await new Promise((r) => setTimeout(r, 50));
+  const after = filesOf(backend);
+  const acts1 = JSON.stringify(s.doc.acts);
+  const workAfter = await backend.read(`sdd/work/${s.name}`);
+  const cm = card.cardModel(s.op, { save: 'Save SDD to project' });
+  const orgOut = cm.cards.get(KEYS[0]).answers.find((a) => a.answer === 'outcome');
+  s.act('decide', KEYS[2], 'reject', T14(4));
+  await s.save();
+  const actsReject = s.doc.acts.filter((a) => a[0] === 'decide').map((a) => [a[1], a[2]]);
+  s.act('clearDecision', KEYS[2], T14(5));
+  s.act('decide', KEYS[2], 'accept', T14(6));
+  await s.save();
+  const built = s.op.buildSdd();
+  const sdd = JSON.parse(Buffer.from(built.bytes).toString('utf8'));
+  return all(
+    expect(eq(before, after), 'a preview changed a file of the project'),
+    expect(acts1 === acts0, 'a preview recorded an act in the work session'),
+    expect(work0 && sameBytes(work0, workAfter), 'the work file is not the bytes last written before the previews'),
+    expect(previews.every((x) => x && x.saves === true), JSON.stringify(previews)),
+    expect(card.text(orgOut.text) === 'If saved now, the type mapping is recorded as you selected it.' &&
+      card.text(orgOut.note) === "Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.", JSON.stringify(orgOut)),
+    expect(eq(actsReject, [[KEYS[0], 'accept'], [KEYS[1], 'accept'], [KEYS[2], 'accept'], [KEYS[2], 'reject']]), JSON.stringify(actsReject)),
+    expect(sameBytes(Buffer.from(maskAt(built.bytes)), Buffer.from(maskAt(SDD_WITNESS))), 'the SDD is not minimal/sdd.jsonld except at'),
+    expect(eq(sdd.mappings.map((m) => [m.key, m.acceptance.at]).sort((a, b) => (a[0] < b[0] ? -1 : 1)), [[KEYS[2], T14(6)], [KEYS[1], T14(2)], [KEYS[0], T14(1)]].sort((a, b) => (a[0] < b[0] ? -1 : 1))), JSON.stringify(sdd.mappings.map((m) => [m.key, m.acceptance.at]))));
 });
 
 let fails = 0;

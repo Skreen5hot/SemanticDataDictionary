@@ -1,0 +1,791 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Ticket 0",
+   "keys": [
+    "ot:Ticket 0",
+    "at:Ticket 0/Größe",
+    "at:Ticket 0/Ports~1Protocols 3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:56Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "keys": [
+    "at:Ticket 0/Ports~1Protocols"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:56Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/IP Address",
+   "keys": [
+    "at:Ticket 0/IP Address"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:56Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Notes",
+   "keys": [
+    "at:Ticket 0/Notes"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Status",
+   "keys": [
+    "at:Ticket 0/Status"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Notes 2",
+   "keys": [
+    "at:Ticket 0/Notes 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/IP Address 2",
+   "keys": [
+    "at:Ticket 0/IP Address 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "keys": [
+    "at:Ticket 0/Ports~1Protocols 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Code",
+   "keys": [
+    "at:Ticket 0/Code"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Cost~0Center",
+   "keys": [
+    "at:Ticket 0/Cost~0Center"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:17:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/Cost~0Center",
+   "decision": "reject",
+   "report": "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82",
+   "by": "Bob",
+   "at": "2026-12-15T08:18:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/IP Address",
+   "decision": "reject",
+   "report": "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82",
+   "by": "Bob",
+   "at": "2026-12-15T08:18:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/Notes 2",
+   "decision": "reject",
+   "report": "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82",
+   "by": "Bob",
+   "at": "2026-12-15T08:18:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "decision": "reject",
+   "report": "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82",
+   "by": "Bob",
+   "at": "2026-12-15T08:18:01Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Ticket 0"
+    },
+    {
+     "key": "th:at:Ticket 0/Cost~0Center"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:18:02Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Ticket 0"
+    },
+    {
+     "report": "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82",
+     "id": "t2"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:18:03Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 0/Cost~0Center",
+   "decision": "reject",
+   "clears": 10,
+   "by": "Bob",
+   "at": "2026-12-15T08:18:05Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 0/Notes 2",
+   "decision": "reject",
+   "clears": 12,
+   "by": "Bob",
+   "at": "2026-12-15T08:18:06Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Ticket 0/IP Address"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:18:08Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "05945b43773a280cef99eec9b9485374a38523a07a245676c1ea4629ecbf516f",
+     "id": "t1"
+    },
+    {
+     "key": "ot:Ticket 0"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:18:11Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Ticket 0"
+    },
+    {
+     "key": "th:at:Ticket 0/Notes 2"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T08:18:12Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:56.400Z",
+   "t1": "2026-12-15T08:17:56.585Z",
+   "extra": {
+    "key": "ot:Ticket 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Ticket 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:56.647Z",
+   "t1": "2026-12-15T08:17:56.716Z",
+   "extra": {
+    "key": "at:Ticket 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:56.772Z",
+   "t1": "2026-12-15T08:17:56.931Z",
+   "extra": {
+    "key": "at:Ticket 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:57.000Z",
+   "t1": "2026-12-15T08:17:57.252Z",
+   "extra": {
+    "key": "at:Ticket 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:57.376Z",
+   "t1": "2026-12-15T08:17:57.694Z",
+   "extra": {
+    "key": "at:Ticket 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:57.766Z",
+   "t1": "2026-12-15T08:17:57.914Z",
+   "extra": {
+    "key": "at:Ticket 0/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Notes 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:57.983Z",
+   "t1": "2026-12-15T08:17:58.147Z",
+   "extra": {
+    "key": "at:Ticket 0/IP Address 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/IP Address 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:58.233Z",
+   "t1": "2026-12-15T08:17:58.326Z",
+   "extra": {
+    "key": "at:Ticket 0/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:58.395Z",
+   "t1": "2026-12-15T08:17:58.561Z",
+   "extra": {
+    "key": "at:Ticket 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T08:17:58.638Z",
+   "t1": "2026-12-15T08:17:58.754Z",
+   "extra": {
+    "key": "at:Ticket 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 0",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:01.686Z",
+   "t1": "2026-12-15T08:18:01.833Z",
+   "extra": {
+    "ref": "known:th:at:Ticket 0/Cost~0Center",
+    "items": [
+     "at:Ticket 0/Ports~1Protocols",
+     "at:Ticket 0/IP Address",
+     "at:Ticket 0/Cost~0Center",
+     "at:Ticket 0/Notes 2"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Ticket 0/Cost~0Center",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 2",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:02.225Z",
+   "t1": "2026-12-15T08:18:02.549Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82|t1",
+     "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82|t2",
+     "known:ot:Ticket 0",
+     "known:th:at:Ticket 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Ticket 0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 2,
+     "label": "th:at:Ticket 0/Cost~0Center"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 3",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:02.812Z",
+   "t1": "2026-12-15T08:18:03.161Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82|t1",
+     "49d306fd350d011d0526fdeb2c22e715f08c379364ca1df5f14eb03fd3d52b82|t2",
+     "known:ot:Ticket 0"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Ticket 0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 5",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:05.114Z",
+   "t1": "2026-12-15T08:18:05.266Z",
+   "extra": {
+    "key": "at:Ticket 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Cost~0Center",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 7",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:06.906Z",
+   "t1": "2026-12-15T08:18:07.097Z",
+   "extra": {
+    "key": "at:Ticket 0/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Bob from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Notes 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 9",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:08.439Z",
+   "t1": "2026-12-15T08:18:08.753Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Ticket 0",
+     "5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e|t1",
+     "5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Ticket 0/IP Address"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 11",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:11.138Z",
+   "t1": "2026-12-15T08:18:11.759Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Ticket 0",
+     "split:5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e|t1|",
+     "05945b43773a280cef99eec9b9485374a38523a07a245676c1ea4629ecbf516f|t1",
+     "05945b43773a280cef99eec9b9485374a38523a07a245676c1ea4629ecbf516f|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "05945b43773a280cef99eec9b9485374a38523a07a245676c1ea4629ecbf516f|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Ticket 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 12",
+   "by": "Bob",
+   "t0": "2026-12-15T08:18:12.404Z",
+   "t1": "2026-12-15T08:18:12.935Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Ticket 0",
+     "split:5b8bc54e1b607574a602f9d4d76f3ced85e3a6001816fc9588acf41687d3223e|t1|",
+     "05945b43773a280cef99eec9b9485374a38523a07a245676c1ea4629ecbf516f|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Ticket 0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "th:at:Ticket 0/Notes 2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}

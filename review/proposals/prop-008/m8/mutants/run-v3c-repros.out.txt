@@ -1,0 +1,17 @@
+p0-clean H-O3 rerun 1 exit=0 :: 19 PASS, 0 FAIL
+p0-clean H-O3 rerun 2 exit=0 :: 19 PASS, 0 FAIL
+p0-clean repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=baseline
+p1-confirm-no-act repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p2-chooser-offers-failing repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p4-nulleq-no-by-at repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p5-recheck-is-latest repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p6-scope-decided-only repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p7-referent-any-reply repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p8-merge-not-anchored repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p9-split-first-block repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p10-note-key-undetermined repros (exit 0,0) vs clean: J-M8-2=DIFFERS J-M8-4=DIFFERS
+p11-confirm-not-anchored repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p12-relation-not-cleared repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+p13-anchored-on-other-reply-survivor repros (exit 0,0) vs clean: J-M8-2=DIFFERS J-M8-4=DIFFERS
+p14-note-names-unwritten-key repros (exit 0,0) vs clean: J-M8-2=same J-M8-4=DIFFERS
+DONE

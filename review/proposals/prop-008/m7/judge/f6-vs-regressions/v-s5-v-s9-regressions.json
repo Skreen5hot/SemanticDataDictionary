@@ -1,0 +1,743 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 3,
+    "scale": 1,
+    "runTag": "f6-regressions",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3",
+    "startedAt": "2026-12-14T11:50:28.798Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 200,
+      "origin": {
+        "hand": 107,
+        "nsc-gen-csv": 50,
+        "nsc-gen-json": 43
+      },
+      "attempts": {
+        "hand": 119,
+        "nsc-gen-csv": 56,
+        "nsc-gen-json": 48
+      },
+      "admitted": {
+        "hand": 107,
+        "nsc-gen-csv": 50,
+        "nsc-gen-json": 43
+      },
+      "refusalCodes": {
+        "NSC-R06": 12,
+        "NSC-GEN-E09": 3,
+        "NSC-GEN-E08": 6,
+        "NSC-GEN-E04": 2
+      },
+      "valueKinds": {
+        "date": 132,
+        "uri": 139,
+        "boolean": 210,
+        "string": 341,
+        "decimal": 170,
+        "integer": 191,
+        "datetime": 114,
+        "object": 171,
+        "binary": 154,
+        "time": 134
+      },
+      "slotKinds": {
+        "type": 429,
+        "attribute": 1756,
+        "containment": 171,
+        "reference": 157
+      },
+      "readiness": {
+        "blocked": 96,
+        "ready": 104
+      },
+      "noArtifact": 25,
+      "twoArtifacts": 25,
+      "noRecordedDigest": 58,
+      "withExtension": 161,
+      "entities": {
+        "1": 108,
+        "2": 27,
+        "3": 19,
+        "4": 20,
+        "5": 26
+      },
+      "collectionsPerEntity": {
+        "1": 209,
+        "2": 113,
+        "3": 107
+      }
+    },
+    "finishedAt": "2026-12-14T11:58:23.450Z",
+    "totalMs": 474653,
+    "cliCalls": 1210,
+    "cliMsSum": 1369116
+  },
+  "properties": {
+    "V-S5": {
+      "id": "V-S5",
+      "statement": "Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt; (v0.8) the historical context sdd-v1 ⇒ exit 2 E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL; (v0.8.1) every SDD C-S6 writes passes R-S35, and every E-ACC-RANGE refusal names a key that fails it. n ≥ 100 sequences, length ≤ 30.",
+      "n": 50,
+      "pass": 50,
+      "fail": 0,
+      "clauses": {
+        "harness: prompt succeeds": {
+          "pass": 110,
+          "fail": 0
+        },
+        "R-S14: no message the CLI composes contains correct/approved/accepted/verified": {
+          "pass": 1641,
+          "fail": 0
+        },
+        "harness: correct proposal validates": {
+          "pass": 188,
+          "fail": 0
+        },
+        "the accepted set changes only at C-S6 steps": {
+          "pass": 409,
+          "fail": 0
+        },
+        "harness: mutated proposal is rejected": {
+          "pass": 39,
+          "fail": 0
+        },
+        "R-S16 (v1.0): a bundled context not of the input's kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt": {
+          "pass": 11,
+          "fail": 0
+        },
+        "R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged": {
+          "pass": 14,
+          "fail": 0
+        },
+        "(v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42)": {
+          "pass": 63,
+          "fail": 0
+        },
+        "(v1.0) the refusal names the first failing key in key order (R-S18)": {
+          "pass": 60,
+          "fail": 0
+        },
+        "a refused accept writes nothing (R-S23)": {
+          "pass": 69,
+          "fail": 0
+        },
+        "R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD": {
+          "pass": 40,
+          "fail": 0
+        },
+        "(v1.0) no thing classed as information content is written without a confirmation (R-S38)": {
+          "pass": 40,
+          "fail": 0
+        },
+        "accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical": {
+          "pass": 40,
+          "fail": 0
+        },
+        "C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged)": {
+          "pass": 225,
+          "fail": 0
+        },
+        "harness: repair succeeds on a rejected report": {
+          "pass": 30,
+          "fail": 0
+        },
+        "refused accept: exit 1, its code, no SDD written (state unchanged)": {
+          "pass": 16,
+          "fail": 0
+        },
+        "R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge's": {
+          "pass": 6,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry": {
+          "pass": 3,
+          "fail": 0
+        },
+        "R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 495,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 170,
+          "fail": 0
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "(v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43)": {
+          "pass": 37,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "(v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)": {
+          "pass": 33,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 29,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry": {
+          "pass": 12,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives": {
+          "pass": 9,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 3,
+          "fail": 0
+        },
+        "(v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message": {
+          "pass": 3,
+          "fail": 0
+        },
+        "(v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations)": {
+          "pass": 8,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [
+        "SDD `open` is not asserted to be complete (spec does not say whether never-decided slots are listed); only rejected / changed / term-list-superseded keys are required to be in it."
+      ],
+      "incomplete": [],
+      "notes": [
+        "Length counts harness operations (each 1–3 CLI calls); the initial parse+skeleton are setup. A sequence that reaches its last ops without an accept is steered to one, so every sequence yields ≥ 1 SDD for V-S6.",
+        "R-S14 scan: every `message` member in stderr JSON and in every JSON artifact written by the call, with the strings it copies (its other string members and the term label of `value`) removed first.",
+        "Containment item hash for R-S17 is taken as the sha256 of the FL-CONTAINMENT flag (witness full/sdd.jsonld shows this; R-S1 defines item hashes only for objectTypes/attributes entries).",
+        "v0.8.1 (R-S35): R-S35 is the judge’s own (tools/lib/nsc-spec.mjs rs35Failures: R-S8 over the bundled term list, against the referent classes of the SDD as written or as it would be written: accepted keys from their highest-round covering report, carried mappings of the previous SDD not decided in the act). Refusals are drawn two ways: replies from a second valid assignment (check-alt) mixed with the first across batches, rounds and previous SDDs; and the reconsider operation, which decides a type again over the previous SDD with a referent class a carried relation does not admit, covering the type alone or with its relations (prop-009 §1.2 case B). As amended at 19f2ec5, a relation with either side unmapped is not checked at all, so a refusal on such a relation fails the clauses; the counts of such relations are in extra.rs35 (actsFailingOnlyPerSide, refusedPerSideOnly, writtenPerSideFailing), with which order (skeleton or JavaScript string) the named key is first in. Spec v0.8.1 as amended at 37bbdfd fixes the order: code-unit order of the keys (the order of `open`), which is JavaScript string order; that is checked as a clause.",
+        "v1.0: the G4 sequences of V-S9 also judge V-S5's v1.0 clauses (the known binding, confirmations, malformed entries, range messages); they add their cases here."
+      ],
+      "extra": {
+        "regressions": 25,
+        "historicalByCommand": {
+          "prompt sdd-v1.jsonld": 1,
+          "accept sdd-v1.jsonld": 1,
+          "check sdd-v1.jsonld": 2,
+          "skeleton sdd-v3.jsonld": 2,
+          "accept sdd-v3.jsonld": 1,
+          "skeleton sdd-v1.jsonld": 1,
+          "check sdd-v3.jsonld": 1,
+          "repair sdd-v3.jsonld": 1,
+          "rerun sdd-v2.jsonld": 1
+        },
+        "outExistsByCommand": {
+          "skeleton": 2,
+          "repair": 2,
+          "prompt": 1,
+          "parse": 4,
+          "check": 3,
+          "accept": 1,
+          "rerun": 1
+        },
+        "model": {
+          "acts": 109,
+          "refusals": {
+            "E-ACC-ABOUT": 61,
+            "E-USAGE": 3,
+            "E-ACC-UNCONFIRMED": 4,
+            "E-ACC-RANGE": 1
+          },
+          "ambiguous": 6,
+          "written": 40
+        },
+        "readings": {
+          "Q-D1 C: an accepted attribute about a rejected type's reply referent": 325
+        },
+        "foreignByCommand": {
+          "accept": 4,
+          "skeleton": 1,
+          "prompt": 1,
+          "check": 1,
+          "rerun": 1
+        },
+        "ambiguousReasons": {
+          "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 6
+        },
+        "sequenceLengths": [
+          22,
+          24,
+          31,
+          32,
+          23,
+          27,
+          28,
+          35,
+          27,
+          25,
+          22,
+          25,
+          23,
+          26,
+          31,
+          19,
+          30,
+          23,
+          27,
+          19,
+          19,
+          27,
+          18,
+          24,
+          33
+        ],
+        "nscRerunEdits": {
+          "attribute removed": 3,
+          "contractId": 1,
+          "attribute constraints": 1,
+          "identity ent:#": 1
+        },
+        "stratifiedAccepts": 6,
+        "closingReruns": 5,
+        "reconsiderNoCandidate": 7,
+        "reconsiderRejectedByCheck": 4,
+        "nscRerunEditsRefused": 6,
+        "historicalPrevious": 1,
+        "opCount": {
+          "check-valid": 126,
+          "prompt": 54,
+          "accept": 108,
+          "repair": 39,
+          "check-hostile": 29,
+          "foreign-context": 19,
+          "check-invalid": 31,
+          "check-alt": 22,
+          "out-exists": 14,
+          "rerun": 28,
+          "accept-refused": 21,
+          "reconsider": 27
+        },
+        "messagesScanned": 1641,
+        "sdds": 40,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "d-h-s1-host/V-S5/16",
+        "d-h-s1-host/V-S5/35",
+        "d-h-s1-host/V-S5/62",
+        "d-h-s1-host/V-S5/g3/69",
+        "d-h-s1-host/V-S5/g3/79",
+        "d-h-s1-host/V-S5/g3/83",
+        "d-h-s1-host/V-S5/g3/93",
+        "e-h-s1-host/V-S5/17",
+        "e-h-s1-host/V-S5/18",
+        "e-h-s1-host/V-S5/97",
+        "e-h-s1-host/V-S5/g3/53",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/8",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/11",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/13",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/43",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/63",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/78",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/80",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/87",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/47",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/55",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/68",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/71",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/g3/68",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S5/g3/94",
+        "f6-regressions/V-S5/netguard",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50"
+      ],
+      "ms": 209143
+    },
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 25,
+      "pass": 24,
+      "fail": 1,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 138,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 111,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 110,
+          "fail": 1
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 157,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 14,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 32,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 21,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 21,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 6,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 6,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 7,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 6,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "(model) the refusal names the first failing key in key order (R-S18, R-S39)",
+          "seed": "m6-h-s1-host/V-S9/3",
+          "detail": "key \"at:Licence 5/Version\", want \"at:Organization 8/Status 3\"",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\023-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\005-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\004-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\014-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\024-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\023-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\005-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\004-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\014-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3\\024-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-RELATION\",\"key\":\"at:Licence 5/Version\",\"field\":null,\"value\":\"bfo:BFO_0000199\",\"rule\":\"R-S42\",\"message\":\"A relation can be given only for an attribute accepted in this act about a thing other than its owning type's referent, as a permitted object property; at:Licence 5/Version has bfo:BFO_0000199.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-OllNl3\\V-S9\\reg-3"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          24,
+          25,
+          32,
+          33,
+          19,
+          21,
+          25,
+          17,
+          30,
+          21,
+          19,
+          19,
+          17,
+          25,
+          15,
+          25,
+          20,
+          24,
+          15,
+          15,
+          17,
+          33,
+          17,
+          20,
+          42
+        ],
+        "stats": {
+          "attributions": {
+            "decisions": 4369,
+            "reports": 3508,
+            "uncovered": 84,
+            "merges": 41,
+            "splits": 24,
+            "malformed": 8
+          },
+          "f3": {
+            "merge": 4,
+            "split": 9,
+            "confirmation": 13,
+            "reportForm": 15
+          },
+          "regressions": 25,
+          "branches": {
+            "referent+non": 20,
+            "two-referents": 19,
+            "previous+new": 20,
+            "two-previous-equal-at": 8,
+            "two-previous-different-at": 17,
+            "two-new-different-candidate": 18,
+            "two-new-equal-candidate": 16,
+            "chain": 13,
+            "same-thing-twice": 18,
+            "bad-reference": 0
+          },
+          "splits": {
+            "valid": 76,
+            "invalid": 4,
+            "takesMergedNewKey": 0,
+            "takesMergedPreviousKeyWithSuffix": 0,
+            "inMergeAct": 44,
+            "ofCarried": 14
+          },
+          "acts": 196,
+          "written": 39,
+          "refusals": {
+            "E-ACC-THING-ACT": 36,
+            "E-ACC-RELATION": 21,
+            "E-USAGE": 20,
+            "E-ACC-RANGE": 9,
+            "E-ACC-ABOUT": 11,
+            "E-ACC-MISMATCH": 9,
+            "E-ACC-UNCOVERED": 34
+          },
+          "ambiguous": {
+            "more than one E-ACC-THING-ACT failure": 9,
+            "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 6,
+            "the split of … … Number leaves it no evidence": 1,
+            "the split of … … 🏷 leaves it no evidence": 1
+          },
+          "readings": {
+            "Q-D1 C: an accepted attribute about a rejected type's reply referent": 153,
+            "F2: attribute relation range judged, owner unmapped": 14,
+            "Q-D1 C: an accepted attribute about a rejected type's known referent": 3
+          },
+          "keyFromMovedEvidence": 1,
+          "mergedIntoDangling": 0,
+          "mutations": {
+            "about": 4,
+            "referent-class": 4,
+            "evidence": 8,
+            "referent-unknown": 4,
+            "role": 2,
+            "thing-id": 4,
+            "referent-shared": 6
+          },
+          "swapChecks": 6,
+          "reopenedReturned": 0,
+          "restorations": 5,
+          "reruns": 14,
+          "hashNames": 410,
+          "variants": {
+            "changed-class": 5,
+            "drop-previous": 4,
+            "wrong-known": 5,
+            "no-known": 3,
+            "substitute": 2
+          },
+          "known": {
+            "bound": 53,
+            "withKnown": 14
+          },
+          "confirmations": {
+            "entries": 694,
+            "earlierAct": 24,
+            "duplicates": 82,
+            "mergedOnly": 16,
+            "malformed": 12
+          },
+          "relations": {
+            "a": 160,
+            "b": 33,
+            "c": 160,
+            "err": 82,
+            "misplaced": 178
+          },
+          "namedAgain": 6
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "f6-regressions/V-S9/netguard"
+      ],
+      "ms": 263452
+    },
+    "V-S6 (v1.0, G4 sequences)": {
+      "id": "V-S6 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.",
+      "n": 25,
+      "pass": 25,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)": {
+          "pass": 39,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)": {
+          "pass": 39,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50"
+      ],
+      "ms": 263452
+    }
+  }
+}

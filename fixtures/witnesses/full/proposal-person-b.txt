@@ -1,9 +1,21 @@
 {
   "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
   "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "bfo:BFO_0000015",
+      "label": "Person",
+      "evidence": [
+        "ot:Person"
+      ],
+      "rationale": "Reply b: Person read as a process."
+    }
+  ],
   "mappings": [
     {
       "key": "ot:Person",
+      "referent": "t1",
       "recordClass": "cco:ont00000853",
       "referentClass": "bfo:BFO_0000015",
       "rationale": "Reply b: Person read as a process."

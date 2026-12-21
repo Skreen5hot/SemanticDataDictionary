@@ -1,0 +1,4 @@
+1. split held: {"blocks":["627d6b|t1 items=[ot:Organization:-, at:Organization/Cost Center:-]","627d6b|undefined split-from t1 items=[at:Organization/Name:-]"]}
+2. the same reply as compact JSON (other bytes): {"blocks":["627d6b|t1 items=[]","627d6b|undefined split-from t1 items=[]","a6d004|t1 items=[ot:Organization:-, at:Organization/Name:-, at:Organization/Cost Center:-]"]}
+3. Accept all: {"blocks":["627d6b|t1 items=[]","627d6b|undefined split-from t1 items=[]","a6d004|t1 items=[ot:Organization:Accepted by Dana, at:Organization/Name:Accepted by Dana, at:Organization/Cost Center:Accepted by Dana]"]}
+4. Save SDD: nothing downloaded; ["Nothing was saved.",["E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."]]

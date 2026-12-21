@@ -1,0 +1,15 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 269/272 pass
+   FAIL W-CS6-Δ77 (a) confirmations "none" → E-USAGE before the binding and the format: stderr message "confirmations must be a list", want exactly "confirmations must be an array"
+   FAIL W-CS6-Δ67 (c) not an array: stderr message "confirmations must be a list", want exactly "confirmations must be an array"
+   FAIL W-CS6-Δ102 (g) W-CS6-N's inputs with confirmations "x" and nullEquivalents [] (confirmations first) → exit 2, E-USAGE, message exactly: stderr message "confirmations must be a list", want exactly "confirmations must be an array"
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+638 pass, 3 fail, 0 skip (pending)

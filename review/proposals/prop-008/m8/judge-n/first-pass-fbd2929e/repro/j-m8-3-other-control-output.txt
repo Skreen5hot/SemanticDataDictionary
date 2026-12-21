@@ -1,0 +1,40 @@
+order other: th:at:object-type-attribute~1ports-protocols-0~1version-8 acceptance.at 2026-12-15T18:05:39Z -> 2026-12-15T18:05:38Z
+page sha256 fbd2929e720977e21c30286dcceee397d2ea1b6d204e5f9ebe7defba8a19ed9c
+previous SDD sha256 22ff554d873df7cd9def413545b1207510cf5dc5e52305f259906551cc0e1740
+paste 1: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+paste 2: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+before the save: {
+ "notes": [],
+ "pointers": [],
+ "version": [
+  {
+   "section": "602aea1d",
+   "decision": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  }
+ ]
+}
+saved: {
+ "version": {
+  "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+  "acceptance": {
+   "decision": "accepted",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T18:05:39Z"
+  }
+ },
+ "things": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+   3
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   1
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+   1
+  ]
+ ],
+ "retiredThings": []
+}

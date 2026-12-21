@@ -1,0 +1,7 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:53708/ (Chromium 141.0.7390.37)
+PASS  W-PRO8-Δ7: Reject thing on a referent whose attributes are carried (v1.0, SDD W-CS6-Δ29, Δ39)
+PASS  W-PRO8-Δ22 (c): the control, reply-local ids: Reject thing on one reply's t1 or t2 never reaches the items about the other reply's (CV-O2; SDD W-CS4-Δ39)
+PASS  W-PRO8-Δ39 (fifth settlement W1, AR-Q1 B): a reopened attribute that a later reply covers about its own thing is shown in that thing's block with its Open after the split text, Accept and Reject enabled; no Split from block in that section; the authoritative Split from block stays, empty, with its Clear decision; the save is Δ34 (a)'s (CV-O2 (ii), CV-O3)
+
+ok: all 4 H-O1 checks pass

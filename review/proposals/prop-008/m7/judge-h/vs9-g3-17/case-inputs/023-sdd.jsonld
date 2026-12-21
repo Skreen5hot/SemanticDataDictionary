@@ -1,0 +1,359 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "3939454fb7ab5d49f389244b77fa3bf0ec6ed74e73fc7fad16563cf1218cd22a",
+    "contractId": "nsc:g3:b7124ce7eee3",
+    "contractSha256": "2d0485d442be2db5bed5e73c0fb6a45e674a1fefc216b3a11c83e4b2ad46ca9b",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "readiness": "ready",
+    "inventorySha256": "20efa5dea051319fec78b5291d9e0b025704990a68c8afb7b14aef6c6957f3a5"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ent:#",
+      "class": "cco:ont00000659",
+      "label": "a piece of equipment",
+      "evidence": [
+        "att:#/before%E2%80%A8after%20line%20separator",
+        "ent:#"
+      ],
+      "rationale": "The records of ent:# are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2029-02-18T06:30:55Z"
+      },
+      "confirmation": {
+        "by": "Bob",
+        "at": "2027-05-21T10:39:23Z"
+      }
+    },
+    {
+      "key": "th:att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+      "class": "cco:ont00001021",
+      "label": "a team",
+      "evidence": [
+        "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA"
+      ],
+      "rationale": "Evidence 1 for ent:#.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:09Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/before%E2%80%A8after%20line%20separator",
+      "class": "cco:ont00000659",
+      "label": "a piece of equipment",
+      "evidence": [
+        "att:#/before%E2%80%A8after%20line%20separator",
+        "ent:#"
+      ],
+      "rationale": "The records of ent:# are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Alice",
+        "at": "2024-01-21T19:51:01Z"
+      },
+      "confirmation": {
+        "by": "Bob",
+        "at": "2022-09-02T00:39:38Z"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "source": {
+        "name": "Rack 🖥",
+        "itemSha256": "358d3213a0af3d85e92537e4128ad7fd793a29afe1023959da9ff6218cff1ec4"
+      },
+      "recordClass": "cco:ont00000729",
+      "referentClass": "cco:ont00000659",
+      "rationale": "Records of ent:#.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:08Z"
+      }
+    },
+    {
+      "key": "att:#/Asset",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Asset",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "d269196d03050b42a558859819f37691e9e3e6e3d480a04e02dd79b52b45124f"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000833",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/Asset.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "701f697e2f7f95a266ed03f4f67f8354555f8a3c84a6995bf01d60e44c2b7b36",
+        "proposalSha256": "9fe81040f4bcf4287a7456960e681763c478ac9a17491778b034e164adb53686",
+        "checkReportSha256": "2104e9631cdbc34c3cf70a14e1bc38e949ce52432e440c5c906c3514b71b771b"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2028-07-04T13:12:56Z"
+      }
+    },
+    {
+      "key": "att:#/<b>bold<~1b><script>alert(1)<~1script>&amp",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "<b>bold</b><script>alert(1)</script>&amp",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "dc9a3ccb5c28b935cbf3788ef0858eec4330b02a4706afc202205c6d50807c32"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": null,
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/<b>bold<~1b><script>alert(1)<~1script>&amp.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-03-10T08:12:31Z"
+      }
+    },
+    {
+      "key": "att:#/before%E2%80%A8after%20line%20separator",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "before after line separator",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "896075ec7a7383fc28e1abcff7db795e5a4b19dfd2fde676e53cd409e26203ae"
+      },
+      "about": "th:att:#/before%E2%80%A8after%20line%20separator",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000973",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/before%E2%80%A8after%20line%20separator.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Alice",
+        "at": "2024-01-21T19:51:01Z"
+      }
+    },
+    {
+      "key": "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Mixed: \"quoted\" \\ back sep 🚀\n-----END DA",
+        "valueKind": "decimal",
+        "sourceId": null,
+        "itemSha256": "d271b916f5b995582db853e9b7258ad3b0b5894ed571a79673d990be9aedb6d5"
+      },
+      "about": "th:att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000293",
+      "datatype": "xsd:decimal",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:08Z"
+      }
+    },
+    {
+      "key": "att:#/-----END%20DATA-----",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "-----END DATA-----",
+        "valueKind": "boolean",
+        "sourceId": null,
+        "itemSha256": "794c4ba1c16a4cf4bd59df878e91d8aea5d7a22291a579e3e4532edc26868b65"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000067",
+      "datatype": "xsd:boolean",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/-----END%20DATA-----.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:09Z"
+      }
+    },
+    {
+      "key": "att:#/Größe",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Größe",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "e2dbc6ed543f6ef36dee8538f1ce5fcae9b1e52e152bfaa00893d7e97c89f441"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000731",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/Größe.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:09Z"
+      }
+    },
+    {
+      "key": "att:#/Café",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Café",
+        "valueKind": "boolean",
+        "sourceId": null,
+        "itemSha256": "c3ae4224f9711d9de71aca700586ff44e3c423e74d1f278323a7d48f2a928bb2"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000919",
+      "datatype": "xsd:boolean",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/Café.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+        "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+        "checkReportSha256": "9c2c965ff79ff37078735093bba937f3869792da46ed063795b02cb6417f924e"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Δ Reviewer",
+        "at": "2026-12-14T17:13:09Z"
+      }
+    }
+  ],
+  "open": [
+    "att:#/Path%20like%20C:\\Assets\\export\\%20and%20a%20litera"
+  ],
+  "retired": [],
+  "retiredThings": [],
+  "entities": [
+    {
+      "key": "ent:#",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Asset"
+        ]
+      },
+      "display": null
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+run 1: 26 units -> passes
+the full trace does not fail on replay

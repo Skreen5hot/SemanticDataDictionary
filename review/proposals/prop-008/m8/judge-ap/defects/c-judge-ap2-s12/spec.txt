@@ -1,0 +1,29 @@
+Case (c), second instance: Reject thing reaches attributes that a merge or split reopened. Fresh seed
+judge-ap2-ff4167b8, session 12, phase 2 step 7. Page ff4167b8.
+Classification: PAGE. This is the case (c) failure of c-2ed987e-s237, with a split as well.
+Cross-section merge: none. Phase 2's merges join known things, or a known thing and a thing of the section where the
+merge was made. CV-O2 offers both.
+
+Clicks (clicks.txt, clicks 43-48):
+- Phase 2 has one section, Reply 5dfad701.
+- Phase 2 step 0: Merge with... on the known block of th:at:...~1ticket-0~1serial-number-1, choosing t2 of the same
+  section.
+- Phase 2 step 3: Split... on that known block moves ...~1owner-2 and ...~1cost-center-2-8.
+- Phase 2 step 4: Merge with... on it, choosing th:ot:object-type~1ticket-0-0.
+- Phase 2 step 6: Merge with... on the known block of th:ot:object-type~1ticket-0-0, choosing
+  th:at:...~1ticket-0~1owner-2.
+- After these, four carried attributes with no decision read "Open after the merge: ...":
+  - ...~1serial-number-2-6
+  - ...~1cost-center-2-8
+  - ...~1owner-2
+  - ...~1url-0
+- Phase 2 step 7, in section Reply 5dfad701, on the known block of th:ot:object-type~1ticket-0-0, pressed Reject thing.
+  The page changes:
+  - serial-number-2-6 and url-0 to "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved
+    unless you decide again.";
+  - cost-center-2-8 and owner-2 from "Open after the merge: ..." to "Open after the split: ...".
+  The acts for the click (acts.json, export at the end of phase 2) name none of these four.
+
+What the spec requires: as in c-2ed987e-s237. CV-O2 "Reject thing follows what would be saved" (S10): a carried
+attribute that a merge or split reopens is written to `open`, about no thing, and (b) does not reach it. Reject thing
+changes none of the four and records no act for them.

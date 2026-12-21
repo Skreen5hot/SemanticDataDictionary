@@ -1,0 +1,36 @@
+
+V-O1 1/1 · V-O2 1/1 · V-O3 1/1 · crashed 0 · 27 s · CLI calls 15
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 183 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-3, CV-O3 "Not stretched over other refusals"): the not-ready text is never shown for a refusal that is not E-ACC-THING-ACT, nor when no save is refused: 20 pass, 0 fail
+  V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 2 pass, 0 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 6 pass, 0 fail
+  V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 6 pass, 0 fail
+  V-O1  pass  the decisions shown are exactly those held: 152 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 19 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 38 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading: 5 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name: 25 pass, 0 fail
+  V-O1  pass  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 25 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (the field order of the block's thing order, UAT3-B1), each node's status the item's decision as CV-O2's states map it; a block that shows a merge has its thing order's things in its thing node, in that order, and the merge status names the fields in that order (no decision, survivor, save or block changes it); the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it: 57 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing: 6 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-3): selecting a structure node or opening a review or details records no act, changes no decision and writes nothing; a field node opens its item's review and focuses the item: 5 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name: 20 pass, 0 fail
+  V-O1  pass  V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item outcome, card answer 5, preview note or row of the save check holds "Nothing was saved": 6 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's: 6 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcome as answer 5: 6 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-1 D1; CV-O2): each key has exactly one item: 6 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 1 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 2 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 2 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one: 1 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 36 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 1 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 4 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 8 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 6 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the time of the click: 6 pass, 0 fail
+  V-O1  pass  confirmations change only on Confirm assessed: 4 pass, 0 fail
+  V-O1  pass  V-O1 (Q-M7-1 A; CV-O2 "Where an act on a thing is made"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation: 4 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): no download is made but by a save or an export: 1 pass, 0 fail
+  V-O1  pass  V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): in a project, no file but the work file is written while no save is made: 1 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 1 pass, 0 fail

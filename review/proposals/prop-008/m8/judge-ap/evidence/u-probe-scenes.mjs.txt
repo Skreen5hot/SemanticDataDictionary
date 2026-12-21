@@ -1,0 +1,58 @@
+  // ----- Task AP: U1–U5 reach probe (temporary; judge-ap/evidence/u-probe-scenes.mjs.txt). Each state: the page's text
+  // in view (innerText), the text of every item including closed details (scripts and styles removed), and the count of
+  // [data-reopened]. Times are normalized. Nothing is judged here: the outputs of two pages are compared. -----
+  const UP_OUT = process.env.UPROBE_OUT; const UP = {};
+  const upSnap = async (s, scn, st) => {
+    const v = await s.page.evaluate(() => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const c = document.body.cloneNode(true); c.querySelectorAll('script, style').forEach((e) => e.remove());
+      return { inView: document.body.innerText.split('\n').map(norm).filter(Boolean), all: norm(c.textContent), reopened: document.querySelectorAll('[data-reopened]').length, dialogs: document.querySelectorAll('[role="dialog"]').length };
+    });
+    const T = (x) => x.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, '<ISO>').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, '<hh:mm>');
+    (UP[scn] ||= []).push({ st, reopened: v.reopened, dialogs: v.dialogs, inView: v.inView.map(T), all: T(v.all) });
+  };
+  const upSave = async (s, scn, st) => { const n = await s.saveNone(); await upSnap(s, scn, st + (n ? ' (a download came)' : ' (no download)')); };
+  await scene('UPROBE U1 step 1: New SDD, minimal/proposal-things.txt, no name', async (s) => {
+    await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0); await s.paste(rd(W('minimal/proposal-things.txt')));
+    await upSnap(s, 'U1a', 'checked, no name'); return true;
+  });
+  await scene('UPROBE U1 steps 2–3, U2 step 1–2: rerun on v2 from minimal/sdd-things.jsonld', async (s) => {
+    await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+    await upSnap(s, 'U1b', 'rerun opened');
+    await s.name(BY); await upSnap(s, 'U1b', 'named');
+    await s.reconsider('ot:Organization'); await upSnap(s, 'U1b', 'Reconsider ot:Organization');
+    await s.build(); await s.copy(0); await s.paste(rd(W('minimal/proposal-org-cc-known.txt'))); await upSnap(s, 'U1b', 'reply checked');
+    await s.accept('ot:Organization'); await s.name('Dana'); await s.accept('at:Organization/Cost Center'); await upSnap(s, 'U1b', 'U2 step 1');
+    const saved = await s.save(); const j = JSON.stringify(saved.json).replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, '<ISO>');
+    (UP.U1b ||= []).push({ st: 'U2 step 2: saved SDD (times normalized)', sdd: j }); await upSnap(s, 'U1b', 'after save'); return true;
+  });
+  await scene('UPROBE U3: full/sdd.jsonld, Reconsider ot:Server, proposal-server-ct, Accept, Save, Reject, Clear decision', async (s) => {
+    await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json')); await s.name(BY);
+    await s.reconsider('ot:Server'); await s.build(); await s.copy(0); await s.paste(rd(W('full/proposal-server-ct.txt'))); await upSnap(s, 'U3', 'reply checked');
+    await s.accept('ot:Server'); await upSnap(s, 'U3', 'Accept ot:Server');
+    await upSave(s, 'U3', 'Save');
+    await s.reject('ct:ot:Blade Server'); await upSnap(s, 'U3', 'Reject ct:ot:Blade Server');
+    await s.clear('ct:ot:Blade Server'); await upSnap(s, 'U3', 'Clear decision on ct:ot:Blade Server'); return true;
+  });
+  await scene('UPROBE U4 steps 1–6: merge on minimal/proposal-things.txt', async (s) => {
+    await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0); await s.paste(rd(W('minimal/proposal-things.txt'))); await s.name(BY);
+    await upSnap(s, 'U4a', 'step 1');
+    await s.thing('t2').first().getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle(); await upSnap(s, 'U4a', 'step 2: dialog open');
+    const d = s.page.locator('[role="dialog"][data-testid="dialog-merge"]'); await zRadio(d.first(), 't1').first().check(); await s.settle(); await upSnap(s, 'U4a', 'step 2: choice selected');
+    await d.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); await upSnap(s, 'U4a', 'step 3: merged');
+    await upSave(s, 'U4a', 'step 4: Save');
+    await s.accept('at:Organization/Name'); await upSnap(s, 'U4a', 'step 5: Accept Name');
+    await s.accept('at:Organization/Cost Center'); await upSnap(s, 'U4a', 'step 5: Accept Cost Center');
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]')); await upSnap(s, 'U4a', 'step 6: Undo merge'); return true;
+  });
+  await scene('UPROBE U4 steps 7–8: split on full/proposal-things.txt', async (s) => {
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0); await s.paste(rd(W('full/proposal-things.txt'))); await s.name(BY);
+    await upSnap(s, 'U4b', 'step 7: checked');
+    await s.thingButton('t11', 'Split…'); await upSnap(s, 'U4b', 'step 7: dialog open');
+    const d = s.page.getByRole('dialog', { name: 'Split t11', exact: true }).first(); await d.getByRole('checkbox', { name: 'at:Hardware/Purchase Date', exact: true }).check();
+    await d.getByRole('button', { name: 'Split', exact: true }).click(); await s.settle(); await upSnap(s, 'U4b', 'step 7: split');
+    await s.rejectThing('t11'); await upSnap(s, 'U4b', 'step 8: Reject thing t11');
+    await upSave(s, 'U4b', 'known issue: Save'); return true;
+  });
+  if (UP_OUT) writeFileSync(UP_OUT, JSON.stringify(UP, null, 1) + '\n');
+  // ----- end of Task AP probe -----

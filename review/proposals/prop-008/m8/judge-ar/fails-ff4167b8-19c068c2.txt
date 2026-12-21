@@ -1,0 +1,158 @@
+== 05d260d
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 066f6a8
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 116cde0
+  ff4167b8: 5 clauses fail
+        6  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        8  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        1  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        6  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+       12  V-O3: a quoted text is a substring of the reliance set
+  19c068c2: no clause fails
+== 135afc1
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 1f1e129
+  ff4167b8: 1 clauses fail
+        6  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+  19c068c2: no clause fails
+== 26208d3
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 2ed987e
+  ff4167b8: 6 clauses fail
+        2  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O2, CV-O3): a reopened item's Selected for saving cells read `Nothing selected.` with `The carried value is not saved 
+        1  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        2  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        1  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+        3  V-O1: V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)
+        2  V-O3: a quoted text is a substring of the reliance set
+  19c068c2: no clause fails
+== 3104635
+  ff4167b8: 1 clauses fail
+        6  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+  19c068c2: no clause fails
+== 4ab8a6e
+  ff4167b8: 4 clauses fail
+        9  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+       10  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        9  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+       16  V-O3: a quoted text is a substring of the reliance set
+  19c068c2: no clause fails
+== 5046335
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 5274a24
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 620b72b
+  ff4167b8: 1 clauses fail
+       12  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+  19c068c2: no clause fails
+== 704f416
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== 7a63e30
+  ff4167b8: 3 clauses fail
+        5  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        6  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        5  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+  19c068c2: no clause fails
+== 9d11691
+  ff4167b8: no clause fails
+  19c068c2: no clause fails
+== aa968a3
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== b6cd6c4
+  ff4167b8: 4 clauses fail
+        1  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        2  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        1  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+        1  V-O1: harness exception
+  19c068c2: no clause fails
+== bf82236
+  ff4167b8: 5 clauses fail
+        4  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        5  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        5  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        4  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+        8  V-O3: a quoted text is a substring of the reliance set
+  19c068c2: no clause fails
+== control-drop-confirm-116cde0
+  ff4167b8: (no run)
+  19c068c2: 1 clauses fail
+        5  V-O1: V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)
+== ff6126c
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== fresh-judge-ar-19c068c2
+  ff4167b8: (no run)
+  19c068c2: 5 clauses fail
+        2  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        2  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        2  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+        3  V-O1: V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)
+        1  V-O1: confirmations change only on Confirm assessed
+== fresh-judge-ar2-19c068c2
+  ff4167b8: (no run)
+  19c068c2: 6 clauses fail
+       31  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        1  V-O1: V-O1 (Q-M8-6 C, Q-M8-8 A, 2026-12-20; CV-O2 "Reject thing follows what would be saved", "(a) and (c) through a merge"): Reject thing on T reaches exac
+       31  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+       31  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+        1  V-O1: V-O1 acts as performed: every Clear decision with the act it clears
+        1  V-O1: an act changes decisions only for the keys it names
+== fresh-recheck-judge-ar-19c068c2
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== fresh-recheck-judge-ar2-19c068c2
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== judge-af
+  ff4167b8: 4 clauses fail
+        1  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        2  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        1  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        1  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+  19c068c2: no clause fails
+== m4
+  ff4167b8: 4 clauses fail
+        5  V-O1: V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly 
+        7  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        9  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+        5  V-O1: V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about re
+  19c068c2: 4 clauses fail
+        4  V-O1: V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (t
+        2  V-O1: V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)
+        1  V-O1: harness exception
+        3  V-O1: the decisions shown are exactly those held
+== m8-m-a
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== m8-m-b
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== m8-o-a
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+== m8-p-a
+  ff4167b8: 1 clauses fail
+        3  V-O1: V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing 
+  19c068c2: no clause fails
+== m8-p-b
+  ff4167b8: (no run)
+  19c068c2: no clause fails
+
+The watched clauses, pass/fail, over every run above:
+  apRtAnother (T1)                   ff4167b8 12/0   19c068c2 35/0
+  arV1                               ff4167b8 31/47   19c068c2 300/0
+  arV2                               ff4167b8 0/32   19c068c2 338/33
+  J-M8-19 (S5 after Reject thing)    ff4167b8 18/0   19c068c2 41/0
+  aoUndet (S5)                       ff4167b8 167/0   19c068c2 476/0
+  anRtScope                          ff4167b8 159/0   19c068c2 461/1
+  aoRtRepeat (S9)                    ff4167b8 191/0   19c068c2 554/1
+  dup                                ff4167b8 1894/0   19c068c2 11137/0

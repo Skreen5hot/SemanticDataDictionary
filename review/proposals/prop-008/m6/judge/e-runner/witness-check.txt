@@ -1,0 +1,3 @@
+ok: 243 witness files, 4843 embedded digests; all name current governed files (or, for NSC contractSha256, recompute) and agree with each other; 28 prompts obey R-S11
+   7 RerunPlan inventorySha256 name a rerun inventory no witness file holds (the spec names only the plan): rerun-plan-purchase-cost.jsonld, rerun-plan-identity.jsonld, rerun-plan-moved.jsonld, rerun-plan-reordered.jsonld, rerun-plan-source-identity.jsonld, rerun-plan-source.jsonld, rerun-plan-v041-jira-users.jsonld
+exit 0

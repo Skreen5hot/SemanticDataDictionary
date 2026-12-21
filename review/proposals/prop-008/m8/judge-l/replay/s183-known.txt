@@ -1,0 +1,678 @@
+event 126: paste (9116 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 139: Split dialog lists ["at:object-type-attribute~1ticket-2~1name-15","at:object-type-attribute~1ticket-2~1code-3-22","at:object-type-attribute~1ticket-2~1label-18","at:object-type-attribute~1ticket-2~1cost-center-2-19","at:object-type-attribute~1ticket-2~1serial-number-14","at:object-type-attribute~1ticket-2~1capacity-gb-23"]; checking ["at:object-type-attribute~1ticket-2~1serial-number-14"]
+event 140: Split enabled: true
+event 140: after Split: {"message":"","blocks":[{"thing":"ot:object-type~1scan-event-0-0","known":true,"splitFrom":null,"section":"c8746340","items":["ot:object-type~1scan-event-0-0","at:object-type-attribute~1scan-event-0~1start-1","at:object-type-attribute~1scan-event-0~1active-2","at:object-type-attribute~1scan-event-0~1status-5","at:object-type-attribute~1scan-event-0~1notes-6"]},{"thing":"th:at:object-type-attribute~1ticket-2~1gro-e-21","known":true,"splitFrom":null,"section":"c8746340","items":["at:object-type-attribute~1scan-event-0~1ip-address-3","at:object-type-attribute~1scan-event-0~1notes-2-8"]},{"thing":"th:at:object-type-attribute~1ports-protocols-1~1code-11","known":true,"splitFrom":null,"section":"c8746340","items":["at:object-type-attribute~1scan-event-0~1serial-number-7"]},{"thing":"ot:object-type~1ticket-2-2","known":true,"splitFrom":null,"section":"c8746340","items":["ot:object-type~1ticket-2-2","at:object-type-attribute~1ticket-2~1name-15","at:object-type-attribute~1ticket-2~1code-3-22","at:object-type-attribute~1ticket-2~1label-18","at:object-type-attribute~1ticket-2~1cost-center-2-19","at:object-type-attribute~1ticket-2~1capacity-gb-23"]},{"thing":null,"known":false,"splitFrom":"ot:object-type~1ticket-2-2","section":"c8746340","items":["at:object-type-attribute~1ticket-2~1serial-number-14"]}]}
+event 153: paste (9122 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 160: Merge dialog, choosing "ot:object-type~1ticket-2-2" (recorded "ot:object-type~1ticket-2-2")
+event 165: Merge dialog, choosing "ot:object-type~1ticket-2-2" (recorded "ot:object-type~1ticket-2-2")
+before event 166 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "c8746340",
+  "ba52f72d"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1ports-protocols-1-1",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1scan-event-0-0",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1start-1",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1active-2",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-18",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1active-16",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1notes-27",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-1~1code-11",
+   "dec": "Rejected by Alice",
+   "section": "ba52f72d",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-12",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1gro-e-21",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1status-5",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1notes-6",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "ot:object-type~1ticket-2-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1notes-2-8",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1name-15",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-3-22",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1ticket-2-2",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "dec": "Rejected by Alice",
+   "section": "ba52f72d",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1code-0",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1cost-center-4",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1url-9",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-13",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-2-24",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1email-25",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-1~1purchase-date-26",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-2-28",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:object-type-attribute~1ticket-2~1gro-e-21 and ot:object-type~1ticket-2-2 will be saved as ot:object-type~1ticket-2-2. Clear decision",
+   "section": "c8746340",
+   "block": "ot:object-type~1ticket-2-2"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t1 cco:ont00000126 (First-Order Administrative Region) From the LLM's replyFinance cost center codeot:object-type~1ports-protocols-1-1The records of ot:object-type~1ports-protocols-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t2 cco:ont00001235 (Military Time Zone Identifier) From the LLM's replya licence agreementat:object-type-attribute~1ports-protocols-1~1code-11Evidence 1 for ot:object-type~1ports-protocols-1-1. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by A"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t3 cco:ont00000258 (One-Dimensional Barcode) From the LLM's replyan organizational unitat:object-type-attribute~1ports-protocols-1~1code-11Evidence 2 for ot:object-type~1ports-protocols-1-1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t4 cco:ont00001077 (Heavy Machine Gun) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1gro-e-21Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:object-type~1scan-event-0-0",
+   "known": true,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "ot:object-type~1scan-event-0-0 Known from the previous SDD cco:ont00001002 (Message) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1ticket-2-2",
+   "known": true,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "ot:object-type~1ticket-2-2 Known from the previous SDD bfo:BFO_0000141 (immaterial entity) th:at:object-type-attribute~1ticket-2~1gro-e-21 and ot:object-type~1ticket-2-2 will be saved as ot:object-type~1ticket-2-2. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "known": true,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "th:at:object-type-attribute~1ports-protocols-1~1code-11 Known from the previous SDD cco:ont00001235 (Military Time Zone Identifier) Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individu"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t1 cco:ont00000126 (First-Order Administrative Region) From the LLM's replyFinance cost center codeot:object-type~1ports-protocols-1-1The records of ot:object-type~1ports-protocols-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t2 cco:ont00001235 (Military Time Zone Identifier) From the LLM's replya licence agreementat:object-type-attribute~1ports-protocols-1~1code-11Evidence 1 for ot:object-type~1ports-protocols-1-1. W-CHK-THING-ICE · t2 · class · cco:ont00001235 · R-S38 — class cco:ont00001235 (Military Time Zone Identif"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t3 cco:ont00000258 (One-Dimensional Barcode) From the LLM's replyan organizational unitat:object-type-attribute~1ports-protocols-1~1code-11Evidence 2 for ot:object-type~1ports-protocols-1-1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t4 cco:ont00001077 (Heavy Machine Gun) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1gro-e-21Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1scan-event-0-0",
+   "known": true,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "ot:object-type~1scan-event-0-0 Known from the previous SDD cco:ont00001002 (Message) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1ticket-2-2",
+   "known": true,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "ot:object-type~1ticket-2-2 Known from the previous SDD bfo:BFO_0000141 (immaterial entity) th:at:object-type-attribute~1ticket-2~1gro-e-21 of Reply c8746340 is merged into ot:object-type~1ticket-2-2; the merge is on its block in Reply c8746340. Go to the merge"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "known": true,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "th:at:object-type-attribute~1ports-protocols-1~1code-11 Known from the previous SDD cco:ont00001235 (Military Time Zone Identifier) The confirmation of th:at:object-type-attribute~1ports-protocols-1~1code-11 is on its block in Reply c8746340. Go to the confirmation Reject thingMerge with…"
+  }
+ ]
+}
+after event 166: {
+ "message": "",
+ "sections": [
+  "c8746340",
+  "ba52f72d"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1ports-protocols-1-1",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1scan-event-0-0",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1start-1",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1active-2",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1label-18",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1active-16",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1notes-27",
+   "dec": "Accepted by Alice",
+   "section": "c8746340",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-1~1code-11",
+   "dec": "Rejected by Alice",
+   "section": "ba52f72d",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-12",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1gro-e-21",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "t4",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1ticket-2-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1status-5",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1notes-6",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1notes-2-8",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1name-15",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-3-22",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": "known:ot:object-type~1scan-event-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "dec": "Rejected by Alice",
+   "section": "ba52f72d",
+   "block": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1code-0",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1cost-center-4",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1url-9",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1code-13",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-2-24",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1scan-event-0~1email-25",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ports-protocols-1~1purchase-date-26",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-2-28",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "ba52f72d",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:object-type-attribute~1ticket-2~1gro-e-21 and ot:object-type~1ticket-2-2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "c8746340",
+   "block": "ot:object-type~1scan-event-0-0"
+  },
+  {
+   "text": "ot:object-type~1scan-event-0-0 and ot:object-type~1ticket-2-2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "ba52f72d",
+   "block": "ot:object-type~1scan-event-0-0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t1 cco:ont00000126 (First-Order Administrative Region) From the LLM's replyFinance cost center codeot:object-type~1ports-protocols-1-1The records of ot:object-type~1ports-protocols-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t2 cco:ont00001235 (Military Time Zone Identifier) From the LLM's replya licence agreementat:object-type-attribute~1ports-protocols-1~1code-11Evidence 1 for ot:object-type~1ports-protocols-1-1. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by A"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t3 cco:ont00000258 (One-Dimensional Barcode) From the LLM's replyan organizational unitat:object-type-attribute~1ports-protocols-1~1code-11Evidence 2 for ot:object-type~1ports-protocols-1-1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "t4 cco:ont00001077 (Heavy Machine Gun) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1gro-e-21Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:object-type~1scan-event-0-0",
+   "known": true,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "ot:object-type~1scan-event-0-0 Known from the previous SDD cco:ont00001002 (Message) ot:object-type~1ticket-2-2 of Reply ba52f72d is merged into ot:object-type~1scan-event-0-0; the merge is on its block in Reply ba52f72d. Go to the merge th:at:object-type-attribute~1ticket-2~1gro-e-21 and ot:object-"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "known": true,
+   "splitFrom": null,
+   "section": "c8746340",
+   "own": "th:at:object-type-attribute~1ports-protocols-1~1code-11 Known from the previous SDD cco:ont00001235 (Military Time Zone Identifier) Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individu"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t1 cco:ont00000126 (First-Order Administrative Region) From the LLM's replyFinance cost center codeot:object-type~1ports-protocols-1-1The records of ot:object-type~1ports-protocols-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t2 cco:ont00001235 (Military Time Zone Identifier) From the LLM's replya licence agreementat:object-type-attribute~1ports-protocols-1~1code-11Evidence 1 for ot:object-type~1ports-protocols-1-1. W-CHK-THING-ICE · t2 · class · cco:ont00001235 · R-S38 — class cco:ont00001235 (Military Time Zone Identif"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t3 cco:ont00000258 (One-Dimensional Barcode) From the LLM's replyan organizational unitat:object-type-attribute~1ports-protocols-1~1code-11Evidence 2 for ot:object-type~1ports-protocols-1-1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "known": false,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "t4 cco:ont00001077 (Heavy Machine Gun) From the LLM's replya person who uses itat:object-type-attribute~1ticket-2~1gro-e-21Evidence 1 for ot:object-type~1ticket-2-2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1scan-event-0-0",
+   "known": true,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "ot:object-type~1scan-event-0-0 Known from the previous SDD cco:ont00001002 (Message) th:at:object-type-attribute~1ticket-2~1gro-e-21 of Reply c8746340 is merged into ot:object-type~1scan-event-0-0; the merge is on its block in Reply c8746340. Go to the merge ot:object-type~1scan-event-0-0 and ot:obj"
+  },
+  {
+   "thing": "th:at:object-type-attribute~1ports-protocols-1~1code-11",
+   "known": true,
+   "splitFrom": null,
+   "section": "ba52f72d",
+   "own": "th:at:object-type-attribute~1ports-protocols-1~1code-11 Known from the previous SDD cco:ont00001235 (Military Time Zone Identifier) The confirmation of th:at:object-type-attribute~1ports-protocols-1~1code-11 is on its block in Reply c8746340. Go to the confirmation Reject thingMerge with…"
+  }
+ ]
+}

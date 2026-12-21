@@ -1,0 +1,89 @@
+"""prop-008 M5/M6 mutant builds: one planted fault per detached worktree. Usage: python -I make-v1.py <repo> <commit> <outRoot> [names...]
+Service mutants (s-*) are for the judge's runner and V-S properties; page mutants (p-*) for H-O1/H-O3 and V-O."""
+import subprocess, sys, os, io, shutil
+REPO, COMMIT, OUT = sys.argv[1:4]
+ONLY = set(sys.argv[4:])
+M = {
+  # R-S36: a referent reserved even when its check fails (the registrar's M3 point 1)
+  's1-reserve-before-check': ('src/core/check.mjs',
+      '        if (ok) referentsNamed.add(value);',
+      '        referentsNamed.add(value); // MUTANT s1'),
+  # R-S35: reference/containment names the range first when both sides fail
+  's2-range-first': ('src/core/accept.mjs',
+      "const order = slot.kind === 'attribute' ? ['range', 'domain'] : ['domain', 'range'];",
+      "const order = ['range', 'domain']; // MUTANT s2"),
+  # R-S35: an Agent-only side counted as an error
+  's3-agent-hard': ('src/core/accept.mjs',
+      "(d !== null || x.side === 'range') && !agentCase(x));",
+      "(d !== null || x.side === 'range')); /* MUTANT s3 */"),
+  # R-S17: the previous SDD's retired history dropped (the registrar's M3 point 2)
+  's4-retired-dropped': ('src/core/accept.mjs',
+      '[...previous.retired.filter((m) => !slotByKey.has(m.key)), ...previous.mappings',
+      '[/* MUTANT s4 */ ...previous.mappings'),
+  # R-S38: no W-CHK-THING-ICE
+  's5-no-thing-ice': ('src/core/check.mjs',
+      "      if (terms.isIce(t.class)) {\n        warnings.push(entry('W-CHK-THING-ICE'",
+      "      if (false) { // MUTANT s5\n        warnings.push(entry('W-CHK-THING-ICE'"),
+  # R-S8: an Agent case reported as E-CHK-RANGE
+  's6-agent-error': ('src/core/check.mjs',
+      "if (j.status === 'error') err('E-CHK-RANGE'",
+      "if (j.status !== 'pass') err('E-CHK-RANGE'"),
+  # R-S39/R-S23: the confirmations detail reworded
+  's7-confirm-detail': ('src/core/things.mjs',
+      "return 'confirmations must be an array';",
+      "return 'confirmations must be a list'; // MUTANT s7"),
+  # R-S39: a taken key's suffix starts at #3
+  's8-key-suffix': ('src/core/things.mjs',
+      'for (let n = 2; ; n++) if (!taken.has(`${candidate}#${n}`))',
+      'for (let n = 3; ; n++) if (!taken.has(`${candidate}#${n}`)) /* MUTANT s8 */'),
+  # R-S12: the line limit ignored when filling
+  's9-no-line-limit': ('src/core/prompt.mjs',
+      'cur.lines + gl <= maxLines',
+      'true /* MUTANT s9 */'),
+  # CV-O2/R-S38: Confirm assessed not recorded as an act
+  'p1-confirm-no-act': ('site/session.mjs',
+      "    s.acts.push({ act: 'confirm', thing: refOf(token), by: s.acceptorName, at });",
+      "    // MUTANT p1: act not recorded"),
+  # R-S42: the chooser offers relations that fail
+  'p2-chooser-offers-failing': ('site/session.mjs',
+      "      else if (j.status === 'agent') b.push(t.curie);",
+      "      else b.push(t.curie); // MUTANT p2"),
+  # CV-O4: a committed sdd-work/3 review replayed by the current engine
+  'p3-v3-current-engine': ('site/project-mode.mjs',
+      "  'sdd-work/3': { sddVersion: 3, engine: V200_ENGINE, resumable: false },",
+      "  'sdd-work/3': { sddVersion: 3, engine: 'current', resumable: false }, // MUTANT p3"),
+  # R-S18 (J-M6-3): E-ACC-UNCOVERED judged in decisions order, not key order
+  's10-uncovered-decisions-order': ('src/core/accept.mjs',
+      'for (const d of [...dec.decisions].sort((x, y) => cmp(x.key, y.key))) {',
+      'for (const d of dec.decisions) { // MUTANT s10'),
+  # R-S39 (J-M6-5): a {key} confirmation admitted whatever it names
+  's11-key-confirm-any': ('src/core/things.mjs',
+      "const names = 'key' in ref ? prevWritten.has(ref.key) :",
+      "const names = 'key' in ref ? true /* MUTANT s11 */ :"),
+  # R-S40 (F1): a re-accepted known thing also written to retiredThings
+  's12-reaccepted-also-retired': ('src/core/things.mjs',
+      'carried.retiredThings.filter((t) => !reaccepted.has(t.key))',
+      'carried.retiredThings /* MUTANT s12 */'),
+  # CV-O3/V-O1 (J-M6-1): the null-equivalents act without name and time
+  'p4-nulleq-no-by-at': ('site/session.mjs',
+      "s.acts.push({ act: 'setNullEquivalents', key, text: String(text), by: s.acceptorName, at });",
+      "s.acts.push({ act: 'setNullEquivalents', key, text: String(text) }); // MUTANT p4"),
+  # CV-O2 (J-M6-4): checking an earlier reply again makes it the latest
+  'p5-recheck-is-latest': ('site/session.mjs',
+      "if (sameReply(i) === i && current(r) && r.report.status === 'validated' && mappingIn(i, key)) return i;",
+      "if (current(r) && r.report.status === 'validated' && mappingIn(i, key)) return i; // MUTANT p5"),
+}
+os.makedirs(OUT, exist_ok=True)
+for name, (path, old, new) in M.items():
+    if ONLY and name not in ONLY: continue
+    d = os.path.join(OUT, name)
+    if os.path.isdir(d):
+        subprocess.run(['git', '-C', REPO, 'worktree', 'remove', '--force', d], capture_output=True)
+        shutil.rmtree(d, ignore_errors=True)
+    subprocess.run(['git', '-C', REPO, 'worktree', 'add', '-q', '--detach', d, COMMIT], check=True)
+    p = os.path.join(d, path)
+    s = io.open(p, encoding='utf-8').read()
+    assert s.count(old) == 1, (name, 'anchor not found once', s.count(old))
+    io.open(p, 'w', encoding='utf-8', newline='').write(s.replace(old, new))
+    r = subprocess.run(['node', 'tools/build-site.mjs'], cwd=d, capture_output=True, text=True)
+    print(name, 'planted in', path, '; build exit', r.returncode, flush=True)

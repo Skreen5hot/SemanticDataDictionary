@@ -1,0 +1,85 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 6, the first export after the failure",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Laptop 0",
+    "at:Laptop 0/a~1b~0c",
+    "at:Laptop 0/Code",
+    "at:Laptop 0/Status"
+   ],
+   "reports": [
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+    "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:06:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Code",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:57Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Status",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Bob",
+   "at": "2026-12-21T05:06:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/a~1b~0c",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "report": "74a9f70f647645a5364eb95aa1c20bade8624f0e1a003a86d9652425a4260e72",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Code",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/a~1b~0c",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "report": "b437b9d20569a9c5722872ae63a1dac8298db1f7662d0a5f69f2fb084b9f8e90",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:58Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Laptop 0/Code",
+   "text": "none",
+   "by": "Bob",
+   "at": "2026-12-21T05:06:59Z"
+  }
+ ]
+}

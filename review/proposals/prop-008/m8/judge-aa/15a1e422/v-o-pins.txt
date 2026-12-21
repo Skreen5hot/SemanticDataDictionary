@@ -1,0 +1,15 @@
+pin J-M7-3 (b): Reject thing on A's known block (W-PRO8-Δ22 (b)): FAIL
+pin J-M7-3 (a): Reject thing on B's known block (W-PRO8-Δ22 (a)): FAIL
+pin J-M7-3 (c): reply-local ids (W-PRO8-Δ22 (c)): FAIL
+pin UAT-3 (2): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves: FAIL
+pin Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a)): FAIL
+pin UAT-3 (1): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves: FAIL
+pin UAT-3 (3): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves: FAIL
+pin Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18): FAIL
+pin UAT-3 chain (1): t2 into t1, then a later reply's t2 merged with the earlier t2, then drawn acts, merges and saves: FAIL
+pin UAT-3 (4): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves: FAIL
+pin UAT-3 chain (2): t2 into t1, then a later reply's t2 merged with the earlier t2, then drawn acts, merges and saves: FAIL
+  V-O1 (pins)  FAIL  V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (the field order of the block's thing order, UAT3-B1), each node's status the item's decision as CV-O2's states map it; a block that shows a merge has its thing order's things in its thing node, in that order, and the merge status names the fields in that order (no decision, survivor, save or block changes it); the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it: 0 pass, 613 fail
+  V-O1 (pins)  FAIL  V-O1 (UAT-3, CV-O3 "A merge not ready to save"): the not-ready text is shown, on M's note, in each card's answer 5 of form (iv) and after a refused press in the notice, exactly when CV-O3's (a)–(d) hold, with exactly its fields to review; while shown, the save check's row is inside M's details: 92 pass, 28 fail
+
+V-O1 0/0 · V-O2 0/0 · V-O3 0/0 · crashed 0 · 151 s · CLI calls 68

@@ -1,0 +1,41 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "RerunPlan",
+  "previousSddSha256": "e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947",
+  "inventorySha256": "c033061f064654cd6eb45e1ff1e3c541ef986fe4a14bd661067b79415463f8f0",
+  "unchanged": [
+    "att:#/App%20Codes",
+    "att:#/Maintainer",
+    "att:#/Team%20ID",
+    "att:#/Team%20Name",
+    "ent:#"
+  ],
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "flags": [
+    {
+      "code": "FL-IDENTITY-CHANGED",
+      "key": "ent:#",
+      "previous": {
+        "identity": {
+          "strategy": "provisional",
+          "components": [
+            "att:#/Team%20ID"
+          ]
+        },
+        "display": null
+      },
+      "current": {
+        "identity": {
+          "strategy": "observation",
+          "components": [
+            "att:#/Team%20ID"
+          ],
+          "algorithm": "sha256"
+        },
+        "display": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1363 @@
+verify	UNKNOWN STEP	﻿2026-12-15T23:25:41.8582397Z Current runner version: '2.338.2'
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8601812Z ##[group]Runner Image Provisioner
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8602571Z Hosted Compute Agent
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8603010Z Version: 20261111.635
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8603493Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8604279Z Build Date: 2026-11-11T01:49:01Z
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8604846Z Worker ID: {f01b8cc5-1f2c-47a6-b779-c540cb9cde6b}
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8605434Z Region: us-west-2
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8605859Z Cloud: AWS
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8606263Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8607289Z ##[group]Operating System
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8607766Z Ubuntu
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8608162Z 24.04.5
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8608545Z LTS
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8608923Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8609392Z ##[group]Runner Image
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8609880Z Image: ubuntu-24.04
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8610541Z Version: 20261129.29.1
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8611537Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8612711Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8613454Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8614293Z ##[group]GITHUB_TOKEN Permissions
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8616104Z Contents: read
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8616559Z Metadata: read
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8616995Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8618770Z Secret source: Actions
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8619500Z Cache mode: write
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8619990Z Prepare workflow directory
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8865396Z Prepare all required actions
+verify	UNKNOWN STEP	2026-12-15T23:25:41.8920449Z Getting action download info
+verify	UNKNOWN STEP	2026-12-15T23:25:42.3959131Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	UNKNOWN STEP	2026-12-15T23:25:44.1767582Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+verify	UNKNOWN STEP	2026-12-15T23:25:44.4373721Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	UNKNOWN STEP	2026-12-15T23:25:44.7885518Z Complete job name: verify
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8523749Z ##[group]Run actions/checkout@v4
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8524267Z with:
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8524623Z   repository: Skreen5hot/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8526914Z   token: ***
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8527178Z   ssh-strict: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8527481Z   ssh-user: git
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8527774Z   persist-credentials: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8528066Z   clean: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8528359Z   sparse-checkout-cone-mode: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8528696Z   fetch-depth: 1
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8529017Z   fetch-tags: false
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8529293Z   show-progress: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8529583Z   lfs: false
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8529878Z   submodules: false
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8530450Z   set-safe-directory: true
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8530814Z   allow-unsafe-pr-checkout: false
+verify	UNKNOWN STEP	2026-12-15T23:25:44.8531296Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:48.2116812Z Syncing repository: Skreen5hot/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:48.2118142Z ##[group]Getting Git version info
+verify	UNKNOWN STEP	2026-12-15T23:25:48.2118670Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+verify	UNKNOWN STEP	2026-12-15T23:25:48.2119940Z [command]/usr/bin/git version
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4052743Z git version 2.56.1
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4067004Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4078082Z Temporarily overriding HOME='/home/runner/work/_temp/d64c9c8a-ee2e-44c8-9d63-31dd66a89b9c' before making global git config changes
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4078785Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4082655Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4550677Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4553533Z ##[group]Initializing the repository
+verify	UNKNOWN STEP	2026-12-15T23:25:48.4557384Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5900814Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5901579Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5902212Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5902621Z hint: call:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5902865Z hint:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5903245Z hint: 	git config --global init.defaultBranch <name>
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5903638Z hint:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5903998Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5904622Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5905029Z hint:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5905305Z hint: 	git branch -m <name>
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5905577Z hint:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5905939Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5920267Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5928922Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5984274Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5984795Z ##[group]Disabling automatic garbage collection
+verify	UNKNOWN STEP	2026-12-15T23:25:48.5987577Z [command]/usr/bin/git config --local gc.auto 0
+verify	UNKNOWN STEP	2026-12-15T23:25:48.6010326Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:48.6010967Z ##[group]Setting up auth
+verify	UNKNOWN STEP	2026-12-15T23:25:48.6015639Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-15T23:25:48.6044787Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9398408Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9423132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9570806Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9593028Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9744453Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9763856Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9764665Z ##[group]Fetching the repository
+verify	UNKNOWN STEP	2026-12-15T23:25:48.9777283Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891:refs/remotes/origin/prop-008
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0915782Z From https://github.com/Skreen5hot/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0916596Z  * [new ref]         4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 -> origin/prop-008
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0919268Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0919851Z ##[group]Determining the checkout info
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0921631Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:50.0926224Z [command]/usr/bin/git sparse-checkout disable
+verify	UNKNOWN STEP	2026-12-15T23:25:50.1001261Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	UNKNOWN STEP	2026-12-15T23:25:50.1020656Z ##[group]Checking out the ref
+verify	UNKNOWN STEP	2026-12-15T23:25:50.1024365Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3095530Z Switched to a new branch 'prop-008'
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3102398Z branch 'prop-008' set up to track 'origin/prop-008'.
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3132449Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3163438Z [command]/usr/bin/git log -1 --format=%H
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3182822Z 4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3433599Z ##[group]Run actions/setup-node@v4
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3433862Z with:
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3434187Z   node-version: 22
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3434446Z   always-auth: false
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3434654Z   check-latest: false
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3436544Z   token: ***
+verify	UNKNOWN STEP	2026-12-15T23:25:50.3436780Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:50.5706570Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+verify	UNKNOWN STEP	2026-12-15T23:25:50.5711543Z (node:2079) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	UNKNOWN STEP	2026-12-15T23:25:50.5712223Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	UNKNOWN STEP	2026-12-15T23:25:50.5714514Z ##[group]Environment details
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6434666Z node: v22.23.5
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6435369Z npm: 10.9.9
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6435736Z yarn: 1.22.22
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6437066Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6540585Z ##[group]Run node tools/build-site.mjs
+verify	UNKNOWN STEP	2026-12-15T23:25:55.6541009Z ^[[36;1mnode tools/build-site.mjs^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5025882Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5026461Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5822216Z dist/index.html: 2492214 bytes, 111 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/carry.mjs, src/core/things.mjs, src/core/accept.mjs, src/core/prompt.mjs, src/core/repair.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, vendor/sdd-v2.0.0/src/core/canonical.mjs, vendor/sdd-v2.0.0/src/core/jsonschema.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0/src/core/nsc.mjs, vendor/sdd-v2.0.0/src/core/skeleton.mjs, vendor/sdd-v2.0.0/src/core/parse.mjs, vendor/sdd-v2.0.0/src/core/prompt.mjs, vendor/sdd-v2.0.0/src/core/terms.mjs, vendor/sdd-v2.0.0/src/core/check.mjs, vendor/sdd-v2.0.0/src/core/repair.mjs, vendor/sdd-v2.0.0/src/core/carry.mjs, vendor/sdd-v2.0.0/src/core/accept.mjs, vendor/sdd-v2.0.0/src/core/rerun.mjs, vendor/sdd-v2.0.0/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/app.mjs)
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5881770Z ##[group]Run npm ci --no-audit --no-fund
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5882224Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5882524Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5910409Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:25:56.5910754Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:25:59.0466658Z 
+verify	UNKNOWN STEP	2026-12-15T23:25:59.0467330Z added 2 packages in 2s
+verify	UNKNOWN STEP	2026-12-15T23:25:59.6522467Z Installing dependencies...
+verify	UNKNOWN STEP	2026-12-15T23:25:59.6578347Z Switching to root user to install dependencies...
+verify	UNKNOWN STEP	2026-12-15T23:25:59.7861339Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+verify	UNKNOWN STEP	2026-12-15T23:25:59.8051375Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+verify	UNKNOWN STEP	2026-12-15T23:25:59.8065622Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+verify	UNKNOWN STEP	2026-12-15T23:25:59.8123681Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+verify	UNKNOWN STEP	2026-12-15T23:25:59.8535919Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+verify	UNKNOWN STEP	2026-12-15T23:25:59.9698107Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0151370Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0397057Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0448049Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0582426Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0632212Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0765075Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0841371Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0853166Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0868250Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0895100Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.0988439Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1028592Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1290 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1115787Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1160227Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1272391Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1338707Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1368265Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.1877076Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.2534401Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:00.3415727Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [887 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:15.9533507Z Fetched 14.5 MB in 1s (11.0 MB/s)
+verify	UNKNOWN STEP	2026-12-15T23:26:17.1757650Z Reading package lists...
+verify	UNKNOWN STEP	2026-12-15T23:26:17.2026171Z Reading package lists...
+verify	UNKNOWN STEP	2026-12-15T23:26:17.4693657Z Building dependency tree...
+verify	UNKNOWN STEP	2026-12-15T23:26:17.4699135Z Reading state information...
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6194221Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6194922Z libatk-bridge2.0-0t64 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6195627Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6196103Z libatk1.0-0t64 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6196696Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6197197Z libatspi2.0-0t64 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6197659Z libcairo2 is already the newest version (1.18.0-3build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6198105Z libcairo2 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6198558Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6198966Z libdrm2 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6199601Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6200051Z libgbm1 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6200630Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6201131Z libglib2.0-0t64 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6201639Z libnspr4 is already the newest version (2:4.35-1.1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6202035Z libnspr4 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6202389Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6202722Z libnss3 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6203037Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6203373Z libx11-6 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6203704Z libxcb1 is already the newest version (1.15-1ubuntu2).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6204099Z libxcb1 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6204434Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6204765Z libxcomposite1 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6205132Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6205504Z libxdamage1 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6205894Z libxext6 is already the newest version (2:1.3.4-1build2).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6206206Z libxext6 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6206526Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6207425Z libxfixes3 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6207895Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6208239Z libxkbcommon0 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6208665Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6209587Z libxrandr2 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6210034Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6210461Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6211025Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6211467Z libfontconfig1 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6211841Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6212237Z libfreetype6 set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6212572Z fonts-liberation is already the newest version (1:2.1.5-3).
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6212949Z fonts-liberation set to manually installed.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6213285Z The following additional packages will be installed:
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6213709Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6214194Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6214561Z   xfonts-encodings xfonts-utils
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6214940Z Suggested packages:
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6215199Z   alsa-utils libasound2-plugins cups-common
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6215471Z Recommended packages:
+verify	UNKNOWN STEP	2026-12-15T23:26:17.6215844Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7115837Z The following NEW packages will be installed:
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7116826Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7125113Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7125556Z   xfonts-utils
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7128439Z The following packages will be upgraded:
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7128947Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7130915Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7134725Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7285648Z 13 upgraded, 9 newly installed, 0 to remove and 171 not upgraded.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7286266Z Need to get 22.7 MB of archives.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7286666Z After this operation, 79.6 MB of additional disk space will be used.
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7287076Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7428059Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7897839Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7929128Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7965012Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.7992412Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8041248Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8072353Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8100233Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8148891Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8659767Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.8692414Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.9063442Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.9852431Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.9908068Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.9930691Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:17.9979722Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0002535Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0038910Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0082351Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0176051Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0212855Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:18.0278749Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+verify	UNKNOWN STEP	2026-12-15T23:26:19.2187417Z Fetched 22.7 MB in 0s (73.0 MB/s)
+verify	UNKNOWN STEP	2026-12-15T23:26:19.3363064Z Selecting previously unselected package fonts-ipafont-gothic.
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8630264Z (Reading database ... 
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8630890Z (Reading database ... 5%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8631270Z (Reading database ... 10%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8631611Z (Reading database ... 15%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8631978Z (Reading database ... 20%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8632218Z (Reading database ... 25%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8632490Z (Reading database ... 30%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8632747Z (Reading database ... 35%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8632986Z (Reading database ... 40%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8633235Z (Reading database ... 45%
+verify	UNKNOWN STEP	2026-12-15T23:26:19.8633472Z (Reading database ... 50%
+verify	UNKNOWN STEP	2026-12-15T23:26:20.2160211Z (Reading database ... 55%
+verify	UNKNOWN STEP	2026-12-15T23:26:21.1787805Z (Reading database ... 60%
+verify	UNKNOWN STEP	2026-12-15T23:26:21.4632262Z (Reading database ... 65%
+verify	UNKNOWN STEP	2026-12-15T23:26:21.7951095Z (Reading database ... 70%
+verify	UNKNOWN STEP	2026-12-15T23:26:21.8846874Z (Reading database ... 75%
+verify	UNKNOWN STEP	2026-12-15T23:26:22.8167957Z (Reading database ... 80%
+verify	UNKNOWN STEP	2026-12-15T23:26:24.2206657Z (Reading database ... 85%
+verify	UNKNOWN STEP	2026-12-15T23:26:26.1046349Z (Reading database ... 90%
+verify	UNKNOWN STEP	2026-12-15T23:26:27.7274178Z (Reading database ... 95%
+verify	UNKNOWN STEP	2026-12-15T23:26:27.7274575Z (Reading database ... 100%
+verify	UNKNOWN STEP	2026-12-15T23:26:27.7275146Z (Reading database ... 216822 files and directories currently installed.)
+verify	UNKNOWN STEP	2026-12-15T23:26:27.7319700Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:27.7406510Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:27.9531054Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:27.9543744Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0268043Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0278917Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0551507Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0563320Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0867601Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.0880092Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.1578608Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.1590660Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.2449257Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.2510984Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.2823546Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.3289296Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.3461737Z Selecting previously unselected package fonts-freefont-ttf.
+verify	UNKNOWN STEP	2026-12-15T23:26:28.3568686Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.3573816Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4288074Z Selecting previously unselected package fonts-tlwg-loma-otf.
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4390558Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4395378Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4540862Z Selecting previously unselected package fonts-unifont.
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4642988Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.4647851Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.5622989Z Selecting previously unselected package fonts-wqy-zenhei.
+verify	UNKNOWN STEP	2026-12-15T23:26:28.5725366Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:28.5807380Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.0006646Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.0032895Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.0671622Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.0683264Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.2210981Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.2228416Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3079477Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3097213Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3360839Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3378994Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3640141Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3656792Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3819110Z Selecting previously unselected package xfonts-encodings.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3921056Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.3925385Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4101633Z Selecting previously unselected package xfonts-utils.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4202138Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4207311Z Unpacking xfonts-utils (1:7.7+6build3) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4827122Z Selecting previously unselected package xfonts-cyrillic.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4929505Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.4933619Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5124448Z Selecting previously unselected package xfonts-scalable.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5226364Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5230678Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5504187Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5516907Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5594609Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5605340Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5615832Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5626678Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5636796Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5647409Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5658385Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5698532Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5708539Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5717779Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.5727410Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6449138Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6458419Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6469123Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6479214Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6491168Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6551249Z Setting up xfonts-utils (1:7.7+6build3) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6578730Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6601225Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6688763Z A reboot is required to replace the running dbus-daemon.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.6689578Z Please reboot the system when convenient.
+verify	UNKNOWN STEP	2026-12-15T23:26:29.9056743Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.9305532Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:29.9505427Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:37.1530641Z Processing triggers for man-db (2.12.0-4build2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:37.1557635Z Not building database; man-db/auto-update is not 'true'.
+verify	UNKNOWN STEP	2026-12-15T23:26:37.1568991Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8218579Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8220131Z Running kernel seems to be up-to-date.
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8220658Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8220860Z Restarting services...
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8321783Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8322304Z Service restarts being deferred:
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8328600Z  /etc/needrestart/restart.d/dbus.service
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8329006Z  systemctl restart networkd-dispatcher.service
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8329260Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8329637Z No containers need to be restarted.
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8329791Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8329974Z No user sessions are running outdated binaries.
+verify	UNKNOWN STEP	2026-12-15T23:26:37.8330186Z 
+verify	UNKNOWN STEP	2026-12-15T23:26:38.8227620Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+verify	UNKNOWN STEP	2026-12-15T23:26:38.8228482Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+verify	UNKNOWN STEP	2026-12-15T23:26:39.0578839Z |                                                                                |   0% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.3207197Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.4372196Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.5738889Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.6906310Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.8336657Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:39.9510308Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:40.0833989Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:40.1972971Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:40.3305501Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:40.4448636Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.1533892Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+verify	UNKNOWN STEP	2026-12-15T23:26:43.1535328Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+verify	UNKNOWN STEP	2026-12-15T23:26:43.8110509Z |                                                                                |   0% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.8681019Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.8935733Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9110165Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9198578Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9283724Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9355782Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9417180Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9463633Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9510971Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9550873Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9955799Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+verify	UNKNOWN STEP	2026-12-15T23:26:43.9958096Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+verify	UNKNOWN STEP	2026-12-15T23:26:44.2303916Z |                                                                                |   0% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:44.6678744Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:44.7458441Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:44.8340984Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:44.9157149Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:44.9890586Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:45.0903262Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:45.2587960Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:45.3850020Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:45.5723375Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:45.7078413Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+verify	UNKNOWN STEP	2026-12-15T23:26:47.1751798Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2320691Z ##[group]Run python3 -m venv /tmp/os1 && /tmp/os1/bin/pip install --quiet jsonschema pyshacl rdflib
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2321279Z ^[[36;1mpython3 -m venv /tmp/os1 && /tmp/os1/bin/pip install --quiet jsonschema pyshacl rdflib^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2321752Z ^[[36;1mset -o pipefail; /tmp/os1/bin/python -I harness/os1_judge.py . | tee os1-judge.txt^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2322232Z ^[[36;1mecho "::notice title=os1 judge::$(tail -1 os1-judge.txt)"^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2350737Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:26:47.2351031Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4148948Z witnesses per type: {'CheckReport': 52, 'Inventory': 32, 'PromptSet': 2, 'RerunPlan': 19, 'SemanticDataDictionary': 60, 'Skeleton': 13} (NSC: 46)
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4150541Z 608 checks, 0 failed
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4805675Z ##[notice]608 checks, 0 failed
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4843375Z ##[group]Run node bench/run.mjs --runs 5 | tee bench-out.json
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4843772Z ^[[36;1mnode bench/run.mjs --runs 5 | tee bench-out.json^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4844449Z ^[[36;1mnode -e "const o=JSON.parse(require('fs').readFileSync('bench/results.jsonl','utf8').trim().split('\n').pop()); console.log('::notice title=bench::'+JSON.stringify(o))"^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4873265Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:27:30.4873532Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5519658Z node:fs:440
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5520383Z     return binding.readFileUtf8(path, stringToFlags(options.flag));
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5520822Z                    ^
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5521242Z 
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5522204Z Error: ENOENT: no such file or directory, open '/tmp/sdd-bench-Ofype2/s2/prompt-1-of-1.txt'
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5523042Z     at readFileSync (node:fs:440:20)
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5524064Z     at file:///home/runner/work/SemanticDataDictionary/SemanticDataDictionary/bench/run.mjs:62:83 {
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5524756Z   errno: -2,
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5525038Z   code: 'ENOENT',
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5525290Z   syscall: 'open',
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5525740Z   path: '/tmp/sdd-bench-Ofype2/s2/prompt-1-of-1.txt'
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5526089Z }
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5526196Z 
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5526291Z Node.js v22.23.5
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5771424Z ##[notice]{"envelopes":{"E-S1":{"limitMs":2000,"runsMs":[232,229,233,239,231],"worstMs":239,"pass":true},"E-S3":{"batches":1,"bytes":[70855],"pass":true},"E-S2":{"seed":"e-s2/600","slots":5233,"status":"validated","limitMs":5000,"runsMs":[175,174,170,178,177],"worstMs":178,"pass":true}},"environment":{"at":"2026-10-29T13:57:07.086Z","node":"v22.23.4","os":"linux 7.0.0-1017-azure x64","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","cpuCount":4,"memoryBytes":16759300096,"runnerImage":"ubuntu24 20261026.354.1","commit":"8f1ffb5c084c675a59107c82b926e8bd48adf60d","conditions":"CLI, cold process per command, 5 runs, worst binds","workflowRun":40886607369}}
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5830250Z ##[group]Run node harness/props/v-s.mjs --seed rc-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 --out vs-results.json
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5830947Z ^[[36;1mnode harness/props/v-s.mjs --seed rc-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 --out vs-results.json^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5859292Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:27:32.5859738Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:27:32.7631222Z 23:27:32 OS-3 property run rc-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891, work dir /tmp/sdd-props-fkZuCx
+verify	UNKNOWN STEP	2026-12-15T23:27:33.1650748Z 23:27:33 V-S1 start
+verify	UNKNOWN STEP	2026-12-15T23:31:18.1453627Z 23:31:18 V-S1 CLI part done: 10 cases finished early, 431 for browser parity
+verify	UNKNOWN STEP	2026-12-15T23:31:37.4495611Z 23:31:37 V-S1 browser 25/431
+verify	UNKNOWN STEP	2026-12-15T23:32:00.2578887Z 23:32:00 V-S1 browser 50/431
+verify	UNKNOWN STEP	2026-12-15T23:32:10.1309276Z 23:32:10 V-S1 browser 75/431
+verify	UNKNOWN STEP	2026-12-15T23:32:21.5456925Z 23:32:21 V-S1 browser 100/431
+verify	UNKNOWN STEP	2026-12-15T23:32:36.2952835Z 23:32:36 V-S1 browser 125/431
+verify	UNKNOWN STEP	2026-12-15T23:32:54.6248293Z 23:32:54 V-S1 browser 150/431
+verify	UNKNOWN STEP	2026-12-15T23:33:04.1348418Z 23:33:04 V-S1 browser 175/431
+verify	UNKNOWN STEP	2026-12-15T23:33:18.5334750Z 23:33:18 V-S1 browser 200/431
+verify	UNKNOWN STEP	2026-12-15T23:33:39.4315150Z 23:33:39 V-S1 browser 225/431
+verify	UNKNOWN STEP	2026-12-15T23:34:07.6802284Z 23:34:07 V-S1 browser 250/431
+verify	UNKNOWN STEP	2026-12-15T23:34:38.5891967Z 23:34:38 V-S1 browser 275/431
+verify	UNKNOWN STEP	2026-12-15T23:35:09.5071511Z 23:35:09 V-S1 browser 300/431
+verify	UNKNOWN STEP	2026-12-15T23:35:39.4406044Z 23:35:39 V-S1 browser 325/431
+verify	UNKNOWN STEP	2026-12-15T23:36:09.8798122Z 23:36:09 V-S1 browser 350/431
+verify	UNKNOWN STEP	2026-12-15T23:36:42.5858281Z 23:36:42 V-S1 browser 375/431
+verify	UNKNOWN STEP	2026-12-15T23:37:12.4871051Z 23:37:12 V-S1 browser 400/431
+verify	UNKNOWN STEP	2026-12-15T23:37:42.8859194Z 23:37:42 V-S1 browser 425/431
+verify	UNKNOWN STEP	2026-12-15T23:37:51.0672307Z 23:37:51 V-S1: n=441 pass=441 fail=0 (618 s)
+verify	UNKNOWN STEP	2026-12-15T23:37:51.0672819Z 23:37:51 V-S2 start
+verify	UNKNOWN STEP	2026-12-15T23:38:49.8958997Z 23:38:49 V-S2: n=400 pass=400 fail=0 (59 s)
+verify	UNKNOWN STEP	2026-12-15T23:38:49.8959517Z 23:38:49 V-S3 start
+verify	UNKNOWN STEP	2026-12-15T23:39:28.1388474Z 23:39:28 V-S3: n=200 pass=200 fail=0 (38 s)
+verify	UNKNOWN STEP	2026-12-15T23:39:28.1388943Z 23:39:28 V-S4 start
+verify	UNKNOWN STEP	2026-12-15T23:42:55.5240232Z 23:42:55 V-S4: n=400 pass=400 fail=0 (207 s)
+verify	UNKNOWN STEP	2026-12-15T23:42:55.5240852Z 23:42:55 V-S5 start
+verify	UNKNOWN STEP	2026-12-15T23:45:18.6013479Z 23:45:18 V-S5: n=225 pass=225 fail=0 (143 s)
+verify	UNKNOWN STEP	2026-12-15T23:45:18.6353348Z 23:45:18 V-S6: n=513 pass=513 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:45:18.6353884Z 23:45:18 V-S7 start
+verify	UNKNOWN STEP	2026-12-15T23:46:50.1122243Z 23:46:50 V-S7: n=200 pass=200 fail=0 (91 s)
+verify	UNKNOWN STEP	2026-12-15T23:46:50.1122612Z 23:46:50 V-S8 start
+verify	UNKNOWN STEP	2026-12-15T23:46:56.0558519Z 23:46:56 V-S8: n=200 pass=200 fail=0 (6 s)
+verify	UNKNOWN STEP	2026-12-15T23:46:56.0609275Z 23:46:56 V-S9 start
+verify	UNKNOWN STEP	2026-12-15T23:49:09.2048840Z 23:49:09 V-S9: n=132 pass=132 fail=0 (133 s)
+verify	UNKNOWN STEP	2026-12-15T23:49:09.2088726Z 23:49:09 V-S10 start
+verify	UNKNOWN STEP	2026-12-15T23:49:20.1408204Z 23:49:20 V-S10 run 1 done
+verify	UNKNOWN STEP	2026-12-15T23:49:20.4334505Z 23:49:20 V-S10 run 0 done
+verify	UNKNOWN STEP	2026-12-15T23:49:30.8684434Z 23:49:30 V-S10 run 3 done
+verify	UNKNOWN STEP	2026-12-15T23:49:31.1578778Z 23:49:31 V-S10 run 2 done
+verify	UNKNOWN STEP	2026-12-15T23:49:41.4531666Z 23:49:41 V-S10 run 4 done
+verify	UNKNOWN STEP	2026-12-15T23:49:41.7348290Z 23:49:41 V-S10 run 5 done
+verify	UNKNOWN STEP	2026-12-15T23:49:51.9906688Z 23:49:51 V-S10 run 7 done
+verify	UNKNOWN STEP	2026-12-15T23:49:52.2736606Z 23:49:52 V-S10 run 6 done
+verify	UNKNOWN STEP	2026-12-15T23:50:02.7232754Z 23:50:02 V-S10 run 9 done
+verify	UNKNOWN STEP	2026-12-15T23:50:03.0015636Z 23:50:03 V-S10 run 8 done
+verify	UNKNOWN STEP	2026-12-15T23:50:13.3886458Z 23:50:13 V-S10 run 11 done
+verify	UNKNOWN STEP	2026-12-15T23:50:13.6060767Z 23:50:13 V-S10 run 10 done
+verify	UNKNOWN STEP	2026-12-15T23:50:23.8080241Z 23:50:23 V-S10 run 12 done
+verify	UNKNOWN STEP	2026-12-15T23:50:24.0844845Z 23:50:24 V-S10 run 13 done
+verify	UNKNOWN STEP	2026-12-15T23:50:34.0742724Z 23:50:34 V-S10 run 14 done
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2644459Z 23:50:34 V-S10 run 15 done
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2649952Z 23:50:34 V-S10: n=18 pass=18 fail=0 (85 s)
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2672479Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2674751Z V-S1: n=441 pass=441 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2685826Z   ok   two runs identical: parse: 441 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2686789Z   ok   R-S1 canonical bytes (JSON.stringify(v,null,2)+LF): 3367 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2687370Z   ok   pinned W-CS1-N: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2687907Z   ok   two runs identical: skeleton: 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2688757Z   ok   pinned W-CS2-N: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2689313Z   ok   two runs identical: prompt (default budget): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2690315Z   ok   two runs identical: prompt (budget 69000): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2690889Z   ok   pinned W-CS3-N: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2691396Z   ok   pinned W-CS4-N: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2691990Z   ok   two runs identical: check (valid paste): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2692639Z   ok   two runs identical: check (rejected paste): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2693307Z   ok   two runs identical: repair: 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2693887Z   ok   two runs identical: check (round 2): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2694461Z   ok   harness: correct proposal validates: 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2695109Z   ok   two runs identical: accept (acceptance.at masked): 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2696122Z   ok   acceptance.at is ISO-8601 UTC within ±5 s of the act: 874 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2696722Z   ok   two runs identical: rerun: 124 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2697138Z   ok   pinned W-CS1-N2 (v0.8, extra): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2697537Z   ok   browser = CLI: batch count: 429 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2697987Z   ok   browser = CLI: prompt bytes (Copy prompt): 622 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2698441Z   ok   browser = CLI: saved SDD bytes (acceptance.at masked): 246 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2698896Z   ok   browser SDD is canonical (R-S1): 246 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2699296Z   ok   browser = CLI: repair prompt bytes: 246 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2700029Z   ok   browser: no request after load: 431 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2700658Z   ok   browser = CLI (C-S1): the FL-NSC-FINDING rows are the CLI inventory's findings (RV-O4): 222 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2701348Z   ok   browser = CLI (C-S1): the readiness text is the CLI inventory's (RV-O1): 222 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2702010Z   ok   browser = CLI (C-S7, NSC): the plan lists are the CLI RerunPlan's: 181 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2702509Z   ok   browser = CLI (C-S7, NSC): one plan flag row per RerunPlan flag (extra): 181 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2703063Z   ok   browser = CLI (C-S1, refused contract): the E-SRC-NSC-INVALID rows are the CLI inventory's errors (RV-O4): 2 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2703649Z   ok   browser (refused contract): no items (PR-O7(a)): 2 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2704061Z   ok   browser = CLI (C-S3 after C-S7, NSC): batch count for the open keys: 46 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2704503Z   ok   browser = CLI (C-S3 after C-S7, NSC): prompt bytes: 46 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2705001Z   ok   browser = CLI (C-S6 --previous after C-S7, NSC): saved SDD bytes (acceptance.at masked): 41 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2705595Z   ok   browser = CLI (C-S3 after C-S7, NSC): a refused prompt builds no batch and shows the CLI code: 6 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2706289Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2706535Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2706659Z V-S2: n=400 pass=400 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2707040Z   ok   keys unique or E-SRC-KEY-COLLISION names every colliding key: 800 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2707538Z   ok   oracle: key set equals the R-S2 keys computed from the generator model: 676 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2708034Z   ok   every key unescapes (RFC 6901) to its source identifier: 676 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2708416Z   ok   source.identification per R-S2: 676 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2708746Z   ok   flags sorted and shaped per R-S19: 676 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2709170Z   ok   oracle: flags equal the R-S19 set computed from the generator model: 676 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2709907Z   ok   R-S3: errored inventory has empty objectTypes and attributes: 124 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2710480Z   ok   no slot is derived from a children edge (slots = items + nested selectors): 338 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2710975Z   ok   every nested selector yields exactly one containment slot (R-S4): 338 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2711421Z   ok   key set invariant under permutation and description edits: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2711913Z   ok   harness: every variant is admitted by the validator: 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2712464Z   ok   NSC: the key set equals the entity and attribute ids of the contract, one per id (R-S26, R-S27): 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2712993Z   ok   NSC: every key matches the stableId pattern (R-S27): 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2713364Z   ok   NSC: slot kinds from R-S26 (extra): 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2713752Z   ok   NSC: flags sorted per R-S19 (extra): 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2714120Z   ok   NSC: one skeleton slot per id (R-S26): 600 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2714502Z   ok   NSC: the key set is invariant under member reordering: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2714992Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2715244Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2715371Z V-S3: n=200 pass=200 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2715851Z   ok   budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2716315Z   ok   the batches' DATA keys partition the skeleton's slot keys: 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2716773Z   ok   R-S12: every batch is whole groups (starts with a type slot): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2717215Z   ok   every batch boundary is forced (greedy fill, R-S12): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2717744Z   ok   (v1.0) every batch holds at most maxLines lines unless it is one group with W-PROMPT-LINES (R-S12): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2718349Z   ok   (v1.0) the PromptSet's lines equal the DATA line counts, and its maxLines the limit (R-S12): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2719026Z   ok   R-S12: W-PROMPT-OVERSIZE and (v1.0) W-PROMPT-LINES exactly for oversize groups, in group order (extra): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2719801Z   ok   validated ⇒ mapping keys = the DATA keys exactly: 107 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2720222Z   ok   every mutation is caught with its code: 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2720676Z   ok   no error beyond the mutations (extra: the base proposal is correct): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2721190Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2721438Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2721563Z V-S4: n=400 pass=400 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2721909Z   ok   (ii) exactly one LF-delimited line equals -----END DATA-----: 1902 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2722364Z   ok   (ii) no CR, U+2028 or U+2029 in the prompt: 1902 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2722925Z   ok   (i) every DATA line parses as JSON (R-S11 field set, verbatim JSON-escaped source text): 1902 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2723642Z   ok   (i) source strings occur only inside DATA (outside-DATA text independent of descriptions): 1902 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2724161Z   ok   repair: same DATA lines as the checked prompt (R-S22, extra): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2724659Z   ok   repair: every ERRORS line parses as JSON (copied text JSON-escaped): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2725207Z   ok   repair: the ERRORS lines are exactly the report's errors, in report order, JSON-encoded (R-S22): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2725810Z   ok   (v1.0) without --previous the previous: line reads none and KNOWN THINGS holds no line: 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2726345Z   ok   (v1.0) the previous: line names the sha256 of --previous (R-S11, R-S41): 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2726881Z   ok   (v1.0) every KNOWN line parses as JSON and holds exactly key, class and label (R-S41): 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2727452Z   ok   (v1.0) the KNOWN lines are the previous SDD's things in key order (R-S41, extra): 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2727925Z   ok   (v1.0) exactly one line equals -----END KNOWN THINGS-----: 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2728444Z   ok   (v1.0) a known thing's label occurs only JSON-escaped inside its KNOWN line (R-S11, R-S41): 623 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2729189Z   ok   (v1.0) a repair prompt's KNOWN lines equal its checked prompt's, and its previous: line too (R-S41, W-CS5-Δ2): 400 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2729988Z   ok   (iii) description-only pair: prompts differ only inside DATA and in the 2 skeleton-hash occurrences: 256 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2730568Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2730856Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2730991Z V-S5: n=382 pass=382 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2731295Z   ok   harness: prompt succeeds: 1040 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2731760Z   ok   R-S14: no message the CLI composes contains correct/approved/accepted/verified: 8756 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2732215Z   ok   harness: mutated proposal is rejected: 428 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2732590Z   ok   the accepted set changes only at C-S6 steps: 3533 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2733150Z   ok   R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged: 160 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2733598Z   ok   harness: correct proposal validates: 1517 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2734034Z   ok   refused accept: exit 1, its code, no SDD written (state unchanged): 115 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2735128Z   ok   R-S16 (v1.0): a bundled context not of the input's kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt: 81 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2736433Z   ok   (v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD: 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2737301Z   ok   (v1.0) no thing classed as information content is written without a confirmation (R-S38): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2737892Z   ok   accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical: 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2738467Z   ok   C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged): 3806 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2739069Z   ok   (v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42): 237 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2739933Z   ok   (v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry: 31 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2740440Z   ok   a refused accept writes nothing (R-S23): 250 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2740972Z   ok   (v1.0) the refusal names the first failing key in key order (R-S18): 206 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2741409Z   ok   harness: repair succeeds on a rejected report: 231 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2742087Z   ok   R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted): 69 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2742912Z   ok   R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt: 95 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2743504Z   ok   (v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives: 5 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2744101Z   ok   R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge's: 108 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2744658Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2745274Z   ok   (v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41): 3992 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2745848Z   ok   (v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41): 1148 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2746483Z   ok   (v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42): 446 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2747139Z   ok   (v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43): 414 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2747858Z   ok   (v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38): 446 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2748712Z   ok   (v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits): 353 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2749710Z   ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 132 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2750500Z   ok   (v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations): 54 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2751192Z   ok   (v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives: 62 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2751774Z   ok   (v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry: 41 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2752338Z   ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 8 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2752992Z   ok   each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18's retired message: 4 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2753673Z   ok   (v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message: 4 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2754039Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2754151Z V-S6: n=670 pass=670 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2754445Z   ok   SDD records the bundled term list: 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2754900Z   ok   every CURIE is in the term list, permitted, and of its field kind: 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2755379Z   ok   every recordClass and every non-null iceClass is ICE-descended: 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2755903Z   ok   every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2756348Z   ok   sddVersion is 4 (R-S24, v1.0): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2756776Z   ok   absenceKinds present (R-S15, v0.8: with empty_array): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2757271Z   ok   context sdd-v3.jsonld as @context and environment.contextIri (R-S16, R-S24, v1.0): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2757770Z   ok   (v1.0) every thing class is a permitted class (R-S7, R-S36): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2758381Z   ok   (v1.0) every attribute relation is null or a permitted object property other than sdd:NoRelation (R-S42): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2759046Z   ok   (v1.0) every confirmation is null exactly when the class of its thing is not information content (R-S38): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2759796Z   ok   every attribute mapping carries nullEquivalents, sorted (R-S15): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2760300Z   ok   no ISO-8601 date/time value except acceptance.at and copied text (R-S9): 513 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2760838Z   ok   NSC: every attribute mapping's datatype is R-S28's value for its valueKind (v0.8): 329 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2761363Z   ok   NSC: entities present, sorted by key, last member (R-S24, R-S33, v0.8): 329 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2761988Z   ok   (v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43): 446 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2763051Z   ok   no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on): 446 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2763569Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2763690Z V-S7: n=200 pass=200 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2764107Z   ok   the original's item hashes equal R-S31 recomputed by the judge (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2764535Z   ok   harness: every (a) contract is admitted: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2764929Z   ok   (a) no item hash changes (R-S31): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2765333Z   ok   (a) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2765805Z   ok   (a) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2766188Z   ok   harness: every (b) contract is admitted: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2766522Z   ok   (b) no item hash changes (R-S31): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2766955Z   ok   (b) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2767379Z   ok   (b) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2767898Z   ok   (c) one projected member changed: exactly that element's item hash changes (R-S31): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2768364Z   ok   (c) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2768729Z   ok   harness: every (d) contract is admitted: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2769116Z   ok   (d) no item hash changes (R-S31): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2769705Z   ok   (d) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2770218Z   ok   (d) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2770598Z   ok   (d) every (d) contract is admitted (R-S25): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2771009Z   ok   (d) every replaced member listed in FL-EXTENSION-IGNORED (R-S30): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2771537Z   ok   (d) the extension flags equal the judge's R-S30 reading (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2771899Z   ok   (d) C-S2 exits 0: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2772189Z   ok   (d) C-S3 exits 0: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2772512Z   ok   harness: every (e) contract is admitted: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2772840Z   ok   (e) no item hash changes (R-S31): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2773284Z   ok   (e) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2773699Z   ok   (e) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2774080Z   ok   (e) every (e) contract is admitted (R-S25): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2774532Z   ok   (e) every count is written exactly, at most 9007199254740991 (R-S30, the sum's range): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2775213Z   ok   (e) FL-MULTILINE and FL-EXTENSION-IGNORED are those R-S30 gives (the judge's reading): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2775761Z   ok   harness: the judge's model's sums equal G3's BigInt sums (the sum's range): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2776268Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2776540Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2776650Z V-S8: n=200 pass=200 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2777198Z   ok   every readiness/advisory diagnostic appears as exactly one FL-NSC-FINDING (nscCode, class, path, message), and no other: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2777784Z   ok   source.readiness equals the report's readiness.status: 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2778288Z   ok   FL-NSC-FINDING keys (the deepest slot containing path) and R-S19 order (extra): 200 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2778895Z   ok   refused G3 draws: C-S1 exits 1 with one E-SRC-NSC-INVALID per validity/fault diagnostic, no slots (R-S25, extra): 15 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2779738Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2779999Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2780155Z V-S9: n=132 pass=132 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2780497Z   ok   G4: a correct reply with things validates (R-S36, R-S37): 785 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2781187Z   ok   every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40): 361 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2781899Z   ok   `things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9): 361 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2782553Z   ok   every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves): 361 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2783506Z   ok   (model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42): 361 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2784582Z   ok   V-S9 (2026-12-14, reproducible from the seed alone): every accepted entry, merge and split carries its own by and at, and no acceptance written takes the act's time (R-S43): 320 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2785281Z   ok   G4 mutations (R-S36, R-S37): each is rejected with its code on its key: 165 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2785815Z   ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 462 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2786377Z   ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 461 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2786862Z   ok   a refused act writes nothing (R-S23): 652 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2787350Z   ok   C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed): 140 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2788074Z   ok   every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message: 30 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2788870Z   ok   R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again: 246 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2789681Z   ok   a carried thing is byte-identical to its previous record (R-S40): 246 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2790266Z   ok   R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD): 85 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2790931Z   ok   a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1): 36 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2791630Z   ok   R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT: 21 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2792555Z   ok   every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32): 23 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2793380Z   ok   regression ci-704f416 V-S9 g3/17 (saved inputs): the judge model refuses E-USAGE, exit 2 (a split whose attributes is [] is a malformed decision, R-S39, R-S18): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2794030Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2794329Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2794457Z V-S9 default time: n=26 pass=26 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2794815Z   ok   G4: a correct reply with things validates (R-S36, R-S37): 164 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2795381Z   ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 94 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2795925Z   ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 94 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2796333Z   ok   a refused act writes nothing (R-S23): 125 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2796820Z   ok   G4 mutations (R-S36, R-S37): each is rejected with its code on its key: 34 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2797548Z   ok   every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40): 85 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2798259Z   ok   `things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9): 85 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2798877Z   ok   every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves): 85 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2799963Z   ok   (model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42): 85 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2800818Z   ok   C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed): 29 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2801517Z   ok   R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again: 63 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2802153Z   ok   a carried thing is byte-identical to its previous record (R-S40): 63 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2802941Z   ok   R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT: 5 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2803632Z   ok   a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1): 11 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2804424Z   ok   V-S9 default time: each acceptance.at taken from the act has the fixed form, the act's by, and lies within the command's run, from its start to its exit (UTC, to the second): 58 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2805202Z   ok   V-S9 default time: every attribution that falls back to the act in one act has the same at: 58 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2805948Z   ok   every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message: 8 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2806674Z   ok   R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD): 12 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2807473Z   ok   every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32): 3 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2808072Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2808347Z 
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2808464Z V-S10: n=18 pass=18 fail=0
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2809075Z   ok   two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2810026Z   ok   group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2810744Z   ok   every group-(c) property is admitted for every pair, so (a), (b) and (c) partition the admitted properties of every pair (R-S42): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2811425Z   ok   C-S4 agrees with the oracle on every sampled triple (E-CHK-RANGE, W-CHK-RANGE-AGENT or nothing): 16 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2812002Z   ok   W-CHK-RANGE-AGENT's message states what the term list does not state (R-S21, extra): 16 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2812621Z   ok   R-S35 agrees: C-S6 writes an SDD whose relations are all pass or Agent cases only (no refusal): 16 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2813308Z   ok   R-S35 agrees: every error triple is refused E-ACC-RANGE, naming the first failing key in key order, with the side and type R-S35 gives: 208 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2814095Z   ok   R-S17 R6 agrees: a carried reference is unchanged exactly when its relation is pass or Agent cases only against the classes as carried: 32 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2814876Z   ok   the sample includes every Agent property with every class under material entity on its Agent side: 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2815419Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2956101Z ##[group]Run node tools/props-verdict.mjs vs-results.json --title properties --expect V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10 --require-full
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2956875Z ^[[36;1mnode tools/props-verdict.mjs vs-results.json --title properties --expect V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10 --require-full^[[0m
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2986989Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-15T23:50:34.2987338Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3287356Z ##[notice]{"verdict":"pass","violations":0,"incomplete":0,"reasons":[],"env":{"node":"v22.23.5","os":"linux 7.0.0-1018-aws x64","cpu":"Intel(R) Xeon(R) 6975P-C","cpuCount":4,"memoryBytes":16464277504,"chromium":"141.0.7390.37","jobs":4,"scale":1,"runTag":"rc-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891","workDir":"/tmp/sdd-props-fkZuCx","startedAt":"2026-12-15T23:27:32.762Z","termsSha256":"a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39","cliSha256":"3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c","impl":"src/cli/sdd.mjs","g3Factor":1,"g3":{"contracts":200,"origin":{"nsc-gen-csv":42,"hand":124,"nsc-gen-json":34},"attempts":{"nsc-gen-csv":46,"hand":139,"nsc-gen-json":42},"admitted":{"nsc-gen-csv":42,"hand":124,"nsc-gen-json":34},"refusalCodes":{"NSC-GEN-E09":4,"NSC-R06":15,"NSC-GEN-E04":2,"NSC-GEN-E05":2,"NSC-GEN-E08":4},"valueKinds":{"string":301,"boolean":182,"date":144,"datetime":152,"integer":206,"time":149,"binary":137,"decimal":172,"uri":156,"object":166},"slotKinds":{"type":458,"attribute":1765,"reference":188,"containment":194},"readiness":{"ready":101,"blocked":99},"noArtifact":16,"twoArtifacts":41,"noRecordedDigest":47,"withExtension":145,"entities":{"1":94,"2":31,"3":25,"4":23,"5":27},"collectionsPerEntity":{"1":209,"2":120,"3":129}},"pageSha256":"3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac","finishedAt":"2026-12-15T23:50:34.264Z","totalMs":1381503,"cliCalls":33811,"cliMsSum":3582555},"props":{"V-S1":{"n":441,"pass":441,"violated":0,"incomplete":0},"V-S2":{"n":400,"pass":400,"violated":0,"incomplete":0},"V-S3":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S4":{"n":400,"pass":400,"violated":0,"incomplete":0},"V-S5":{"n":382,"pass":382,"violated":0,"incomplete":0},"V-S6":{"n":670,"pass":670,"violated":0,"incomplete":0},"V-S7":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S8":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S9":{"n":132,"pass":132,"violated":0,"incomplete":0},"V-S9 default time":{"n":26,"pass":26,"violated":0,"incomplete":0},"V-S10":{"n":18,"pass":18,"violated":0,"incomplete":0}}}
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3340384Z ##[group]Run actions/upload-artifact@v4
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3340654Z with:
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3340982Z   name: release-verification
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3341282Z   path: vs-results.json
+verify	UNKNOWN STEP	bench/results.jsonl
+verify	UNKNOWN STEP	os1-judge.txt
+verify	UNKNOWN STEP	
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3341602Z   if-no-files-found: warn
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3341835Z   compression-level: 6
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3342052Z   overwrite: false
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3342278Z   include-hidden-files: false
+verify	UNKNOWN STEP	2026-12-15T23:50:34.3342525Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4515300Z (node:280307) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4515977Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4555115Z Multiple search paths detected. Calculating the least common ancestor of all paths
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4561501Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4562548Z With the provided path, there will be 3 files uploaded
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4563553Z Artifact name is valid!
+verify	UNKNOWN STEP	2026-12-15T23:50:34.4564064Z Root directory input is valid!
+verify	UNKNOWN STEP	2026-12-15T23:50:34.8640128Z Beginning upload of artifact content to blob storage
+verify	UNKNOWN STEP	2026-12-15T23:50:35.0782020Z (node:280307) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	UNKNOWN STEP	2026-12-15T23:50:35.5792999Z Uploaded bytes 42657
+verify	UNKNOWN STEP	2026-12-15T23:50:35.6738695Z Finished uploading artifact content to blob storage!
+verify	UNKNOWN STEP	2026-12-15T23:50:35.6739317Z SHA256 digest of uploaded artifact zip is 83bbc585692556449ec7d507477c85a7173cbf7fa49d0b43ad2fb3d4169f6a47
+verify	UNKNOWN STEP	2026-12-15T23:50:35.6740205Z Finalizing artifact upload
+verify	UNKNOWN STEP	2026-12-15T23:50:36.0917324Z Artifact release-verification.zip successfully finalized. Artifact ID 16944368207
+verify	UNKNOWN STEP	2026-12-15T23:50:36.0918256Z Artifact release-verification has been successfully uploaded! Final size is 42657 bytes. Artifact ID is 16944368207
+verify	UNKNOWN STEP	2026-12-15T23:50:36.0922620Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/49673607695/artifacts/16944368207
+verify	UNKNOWN STEP	2026-12-15T23:50:36.1075585Z Post job cleanup.
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2075951Z (node:280320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2076794Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2177838Z Post job cleanup.
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2765576Z [command]/usr/bin/git version
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2791754Z git version 2.56.1
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2815370Z Temporarily overriding HOME='/home/runner/work/_temp/ec9892fa-ab79-46a9-a530-2db76cb85f17' before making global git config changes
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2816284Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2819323Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2846650Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-15T23:50:36.2868877Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3023542Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3050131Z http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3057236Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3079834Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3226184Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3249230Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3502611Z Cleaning up orphan processes
+verify	UNKNOWN STEP	2026-12-15T23:50:36.3735889Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+browser-properties	UNKNOWN STEP	﻿2026-12-15T23:25:41.6971215Z Current runner version: '2.338.2'
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.6997746Z ##[group]Runner Image Provisioner
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.6998609Z Hosted Compute Agent
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.6999153Z Version: 20261111.635
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.6999812Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7000546Z Build Date: 2026-11-11T01:49:01Z
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7001190Z Worker ID: {aeb450d0-e8c4-4f64-abd8-4bea70015ae4}
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7002233Z Region: us-east-1
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7002760Z Cloud: AWS
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7003237Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7004758Z ##[group]Operating System
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7005359Z Ubuntu
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7005916Z 24.04.5
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7006402Z LTS
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7006937Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7007488Z ##[group]Runner Image
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7008085Z Image: ubuntu-24.04
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7008621Z Version: 20261129.29.1
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7009869Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7011659Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7012634Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7013714Z ##[group]GITHUB_TOKEN Permissions
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7016142Z Contents: read
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7016765Z Metadata: read
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7017292Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7019677Z Secret source: Actions
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7020542Z Cache mode: write
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7021351Z Prepare workflow directory
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7348604Z Prepare all required actions
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:41.7421662Z Getting action download info
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:42.0075248Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:43.7762271Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:43.8996193Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.1966472Z Complete job name: browser-properties
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2714119Z ##[group]Run actions/checkout@v4
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2715353Z with:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2716194Z   repository: Skreen5hot/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2723018Z   token: ***
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2723769Z   ssh-strict: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2724503Z   ssh-user: git
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2725297Z   persist-credentials: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2726150Z   clean: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2726984Z   sparse-checkout-cone-mode: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2727875Z   fetch-depth: 1
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2728610Z   fetch-tags: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2729404Z   show-progress: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2730185Z   lfs: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2730917Z   submodules: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2731855Z   set-safe-directory: true
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2732742Z   allow-unsafe-pr-checkout: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:44.2733824Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.2136457Z Syncing repository: Skreen5hot/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.2137893Z ##[group]Getting Git version info
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.2138538Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.2139209Z [command]/usr/bin/git version
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4137980Z git version 2.56.1
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4152618Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4165293Z Temporarily overriding HOME='/home/runner/work/_temp/86496722-ba3e-498c-8dc7-f23a22d2b4a2' before making global git config changes
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4166444Z Adding repository directory to the temporary git global config as a safe directory
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4169748Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4701060Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4707690Z ##[group]Initializing the repository
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.4711828Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5811955Z hint: Using 'master' as the name for the initial branch. This default branch name
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5812606Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5813079Z hint: to use in all of your new repositories, which will suppress this warning,
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5813500Z hint: call:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5813761Z hint:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5814177Z hint: 	git config --global init.defaultBranch <name>
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5814523Z hint:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5814830Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5815286Z hint: 'development'. The just-created branch can be renamed via this command:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5815674Z hint:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5815912Z hint: 	git branch -m <name>
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5816203Z hint:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5816533Z hint: Disable this message with "git config set advice.defaultBranchName false"
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5826966Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5837237Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5895838Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5896378Z ##[group]Disabling automatic garbage collection
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5898434Z [command]/usr/bin/git config --local gc.auto 0
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5921540Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5922272Z ##[group]Setting up auth
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5925929Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.5953174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8335530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8359182Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8507699Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8530342Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8676963Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8700915Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8701727Z ##[group]Fetching the repository
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:47.8714795Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891:refs/remotes/origin/prop-008
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6694218Z From https://github.com/Skreen5hot/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6695039Z  * [new ref]         4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 -> origin/prop-008
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6717470Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6718097Z ##[group]Determining the checkout info
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6718624Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6719068Z [command]/usr/bin/git sparse-checkout disable
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6792480Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6795078Z ##[group]Checking out the ref
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.6803137Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.8821956Z Switched to a new branch 'prop-008'
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.8828362Z branch 'prop-008' set up to track 'origin/prop-008'.
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.8843527Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.8882230Z [command]/usr/bin/git log -1 --format=%H
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.8900048Z 4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9138826Z ##[group]Run actions/setup-node@v4
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9139211Z with:
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9139435Z   node-version: 22
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9139679Z   always-auth: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9139923Z   check-latest: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9141951Z   token: ***
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:48.9142180Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:49.2444012Z (node:2085) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:49.2444961Z (Use `node --trace-deprecation ...` to show where the warning was created)
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:49.2451926Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:49.2456876Z ##[group]Environment details
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5567699Z node: v22.23.5
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5568228Z npm: 10.9.9
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5568497Z yarn: 1.22.22
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5569780Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5680164Z ##[group]Run node tools/build-site.mjs
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:53.5680575Z ^[[36;1mnode tools/build-site.mjs^[[0m
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1070237Z shell: /usr/bin/bash -e {0}
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1070746Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1891628Z dist/index.html: 2492214 bytes, 111 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/carry.mjs, src/core/things.mjs, src/core/accept.mjs, src/core/prompt.mjs, src/core/repair.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, vendor/sdd-v2.0.0/src/core/canonical.mjs, vendor/sdd-v2.0.0/src/core/jsonschema.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0/src/core/nsc.mjs, vendor/sdd-v2.0.0/src/core/skeleton.mjs, vendor/sdd-v2.0.0/src/core/parse.mjs, vendor/sdd-v2.0.0/src/core/prompt.mjs, vendor/sdd-v2.0.0/src/core/terms.mjs, vendor/sdd-v2.0.0/src/core/check.mjs, vendor/sdd-v2.0.0/src/core/repair.mjs, vendor/sdd-v2.0.0/src/core/carry.mjs, vendor/sdd-v2.0.0/src/core/accept.mjs, vendor/sdd-v2.0.0/src/core/rerun.mjs, vendor/sdd-v2.0.0/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/app.mjs)
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1970002Z ##[group]Run npm ci --no-audit --no-fund
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1970310Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.1970607Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.2000926Z shell: /usr/bin/bash -e {0}
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:54.2001254Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:56.3136022Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:56.3136578Z added 2 packages in 2s
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:56.9063142Z Installing dependencies...
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:56.9116896Z Switching to root user to install dependencies...
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.0430284Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.0608126Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.0639488Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.0692745Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.1065384Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.1081040Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.3290955Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.3394545Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [887 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.3574191Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.4365284Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.4618194Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.4681805Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.4884277Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.4929773Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5047307Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5082031Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5103341Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5130139Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5157676Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5275709Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5304915Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1290 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5381217Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5420346Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5574498Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5625881Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:25:57.5646232Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:12.8645442Z Fetched 14.5 MB in 1s (10.1 MB/s)
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.0705117Z Reading package lists...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.0964959Z Reading package lists...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.3598948Z Building dependency tree...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.3603195Z Reading state information...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5102056Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5103072Z libatk-bridge2.0-0t64 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5103714Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5104074Z libatk1.0-0t64 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5104463Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5104832Z libatspi2.0-0t64 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5105180Z libcairo2 is already the newest version (1.18.0-3build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5105585Z libcairo2 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5105985Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5106339Z libdrm2 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5106682Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5106999Z libgbm1 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5107436Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5107915Z libglib2.0-0t64 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5108315Z libnspr4 is already the newest version (2:4.35-1.1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5108641Z libnspr4 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5108958Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5109321Z libnss3 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5109657Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5110021Z libx11-6 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5110337Z libxcb1 is already the newest version (1.15-1ubuntu2).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5110674Z libxcb1 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5111055Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5111591Z libxcomposite1 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5112015Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5112456Z libxdamage1 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5112784Z libxext6 is already the newest version (2:1.3.4-1build2).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5113138Z libxext6 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5113462Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5113828Z libxfixes3 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5114169Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5114563Z libxkbcommon0 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5115013Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5115558Z libxrandr2 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5115962Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5116391Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5116852Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5117208Z libfontconfig1 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5117584Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5117970Z libfreetype6 set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5118320Z fonts-liberation is already the newest version (1:2.1.5-3).
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5118681Z fonts-liberation set to manually installed.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5119035Z The following additional packages will be installed:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5119452Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5119999Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5120384Z   xfonts-encodings xfonts-utils
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5120645Z Suggested packages:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5120925Z   alsa-utils libasound2-plugins cups-common
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5121221Z Recommended packages:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5122182Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5902008Z The following NEW packages will be installed:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5903182Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5910079Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5910518Z   xfonts-utils
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5911745Z The following packages will be upgraded:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5912182Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5914004Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.5917997Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6073619Z 13 upgraded, 9 newly installed, 0 to remove and 171 not upgraded.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6074154Z Need to get 22.7 MB of archives.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6074550Z After this operation, 79.6 MB of additional disk space will be used.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6074964Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6214874Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6719977Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6747603Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6776220Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6799375Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6840849Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6869573Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6904428Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.6966749Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.7311799Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.7354365Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.7594924Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.7997284Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8044062Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8078794Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8135950Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8159015Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8194502Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8236215Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8304639Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8335701Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:14.8394546Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.1176757Z Fetched 22.7 MB in 0s (92.5 MB/s)
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.2458382Z Selecting previously unselected package fonts-ipafont-gothic.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5328949Z (Reading database ... 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5329326Z (Reading database ... 5%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5329806Z (Reading database ... 10%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5330071Z (Reading database ... 15%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5330382Z (Reading database ... 20%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5330675Z (Reading database ... 25%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5330922Z (Reading database ... 30%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5331164Z (Reading database ... 35%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5331680Z (Reading database ... 40%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5331959Z (Reading database ... 45%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.5332252Z (Reading database ... 50%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:16.7360709Z (Reading database ... 55%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:17.3393578Z (Reading database ... 60%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:17.6905639Z (Reading database ... 65%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:17.9626178Z (Reading database ... 70%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:18.0828002Z (Reading database ... 75%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:18.8874244Z (Reading database ... 80%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:19.6324127Z (Reading database ... 85%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:20.8712248Z (Reading database ... 90%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:21.9304584Z (Reading database ... 95%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:21.9305017Z (Reading database ... 100%
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:21.9305654Z (Reading database ... 216822 files and directories currently installed.)
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:21.9350469Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:21.9438746Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.1568897Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.1579106Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2227758Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2238670Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2519373Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2529298Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2829303Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.2839145Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.3551077Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.3562017Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.4217521Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.4278689Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.4595941Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.4993925Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.5165746Z Selecting previously unselected package fonts-freefont-ttf.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.5271790Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.5275699Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.5961158Z Selecting previously unselected package fonts-tlwg-loma-otf.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.6064199Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.6068027Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.6216801Z Selecting previously unselected package fonts-unifont.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.6317973Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.6322519Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.7253526Z Selecting previously unselected package fonts-wqy-zenhei.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.7356904Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:22.7437990Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.1575147Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.1595691Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.2262033Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.2273158Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.3823721Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.3839446Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4410372Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4426533Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4691281Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4710449Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4962887Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.4981747Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5144620Z Selecting previously unselected package xfonts-encodings.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5243757Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5247646Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5423628Z Selecting previously unselected package xfonts-utils.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5521171Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.5525635Z Unpacking xfonts-utils (1:7.7+6build3) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6104328Z Selecting previously unselected package xfonts-cyrillic.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6205773Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6209537Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6400894Z Selecting previously unselected package xfonts-scalable.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6501109Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6505534Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6781669Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6793577Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6870696Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6882260Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6893957Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6904568Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6914430Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6924740Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6933926Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6975920Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6985575Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.6995361Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7006608Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7727646Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7737858Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7748946Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7760399Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7770508Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7831170Z Setting up xfonts-utils (1:7.7+6build3) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7858758Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7877029Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7962763Z A reboot is required to replace the running dbus-daemon.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.7963156Z Please reboot the system when convenient.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.9710330Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:23.9963378Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:24.0156824Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:29.5365673Z Processing triggers for man-db (2.12.0-4build2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:29.5391796Z Not building database; man-db/auto-update is not 'true'.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:29.5400937Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1315224Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1316153Z Running kernel seems to be up-to-date.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1316477Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1316628Z Restarting services...
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1415120Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1415669Z Service restarts being deferred:
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1420833Z  /etc/needrestart/restart.d/dbus.service
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1421241Z  systemctl restart networkd-dispatcher.service
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1421639Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1421843Z No containers need to be restarted.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1422063Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1422292Z No user sessions are running outdated binaries.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1422534Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:30.1422909Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.1552668Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.2702258Z |                                                                                |   0% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.3477812Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.4058182Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.4753656Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.5660408Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.6164725Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.6922246Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.7673112Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.8454403Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.9031733Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:31.9449447Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.6701538Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.6702944Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7718596Z |                                                                                |   0% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7757998Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7787517Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7803758Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7820113Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7831220Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7839703Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7849327Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7857658Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7864138Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.7871195Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.8266624Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.8269372Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:34.9486358Z |                                                                                |   0% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.0127096Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.0382504Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.0697905Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.0955591Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.1200533Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.1487464Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.1747073Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.2119488Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.2366992Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:35.2591643Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:36.7237819Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:36.7820568Z ##[group]Run node harness/props/v-o10.mjs --n 300 --seed rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 --out v-o-results.json --jobs 3
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:36.7821316Z ^[[36;1mnode harness/props/v-o10.mjs --n 300 --seed rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891 --out v-o-results.json --jobs 3^[[0m
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:36.7848283Z shell: /usr/bin/bash -e {0}
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:36.7848647Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:40.6612041Z pin J-M7-3 (a): Reject thing on B's known block (W-PRO8-Δ22 (a)): pass
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:42.4095797Z pin J-M7-3 (b): Reject thing on A's known block (W-PRO8-Δ22 (b)): pass
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:44.7468677Z pin J-M7-3 (c): reply-local ids (W-PRO8-Δ22 (c)): pass
+browser-properties	UNKNOWN STEP	2026-12-15T23:26:53.0174665Z pin Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18): pass
+browser-properties	UNKNOWN STEP	2026-12-15T23:27:01.2963374Z pin Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a)): pass
+browser-properties	UNKNOWN STEP	2026-12-15T23:27:55.8033564Z 10/300  V-O1 10/10  V-O2 10/10  V-O3 10/10  79 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:28:33.4124081Z 20/300  V-O1 20/20  V-O2 20/20  V-O3 20/20  116 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:29:16.2868928Z 30/300  V-O1 30/30  V-O2 30/30  V-O3 30/30  159 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:30:09.2223049Z 40/300  V-O1 40/40  V-O2 40/40  V-O3 40/40  212 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:31:08.8387440Z 50/300  V-O1 50/50  V-O2 50/50  V-O3 50/50  272 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:31:51.0697156Z 60/300  V-O1 60/60  V-O2 60/60  V-O3 60/60  314 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:32:39.6176958Z 70/300  V-O1 69/70  V-O2 70/70  V-O3 70/70  363 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:33:33.6388147Z 80/300  V-O1 79/80  V-O2 80/80  V-O3 80/80  417 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:34:23.3648266Z 90/300  V-O1 89/90  V-O2 90/90  V-O3 90/90  466 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:35:16.1461632Z 100/300  V-O1 99/100  V-O2 100/100  V-O3 100/100  519 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:36:23.0288317Z 110/300  V-O1 108/110  V-O2 110/110  V-O3 110/110  586 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:37:02.0784866Z 120/300  V-O1 118/120  V-O2 120/120  V-O3 120/120  625 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:37:53.4048260Z 130/300  V-O1 128/130  V-O2 130/130  V-O3 130/130  676 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:38:39.5319170Z 140/300  V-O1 138/140  V-O2 140/140  V-O3 140/140  722 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:39:26.0443084Z 150/300  V-O1 148/150  V-O2 150/150  V-O3 150/150  769 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:40:13.5944210Z 160/300  V-O1 158/160  V-O2 160/160  V-O3 160/160  816 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:40:53.3683517Z 170/300  V-O1 168/170  V-O2 170/170  V-O3 170/170  856 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:41:29.3703515Z 180/300  V-O1 178/180  V-O2 180/180  V-O3 180/180  892 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:42:16.1095404Z 190/300  V-O1 188/190  V-O2 190/190  V-O3 190/190  939 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:43:18.7790132Z 200/300  V-O1 198/200  V-O2 200/200  V-O3 200/200  1002 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:44:08.7662282Z 210/300  V-O1 208/210  V-O2 210/210  V-O3 210/210  1052 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:45:02.4473506Z 220/300  V-O1 218/220  V-O2 220/220  V-O3 220/220  1105 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:45:49.0133446Z 230/300  V-O1 228/230  V-O2 230/230  V-O3 230/230  1152 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:46:50.0832357Z 240/300  V-O1 238/240  V-O2 240/240  V-O3 240/240  1213 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:47:56.4417281Z 250/300  V-O1 248/250  V-O2 250/250  V-O3 250/250  1279 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:48:41.5368226Z 260/300  V-O1 258/260  V-O2 260/260  V-O3 260/260  1324 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:49:46.0304762Z 270/300  V-O1 268/270  V-O2 270/270  V-O3 270/270  1389 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:50:55.3381302Z 280/300  V-O1 278/280  V-O2 280/280  V-O3 280/280  1458 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:51:30.8786765Z 290/300  V-O1 288/290  V-O2 290/290  V-O3 290/290  1494 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.8756524Z 300/300  V-O1 298/300  V-O2 300/300  V-O3 300/300  1565 s
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9326373Z 
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9327696Z V-O1 298/300 · V-O2 300/300 · V-O3 300/300 · crashed 0 · 1565 s · CLI calls 3425
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9328708Z   V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 73014 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9329893Z   V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 1078 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9330996Z   V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 2164 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9332492Z   V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 2164 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9333291Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name: 8922 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9334284Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name: 10454 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9335332Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 10454 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9336231Z   V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 3122 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9337175Z   V-O1  pass  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 13725 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9337957Z   V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 5910 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9338625Z   V-O1  pass  V-O1 acts as performed: each act with the time of the click: 5910 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9339281Z   V-O1  pass  V-O1 the save: no save gives "This save would not record your decisions as made, on {key}.": 1049 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9339980Z   V-O1  pass  every SDD saved records exactly the decisions held (CV-O3 v1.0): 29550 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9340632Z   V-O1  pass  each thing a saved mapping names has its reply's class and label: 733 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9341273Z   V-O1  pass  V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with: 5118 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9342389Z   V-O1  pass  no saved thing classed as information content without a confirmation: 1178 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9342896Z   V-O1  pass  the decisions shown are exactly those held: 115070 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9343351Z   V-O1  pass  acceptorName changes only on the name act: 8758 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9344598Z   V-O1  pass  V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading: 1532 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9345626Z   V-O1  pass  a prompt built over a previous SDD names it: 30 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9346109Z   V-O1  FAIL  an act changes decisions only for the keys it names: 53012 pass, 2 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9346554Z   V-O1  pass  relations change only on the Relation act: 29430 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9347183Z   V-O1  pass  V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing: 1134 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9347788Z   V-O1  pass  a split is recorded as a split block: 275 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9348277Z   V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 275 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9348763Z   V-O1  pass  a split changes no decision: 4347 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9350020Z   V-O1  pass  V-O1 (Q-M7-1 A; CV-O2 "Where an act on a thing is made"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation: 6462 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9351253Z   V-O1  pass  a session whose previous SDD is not the one its prompts name saves nothing: 17 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9352260Z   V-O1  pass  V-O1 acts as performed: an act on an item names the reply it was made on: 1242 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9352991Z   V-O1  pass  confirmations change only on Confirm assessed: 1609 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9353617Z   V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 397 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9354446Z   V-O1  pass  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 397 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9355135Z   V-O1  pass  V-O1 acts as performed: every Clear decision with the act it clears: 2448 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9356066Z   V-O1  FAIL  V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent: 346 pass, 1 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9356865Z   V-O1  pass  Reject thing rejects the items about the thing: 923 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9357329Z   V-O1  pass  Accept all N decides exactly N undecided items: 296 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9357962Z   V-O1  pass  Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected: 344 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9358637Z   V-O1  pass  a merge is recorded as a merge note: 232 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9359015Z   V-O1  pass  a merge changes no decision: 3431 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9359621Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made: 2436 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9360623Z   V-O1  pass  V-O1 (Q-M7-1 A; CV-O2 Merge with…): a section that shows a block for a merge's survivor shows no block for the thing merged away: 2202 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9361912Z   V-O1  pass  V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined: 1461 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9363190Z   V-O1  pass  V-O1 (Q-M7-3 B; CV-O2, SDD R-S39 rules (1)-(4)): a determined merge note names the survivor R-S39 keeps by the decisions held, with its key (a referent its type's key, a known thing its key, a new thing th: and its first evidence key): 385 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9364438Z   V-O1  pass  V-O1 (Q-M7-3 B; CV-O2 "The block that shows the merge"): while the survivor is undetermined the merge note is on the block of the thing R-S39's survivor rules keep for the replies as proposed (and so while a determined survivor is that thing): 1275 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9365845Z   V-O1  pass  V-O1 (Q-M7-3 B; CV-O2 "The Relation chooser follows the same rule"): an attribute about a merged thing has no Relation chooser exactly while the survivor is determined and is its owning type's referent, or undetermined and the thing that shows the merge is that type's effective referent: 1568 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9367052Z   V-O1  pass  V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no type's referent), has the Relation chooser: 326 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9367703Z   V-O1  pass  V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order: 304 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9368236Z   V-O1  pass  after a rejected paste the next save is byte-identical (PR-O3(a)): 9 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9368719Z   V-O1  pass  no relation outside the chooser's candidates at the act: 196 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9369258Z   V-O1  pass  a confirmation is the name and time of its Confirm assessed act: 138 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9370056Z   V-O1  pass  V-O1 (Q-M7-3 B, K-Q2; CV-O2): at a save, a determined merge note (in a chain or not) names a key the SDD written holds in things ("exactly the key that a save made now writes for the thing that survives"): 45 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9370925Z   V-O1  pass  V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one: 200 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9371579Z   V-O1  pass  a refused save shows its refusal: 453 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9372278Z   V-O1  pass  V-O1 (Q-M7-1 A; CV-O2): Clear decision on an act removes its links from the other sections, and the section where it was made goes when no item is shown with it and no other act keeps it: 36 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9373088Z   V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 94 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9373758Z   V-O1  pass  Reject thing changes an item left open by Q-M8-6 only to a form Reject thing gives, or not at all: 171 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9374768Z   V-O1  pass  V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing: 43 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9376019Z   V-O1  pass  V-O1 (Q-M7-1 A; CV-O2 (iii), RV-O1): a Confirm assessed of a known thing: every other section's block for it shows no confirmation, no information-content text and no Confirm assessed, and says The confirmation of {thing} is on its block in Reply {h}. with Go to the confirmation; the page shows exactly one confirmation of the thing: 174 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9377125Z   V-O1  pass  each carried mapping not decided again is byte-identical: 837 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9377724Z   V-O1  pass  V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text and no act: 46 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9378528Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own: 262 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9379410Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act: 74 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9380795Z   V-O1  FAIL  V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it: 251 pass, 1 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9382736Z   V-O1  pass  V-O1 (K-Q2, CV-O2 2026-12-15): every note of a chain of merges reads the neutral text while any merge of the chain is undetermined (a pair of two referents never is determined), and, once every merge is determined, names the key of the thing that survives the chain, the same in every note of the chain: 391 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9383983Z   V-O1  pass  V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own: 69 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9385423Z   V-O1  pass  V-O1 (Q-M8-13 open, either text admitted; SDD R-S39 Merge, W-CS6-Δ48): a save does not write the carried record of an attribute about a known thing that a standing determined merge takes away and that is not decided in this session (it is open): 19 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9386602Z   V-O1  FAIL  V-O1 (Q-M7-1 A; CV-O2, UI-CONTRACT): Go to the split and Go to the confirmation bring the authoritative split block or confirmation into view and focus it, and are no act: 48 pass, 2 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9387427Z   V-O1  pass  Reject thing changes an item left open by Q-M8-8 only to a form Reject thing gives, or not at all: 17 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9388096Z   V-O1  pass  V-O1 (CV-O2, 2026-12-14): a save commits an uncommitted null-equivalents entry first and includes it: 2 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9389198Z   V-O1  pass  V-O1 (M-Q1 decided (3); CV-O2 "Where an act on a thing is made"): the earlier section stays while a Confirm assessed made in it on that known thing stands, also after the later merge; where the confirmation is shown is Q-M8-12 (ii), either admitted: 4 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9390453Z   V-O1  pass  Reject thing reconsiders a carried item about the thing that no validated reply covers: 16 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9390982Z   V-O2  pass  the request log after load is empty: 300 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9391555Z   V-O3  pass  an unquoted text is fixed UI text or RV-O1 vocabulary: 1166313 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9392063Z   V-O3  pass  a quoted text is a substring of the reliance set: 1344788 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9392550Z   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 31731 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9393014Z   V-O3  pass  no element created from a paste (markup): 7386 pass, 0 fail
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9549988Z ##[error]Process completed with exit code 1.
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9590692Z ##[group]Run node tools/props-verdict.mjs v-o-results.json --title "browser properties" --expect V-O1,V-O2,V-O3 --require-full
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9591578Z ^[[36;1mnode tools/props-verdict.mjs v-o-results.json --title "browser properties" --expect V-O1,V-O2,V-O3 --require-full^[[0m
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9619254Z shell: /usr/bin/bash -e {0}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:41.9619545Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0050002Z ##[error]{"clause":"V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it","seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/61","detail":"known step 9: the split of ot:Person 0 made in reply b490dc59 at step known 5 (moving [\"at:Person 0/Notes\",\"at:object-type-attribute~1person-0~1purchase-date-2\"]), in reply 79766b7b: 0 block(s) Split from ot:Person 0 for the moved attributes [\"at:Person 0/Notes\",\"at:object-type-attribute~1person-0~1purchase-date-2\"]"}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0054982Z ##[error]{"clause":"an act changes decisions only for the keys it names","seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/61","detail":"act rejectThing: at:Person 0/Notes \"Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.\" → \"Rejected by Aaron Damiano\""}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0057932Z ##[error]{"clause":"an act changes decisions only for the keys it names","seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/61","detail":"act rejectThing: at:object-type-attribute~1person-0~1purchase-date-2 \"Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.\" → \"Rejected by Aaron Damiano\""}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0064187Z ##[error]{"clause":"V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent","seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/61","detail":"Reject thing on the known block ot:Person 0 in reply 79766b7b at step known 10: outside its scope [[\"at:Person 0/Notes\",\"Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.\",\"Rejected by Aaron Damiano\",\"decision reject on 79766b7b (about ot:Person 0, referent undefined); reconsidered true; carried record about ot:Person 0; latest reply 79766b7b about ot:Person 0; proposal shown reply; owner ot:Person 0; in split blocks before the act []\"],[\"at:object-type-attribute~1person-0~1purchase-date-2\",\"Reconsidering. The accep
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0069266Z ##[error]{"clause":"V-O1 (Q-M7-1 A; CV-O2, UI-CONTRACT): Go to the split and Go to the confirmation bring the authoritative split block or confirmation into view and focus it, and are no act","seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/101","detail":"known step 9: Go to the confirmation on ot:Data \"Center\" 0 in reply 629efe2e: the focus is in {\"ok\":true,\"from\":null,\"thing\":\"ot:Data \\\"Center\\\" 0\",\"known\":true,\"elsewhere\":false,\"sec\":\"629efe2ea70fd3b535d8329cc92dfb9a1ddec645f0d86126cdbb126ab63fcde7\",\"inView\":true}"}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0074879Z ##[notice]{"verdict":"violated","violations":2,"incomplete":0,"reasons":[],"env":{"node":"v22.23.5","os":"linux 7.0.0-1018-aws x64","cpuCount":4,"pageSha256":"3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac","startedAt":"2026-12-15T23:26:37.096Z","chromium":"141.0.7390.37","finishedAt":"2026-12-15T23:52:41.914Z","runtimeSeconds":1565},"seed":"rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891","n":300,"cli":{"calls":3425,"netguardLogLines":0},"props":{"V-O1":{"n":300,"pass":298,"violated":2,"incomplete":0},"V-O2":{"n":300,"pass":300,"violated":0,"incomplete":0},"V-O3":{"n":300,"pass":300,"violated":0,"incomplete":0}}}
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0077166Z ##[error]2 case(s) violate a property: the release fails
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0078725Z ##[error]Process completed with exit code 1.
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0128765Z ##[group]Run actions/upload-artifact@v4
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0129072Z with:
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0129302Z   name: browser-properties
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0129550Z   path: v-o-results.json
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0129818Z   if-no-files-found: warn
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0130065Z   compression-level: 6
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0130307Z   overwrite: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0130541Z   include-hidden-files: false
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.0130833Z ##[endgroup]
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.1430251Z (node:34104) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.1431273Z (Use `node --trace-deprecation ...` to show where the warning was created)
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.1463375Z With the provided path, there will be 1 file uploaded
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.1466444Z Artifact name is valid!
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.1466800Z Root directory input is valid!
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.3625721Z Beginning upload of artifact content to blob storage
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.4806965Z (node:34104) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.5535632Z Uploaded bytes 124472
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.5711322Z Finished uploading artifact content to blob storage!
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.5712310Z SHA256 digest of uploaded artifact zip is f9188eaa1f40ffd0af6b63ada781f961ba1543ee86b3a92517367ce365d9330b
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.5713070Z Finalizing artifact upload
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.8999221Z Artifact browser-properties.zip successfully finalized. Artifact ID 16943682400
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9000050Z Artifact browser-properties has been successfully uploaded! Final size is 124472 bytes. Artifact ID is 16943682400
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9004181Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/49673607695/artifacts/16943682400
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9177811Z Post job cleanup.
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9812107Z [command]/usr/bin/git version
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9842425Z git version 2.56.1
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9868610Z Temporarily overriding HOME='/home/runner/work/_temp/cece7c9c-bd03-41a0-8da5-8ca377f19956' before making global git config changes
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9869775Z Adding repository directory to the temporary git global config as a safe directory
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9873043Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9901600Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:42.9926869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0085491Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0108401Z http.https://github.com/.extraheader
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0115197Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0137815Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0289877Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0312424Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0566603Z Cleaning up orphan processes
+browser-properties	UNKNOWN STEP	2026-12-15T23:52:43.0886815Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

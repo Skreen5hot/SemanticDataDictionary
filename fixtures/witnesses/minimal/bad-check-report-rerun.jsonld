@@ -1,0 +1,23 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "4c6ab4d1cacdcab12ec4fd1b0d02943927fcfc51f8e2f4b62aa93342ce5e315a",
+  "previousSddSha256": "6c80a4276acea200a20ac5f4ee5470be99a588c5b6fb0b9739395b01729aee0c",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "6f923e888f37ffde39eb285ff026948e0da5214b2b63f8c156a5b925f668e0a1",
+  "proposalSha256": "d40674138ab75186e434659872cd56fcf17bcdba08390aed52b7dc9b8c97ac91",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "rejected",
+  "errors": [
+    {
+      "code": "E-CHK-ABOUT",
+      "key": "at:Organization/Cost Center",
+      "field": "about",
+      "value": "t9",
+      "rule": "R-S37",
+      "message": "about t9 is not a thing of this reply, a known thing, \"record\" or null."
+    }
+  ],
+  "warnings": []
+}
