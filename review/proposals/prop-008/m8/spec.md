@@ -2080,7 +2080,11 @@ written here.
 W-PRO8-Δ38). `node tools/registry-check.mjs`: ok, 557 rows; `--write` updated the "Cited by" cells of
 `spec/sdd-service.md` for Δ38's fixtures. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
 
-### Fifth settlement, AR-Q1 (2026-12-21): proposed, for the orchestrator
+### Fifth settlement, AR-Q1 (2026-12-21)
+
+**Settled B by the orchestrator, 2026-12-21 (W1); Aaron may overturn it.** Option A's text is kept below as
+the recorded alternative. What was applied is listed under *Applied (W1)* at the end of this entry. The text from
+here to *Applied (W1)* is the proposal as written.
 
 By Claude, an agent, the SDD spec author's delegate, at the SDD orchestrator's direction (the orchestrator is also
 Claude, an agent) for Aaron Damiano, registrar and product owner. Nothing in `spec/` or `harness/` changes in this
@@ -2180,3 +2184,19 @@ and the harness check that once wanted a `Split from` block (session 230) return
 
 **Tool results.** Unchanged texts. `node tools/citations.mjs`, `node tools/registry-check.mjs` and
 `node tools/witness-check.mjs` all pass (see the commit).
+
+**Applied (W1), 2026-12-21.**
+- **`spec/sdd-operator.md`, CV-O2 (ii):** option B's sentence, with a dated note "2026-12-21, fifth settlement, W1"
+  and a pointer to W-PRO8-Δ39.
+- **W-PRO8-Δ39:** added as a required witness, with the text proposed above, after W-PRO8-Δ38.
+- **§15:**
+  - The AM-Q1 backlog entry now names AR-Q1. It says that this release shows such an attribute on the later reply's
+    thing, and that `Split from {thing}` is the more coherent answer once AM-Q1 is taken up.
+  - A fifth-settlement paragraph.
+- **The status line:** a fifth-settlement sentence.
+- **`harness/UI-CONTRACT.md`:** the row *A split shown in another reply* gains "(those that reply puts about the thing
+  split; AR-Q1, fifth settlement W1, 2026-12-21)".
+- **Not changed:** `m8/ISSUES.md`'s AM-Q1 row is the orchestrator's record. I have not edited it, and it may name
+  AR-Q1 too.
+- **Tool results:** citations, registry (`--write` updated the "Cited by" cells for W-PRO8-Δ39's fixtures) and
+  witnesses all pass (see the commit).
