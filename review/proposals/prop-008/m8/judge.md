@@ -5406,3 +5406,111 @@ placed in a temporary copy of H-O1, then deleted), on `ff4167b8` and `19c068c2` 
   ran all 26. Two of them failed in Task AP, both in family (a), cross-section merges: `066f6a8` (`dup`, `survivorSection`,
   `noteBlock`, the planned structure) and `5046335` (`survivorSection`). V1 removes that family, and both pass on
   `19c068c2`.
+
+# Task AS: session 113 in page terms, W-PRO8-Δ39, the fifth settlement's W1, and the reruns on `19c068c2` without load
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron Damiano,
+registrar and product owner.*
+
+*Setup:*
+- Worktree `m8judge-as`, branch `p8-m8judge-as`, from prop-008 `05db801` (Task AR merged). prop-008 `31908d9` (the fifth
+  settlement, W1: AR-Q1 settled B) is merged in at `f6d53f8`.
+- The pages were loaded only in Playwright's Chromium, as built HTML files, **one browser process at a time** (Task AR's
+  noise came from memory pressure):
+  - `19c068c2` (`C:/Users/aaron/sdd-wt/pages/19c068c2/dist/index.html`, sha256 `19c068c2…cff6`);
+  - `ff4167b8` (`C:/Users/aaron/sdd-wt/pages/ff4167b8/dist/index.html`, sha256 `ff4167b8…680a`).
+  Each had the same hash before and after every run (`judge-as/hashes.txt`).
+- No builder file, record or worktree was read, no fixture was made (reply C of Δ39 is written in the scene, as the
+  spec directs), and no helper agent was used.
+- The evidence is in `judge-as/`, with JSON gzipped.
+
+## AS1. Session 113 of `judge-ar-19c068c2`: a harness-model defect, fixed
+
+In page terms (`judge-as/s113-page-terms.md`, with the instrumented trace `s113-dump.jsonl.gz`; section `a7761f28`, no
+previous SDD, so no item has `data-reopened`):
+- step 3, **Confirm assessed** on t1 by `Ж. Тестер 😀`; step 8, **Confirm assessed** on t2 by `Dana Reviewer`;
+- step 10, **Merge with…** on t2, choosing t1: the merged block shows Dana's confirmation and the note `t2 and t1 are to
+  be merged; the key they will be saved as is not yet determined.`;
+- step 12, **Reject thing** on t1; step 13, **Clear decision** on the merged block's confirmation: the block then shows
+  Ж.'s confirmation.
+- The acts exported after it: [1] confirm t1 by Ж.; [4] confirm t2 by Dana; [5] merge [t2, t1]; [6]–[14] the per-item
+  rejects; [15] `clearConfirmation` of t2, `clears: 4`. The saves at steps 14 and 24 were refused, so no SDD was written.
+
+**Classification, from the spec text alone: a harness-model defect.** CV-O2 Confirm assessed: "Clear decision undoes it",
+and "The session holds one Confirm assessed act per thing, the latest". Act 1 (t1's) was never cleared, and V-O1 says
+confirmations change "only on CV-O2 acts and only for what the act names". CV-O2 Merge with…: the survivor's block "alone
+holds … any confirmation of either thing". So once act 4 is undone, the block rightly shows act 1. The model kept one
+confirmation per block and lost act 1 at the merge.
+
+**The fix** (`harness/props/v-o10.mjs`, `doConfirm`, `doClearConfirm`): each Confirm assessed act is also held per thing
+(`M.confActs`); a Clear decision undoes the act whose text the block showed; if an act of a thing merged into the block
+still stands, the latest is what the block shows next (counted `asConfStandsAfterClear`). Session 113 then passes
+(`s113-run.*` before, `s113-fixed.*` after). While both acts stood, the block showed only the later one; that fits the
+text and is not judged otherwise.
+
+## AS2. W-PRO8-Δ39 in H-O1
+
+A new scene, as the spec writes it: W-PRO8-Δ34 (b)'s steps to **Keep as carried** on Name, **Build prompt**, and reply C
+written in the scene for the batch: each DATA line's mapping from `minimal/proposal-chain.txt`, except Name's `about`, a
+new thing `t2` (`cco:ont00001180`, `the body whose name is registered`, evidence `["at:Organization/Name"]`, its own
+rationale). Checked: in C's section Name is in `t2`'s block, reads Δ34 (a)'s `Open after the split: …` text, has
+`data-reopened="split"` and **Accept** and **Reject** enabled; C's section has no `Split from ot:Organization` block; the
+split's own section keeps that block with its **Clear decision** and no item; **Save SDD** writes `open`
+`["at:Organization/Name"]`, mappings Cost Center and `ot:Organization` (byte-identical to `minimal/sdd.jsonld`'s), Cost
+Center about `ot:Organization`, no thing from C; the request log is empty.
+
+| Page | Δ39 | H-O1 in full |
+|---|---|---|
+| `19c068c2` | pass | **144 of 144** |
+| `ff4167b8` | pass | 142 of 144: V1 and V2 fail, as in Task AR |
+
+`judge-as/h-o/h-o1-*.{txt,json.gz}`.
+
+## AS3. W1 judged in V-O1
+
+AR-Q1's counted path (`arReopenedShownElsewhere`) is gone. Under W1 (CV-O2 (ii) as now written), for a split of a known
+thing, each moved attribute shown in another section whose reply puts it about a thing other than the thing split (or a
+thing merged with it) is judged (`RC.asW1`): it must be in that thing's block there, not in a block `Split from {thing}`,
+and one the split reopens must read `Open after the split: …` with `data-reopened="split"`. Every other moved attribute is
+judged by (ii) as before. `9d11691` session 230 now passes on both pages, with `asW1Judged` 1
+(`judge-as/v-o/9d11691-s230-*`).
+
+## AS4. The reruns on `19c068c2`, one browser at a time, on the final harness
+
+All on the tree at this section's commit (`judge-as/19c068c2/v-o/`, exit codes in `exits.txt`, per-set clauses and the
+watched totals in `fails-19c068c2.txt` from `judge-as/tools/fails.py`):
+
+| Run | V-O1 | V-O2 | V-O3 |
+|---|---|---|---|
+| fresh `judge-ar-19c068c2`, n 120 | **120/120** | 120/120 | 120/120 |
+| fresh `judge-ar2-19c068c2`, n 120 | **120/120** | 120/120 | 120/120 |
+| the 26 recorded sets | every session passes (m4: see below) | all | all |
+| control (`--control-drop-act confirm`, 116cde0) | 0/1: "acts as performed" fails 5, as it must | 1/1 | 1/1 |
+
+- **No crash; no noise.** Every set passes in full, including `b6cd6c4`, `2ed987e`, `9d11691` (W1) and `116cde0`.
+- **m4 with the pins:** the pins pass 10 of 10. In the first run, session 105 failed "acts as performed: each act with the
+  time of the click" (8) and "no saved SDD holds a name or time that no act was made with" (2): every act's time was 1 to
+  3 s before its click. The Windows time service stepped the system clock back by 1.49 s at 10:09:56.7Z, just before
+  that session's steps (`judge-as/19c068c2/clock-steps-2026-12-21.txt`, the only clock change during the runs), so the
+  page's clock and the harness's disagreed. Run again (`m4.*`), m4 passes 7 of 7 with the pins 10 of 10. The first run
+  is kept as `m4-clockstep.*` and is left out of the totals. Not a page or harness defect.
+- **Watched clauses, pass/fail, over the 26 sets, the control and both fresh draws:** `apRtAnother` (T1) 32/0, `arV1`
+  286/0, `arV2` 313/0, `jM8_19` 44/0, `aoUndet` (S5) 464/0, `anRtScope` 432/0, `aoRtRepeat` (S9) 525/0, `dup` 10827/0,
+  `asW1` 1/0, "a confirmation is the name and time of its Confirm assessed act" 150/0. Counted: `asConfStandsAfterClear`
+  1 (in `judge-ar-19c068c2`, as in session 113), `asW1Judged` 1 (`9d11691` session 230), `arV2RefK` 556,
+  `arReopenedPageOnly` 8.
+- **H-O1:** 144 of 144 on `19c068c2` (AS2). **Self-test** on the final harness: `SELFTEST OK`, 12 of 12
+  (`judge-as/selftest.txt`).
+- H-O2, H-O3 and the witness runner were not rerun: their harnesses and fixtures are unchanged since Task AR (3 of 3,
+  25 of 25, 644/0 on `19c068c2`), and `31908d9` changes no fixture.
+
+**So on `19c068c2`, with the final harness and no load, nothing fails:** H-O1, both fresh draws of 120, all 26 recorded
+sets and the pins pass, and the control is caught.
+
+## AS5. What is left
+
+- Nothing is open from Task AR: session 113 is classified and fixed (AS1), AR-Q1 is settled (W1) and judged (AS3), and
+  the overloaded runs are replaced (AS4).
+- AM-Q1 (whether such an attribute belongs in `Split from {thing}` instead) stays in the backlog, as W1 says; the harness
+  judges W1's reading only.
+- `ff4167b8` was not rerun beyond H-O1 and `9d11691` session 230; Task AR's runs of it stand.

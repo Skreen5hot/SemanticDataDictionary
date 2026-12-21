@@ -4370,6 +4370,49 @@ async function scenes() {
       eq(s.requests, [], 'request log'));
   });
   // ----- end of Task AR -----
+  // ----- Task AS: the fifth settlement's W1 (2026-12-21, the judge's AR-Q1, option B; CV-O2 (ii), UI-CONTRACT "A split
+  // shown in another reply"), written by the judge (Claude, an agent) at the SDD orchestrator's direction for Aaron Damiano,
+  // registrar. W-PRO8-Δ39 as the spec writes it: W-PRO8-Δ34 (b)'s steps to its Keep as carried on Name, Build prompt, and
+  // reply C written in the scene for that batch (no fixture is issued): each DATA line's mapping from
+  // minimal/proposal-chain.txt, except Name about a new thing t2. -----
+  await scene('W-PRO8-Δ39 (fifth settlement W1, AR-Q1 B): a reopened attribute that a later reply covers about its own thing is shown in that thing\'s block with its Open after the split text, Accept and Reject enabled; no Split from block in that section; the authoritative Split from block stays, empty, with its Clear decision; the save is Δ34 (a)\'s (CV-O2 (ii), CV-O3)', async (s) => {
+    const r = await ao34(s); if (r.opening !== true) return `the scene's state was not reached: ${r.opening}`; if (r.step) return r.step;
+    await s.keep(NAME); const dk = await s.decision(NAME);
+    await s.build(); const nb = await s.batches().count(); const pt = (await s.copy(0)).toString('utf8'); const keys = aoDataKeys(pt) || [];
+    const sk = /^skeleton: ([0-9a-f]{64})$/m.exec(pt)?.[1], bt = /^batch: (\d+\/\d+)$/m.exec(pt)?.[1];
+    const ch = JSON.parse(rd(W('minimal/proposal-chain.txt')).replace(/^[^{]*/, ''));
+    const T2 = { id: 't2', class: 'cco:ont00001180', label: 'the body whose name is registered', evidence: [NAME], rationale: 'The Name column holds the registered name of a body of its own.' };
+    const maps = keys.map((k) => { const m = ch.mappings.find((x) => x.key === k); return m && k === NAME ? { ...m, about: 't2' } : m; });
+    const things = [...ch.things.filter((x) => maps.some((m) => m && (m.about === x.id || m.referent === x.id))), T2];
+    const opening = allF(eq(dk, AN_OPEN_SPLIT(BY, AO_D_ORG), 'Name after Keep as carried (reopened, not reconsidered)'), eq(nb, 1, 'Build prompt: one batch'),
+      keys.includes(NAME) ? true : `the batch's DATA block holds no line for Name: ${JSON.stringify(keys)}`, sk && bt ? true : 'the prompt names no skeleton or batch',
+      maps.every(Boolean) ? true : `a DATA line minimal/proposal-chain.txt gives no mapping for: ${JSON.stringify(keys.filter((k, i) => !maps[i]))}`);
+    if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    await s.paste(asReply({ skeletonSha256: sk, batch: bt, things, mappings: maps })); const st = await s.status();
+    if (st !== VALIDATED) return `reply C did not validate: status ${JSON.stringify(st)}; rows ${JSON.stringify(await s.rows()).slice(0, 400)}`;
+    const C = await s.page.locator('[data-testid="reply"]').last().getAttribute('data-report');
+    const inC = await s.page.evaluate(({ C, k, org }) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const sec = [...document.querySelectorAll('[data-testid="reply"]')].find((x) => x.dataset.report === C); if (!sec) return null;
+      const it = [...sec.querySelectorAll('[data-testid="item"]')].find((e) => e.dataset.key === k); const b = it?.closest('[data-testid="thing"]');
+      const ctl = (nm) => { const bs = [...(it?.querySelectorAll('[data-testid="controls"] button') || [])].filter((x) => norm(x.textContent) === nm); return !bs.length ? 'absent' : bs.every((x) => x.disabled) ? 'disabled' : bs.every((x) => !x.disabled) ? 'enabled' : 'mixed'; };
+      return { found: !!it, thing: b?.dataset.thing ?? null, splitFrom: b?.getAttribute('data-split-from') ?? null, reopened: it?.getAttribute('data-reopened') ?? null, dec: norm(it?.querySelector('[data-testid="decision"]')?.textContent), accept: ctl('Accept'), reject: ctl('Reject'),
+        splitBlocks: [...sec.querySelectorAll('[data-testid="thing"]')].filter((x) => x.getAttribute('data-split-from') === org).length }; }, { C, k: NAME, org: ORG });
+    const sp = await anSplits(s, ORG);
+    const spClear = await s.page.locator(`[data-testid="thing"][data-split-from="${ORG}"]:not([data-split-elsewhere])`).first().getByRole('button', { name: 'Clear decision', exact: true }).count();
+    const saved = await anSave(s); const j = saved?.json || {}; const ms = j.mappings || []; const byKey = (k) => ms.find((m) => m.key === k);
+    return allF(eq(C === AO_CH ? 'A' : 'C', 'C', 'reply C has a section of its own'), inC?.found ? true : 'Name is not shown in C\'s section',
+      eq([inC?.thing, inC?.splitFrom], ['t2', null], 'the block holding Name in C\'s section (t2\'s, not a Split from block)'),
+      eq(inC?.dec, AN_OPEN_SPLIT(BY, AO_D_ORG), 'Name\'s text in C\'s section (W-PRO8-Δ34 (a)\'s Open after the split text)'), eq(inC?.reopened, 'split', 'Name\'s data-reopened in C\'s section'),
+      eq([inC?.accept, inC?.reject], ['enabled', 'enabled'], 'Accept and Reject on Name in C\'s section'), eq(inC?.splitBlocks, 0, `blocks Split from ${ORG} in C's section`),
+      eq(sp.map((x) => [x.report, x.heading, x.items]), [[AO_CH, `Split from ${ORG}`, []]], 'the authoritative Split from block (in the section where the split was made, holding no item)'),
+      eq(spClear, 1, 'its Clear decision'),
+      saved ? true : 'Save SDD: nothing was downloaded', !saved ? true : savedName(saved), !saved ? true : eq(j.open, [NAME], 'the saved open'),
+      !saved ? true : eq(ms.map((m) => m.key).sort(), [CC, ORG].sort(), 'the saved mappings (none for Name)'),
+      !saved ? true : eq(canon(byKey(ORG) ?? null), canon(AO_PREV.mappings.find((m) => m.key === ORG)), 'the saved ot:Organization, byte-identical to minimal/sdd.jsonld\'s'),
+      !saved ? true : eq(byKey(CC)?.about, ORG, 'the saved Cost Center\'s about'),
+      !saved ? true : eq((j.things || []).filter((x) => x.label === T2.label || JSON.stringify(x).includes(String(C))).length, 0, 'things from C in the saved SDD'),
+      eq(s.requests, [], 'request log'));
+  });
+  // ----- end of Task AS -----
 
 }
 
