@@ -1,0 +1,22 @@
+26 recorded sets; [pass, fail, sets failing]
+aoReopenEffect   sets AN [0, 0, 0] AO [0, 267, 21]   fresh AN None AO (0, 167)
+aoUndet          sets AN [0, 0, 0] AO [70, 92, 6]   fresh AN None AO (52, 42)
+aoRtRepeat       sets AN [0, 0, 0] AO [62, 0, 0]   fresh AN None AO (22, 0)
+anRtAbout        sets AN [210, 2, 1] AO [208, 0, 0]   fresh AN (198, 1) AO (256, 0)
+anRtScope        sets AN [169, 57, 17] AO [163, 63, 17]   fresh AN (113, 55) AO (59, 20)
+anUndoBlocked    sets AN [863, 152, 10] AO [863, 152, 10]   fresh AN (740, 78) AO (799, 106)
+anReopenPrompt   sets AN [0, 0, 0] AO [0, 0, 0]   fresh AN None AO None
+anReopenText     sets AN [29110, 165, 19] AO [29110, 165, 19]   fresh AN (31873, 63) AO (31395, 135)
+anReopenAgree    sets AN [0, 295, 19] AO [0, 295, 19]   fresh AN (0, 103) AO (0, 204)
+anReopenNoAttr   sets AN [0, 165, 19] AO [0, 165, 19]   fresh AN (0, 63) AO (0, 135)
+anReopenSaved    sets AN [4, 0, 0] AO [4, 0, 0]   fresh AN (1, 0) AO (17, 0)
+anReopenUndo     sets AN [4, 0, 0] AO [4, 0, 0]   fresh AN (1, 0) AO (1, 0)
+anQ84            sets AN [89, 0, 0] AO [0, 0, 0]   fresh AN (56, 0) AO None
+anVQ1Agree       sets AN [5, 0, 0] AO [5, 0, 0]   fresh AN (23, 1) AO (24, 0)
+anVQ1Pure        sets AN [5, 0, 0] AO [5, 0, 0]   fresh AN (24, 0) AO (24, 0)
+anQ87Acts        sets AN [12, 0, 0] AO [12, 0, 0]   fresh AN None AO None
+anQ87Conf        sets AN [0, 0, 0] AO [0, 0, 0]   fresh AN None AO None
+anY1             sets AN [0, 0, 0] AO [0, 0, 0]   fresh AN None AO None
+anZQ2            sets AN [88, 0, 0] AO [88, 0, 0]   fresh AN (150, 0) AO (159, 0)
+anZQ3            sets AN [2, 0, 0] AO [2, 0, 0]   fresh AN None AO None
+anZQ4            sets AN [0, 0, 0] AO [0, 0, 0]   fresh AN None AO None

@@ -1,0 +1,377 @@
+=== 05d260d
+  V-O1           anQ84                                                                                      AN (5, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 12) AO (0, 12)
+  V-O1           anReopenNoAttr                                                                             AN (0, 6) AO (0, 6)
+  V-O1           anReopenText                                                                               AN (1851, 6) AO (1851, 6)
+  V-O1           anReopenUndo                                                                               AN (1, 0) AO (1, 0)
+  V-O1           anRtAbout                                                                                  AN (13, 0) AO (13, 0)
+  V-O1           anRtScope                                                                                  AN (4, 5) AO (4, 5)
+  V-O1           anUndoBlocked                                                                              AN (21, 0) AO (21, 0)
+  V-O1           anZQ2                                                                                      AN (4, 0) AO (4, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 15)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (2, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (10, 2)  <-- CHANGED
+=== 066f6a8
+  V-O1           anReopenText                                                                               AN (86, 0) AO (86, 0)
+  V-O1           anRtAbout                                                                                  AN (1, 0) AO (1, 0)
+  V-O1           anUndoBlocked                                                                              AN (32, 1) AO (32, 1)
+=== 116cde0
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anReopenText                                                                               AN (440, 0) AO (440, 0)
+  V-O1           anRtScope                                                                                  AN (0, 3) AO (0, 3)
+  V-O1           anUndoBlocked                                                                              AN (6, 0) AO (6, 0)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+=== 135afc1
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 28) AO (0, 28)
+  V-O1           anReopenNoAttr                                                                             AN (0, 13) AO (0, 13)
+  V-O1           anReopenText                                                                               AN (871, 13) AO (871, 13)
+  V-O1           anRtAbout                                                                                  AN (7, 0) AO (7, 0)
+  V-O1           anRtScope                                                                                  AN (19, 0) AO (19, 0)
+  V-O1           anUndoBlocked                                                                              AN (7, 8) AO (7, 8)
+  V-O1           anZQ2                                                                                      AN (3, 0) AO (3, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 23)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (13, 0)  <-- CHANGED
+=== 1f1e129
+  V-O1           anQ84                                                                                      AN (5, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 25) AO (0, 25)
+  V-O1           anReopenNoAttr                                                                             AN (0, 18) AO (0, 18)
+  V-O1           anReopenSaved                                                                              AN (3, 0) AO (3, 0)
+  V-O1           anReopenText                                                                               AN (1166, 18) AO (1166, 18)
+  V-O1           anRtAbout                                                                                  AN (6, 0) AO (6, 0)
+  V-O1           anRtScope                                                                                  AN (12, 5) AO (12, 5)
+  V-O1           anUndoBlocked                                                                              AN (49, 3) AO (49, 3)
+  V-O1           anZQ2                                                                                      AN (5, 0) AO (5, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 46)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (23, 45)  <-- CHANGED
+=== 26208d3
+  V-O1           anQ84                                                                                      AN (2, 0) AO None  <-- CHANGED
+  V-O1           anReopenText                                                                               AN (540, 0) AO (540, 0)
+  V-O1           anRtAbout                                                                                  AN (13, 0) AO (13, 0)
+  V-O1           anRtScope                                                                                  AN (0, 1) AO (0, 1)
+  V-O1           anUndoBlocked                                                                              AN (11, 0) AO (11, 0)
+  V-O1           anZQ2                                                                                      AN (6, 0) AO (6, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 4)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (4, 0)  <-- CHANGED
+=== 2ed987e
+  V-O1           anQ84                                                                                      AN (7, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 5) AO (0, 5)
+  V-O1           anReopenNoAttr                                                                             AN (0, 3) AO (0, 3)
+  V-O1           anReopenText                                                                               AN (3244, 3) AO (3244, 3)
+  V-O1           anRtAbout                                                                                  AN (7, 0) AO (7, 0)
+  V-O1           anRtScope                                                                                  AN (16, 6) AO (16, 6)
+  V-O1           anUndoBlocked                                                                              AN (77, 36) AO (77, 36)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+  V-O1           anZQ3                                                                                      AN (2, 0) AO (2, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 3)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (10, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (0, 22)  <-- CHANGED
+=== 3104635
+  V-O1           anQ84                                                                                      AN (4, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 11) AO (0, 11)
+  V-O1           anReopenNoAttr                                                                             AN (0, 5) AO (0, 5)
+  V-O1           anReopenText                                                                               AN (1206, 5) AO (1206, 5)
+  V-O1           anRtAbout                                                                                  AN (22, 0) AO (22, 0)
+  V-O1           anRtScope                                                                                  AN (9, 0) AO (9, 0)
+  V-O1           anUndoBlocked                                                                              AN (81, 0) AO (81, 0)
+  V-O1           anZQ2                                                                                      AN (7, 0) AO (7, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 5)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (8, 0)  <-- CHANGED
+=== 4ab8a6e
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 36) AO (0, 36)
+  V-O1           anReopenNoAttr                                                                             AN (0, 19) AO (0, 19)
+  V-O1           anReopenText                                                                               AN (942, 19) AO (942, 19)
+  V-O1           anReopenUndo                                                                               AN (2, 0) AO (2, 0)
+  V-O1           anRtAbout                                                                                  AN (14, 0) AO (14, 0)
+  V-O1           anUndoBlocked                                                                              AN (3, 0) AO (3, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 21)  <-- CHANGED
+=== 5046335
+  V-O1           anQ84                                                                                      AN (2, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 4) AO (0, 4)
+  V-O1           anReopenNoAttr                                                                             AN (0, 4) AO (0, 4)
+  V-O1           anReopenText                                                                               AN (151, 4) AO (151, 4)
+  V-O1           anUndoBlocked                                                                              AN (37, 0) AO (37, 0)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 4)  <-- CHANGED
+=== 5274a24
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anUndoBlocked                                                                              AN (19, 0) AO (19, 0)
+  V-O1           anZQ2                                                                                      AN (7, 0) AO (7, 0)
+=== 620b72b
+  V-O1           anQ84                                                                                      AN (11, 0) AO None  <-- CHANGED
+  V-O1           anQ87Acts                                                                                  AN (4, 0) AO (4, 0)
+  V-O1           anReopenAgree                                                                              AN (0, 4) AO (0, 4)
+  V-O1           anReopenNoAttr                                                                             AN (0, 2) AO (0, 2)
+  V-O1           anReopenText                                                                               AN (3407, 2) AO (3407, 2)
+  V-O1           anRtAbout                                                                                  AN (12, 0) AO (12, 0)
+  V-O1           anRtScope                                                                                  AN (34, 11) AO (31, 14)
+  V-O1           anUndoBlocked                                                                              AN (139, 14) AO (139, 14)
+  V-O1           anZQ2                                                                                      AN (8, 0) AO (8, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 7)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (11, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (3, 6)  <-- CHANGED
+=== 620b72b-first-run
+  V-O1           Reject thing's scope (CV-O2): every reference and containment one of whose ends is the typ AN None AO (8, 0)  <-- CHANGED
+  V-O1           V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AN None AO (176, 0)  <-- CHANGED
+  V-O1           V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AN None AO (22, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's AN None AO (28, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's     AN None AO (290, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1; CV-O3): on a mapping item the row of the save check is inside the item's deta AN None AO (102, 0)  <-- CHANGED
+  V-O1           V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order                AN None AO (10, 0)  <-- CHANGED
+  V-O1           V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AN None AO (4, 0)  <-- CHANGED
+  V-O1           each thing a saved mapping names has its reply's class and label                           AN None AO (1, 0)  <-- CHANGED
+  V-O1           no relation outside the chooser's candidates at the act                                    AN None AO (12, 0)  <-- CHANGED
+  V-O1           Accept all N decides exactly N undecided items                                             AN None AO (11, 0)  <-- CHANGED
+  V-O1           Reject thing rejects the items about the thing                                             AN None AO (23, 0)  <-- CHANGED
+  V-O1           V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item  AN None AO (290, 0)  <-- CHANGED
+  V-O1           V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AN None AO (53, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1 D1; CV-O2): each key has exactly one item                                      AN None AO (290, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcom AN None AO (290, 0)  <-- CHANGED
+  V-O1           V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): no download is made but by a save or AN None AO (7, 0)  <-- CHANGED
+  V-O1           V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing    AN None AO (2, 0)  <-- CHANGED
+  V-O1           V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AN None AO (78, 0)  <-- CHANGED
+  V-O1           a confirmation is the name and time of its Confirm assessed act                            AN None AO (2, 0)  <-- CHANGED
+  V-O1           a merge changes no decision                                                                AN None AO (256, 0)  <-- CHANGED
+  V-O1           a merge is recorded as a merge note                                                        AN None AO (14, 0)  <-- CHANGED
+  V-O1           a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only o AN None AO (55, 0)  <-- CHANGED
+  V-O1           a prompt built over a previous SDD names it                                                AN None AO (1, 0)  <-- CHANGED
+  V-O1           a refused save shows its refusal                                                           AN None AO (13, 0)  <-- CHANGED
+  V-O1           a split changes no decision                                                                AN None AO (217, 0)  <-- CHANGED
+  V-O1           a split is recorded as a split block                                                       AN None AO (10, 0)  <-- CHANGED
+  V-O1           a split shows the moved attributes under a new block Split from {id} (CV-O2)               AN None AO (10, 0)  <-- CHANGED
+  V-O1           a step that is not an act changes no decision, name, null-equivalents, relation, confirmat AN None AO (3280, 0)  <-- CHANGED
+  V-O1           acceptorName changes only on the name act                                                  AN None AO (238, 0)  <-- CHANGED
+  V-O1           allowed                                                                                    AN None AO (277, 0)  <-- CHANGED
+  V-O1           an act changes decisions only for the keys it names                                        AN None AO (2788, 0)  <-- CHANGED
+  V-O1           anQ87Acts                                                                                  AN None AO (4, 0)  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN None AO (0, 4)  <-- CHANGED
+  V-O1           anReopenNoAttr                                                                             AN None AO (0, 2)  <-- CHANGED
+  V-O1           anReopenText                                                                               AN None AO (3305, 2)  <-- CHANGED
+  V-O1           anRtAbout                                                                                  AN None AO (12, 0)  <-- CHANGED
+  V-O1           anRtScope                                                                                  AN None AO (19, 11)  <-- CHANGED
+  V-O1           anUndoBlocked                                                                              AN None AO (126, 12)  <-- CHANGED
+  V-O1           anZQ2                                                                                      AN None AO (8, 0)  <-- CHANGED
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 7)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (2, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (0, 6)  <-- CHANGED
+  V-O1           attempt                                                                                    AN None AO (20, 0)  <-- CHANGED
+  V-O1           chainNote                                                                                  AN None AO (8, 0)  <-- CHANGED
+  V-O1           chooser                                                                                    AN None AO (205, 0)  <-- CHANGED
+  V-O1           clear                                                                                      AN None AO (86, 0)  <-- CHANGED
+  V-O1           confElsewhere                                                                              AN None AO (12, 0)  <-- CHANGED
+  V-O1           confirmations change only on Confirm assessed                                              AN None AO (62, 0)  <-- CHANGED
+  V-O1           current                                                                                    AN None AO (2, 0)  <-- CHANGED
+  V-O1           diff                                                                                       AN None AO (39, 0)  <-- CHANGED
+  V-O1           dup                                                                                        AN None AO (277, 0)  <-- CHANGED
+  V-O1           each carried mapping not decided again is byte-identical                                   AN None AO (18, 0)  <-- CHANGED
+  V-O1           every SDD saved records exactly the decisions held (CV-O3 v1.0)                            AN None AO (985, 0)  <-- CHANGED
+  V-O1           gateOff                                                                                    AN None AO (251, 0)  <-- CHANGED
+  V-O1           gateOn                                                                                     AN None AO (26, 0)  <-- CHANGED
+  V-O1           goTo                                                                                       AN None AO (3, 0)  <-- CHANGED
+  V-O1           goToElse                                                                                   AN None AO (1, 0)  <-- CHANGED
+  V-O1           goToNamed                                                                                  AN None AO (1, 0)  <-- CHANGED
+  V-O1           harness exception                                                                          AN None AO (0, 1)  <-- CHANGED
+  V-O1           invented                                                                                   AN None AO (176, 0)  <-- CHANGED
+  V-O1           madeIn                                                                                     AN None AO (278, 0)  <-- CHANGED
+  V-O1           mergedFrom                                                                                 AN None AO (9, 0)  <-- CHANGED
+  V-O1           name                                                                                       AN None AO (239, 0)  <-- CHANGED
+  V-O1           neNoop                                                                                     AN None AO (1, 0)  <-- CHANGED
+  V-O1           no saved thing classed as information content without a confirmation                       AN None AO (40, 0)  <-- CHANGED
+  V-O1           noteBlock                                                                                  AN None AO (91, 0)  <-- CHANGED
+  V-O1           noteKey                                                                                    AN None AO (48, 0)  <-- CHANGED
+  V-O1           noteKeyWritten                                                                             AN None AO (2, 0)  <-- CHANGED
+  V-O1           noteText                                                                                   AN None AO (101, 0)  <-- CHANGED
+  V-O1           oneNote                                                                                    AN None AO (155, 0)  <-- CHANGED
+  V-O1           relations change only on the Relation act                                                  AN None AO (1219, 0)  <-- CHANGED
+  V-O1           reply                                                                                      AN None AO (53, 0)  <-- CHANGED
+  V-O1           rtScope                                                                                    AN None AO (10, 0)  <-- CHANGED
+  V-O1           same                                                                                       AN None AO (4, 0)  <-- CHANGED
+  V-O1           sameNothing                                                                                AN None AO (4, 0)  <-- CHANGED
+  V-O1           save                                                                                       AN None AO (28, 0)  <-- CHANGED
+  V-O1           sectionGoes                                                                                AN None AO (1, 0)  <-- CHANGED
+  V-O1           survivorSection                                                                            AN None AO (151, 0)  <-- CHANGED
+  V-O1           target                                                                                     AN None AO (543, 0)  <-- CHANGED
+  V-O1           the decisions shown are exactly those held                                                 AN None AO (4451, 0)  <-- CHANGED
+  V-O1           the page validates a reply exactly when the CLI does (reliance)                            AN None AO (55, 0)  <-- CHANGED
+  V-O1           time                                                                                       AN None AO (239, 0)  <-- CHANGED
+  V-O1           zExplain                                                                                   AN None AO (104, 0)  <-- CHANGED
+  V-O1           zNever                                                                                     AN None AO (158, 0)  <-- CHANGED
+  V-O1           zSelect                                                                                    AN None AO (30, 0)  <-- CHANGED
+  V-O1           zStructure                                                                                 AN None AO (1602, 0)  <-- CHANGED
+  V-O2           the request log after load is empty                                                        AN None AO (6, 0)  <-- CHANGED
+  V-O3           V-O3 (CV-O2 Details, S-Q1 follow-up 2026-12-18): in a detail line, a class or relation is  AN None AO (8257, 0)  <-- CHANGED
+  V-O3           PR-O4(b) words outside quoted elements only in decision texts                              AN None AO (1954, 0)  <-- CHANGED
+  V-O3           a quoted text is a substring of the reliance set                                           AN None AO (188804, 0)  <-- CHANGED
+  V-O3           an unquoted text is fixed UI text or RV-O1 vocabulary                                      AN None AO (338506, 0)  <-- CHANGED
+  V-O3           no element created from a paste (markup)                                                   AN None AO (234, 0)  <-- CHANGED
+=== 704f416
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 9) AO (0, 9)
+  V-O1           anReopenNoAttr                                                                             AN (0, 4) AO (0, 4)
+  V-O1           anReopenText                                                                               AN (1091, 4) AO (1091, 4)
+  V-O1           anReopenUndo                                                                               AN (1, 0) AO (1, 0)
+  V-O1           anRtAbout                                                                                  AN (4, 0) AO (2, 0)
+  V-O1           anRtScope                                                                                  AN (5, 2) AO (5, 2)
+  V-O1           anUndoBlocked                                                                              AN (17, 0) AO (17, 0)
+  V-O1           anZQ2                                                                                      AN (4, 0) AO (4, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 4)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (20, 0)  <-- CHANGED
+=== 7a63e30
+  V-O1           anQ84                                                                                      AN (2, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 42) AO (0, 42)
+  V-O1           anReopenNoAttr                                                                             AN (0, 20) AO (0, 20)
+  V-O1           anReopenText                                                                               AN (1001, 20) AO (1001, 20)
+  V-O1           anRtAbout                                                                                  AN (1, 0) AO (1, 0)
+  V-O1           anRtScope                                                                                  AN (3, 1) AO (3, 1)
+  V-O1           anUndoBlocked                                                                              AN (9, 0) AO (9, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 20)  <-- CHANGED
+=== 9d11691
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 35) AO (0, 35)
+  V-O1           anReopenNoAttr                                                                             AN (0, 17) AO (0, 17)
+  V-O1           anReopenSaved                                                                              AN (1, 0) AO (1, 0)
+  V-O1           anReopenText                                                                               AN (259, 17) AO (259, 17)
+  V-O1           anRtScope                                                                                  AN (0, 1) AO (0, 1)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 21)  <-- CHANGED
+  V-O3           anVQ1Agree                                                                                 AN (1, 0) AO (1, 0)
+  V-O3           anVQ1Pure                                                                                  AN (1, 0) AO (1, 0)
+=== aa968a3
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 8) AO (0, 8)
+  V-O1           anReopenNoAttr                                                                             AN (0, 4) AO (0, 4)
+  V-O1           anReopenText                                                                               AN (131, 4) AO (131, 4)
+  V-O1           anRtScope                                                                                  AN (1, 1) AO (1, 1)
+  V-O1           anUndoBlocked                                                                              AN (14, 0) AO (14, 0)
+  V-O1           anZQ2                                                                                      AN (4, 0) AO (4, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 6)  <-- CHANGED
+=== b6cd6c4
+  V-O1           anQ84                                                                                      AN (9, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 22) AO (0, 22)
+  V-O1           anReopenNoAttr                                                                             AN (0, 14) AO (0, 14)
+  V-O1           anReopenText                                                                               AN (2955, 14) AO (2955, 14)
+  V-O1           anRtAbout                                                                                  AN (47, 0) AO (47, 0)
+  V-O1           anRtScope                                                                                  AN (11, 5) AO (11, 5)
+  V-O1           anUndoBlocked                                                                              AN (96, 3) AO (96, 3)
+  V-O1           anZQ2                                                                                      AN (11, 0) AO (11, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 26)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (1, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (0, 12)  <-- CHANGED
+  V-O3           anVQ1Agree                                                                                 AN (2, 0) AO (2, 0)
+  V-O3           anVQ1Pure                                                                                  AN (2, 0) AO (2, 0)
+=== bf82236
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 12) AO (0, 12)
+  V-O1           anReopenNoAttr                                                                             AN (0, 8) AO (0, 8)
+  V-O1           anReopenText                                                                               AN (1045, 8) AO (1045, 8)
+  V-O1           anRtAbout                                                                                  AN (2, 0) AO (2, 0)
+  V-O1           anRtScope                                                                                  AN (24, 3) AO (21, 6)
+  V-O1           anUndoBlocked                                                                              AN (82, 23) AO (82, 23)
+  V-O1           anZQ2                                                                                      AN (3, 0) AO (3, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 20)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (13, 0)  <-- CHANGED
+=== control-drop-confirm-116cde0
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anReopenText                                                                               AN (440, 0) AO (440, 0)
+  V-O1           anRtScope                                                                                  AN (0, 3) AO (0, 3)
+  V-O1           anUndoBlocked                                                                              AN (6, 0) AO (6, 0)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+=== ff6126c
+  V-O1           anReopenText                                                                               AN (468, 0) AO (468, 0)
+  V-O1           anRtAbout                                                                                  AN (7, 0) AO (7, 0)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+  V-O3           anVQ1Agree                                                                                 AN (1, 0) AO (1, 0)
+  V-O3           anVQ1Pure                                                                                  AN (1, 0) AO (1, 0)
+=== fresh-judge-ao-5826d9b0
+  V-O1           anQ84                                                                                      AN (56, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 103) AO (0, 204)
+  V-O1           anReopenNoAttr                                                                             AN (0, 63) AO (0, 135)
+  V-O1           anReopenSaved                                                                              AN (1, 0) AO (17, 0)
+  V-O1           anReopenText                                                                               AN (31873, 63) AO (31395, 135)
+  V-O1           anReopenUndo                                                                               AN (1, 0) AO (1, 0)
+  V-O1           anRtAbout                                                                                  AN (198, 1) AO (256, 0)  <-- CHANGED
+  V-O1           anRtScope                                                                                  AN (113, 55) AO (59, 20)
+  V-O1           anUndoBlocked                                                                              AN (740, 78) AO (799, 106)
+  V-O1           anZQ2                                                                                      AN (150, 0) AO (159, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 167)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (22, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (52, 42)  <-- CHANGED
+  V-O1           clear                                                                                      AN (1020, 0) AO (969, 2)  <-- CHANGED
+  V-O1           earlierStays                                                                               AN (4, 0) AO None  <-- CHANGED
+  V-O1           neSave                                                                                     AN (2, 0) AO None  <-- CHANGED
+  V-O3           anVQ1Agree                                                                                 AN (23, 1) AO (24, 0)  <-- CHANGED
+  V-O3           anVQ1Pure                                                                                  AN (24, 0) AO (24, 0)
+=== judge-af
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 2) AO (0, 2)
+  V-O1           anReopenNoAttr                                                                             AN (0, 1) AO (0, 1)
+  V-O1           anReopenText                                                                               AN (199, 1) AO (199, 1)
+  V-O1           anRtAbout                                                                                  AN (1, 0) AO (1, 0)
+  V-O1           anRtScope                                                                                  AN (0, 1) AO (0, 1)
+  V-O1           anUndoBlocked                                                                              AN (4, 0) AO (4, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 1)  <-- CHANGED
+=== m4
+  V-O1 (pins)    anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1 (pins)    anReopenText                                                                               AN (296, 0) AO (296, 0)
+  V-O1 (pins)    anRtAbout                                                                                  AN (17, 0) AO (17, 0)
+  V-O1 (pins)    anRtScope                                                                                  AN (2, 0) AO (2, 0)
+  V-O1 (pins)    anUndoBlocked                                                                              AN (106, 0) AO (106, 0)
+  V-O1 (pins)    anZQ2                                                                                      AN (24, 0) AO (24, 0)
+  V-O1 (pins)    aoRtRepeat                                                                                 AN None AO (1, 0)  <-- CHANGED
+  V-O1           anQ84                                                                                      AN (9, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 12) AO (0, 12)
+  V-O1           anReopenNoAttr                                                                             AN (0, 6) AO (0, 6)
+  V-O1           anReopenText                                                                               AN (2870, 6) AO (2870, 6)
+  V-O1           anRtAbout                                                                                  AN (16, 2) AO (16, 0)  <-- CHANGED
+  V-O1           anRtScope                                                                                  AN (6, 3) AO (6, 3)
+  V-O1           anUndoBlocked                                                                              AN (56, 61) AO (56, 61)
+  V-O1           anZQ2                                                                                      AN (11, 0) AO (11, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 11)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (1, 0)  <-- CHANGED
+  V-O3           anVQ1Agree                                                                                 AN (1, 0) AO (1, 0)
+  V-O3           anVQ1Pure                                                                                  AN (1, 0) AO (1, 0)
+=== m8-m-a
+  V-O1           anQ84                                                                                      AN (8, 0) AO None  <-- CHANGED
+  V-O1           anQ87Acts                                                                                  AN (8, 0) AO (8, 0)
+  V-O1           anReopenAgree                                                                              AN (0, 8) AO (0, 8)
+  V-O1           anReopenNoAttr                                                                             AN (0, 5) AO (0, 5)
+  V-O1           anReopenText                                                                               AN (2728, 5) AO (2728, 5)
+  V-O1           anRtAbout                                                                                  AN (12, 0) AO (12, 0)
+  V-O1           anRtScope                                                                                  AN (16, 3) AO (16, 3)
+  V-O1           anUndoBlocked                                                                              AN (48, 2) AO (48, 2)
+  V-O1           anZQ2                                                                                      AN (7, 0) AO (7, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 5)  <-- CHANGED
+  V-O1           aoRtRepeat                                                                                 AN None AO (3, 0)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (2, 5)  <-- CHANGED
+=== m8-m-b
+  V-O1           anQ84                                                                                      AN (3, 0) AO None  <-- CHANGED
+  V-O1           anReopenText                                                                               AN (1034, 0) AO (1034, 0)
+  V-O1           anRtAbout                                                                                  AN (16, 0) AO (16, 0)
+  V-O1           anRtScope                                                                                  AN (3, 0) AO (3, 0)
+  V-O1           anUndoBlocked                                                                              AN (17, 0) AO (17, 0)
+  V-O1           anZQ2                                                                                      AN (2, 0) AO (2, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 7)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (6, 0)  <-- CHANGED
+=== m8-o-a
+  V-O1           anReopenText                                                                               AN (264, 0) AO (264, 0)
+  V-O1           anRtAbout                                                                                  AN (5, 0) AO (5, 0)
+=== m8-p-a
+  V-O1           anQ84                                                                                      AN (2, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 12) AO (0, 12)
+  V-O1           anReopenNoAttr                                                                             AN (0, 8) AO (0, 8)
+  V-O1           anReopenText                                                                               AN (436, 8) AO (436, 8)
+  V-O1           anRtScope                                                                                  AN (3, 4) AO (3, 4)
+  V-O1           anUndoBlocked                                                                              AN (14, 1) AO (14, 1)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 10)  <-- CHANGED
+=== m8-p-b
+  V-O1           anQ84                                                                                      AN (1, 0) AO None  <-- CHANGED
+  V-O1           anReopenAgree                                                                              AN (0, 8) AO (0, 8)
+  V-O1           anReopenNoAttr                                                                             AN (0, 8) AO (0, 8)
+  V-O1           anReopenText                                                                               AN (725, 8) AO (725, 8)
+  V-O1           anRtAbout                                                                                  AN (4, 0) AO (4, 0)
+  V-O1           anRtScope                                                                                  AN (3, 2) AO (3, 2)
+  V-O1           anUndoBlocked                                                                              AN (24, 0) AO (24, 0)
+  V-O1           anZQ2                                                                                      AN (1, 0) AO (1, 0)
+  V-O1           aoReopenEffect                                                                             AN None AO (0, 8)  <-- CHANGED
+  V-O1           aoUndet                                                                                    AN None AO (2, 0)  <-- CHANGED

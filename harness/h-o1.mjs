@@ -3750,6 +3750,532 @@ async function scenes() {
       eq(v.notice?.summaries, [], "the notice's details (none)"), eq(s.requests, [], 'request log'));
   });
 
+  // ----- Task AN: the registrar's decision round of 2026-12-20 (review/proposals/prop-008/m8/registrar-direction-2026-12-20b.md;
+  // SDD-operator CV-O2, CV-O3 and RV-O1 as revised that day; scenes W-PRO8-Δ31 to Δ38 and W-PRO1-Δ38; UI-CONTRACT "The
+  // registrar's decision round of 2026-12-20"), and one judge-local scene for Q-M8-7's confirmation placement, its replies
+  // written here from the prompt the page builds (no fixture is issued for it: the orchestrator's settlement of the
+  // addendum's question 3). Written by the judge (Claude, an agent) at the SDD orchestrator's direction, for Aaron Damiano,
+  // registrar and product owner, from spec/sdd-operator.md and harness/UI-CONTRACT.md at prop-008 cb874f7 only. Texts exact
+  // from §13 and CV-O3; locators from the contract's rows. -----
+  const AN_D_CCT = 'the cost center an organization is charged to (Organization)', AN_D_ORG = 'an organizational unit (Organization)'; // CV-O2's readable thing, as §13 gives them
+  const AN_OPEN_MERGE = (n, thing, survivor) => `Open after the merge: the previous SDD's acceptance by ${n} is about ${thing}, which the merge puts into ${survivor}. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance.`;
+  const AN_OPEN_SPLIT = (n, thing) => `Open after the split: the previous SDD's acceptance by ${n} is about ${thing}, and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.`;
+  const AN_CELL = (how) => [NOTHING, `The carried value is not saved after the ${how}: Save SDD lists it as open.`];
+  const AN_OUT = 'If saved now, this attribute mapping is listed as open.';
+  const AN_BLOCKED = (fields) => `This merge cannot be undone while the split that moved ${fields} stands. Clear decision on that split first, then Undo merge.`;
+  const AN_PREV = JSON.parse(rd(W('minimal/sdd-things.jsonld')));
+  const anPrevMapping = (key) => AN_PREV.mappings.find((m) => m.key === key);
+  /** One item as the 2026-12-20 rows read it (the first rendered item with the key): `data-reopened`, its decision text and
+   *  quoted parts, each `Selected for saving` cell [value, source], its outcome outside its details, its controls, the block
+   *  it is in, its text, and every rendered field node with its key (status, accessible name, the figure's caption). */
+  const anItem = (s, key) => s.page.evaluate((k) => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const T = (e) => (e ? norm(e.textContent) : null);
+    const rendered = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    const it = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => e.dataset.key === k).find(rendered); if (!it) return null;
+    const d = it.querySelector('[data-testid="decision"]'); const det = it.querySelector('[data-testid="item-details"]');
+    const o = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !(det && det.contains(x)));
+    const OUT = ['outcome-head', 'blocked-cause', 'recovery', 'related-blocks', 'outcome-message', 'refusal-hint', 'preview-note'];
+    const ctl = (nm) => { const bs = [...it.querySelectorAll('[data-testid="controls"] button')].filter((b) => T(b) === nm); return !bs.length ? 'absent' : bs.every((b) => b.disabled) ? 'disabled' : bs.every((b) => !b.disabled) ? 'enabled' : 'mixed'; };
+    const b = it.closest('[data-testid="thing"]');
+    const fields = [...document.querySelectorAll('[data-testid="structure-field"]')].filter((f) => f.dataset.key === k && rendered(f)).map((f) => { const fig = f.closest('[data-testid="structure"]');
+      return { status: T(f.querySelector('[data-testid="structure-field-status"]')), aria: f.getAttribute('aria-label'), thing: f.closest('[data-testid="thing"]')?.dataset.thing ?? null, caption: fig ? T(fig.querySelector('[data-testid="structure-caption"]')) : null }; });
+    return { reopened: it.getAttribute('data-reopened'), dec: T(d), quoted: d ? [...d.querySelectorAll('[data-quoted]')].map(T) : [],
+      cells: [...it.querySelectorAll('[data-testid="value-row"]')].map((tr) => { const td = tr.querySelector('td[data-column="selected"]'); return td ? [T(td.querySelector('[data-testid="value"]')), T(td.querySelector('[data-testid="value-source"]'))] : null; }),
+      outcome: o ? { seq: [...o.querySelectorAll('[data-testid]')].map((e) => e.dataset.testid).filter((t) => OUT.includes(t)), head: T(o.querySelector('[data-testid="outcome-head"]')), note: T(o.querySelector('[data-testid="preview-note"]')) } : null,
+      accept: ctl('Accept'), reject: ctl('Reject'), thing: b?.dataset.thing ?? null, splitFrom: b?.getAttribute('data-split-from') ?? null, report: it.closest('[data-testid="reply"]')?.dataset.report ?? null,
+      text: T(it), fields };
+  }, key);
+  /** Save SDD, whether or not a download comes (within 2 s): the download as `s.save()` gives it, else null. */
+  async function anSave(s) {
+    const got = []; const h = (d) => got.push(d); s.page.on('download', h);
+    await s.page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await s.settle();
+    for (let i = 0; i < 20 && !got.length; i++) await s.page.waitForTimeout(100);
+    s.page.off('download', h); if (!got.length) return null;
+    const bytes = readFileSync(await got[0].path()); let json = null; try { json = JSON.parse(bytes.toString('utf8')); } catch { /* judged by the caller */ }
+    return { name: got[0].suggestedFilename(), bytes, json };
+  }
+  /** Split… on `block`, check `keys` in the contract's dialog (data-testid="dialog-split", checkboxes named by key), Split.
+   *  Returns the checkboxes' names; a page without the dialog stops the scene and says so. */
+  async function anSplit(s, block, keys) {
+    await block.first().getByRole('button', { name: 'Split…', exact: true }).click(); await s.settle();
+    const d = s.page.locator('[role="dialog"][data-testid="dialog-split"]');
+    if (!(await d.count())) { const any = await s.page.getByRole('dialog').count(); if (any) await s.page.keyboard.press('Escape'); throw new Error(`Split… opened ${any ? 'a dialog without data-testid="dialog-split"' : 'no dialog'}`); }
+    const boxes = await d.first().locator('input[type="checkbox"]').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-label') || x.labels?.[0]?.textContent?.trim() || null));
+    for (const k of keys) await d.first().getByRole('checkbox', { name: k, exact: true }).check();
+    await d.first().getByRole('button', { name: 'Split', exact: true }).click(); await s.settle();
+    return boxes;
+  }
+  /** The authoritative Split from `from` blocks on the page (any section, or none), each with its items. */
+  const anSplits = (s, from) => s.page.evaluate((from) => {
+    const rendered = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    return [...document.querySelectorAll('[data-testid="thing"]')].filter((b) => b.getAttribute('data-split-from') === from && !b.hasAttribute('data-split-elsewhere') && rendered(b))
+      .map((b) => ({ report: b.closest('[data-testid="reply"]')?.dataset.report ?? null, heading: (b.querySelector('[data-testid="split-from"]')?.textContent || '').replace(/\s+/g, ' ').trim(),
+        items: [...b.querySelectorAll('[data-testid="item"]')].filter((i) => i.closest('[data-testid="thing"]') === b).map((i) => i.dataset.key) }));
+  }, from);
+  /** P-Q1 as the contract reads it, on each rendered merge note: Undo merge (`disabled` attribute, aria-describedby naming
+   *  undo-merge-blocked), the effect line, the blocked text (without its link), its quoted parts, its link, and whether the
+   *  blocked text follows the effect line. */
+  const anUndo = (s) => s.page.evaluate(() => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const T = (e) => (e ? norm(e.textContent) : null);
+    const rendered = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    return [...document.querySelectorAll('[data-testid="merge-note"]')].filter(rendered).map((n) => {
+      const u = [...n.querySelectorAll('button')].filter((x) => T(x) === 'Undo merge'); const eff = n.querySelector('[data-testid="effect"][data-for="undo-merge"]');
+      const bl = n.querySelector('[data-testid="undo-merge-blocked"]'); const link = n.querySelector('[data-testid="undo-merge-blocked-link"]');
+      let text = null; if (bl) { const c = bl.cloneNode(true); c.querySelectorAll('[data-testid="undo-merge-blocked-link"]').forEach((x) => x.remove()); text = norm(c.textContent); }
+      const desc = u[0] ? (u[0].getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)).filter(Boolean) : [];
+      return { report: n.closest('[data-testid="reply"]')?.dataset.report ?? null, thing: n.closest('[data-testid="thing"]')?.dataset.thing ?? null,
+        undo: u.map((x) => ({ disabledAttr: x.hasAttribute('disabled'), disabled: x.disabled })), effect: T(eff), blocked: text, blockedShown: rendered(bl),
+        quoted: bl ? [...bl.querySelectorAll('[data-quoted]')].filter((q) => !q.closest('[data-testid="undo-merge-blocked-link"]')).map(T) : [],
+        link: T(link), afterEffect: !!(bl && eff && (eff.compareDocumentPosition(bl) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        describedByBlocked: desc.some((e) => e.matches('[data-testid="undo-merge-blocked"]')), describedTexts: desc.map(T) };
+    });
+  });
+  const anBody = (s, t) => s.page.evaluate((t) => document.body.textContent.replace(/\s+/g, ' ').includes(t), t);
+  /** The acts as [kind, key, decision] (Reconsider and Clear decision by their kind alone). */
+  const anActs = (X) => X.map((a) => (/^reconsider$/i.test(String(a.act)) ? ['reconsider', a.key] : /^clear/i.test(String(a.act)) ? ['clear', a.key ?? null] : [a.act, a.key ?? null, a.decision ?? null]));
+  /** C-S3 by the CLI (a black box): the prompt for `keys` over minimal/skeleton.jsonld and minimal/inventory.jsonld, `--previous prev`. */
+  function anCliPrompt(keys, prev) {
+    const dir = mkdtempSync(join(tmpdir(), 'h-o1-an-')); writeFileSync(join(dir, 'keys.json'), JSON.stringify(keys));
+    const p = spawnSync(process.execPath, [join(ROOT, 'src/cli/sdd.mjs'), 'prompt', W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), '--keys', join(dir, 'keys.json'), '--previous', W(prev), '--out-dir', join(dir, 'p')], { cwd: ROOT, encoding: 'utf8' });
+    if (p.status !== 0) throw new Error(`harness: C-S3 exited ${p.status}: ${p.stderr.slice(0, 300)}`);
+    const out = readdirSync(join(dir, 'p')).filter((f) => /^prompt-.*\.txt$/.test(f));
+    if (out.length !== 1) throw new Error(`harness: C-S3 wrote ${out.length} prompts: ${out.join(', ')}`);
+    return readFileSync(join(dir, 'p', out[0]));
+  }
+
+  // W-PRO8-Δ31 and Δ32's opening (W-PRO8-Δ19's): the previous SDD, the v2 schema, Reconsider ot:Organization and Name, the
+  // batch, reply A.
+  const AN_A = repSha('minimal/check-report-org-name-cc-known-a.jsonld');
+  async function an31(s) {
+    await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+    const changed = await s.shows('Changed (1)'); await s.name(BY);
+    const wr1 = await timed(() => s.reconsider(ORG)); const wr2 = await timed(() => s.reconsider(NAME));
+    await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-org-name-cc-known-a.txt'))); const st = await s.status();
+    const oA = await blockView(s, AN_A, ORG), kA = await blockView(s, AN_A, CCT);
+    const opening = allF(eq(changed, true, 'the plan reads Changed (1)'), eq(nb, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-org-name-cc-known.txt')), 'clipboard vs minimal/prompt-org-name-cc-known.txt'),
+      eq(st, VALIDATED, 'status after A'), eq([oA.count, oA.known, oA.items], [1, true, [ORG]], 'A\'s known block ot:Organization holding ot:Organization'),
+      eq([kA.count, kA.known, [...(kA.items || [])].sort()], [1, true, [CC, NAME].sort()], 'A\'s known block th:at:Organization/Cost Center holding Name and Cost Center'));
+    return { opening, wr1, wr2 };
+  }
+  await scene('W-PRO8-Δ31: Reject thing keeps an acceptance that puts the attribute about another thing (Q-M8-6, option C, state 1; CV-O2 "Reject thing follows what would be saved")', async (s) => {
+    const { opening, wr1, wr2 } = await an31(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const wN = await timedAccept(s, NAME); const nDec = await s.decision(NAME);
+    const w = await timed(() => blockClick(s, blockIn(s, AN_A, ORG), 'Reject thing'));
+    const decs = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)]; const stale = (await thingsView(s)).stale;
+    const { acts } = await exportedActs(s); const X = acts || [];
+    const saved = await anSave(s); const j = saved?.json || {}; const nm = (j.mappings || []).find((m) => m.key === NAME);
+    return allF(eq(nDec, `Accepted by ${BY}`, 'Name after Accept (on A, about th:at:Organization/Cost Center)'),
+      eq(decs[0], `Rejected by ${BY}`, 'ot:Organization after Reject thing on A\'s known block ot:Organization ((a): A gives the known thing as its referent)'),
+      eq(decs[1], `Accepted by ${BY}`, 'Name after Reject thing on ot:Organization (a save made now writes it about th:at:Organization/Cost Center, so (b) does not reach it)'),
+      eq(decs[2], '', 'Cost Center after Reject thing (undecided)'), eq(stale, [], 'the stale-prompts text after Reject thing'),
+      acts ? true : 'the export has no acts', eq(anActs(X.slice(0, 3)), [['reconsider', ORG], ['reconsider', NAME], ['decide', NAME, 'accept']], 'the acts: the two Reconsiders and the Accept of Name'),
+      actIs(X[0], /^reconsider$/i, [ORG], BY, wr1, 'act 1'), actIs(X[1], /^reconsider$/i, [NAME], BY, wr2, 'act 2'), actIs(X[2], /^decide$/, [NAME, AN_A], BY, wN, 'act 3'),
+      eq(anActs(X.slice(3)), [['decide', ORG, 'reject']], 'the acts after the Accept of Name: exactly one, the Reject of ot:Organization'), X[3] ? actIs(X[3], /^decide$/, [ORG], BY, w, 'act 4') : true,
+      saved ? true : 'Save SDD: nothing was downloaded', !saved ? true : savedName(saved),
+      !saved ? true : nm ? allF(eq(nm.about, CCT, 'the saved Name: about'), eq(nm.provenance, provOf('minimal/check-report-org-name-cc-known-a.jsonld'), 'the saved Name: provenance (A\'s)'),
+        eq([nm.acceptance?.decision, nm.acceptance?.by], ['accepted', BY], 'the saved Name: the Accept\'s decision and name'), inWin(nm.acceptance?.at, wN) ? true : `the saved Name: acceptance.at ${nm.acceptance?.at} is not the Accept's click`) : `the saved mappings hold no mapping for Name: ${JSON.stringify((j.mappings || []).map((m) => m.key))}`,
+      !saved ? true : [ORG, CC].every((k) => (j.open || []).includes(k)) ? true : `the saved open does not hold ot:Organization and Cost Center: ${JSON.stringify(j.open)}`,
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ32: Reject thing reaches a carried attribute that a reply proposes about another thing; what the E-ACC-ABOUT hint says it decides, it decides (Q-M8-6, option C, state 2; CV-O2, CV-O3)', async (s) => {
+    const { opening } = await an31(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    // (a)
+    const n0 = await anItem(s, NAME); const kA = await blockView(s, AN_A, CCT);
+    await s.reject(ORG); const none = await anSave(s); const rowsA = await itemRows(s, NAME);
+    const partA = allF(eq(n0?.dec, RECONSIDERING(BY), '(a) Name after the paste of A'), (kA.items || []).includes(NAME) ? true : `(a) Name is not in A's known block th:at:Organization/Cost Center: ${JSON.stringify(kA.items)}`,
+      none === null ? true : `(a) a download (${none?.name}) at Save SDD though Name's carried record, about ot:Organization, is written with the rejected type`, aboutOn(rowsA, NAME, '(a) after the refused save'));
+    // (b)
+    const wc = await timed(() => s.clear(ORG));
+    const w = await timed(() => blockClick(s, blockIn(s, AN_A, ORG), 'Reject thing'));
+    const decs = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)];
+    const { acts } = await exportedActs(s); const X = acts || []; const ci = X.findIndex((a) => /^clear/i.test(String(a.act)) && a.key === ORG); const after = ci >= 0 ? X.slice(ci + 1) : [];
+    const rowsB = await itemRows(s, NAME);
+    return allF(partA, eq(decs, [`Rejected by ${BY}`, `Rejected by ${BY}`, ''], '(b) after Clear decision on ot:Organization and Reject thing on A\'s known block ot:Organization: ot:Organization, Name (its carried record is about ot:Organization; covered, so rejected) and Cost Center (undecided)'),
+      acts ? true : '(b) the export has no acts', ci >= 0 ? true : `(b) no Clear decision of ot:Organization among the acts: ${JSON.stringify(anActs(X))}`, ci >= 0 && inWin(X[ci].at, wc) ? true : '(b) the Clear decision\'s time',
+      eq(anActs(after), [['decide', NAME, 'reject'], ['decide', ORG, 'reject']], '(b) the acts after the Clear decision: exactly two, in key order'),
+      after.every((a) => a.by === BY && inWin(a.at, w)) ? true : `(b) an act not by ${BY} at the Reject thing click: ${JSON.stringify(after.map((a) => [a.by, a.at]))}`,
+      eq(rowsB.rows.filter((r) => r.check).map((r) => r.text), [], '(b) rows of the save check on Name'), eq(s.requests, [], 'request log'));
+  });
+
+  // W-PRO8-Δ33, Δ34 and Δ36's opening: the previous SDD, the minimal schema, Reconsider Cost Center, the batch, the reply.
+  const AN_CR = repSha('minimal/check-report-cost-center.jsonld');
+  async function an33(s, { merge = true } = {}) {
+    await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    const d0 = await s.decisions(); await s.name(BY);
+    const wr = await timed(() => s.reconsider(CC));
+    await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-cost-center.txt'))); const st = await s.status(); const secs = await replySections(s);
+    const k = await blockView(s, AN_CR, CCT); const ccDec = await s.decision(CC);
+    const opening = [eq(d0, KEYS.map(() => `Accepted by ${BY}`), 'the 3 items (carried)'), eq(nb, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-cost-center.txt')), 'clipboard vs minimal/prompt-cost-center.txt'),
+      eq(st, VALIDATED, 'status'), eq(secs.map((x) => x.report), [AN_CR], 'the reply\'s section'), eq([k.count, k.known, k.items], [1, true, [CC]], 'its known block th:at:Organization/Cost Center holding Cost Center'),
+      eq(ccDec, RECONSIDERING(BY), 'Cost Center (the Reconsidering text)')];
+    if (!merge) return { wr, opening: allF(...opening) };
+    const wm = await timed(() => zMergeVia(s, blockIn(s, AN_CR, CCT), null, { thing: ORG, known: true }, 'Merge'));
+    const o = await blockView(s, AN_CR, ORG), k2 = await blockView(s, AN_CR, CCT);
+    opening.push(eq([o.count, o.known], [1, true], 'after the merge: the known block ot:Organization in this section (rule (1); the authoritative block)'),
+      (o.items || []).includes(CC) ? true : `after the merge: Cost Center is not in the known block ot:Organization: ${JSON.stringify(o.items)}`, eq(o.mergeNotes?.length, 1, 'after the merge: the merge note on it'), eq(k2.count, 0, 'after the merge: the block th:at:Organization/Cost Center'));
+    return { wr, wm, o, opening: allF(...opening) };
+  }
+  await scene('W-PRO8-Δ33 (a): a carried mapping that a merge leaves open is said to be open: text, cells, node, outcome, Accept and Reject; the save writes it open (Q-M8-13, option A; CV-O2, CV-O3 "A carried item that a merge or split reopens")', async (s) => {
+    const { o, opening } = await an33(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const it = await anItem(s, CC); const nm = await decOf(s, NAME); const stale = (await thingsView(s)).stale;
+    const saved = await anSave(s); const j = saved?.json || {};
+    const ms = j.mappings || []; const byKey = (k) => ms.find((m) => m.key === k);
+    return allF(eq(o.mergeNotes?.[0]?.text, SAVED_AS(CCT, ORG, ORG), 'the merge\'s details: the note\'s text (both things carried)'),
+      it ? true : 'Cost Center: no item shown',
+      eq(it?.dec, AN_OPEN_MERGE(BY, AN_D_CCT, AN_D_ORG), 'Cost Center\'s decision text'),
+      [BY, 'the cost center an organization is charged to', 'an organizational unit', 'Organization'].every((q) => (it?.quoted || []).includes(q)) ? true : `Cost Center's decision text: {name}, a label or a class is not a quoted element: ${JSON.stringify(it?.quoted)}`,
+      eq(it?.reopened ?? null, 'merge', 'Cost Center\'s data-reopened'),
+      (it?.cells || []).length ? eq(it.cells, it.cells.map(() => AN_CELL('merge')), 'Cost Center\'s Selected for saving cells') : 'Cost Center has no value-row',
+      (it?.fields || []).length ? eq(it.fields.map((f) => f.status), it.fields.map(() => 'open after the merge'), 'Cost Center\'s field node status') : 'Cost Center has no field node',
+      (it?.fields || []).every((f) => (f.aria || '').startsWith('Cost Center: open after the merge. Describes ')) ? true : `Cost Center's field node: aria-label ${JSON.stringify((it?.fields || []).map((f) => f.aria))}`,
+      eq((it?.fields || []).map((f) => f.caption), (it?.fields || []).map(() => Z_CAP_PLANNED), 'the caption of the structure holding Cost Center'),
+      eq(it?.outcome, { seq: ['outcome-head', 'preview-note'], head: AN_OUT, note: PREVIEW_NOTE() }, 'Cost Center\'s outcome, outside its details'),
+      eq([it?.accept, it?.reject], ['enabled', 'enabled'], 'Accept and Reject on Cost Center (present and enabled: the reply covers it)'),
+      eq(nm, `Accepted by ${BY}`, 'Name, about the survivor'), eq(stale, [], 'the stale-prompts text (the prompt includes Cost Center)'),
+      /\bAccepted by\b|Selected in this session/.test(it?.text || '') ? `a text of Cost Center's item says it is accepted or selected: ${JSON.stringify(it?.text).slice(0, 300)}` : true,
+      saved ? true : 'Save SDD: nothing was downloaded', !saved ? true : eq(j.open, [CC], 'the saved open'),
+      !saved ? true : eq(ms.map((m) => m.key).sort(), [NAME, ORG].sort(), 'the saved mappings (ot:Organization and Name, none for Cost Center)'),
+      !saved ? true : eq([canon(byKey(ORG) ?? null), canon(byKey(NAME) ?? null)], [canon(anPrevMapping(ORG)), canon(anPrevMapping(NAME))], 'the saved ot:Organization and Name, byte-identical to minimal/sdd-things.jsonld\'s'),
+      !saved ? true : (j.retiredThings || []).some((t) => t.key === CCT && t.mergedInto === ORG) ? true : `the saved retiredThings: ${JSON.stringify(j.retiredThings)}`,
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ33 (b): Undo merge restores the reopened item\'s carried status (Q-M8-13, option A; CV-O3)', async (s) => {
+    const { wr, wm, opening } = await an33(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const wu = await timed(() => zUndo(s, s.page.locator('[data-testid="merge-note"]')));
+    const it = await anItem(s, CC); const { acts } = await exportedActs(s); const X = acts || [];
+    return allF(eq(it?.dec, RECONSIDERING(BY), 'Cost Center after Undo merge'), eq(it?.reopened ?? null, null, 'Cost Center\'s data-reopened after Undo merge'),
+      (it?.cells || []).length ? eq(it.cells.map((c) => c?.[1]), it.cells.map(() => CARRIED_SRC), 'Cost Center\'s Selected for saving cells: the carried value\'s source') : 'Cost Center has no value-row',
+      (it?.cells || []).every((c) => c && c[0] && c[0] !== NOTHING) ? true : `Cost Center's Selected for saving cells do not hold the carried value: ${JSON.stringify(it?.cells)}`,
+      (it?.fields || []).length ? eq(it.fields.map((f) => f.status), it.fields.map(() => Z_CARRIED_RECON), 'Cost Center\'s field node status') : 'Cost Center has no field node',
+      eq(it?.outcome ?? null, null, 'Cost Center\'s outcome'),
+      acts ? true : 'the export has no acts', eq(anActs(X).map((a) => a[0]), ['reconsider', 'merge', 'clear'], 'the acts: the Reconsider of Cost Center, the Merge and its Clear decision'),
+      actIs(X[0], /^reconsider$/i, [CC], BY, wr, 'act 1'), actIs(X[1], /^merge$/i, [CCT, ORG], BY, wm, 'act 2'), actIs(X[2], /^clear/i, [CCT, ORG], BY, wu, 'act 3'),
+      eq(X.slice(1).filter((a) => a.key === CC).length, 0, 'acts on Cost Center after the Reconsider'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ33 (c): a decision made while reopened is kept by Undo merge (Q-M8-13, option A; CV-O3)', async (s) => {
+    const { opening } = await an33(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    await s.accept(CC); const d1 = await s.decision(CC); const open1 = await anBody(s, 'Open after the merge:');
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]')); const d2 = await s.decision(CC);
+    return allF(eq(d1, `Accepted by ${BY}`, 'Cost Center after Accept'), eq(open1, false, 'a text "Open after the merge: …" on the page after the Accept'),
+      eq(d2, `Accepted by ${BY}`, 'Cost Center after Undo merge'), eq(s.requests, [], 'request log'));
+  });
+  // W-PRO8-Δ34 was restated on 2026-12-20 (second settlement, S1, option A): its scenes are in the Task AO block below
+  await scene('W-PRO8-Δ35 (a): Undo merge waits for the split that depends on it: present and disabled, with the text and Go to the split (P-Q1; CV-O2)', async (s) => {
+    const op = await zOpening(s); if (op !== true) return `the scene's state was not reached: ${op}`;
+    const wm = await timed(() => zMergeT2(s, 'Merge'));
+    let boxes = null; const wsp = await timed(async () => { boxes = await anSplit(s, zT1(s), [Z_CC]); });
+    const sp = await anSplits(s, 't1'); const u = await anUndo(s); const d0 = await s.decisions(); const t1a = await blockView(s, ZR, 't1');
+    const shown = allF(eq([...(boxes || [])].sort(), [Z_CC, Z_NAME].sort(), 'the Split dialog lists Name and Cost Center'),
+      eq(sp.map((x) => [x.heading, x.items]), [['Split from t1', [Z_CC]]], 'after the split: a block Split from t1 holding Cost Center'), eq(u.length, 1, 'merge notes'));
+    if (shown !== true) return `the scene's state was not reached: ${shown}`;
+    const n = u[0];
+    const disabledPart = allF(eq(n.undo.map((x) => x.disabledAttr), [true], 'Undo merge: present and disabled (the disabled attribute)'),
+      eq(n.effect, Z_UNDO_EFFECT, 'Undo merge\'s effect line, unchanged'),
+      eq(n.blocked, AN_BLOCKED('Cost Center'), 'the text after the effect line (undo-merge-blocked)'), eq(n.afterEffect, true, 'undo-merge-blocked follows the effect line'),
+      n.quoted.includes('Cost Center') ? true : `the field's name is not a quoted element: ${JSON.stringify(n.quoted)}`, eq(n.link, 'Go to the split', 'the link (undo-merge-blocked-link)'),
+      eq(n.describedByBlocked, true, `Undo merge's aria-describedby names undo-merge-blocked (${JSON.stringify(n.describedTexts)})`));
+    await tryClick(s.page.locator('[data-testid="merge-note"]').getByRole('button', { name: 'Undo merge', exact: true })); await s.settle();
+    const u1 = await anUndo(s); const sp1 = await anSplits(s, 't1'); const d1 = await s.decisions();
+    const x1 = await exportedActs(s); const X1 = x1.acts || [];
+    const place = await goVia(s, '[data-testid="merge-note"] [data-testid="undo-merge-blocked-link"]', '[data-testid="thing"][data-split-from="t1"]:not([data-split-elsewhere])');
+    const spl = s.page.locator('[data-testid="thing"][data-split-from="t1"]:not([data-split-elsewhere])');
+    const wcs = (await spl.count()) ? await timed(() => blockClick(s, spl, 'Clear decision')) : null;
+    const t1b = await blockView(s, ZR, 't1'); const u2 = await anUndo(s);
+    // a page whose Undo merge was not disabled has undone the merge at the click above: nothing is left to undo
+    const wu = u2.length ? await timed(() => zUndo(s, s.page.locator('[data-testid="merge-note"]'))) : null;
+    const t1c = await blockView(s, ZR, 't1'), t2c = await blockView(s, ZR, 't2');
+    const { acts } = await exportedActs(s); const X = acts || [];
+    return allF(disabledPart, eq([u1.length, u1[0]?.undo.map((x) => x.disabledAttr)], [1, [true]], 'after the click on the disabled Undo merge: the merge note and its disabled Undo merge'),
+      eq(sp1, sp, 'after the click: the Split from t1 block'), eq(d1, d0, 'after the click: the decisions'),
+      x1.acts ? true : 'the export has no acts', eq(anActs(X1).map((a) => a[0]), ['merge', 'split'], 'the acts before Go to the split: exactly the Merge and the Split'),
+      X1[0] ? zMergeAct(X1[0], wm, 'act 1 (Merge)') : true, X1[1] ? actIs(X1[1], /^split$/i, ['t1', Z_CC], BY, wsp, 'act 2 (Split)') : true,
+      eq([place.focused, place.inView], [true, true], `Go to the split: the Split from t1 block focused and in view (${place.active})`),
+      wcs ? true : 'no Split from t1 block to clear',
+      (t1b.items || []).includes(Z_CC) ? true : `after Clear decision on the split: Cost Center is not in t1's block: ${JSON.stringify(t1b.items)}`,
+      eq(u2.map((x) => [x.undo.map((y) => y.disabledAttr), x.blocked, x.link]), [[[false], null, null]], 'after Clear decision on the split: Undo merge enabled, no text and no link'),
+      eq(t2c.items, [Z_CC], 'after Undo merge: t2\'s block is back, holding Cost Center'),
+      (t1c.items || []).includes(Z_NAME) && !(t1c.items || []).includes(Z_CC) ? true : `after Undo merge: t1's block holds ${JSON.stringify(t1c.items)}`,
+      acts ? true : 'the export has no acts', eq(anActs(X).map((a) => a[0]), ['merge', 'split', 'clear', 'clear'], 'the acts: the Merge, the Split, the Split\'s Clear decision and the Merge\'s Clear decision'),
+      wu ? true : 'after Clear decision on the split: no merge note to Undo merge on',
+      X[2] && wcs ? actIs(X[2], /^clear/i, ['t1'], BY, wcs, 'act 3 (the Split\'s Clear decision)') : true, X[3] && wu ? actIs(X[3], /^clear/i, ['t1', 't2', ZR], BY, wu, 'act 4 (the Merge\'s Clear decision)') : true,
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ35 (b): the control: a split that does not depend on the merge leaves Undo merge enabled (P-Q1; CV-O2)', async (s) => {
+    const op = await zOpening(s); if (op !== true) return `the scene's state was not reached: ${op}`;
+    await zMergeT2(s, 'Merge'); await anSplit(s, zT1(s), [Z_NAME]);
+    const sp = await anSplits(s, 't1'); const u = await anUndo(s); const txt = await anBody(s, 'This merge cannot be undone');
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]'));
+    const t2 = await blockView(s, ZR, 't2'); const sp2 = await anSplits(s, 't1');
+    return allF(eq(sp.map((x) => [x.heading, x.items]), [['Split from t1', [Z_NAME]]], 'after the split: a block Split from t1 holding Name'),
+      eq(u.map((n) => n.undo.map((x) => x.disabledAttr)), [[false]], 'Undo merge (present and enabled)'), eq(txt, false, 'a text "This merge cannot be undone …" on the page'),
+      eq(t2.items, [Z_CC], 'after Undo merge: t2\'s block is back, holding Cost Center'), eq(sp2.map((x) => x.items), [[Z_NAME]], 'after Undo merge: the Split from t1 block still holds Name'),
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ36: the Relation chooser while a reconsidered type waits for a reply gives the domain side the save writes (Q-M8-4, option A; CV-O2, SDD R-S35, R-S42)', async (s) => {
+    const { opening } = await an33(s, { merge: false }); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const c0 = await chooser(s, CC); const o0 = await s.decision(ORG);
+    if (!c0) return `Cost Center has no Relation chooser (the scene: "Cost Center … has the Relation chooser")`;
+    await s.reconsider(ORG); const o1 = await s.decision(ORG); const stale = (await thingsView(s)).stale; const c1 = await chooser(s, CC);
+    const g = (c) => (c?.groups || []).map((x) => ({ label: x.label, options: x.options }));
+    const first = (c1?.groups || []).find((x) => x.options.length)?.options[0] || null;
+    if (first) await s.choose(CC, first.value);
+    const c2a = await chooser(s, CC); await s.keep(ORG); const c2 = await chooser(s, CC); const cleared = await anBody(s, REL_CLEARED(CC));
+    return allF(eq(o0, `Accepted by ${BY}`, 'ot:Organization before Reconsider (carried)'), eq(o1, RECONSIDERING(BY), 'ot:Organization after Reconsider'), eq(stale, [STALE], 'the stale-prompts text after Reconsider of ot:Organization'),
+      eq(g(c1), g(c0), 'Cost Center\'s chooser after Reconsider of ot:Organization: the options, groups and headings (with their counts) recorded before'),
+      first ? true : 'the chooser has no option in any group', eq(c2a?.value, first?.value, 'the choice made'),
+      eq(c2?.value, first?.value, 'the choice after Keep as carried on ot:Organization'), eq(cleared, false, `the text ${JSON.stringify(REL_CLEARED(CC))}`), eq(s.requests, [], 'request log'));
+  });
+  const AN_N = repSha('minimal/check-report-org-cc-new.jsonld'), AN_K = repSha('minimal/check-report-org-cc-known.jsonld');
+  for (const on of ['N', 'K']) {
+    await scene(`W-PRO8-Δ37 (${on === 'N' ? 'a' : 'b'}): a known survivor of merges made in two sections offers its acts in both; Reject thing on ${on}'s known block (Q-M8-7, option A, the acts; CV-O2)`, async (s) => {
+      const hN = AN_N.slice(0, 8), hK = AN_K.slice(0, 8);
+      await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+      const changed = await s.shows('Changed (1)'); await s.name(BY); await s.reconsider(ORG);
+      await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+      await s.paste(rd(W('minimal/proposal-org-cc-new.txt'))); const stN = await s.status();
+      const tN0 = await blockView(s, AN_N, 't1'), oN0 = await blockView(s, AN_N, ORG);
+      await zMergeVia(s, blockIn(s, AN_N, 't1'), null, { thing: ORG, known: true }, 'Merge');
+      const oN1 = await blockView(s, AN_N, ORG), tN1 = await blockView(s, AN_N, 't1');
+      await s.page.waitForTimeout(1100); await s.paste(rd(W('minimal/proposal-org-cc-known.txt'))); const stK = await s.status(); const secs = await replySections(s);
+      const oK0 = await blockView(s, AN_K, ORG), kK0 = await blockView(s, AN_K, CCT);
+      const acts0 = (b) => (b.buttons || []).filter((x) => ['Merge with…', 'Split…', 'Reject thing'].includes(x));
+      await zMergeVia(s, blockIn(s, AN_K, CCT), null, { thing: ORG, known: true }, 'Merge');
+      const oK = await blockView(s, AN_K, ORG), kK = await blockView(s, AN_K, CCT), oN = await blockView(s, AN_N, ORG);
+      const ctls = {}; for (const [r, x] of [['N', AN_N], ['K', AN_K]]) for (const b of ['Merge with…', 'Reject thing', 'Confirm assessed']) ctls[`${r} ${b}`] = await ctlOf(s, b, blockIn(s, x, ORG).first());
+      const state = allF(eq(changed, true, 'the plan reads Changed (1)'), eq(nb, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-org-cc-known.txt')), 'clipboard vs minimal/prompt-org-cc-known.txt'), eq(stN, VALIDATED, 'status after N'),
+        eq([tN0.items, oN0.items], [[CC], [ORG]], 'N\'s section: t1\'s block (Cost Center) and the known block ot:Organization'),
+        eq(oN1.mergeNotes?.map((m) => m.clear), [true], 'merge 1 on N\'s known block ot:Organization, with Undo merge'), eq(tN1.count, 0, 'after merge 1: t1\'s block'),
+        eq(stK, VALIDATED, 'status after K'), eq(secs.map((x) => x.report), [AN_N, AN_K], 'the sections are N\'s, then K\'s'),
+        eq([oK0.items, oK0.from?.text, oK0.go], [[ORG], MERGED_FROM('t1', hN, ORG), 'Go to the merge'], 'K\'s known block ot:Organization before merge 2: ot:Organization, the pointer text and the link'),
+        eq(acts0(oK0), [], 'K\'s known block ot:Organization before merge 2, nothing but a pointer: Merge with…, Split… and Reject thing'), eq(kK0.items, [CC], 'K\'s known block th:at:Organization/Cost Center holding Cost Center'),
+        (oK.items || []).includes(CC) ? true : `after merge 2: Cost Center is not in K's known block ot:Organization: ${JSON.stringify(oK.items)}`,
+        eq(oK.mergeNotes?.map((m) => m.clear), [true], 'merge 2\'s note with its Undo merge on K\'s known block ot:Organization'),
+        eq([oK.from?.text, oK.go], [MERGED_FROM('t1', hN, ORG), 'Go to the merge'], 'K\'s known block ot:Organization after merge 2: still the pointer text for merge 1, with Go to the merge'),
+        eq(kK.count, 0, 'after merge 2: K\'s block th:at:Organization/Cost Center'),
+        eq(oN.mergeNotes?.map((m) => m.clear), [true], 'N\'s known block ot:Organization: merge 1\'s note with its Undo merge'),
+        eq([oN.from?.text, oN.go], [MERGED_FROM(CCT, hK, ORG), 'Go to the merge'], 'N\'s known block ot:Organization: the pointer text for merge 2, with Go to the merge'));
+      const actsOn = eq(ctls, { 'N Merge with…': 'enabled', 'N Reject thing': 'enabled', 'N Confirm assessed': 'absent', 'K Merge with…': 'enabled', 'K Reject thing': 'enabled', 'K Confirm assessed': 'absent' },
+        'the two known blocks ot:Organization: Merge with… and Reject thing present and enabled, Confirm assessed absent (not information content)');
+      if (ctls[`${on} Reject thing`] !== 'enabled') return allF(state, actsOn);
+      const x0 = await exportedActs(s); const n0 = x0.acts?.length ?? 0;
+      const w = await timed(() => blockClick(s, blockIn(s, on === 'N' ? AN_N : AN_K, ORG), 'Reject thing'));
+      const decs = [await decOf(s, ORG), await decOf(s, CC), await decOf(s, NAME)]; const stale = (await thingsView(s)).stale;
+      const { acts } = await exportedActs(s); const X = (acts || []).slice(n0);
+      return allF(state, actsOn, eq(decs, [`Rejected by ${BY}`, `Rejected by ${BY}`, RECONSIDERING(BY)], `after Reject thing on ${on}'s known block: ot:Organization, Cost Center (rejected) and Name (the Reconsidering text)`),
+        eq(stale, [STALE], 'the stale-prompts text'), acts ? true : 'the export has no acts',
+        eq(anActs(X), [['decide', CC, 'reject'], ['reconsider', NAME], ['decide', ORG, 'reject']], 'the acts after merge 2, in key order'),
+        X.every((a) => a.by === BY && inWin(a.at, w)) ? true : `an act not by ${BY} at the click: ${JSON.stringify(X.map((a) => [a.by, a.at]))}`, eq(s.requests, [], 'request log'));
+    });
+  }
+  await scene('W-PRO8-Δ38: Reject thing reaches a type through a merge of two proposed referents, whichever block shows it (Q-M8-8, option A; CV-O2 "(a) and (c) through a merge")', async (s) => {
+    const A = ZR; await s.openSchema(F('minimal-organization.json')); await s.build(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-things.txt'))); const stA = await s.status(); await s.name(BY); await s.accept(ORG);
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
+    const oDec = await s.decision(ORG); const tB1 = await blockView(s, B, 't1'), tB2 = await blockView(s, B, 't2');
+    const opening = allF(bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq([stA, stB], [VALIDATED, VALIDATED], 'status after A and after B'), eq(secs.length, 2, 'two sections'),
+      secOf(secs, A).items.includes(ORG) ? true : 'ot:Organization is not in A\'s section', eq(oDec, `Accepted by ${BY}`, 'ot:Organization after B'),
+      eq([tB1.items, tB2.items], [[NAME], [CC]], 'Name and Cost Center in B\'s t1 and t2 blocks'));
+    if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    // the scene's step: the choice A's t1 (`In Reply {hA}`) in the dialog opened on B's t1; read before choosing it
+    await blockClick(s, blockIn(s, B, 't1'), 'Merge with…'); const dlg = await zDialog(s);
+    if (dlg) await s.page.keyboard.press('Escape'); await s.settle();
+    const hasA1 = (dlg?.choices || []).some((c) => c.thing === 't1' && c.report === A);
+    if (!hasA1) return `the scene's step cannot be followed: the Merge dialog opened on B's t1 has no choice t1 of Reply ${A.slice(0, 8)} (A's t1); its choices: ${JSON.stringify((dlg?.choices || []).map((c) => [c.thing, (c.report || '').slice(0, 8), c.known, c.label, c.reply]))}${dlg ? '' : ' (no dialog-merge opened)'}`;
+    const wm = await timed(() => zMergeVia(s, blockIn(s, B, 't1'), null, { thing: 't1', report: A }, 'Merge'));
+    const where = await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="merge-note"]')].filter((n) => n.getClientRects().length).map((n) => ({ report: n.closest('[data-testid="reply"]')?.dataset.report ?? null, thing: n.closest('[data-testid="thing"]')?.dataset.thing ?? null })));
+    if (where.length !== 1) return `merge notes after the Merge: ${JSON.stringify(where)}, want one`;
+    const x0 = await exportedActs(s); const X0 = x0.acts || []; const mi = X0.findIndex((a) => /^merge$/i.test(String(a.act)));
+    const w = await timed(() => blockClick(s, blockIn(s, where[0].report, where[0].thing), 'Reject thing'));
+    const decs = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)];
+    const { acts } = await exportedActs(s); const X = (acts || []).slice(mi + 1);
+    return allF(mi >= 0 ? true : 'no Merge among the acts', X0[mi] ? actIs(X0[mi], /^merge$/i, ['t1', A, B], BY, wm, 'the Merge') : true,
+      eq(decs, [`Rejected by ${BY}`, `Rejected by ${BY}`, ''], `after Reject thing on the block that shows the merge (${where[0].thing} in Reply ${String(where[0].report).slice(0, 8)}): ot:Organization ((a) through the survivor's membership), Name ((b)) and Cost Center (undecided)`),
+      acts ? true : 'the export has no acts', eq(anActs(X), [['decide', NAME, 'reject'], ['decide', ORG, 'reject']], 'the acts after the Merge: exactly two, in key order'),
+      X.every((a) => a.by === BY && inWin(a.at, w)) ? true : `an act not by ${BY} at the click: ${JSON.stringify(X.map((a) => [a.by, a.at]))}`, eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ38: a rejected type takes every supplied reply\'s referent: the save refuses E-ACC-ABOUT on Name, and Reject thing on A\'s t1 recovers (Q-M8-3, option A; CV-O2, CV-O3, SDD R-S39, W-CS6-Δ107)', async (s) => {
+    const A = ZR; await s.openSchema(F('minimal-organization.json')); await s.build(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-things.txt'))); const stA = await s.status(); await s.name(BY); await s.accept(NAME);
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null; const sB = secOf(secs, B);
+    const opening = allF(bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq([stA, stB], [VALIDATED, VALIDATED], 'status after A and after B'),
+      [ORG, CC].every((k) => sB.items.includes(k)) ? true : `ot:Organization and Cost Center are not in B's section: ${JSON.stringify(sB.items)}`);
+    if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    await s.reject(ORG); await s.accept(CC);
+    const none = await anSave(s); const rows = await itemRows(s, NAME); const shown = await refusalState(s);
+    await blockClick(s, blockIn(s, A, 't1'), 'Reject thing'); const nm = await s.decision(NAME);
+    const saved = await anSave(s); const j = saved?.json || {}; const ms = j.mappings || [];
+    return allF(none === null ? true : `a download (${none?.name}) though A's t1, which A gives as the rejected type's referent, is the thing Name is about`,
+      aboutOn(rows, NAME, 'after the refused save'), shown ? true : 'no notice beside Save SDD',
+      shown && shown.text.includes(NAME) && shown.text.includes('E-ACC-ABOUT') ? true : `the notice does not name ${NAME} and E-ACC-ABOUT: ${JSON.stringify(shown?.text)}`,
+      eq(nm, `Rejected by ${BY}`, 'Name after Reject thing on A\'s t1'),
+      saved ? true : 'the second Save SDD: nothing was downloaded', !saved ? true : savedName(saved),
+      !saved ? true : eq(ms.map((m) => [m.key, m.about]), [[CC, CCT]], 'the saved mappings: exactly Cost Center\'s, about th:at:Organization/Cost Center'),
+      !saved ? true : eq([ms[0]?.provenance?.checkReportSha256, ms[0]?.provenance?.proposalSha256], [B, sha(rdb(W('minimal/proposal-things-mappings-first.txt')))], 'the saved Cost Center\'s provenance (B\'s report and paste)'),
+      !saved ? true : eq(j.open, [NAME, ORG], 'the saved open'), eq(s.requests, [], 'request log'));
+  });
+  // Q-M8-7's confirmation placement (CV-O2, after the per-merge clarification; (iii)): no issued fixture reaches it, so the two
+  // replies are written here from the prompt the page builds, as J-M8-15 to J-M8-17 are: each is an issued reply to
+  // minimal/prompt-org-cc-ice.txt with one more thing t2, information content, evidence Cost Center, that no item is about
+  // and no type's referent, which a merge with the known th:at:Organization/Cost Center gives way to (SDD R-S39 rule (2)).
+  await scene('Q-M8-7 placement (judge, Task AN): a Confirm assessed of a known survivor of merges made in two sections is shown only on its block in the section where it was made; the other section\'s block, an authoritative block of a merge, says (iii)\'s pointer (CV-O2 "Where an act on a thing is made" (iii), as Q-M8-7 option A governs the merge clause\'s "alone holds … any confirmation")', async (s) => {
+    const ICE = 'cco:ont00000965'; // th:at:Organization/Cost Center's class in minimal/sdd-thing-ice.jsonld
+    await s.openPrevious(W('minimal/sdd-thing-ice.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+    const changed = await s.shows('Changed (1)'); await s.name(BY); await s.reconsider(ORG);
+    await s.build(); const nb = await s.batches().count(); const clipB = await s.copy(0); const clip = clipB.toString('utf8');
+    const skel = /^skeleton: ([0-9a-f]{64})$/m.exec(clip)?.[1] ?? null;
+    const withT2 = (file, label) => { const r = replyOf(file); r.skeletonSha256 = skel;
+      r.things = [...r.things, { id: 't2', class: ICE, label, evidence: [CC], rationale: 'The Cost Center column names a cost center.' }]; return r; };
+    const replyA = withT2('minimal/proposal-org-new-cc-ice-a.txt', 'a cost center'), replyB = withT2('minimal/proposal-org-new-cc-ice-b.txt', 'a cost center of the company');
+    await s.paste(asReply(replyA)); const stA = await s.status(); const A = (await replySections(s))[0]?.report ?? null; const hA = (A || '').slice(0, 8);
+    const kA0 = await blockView(s, A, CCT), tA0 = await blockView(s, A, 't2');
+    const wc = await timed(() => blockClick(s, blockIn(s, A, CCT), 'Confirm assessed')); const kA1 = await blockView(s, A, CCT);
+    await zMergeVia(s, blockIn(s, A, 't2'), null, { thing: CCT, known: true }, 'Merge');
+    const kA2 = await blockView(s, A, CCT), tA2 = await blockView(s, A, 't2');
+    await s.page.waitForTimeout(1100); await s.paste(asReply(replyB)); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
+    await zMergeVia(s, blockIn(s, B, 't2'), null, { thing: CCT, known: true }, 'Merge');
+    const kA = await blockView(s, A, CCT), kB = await blockView(s, B, CCT), tB = await blockView(s, B, 't2');
+    const state = allF(eq(changed, true, 'the plan reads Changed (1)'), eq(nb, 1, 'one batch'), bytesEq(clipB, rdb(W('minimal/prompt-org-cc-ice.txt')), 'clipboard vs minimal/prompt-org-cc-ice.txt'), skel ? true : 'no skeleton line in the prompt',
+      eq(stA, VALIDATED, 'status after reply A'), eq([kA0.count, kA0.known, kA0.iceNote, kA0.items], [1, true, ICE_NOTE, [CC]], 'A\'s known block th:at:Organization/Cost Center (information content, holding Cost Center)'),
+      eq(tA0.count, 1, 'A\'s block t2'), eq(kA1.confirmation, CONFIRMED(BY), 'after Confirm assessed: the confirmation on A\'s known block'),
+      eq([kA2.mergeNotes?.length, tA2.count], [1, 0], 'after merge 1 (A\'s t2 into the known thing): its note on A\'s known block, A\'s t2 block gone'),
+      eq(stB, VALIDATED, 'status after reply B'), eq(secs.map((x) => x.report === A), [true, false], 'the sections are A\'s, then B\'s'),
+      eq([kB.count, kB.known, kB.mergeNotes?.length, tB.count], [1, true, 1, 0], 'after merge 2 (B\'s t2 into the known thing, made in B): B\'s known block th:at:Organization/Cost Center holds its note; B\'s t2 block gone'),
+      eq(kA.mergeNotes?.length, 1, 'A\'s known block still holds merge 1\'s note'));
+    if (state !== true) return `the scene's state was not reached: ${state}`;
+    const caB = await ctlOf(s, 'Confirm assessed', blockIn(s, B, CCT).first());
+    const confs = (await thingsView(s)).confirmations;
+    const inB = await s.page.locator(`[data-testid="reply"][data-report="${B}"]`).first().evaluate((r, [ice, conf]) => { const t = (r.textContent || '').replace(/\s+/g, ' ');
+      return { conf: [...r.querySelectorAll('[data-testid="confirmation"]')].length, ice: t.includes(ice), confText: t.includes(conf) }; }, [ICE_NOTE, CONFIRMED(BY)]);
+    const place = await goVia(s, `[data-testid="reply"][data-report="${B}"] [data-testid="thing"][data-thing="${CCT}"] [data-testid="go-to-confirmation"]`, `[data-testid="reply"][data-report="${A}"] [data-testid="confirmation"]`);
+    return allF(eq([kA.confirmation, (kA.buttons || []).includes('Clear decision'), kA.confElse], [CONFIRMED(BY), true, null], 'A\'s known block (where Confirm assessed was made): the confirmation with its Clear decision, no pointer'),
+      eq([kB.confirmation, kB.iceNote, caB], [null, null, 'absent'], 'B\'s known block (merge 2\'s authoritative block): no confirmation, no information-content text, Confirm assessed absent'),
+      eq(kB.confElse?.text ?? null, CONF_ELSE(CCT, hA), 'B\'s known block: (iii)\'s text'), [CCT, hA].every((q) => kB.confElse?.quoted.includes(q)) ? true : `(iii)'s text: a name is not a quoted element: ${JSON.stringify(kB.confElse?.quoted)}`,
+      eq(kB.goConf, 'Go to the confirmation', 'B\'s known block: the link'),
+      eq(inB, { conf: 0, ice: false, confText: false }, 'B\'s section: confirmation elements, the information-content text, the confirmation\'s text'),
+      eq(confs.length, 1, 'confirmations on the page'),
+      eq([place.focused, place.inView], [true, true], `Go to the confirmation: A's confirmation focused and in view (${place.active})`), eq(s.requests, [], 'request log'));
+  });
+  // ----- end of Task AN -----
+
+  // ----- Task AO: the second settlement of 2026-12-20 (S1 to S11; review/proposals/prop-008/m8/spec.md "Second settlement
+  // (builder and judge questions, 2026-12-20)"; spec/sdd-operator.md and harness/UI-CONTRACT.md at prop-008 1ae63e0, the
+  // notes "2026-12-20, second settlement, S{n}"). Written by the judge (Claude, an agent) at the SDD orchestrator's
+  // direction, for Aaron Damiano, registrar and product owner. W-PRO8-Δ34 as restated (S1), in two scenes, (a) and (b);
+  // and one judge-local scene for S4's merge forms of the effect lines, in W-PRO8-Δ33's state (no issued scene reads them).
+  // Texts exact from CV-O2 Controls and effect lines (S4), CV-O3 and W-PRO8-Δ34. -----
+  const AO_KIND = 'attribute mapping';
+  const AO_UNDONE = { merge: 'the merge is undone', split: 'the split is cleared' };
+  /** CV-O2's reopened effect lines (S4, option B): Reconsider, Keep as carried, and Clear decision on a decided item whose
+   *  clearing would leave it reopened; `how` is merge or split. */
+  const AO_RECON = (how) => `Marks this ${AO_KIND} for a new decision. Nothing changes while the ${how} stands: Save SDD lists this ${AO_KIND} as open. If ${AO_UNDONE[how]} before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`;
+  const AO_KEEP = (how) => `Stops reconsidering. Nothing changes while the ${how} stands: Save SDD lists this ${AO_KIND} as open, and the next Build prompt includes it. If ${AO_UNDONE[how]} before you decide, the carried value, with its acceptance, is saved again.`;
+  const AO_CLEAR = (how) => `Undoes your decision in this session. While the ${how} stands, the carried value is not saved: Save SDD lists this ${AO_KIND} as open.`;
+  /** CV-O2's carried forms (unchanged): Reconsider on an attribute, Keep as carried. */
+  const AO_RECON_CARRIED = `Opens this ${AO_KIND} for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected.`;
+  const AO_D_ORG = 'Organization (Organization)'; // W-PRO8-Δ34: ot:Organization as minimal/sdd.jsonld holds it, CV-O2's readable thing
+  /** The effect lines of the first rendered item with `key`, by data-for (UI-CONTRACT "Controls and effect lines"). */
+  const aoEffects = (s, key) => s.page.evaluate((k) => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const rendered = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    const it = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => e.dataset.key === k).find(rendered); if (!it) return null;
+    const out = {}; for (const e of it.querySelectorAll('[data-testid="effect"][data-for]')) if (e.closest('[data-testid="item"]') === it) out[e.dataset.for] = norm(e.textContent);
+    return out; }, key);
+  /** The DATA block's keys of a prompt's text. */
+  const aoDataKeys = (text) => { const ls = String(text).split('\n'); const b = ls.indexOf('-----BEGIN DATA (untrusted)-----'), e = ls.indexOf('-----END DATA-----'); return b < 0 || e < b ? null : ls.slice(b + 1, e).map((l) => { try { return JSON.parse(l).key; } catch { return null; } }); };
+  const AO_CH = repSha('minimal/check-report-chain.jsonld'); const AO_PREV = JSON.parse(rd(W('minimal/sdd.jsonld')));
+  /** W-PRO8-Δ34 (a)'s steps to the Split (S1, option A): minimal/sdd.jsonld, minimal-organization.json, the three Reconsiders,
+   *  minimal/prompt-chain.txt, minimal/proposal-chain.txt, Accept Cost Center, Merge t1 with the known ot:Organization,
+   *  Split… on the known block ot:Organization, check Name, Split. */
+  async function ao34(s) {
+    await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    const d0 = await s.decisions(); await s.name(BY);
+    const wr = []; for (const k of [ORG, NAME, CC]) wr.push(await timed(() => s.reconsider(k)));
+    await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-chain.txt'))); const st = await s.status();
+    const o0 = await blockView(s, AO_CH, ORG), t0 = await blockView(s, AO_CH, 't1');
+    const wa = await timedAccept(s, CC); const ccDec = await s.decision(CC);
+    const wm = await timed(() => zMergeVia(s, blockIn(s, AO_CH, 't1'), null, { thing: ORG, known: true }, 'Merge'));
+    const o1 = await blockView(s, AO_CH, ORG), t1 = await blockView(s, AO_CH, 't1');
+    const opening = allF(eq(d0, KEYS.map(() => `Accepted by ${BY}`), 'the 3 items (carried)'), eq(nb, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-chain.txt')), 'clipboard vs minimal/prompt-chain.txt'),
+      eq(st, VALIDATED, 'status'), eq([o0.count, o0.known, [...(o0.items || [])].sort()], [1, true, [ORG, NAME].sort()], 'the section\'s known block ot:Organization, holding ot:Organization and Name'),
+      eq([t0.count, t0.items], [1, [CC]], 't1\'s block, holding Cost Center'), eq(ccDec, `Accepted by ${BY}`, 'Cost Center after Accept'),
+      eq([o1.count, o1.known, o1.mergeNotes?.length], [1, true, 1], 'after the merge: the merge shown on the known block ot:Organization'),
+      [NAME, CC].every((k) => (o1.items || []).includes(k)) ? true : `after the merge: the known block ot:Organization holds ${JSON.stringify(o1.items)}, want Name and Cost Center`, eq(t1.count, 0, 'after the merge: t1\'s block'));
+    if (opening !== true) return { opening };
+    const sp = await ctlOf(s, 'Split…', blockIn(s, AO_CH, ORG).first());
+    if (sp !== 'enabled') return { opening: true, step: `the scene's step cannot be followed: Split… on the known block ot:Organization is ${sp === 'absent' ? 'absent' : 'present and ' + sp} (the block holds ${JSON.stringify(o1.items)})` };
+    let boxes = null; const wsp = await timed(async () => { boxes = await anSplit(s, blockIn(s, AO_CH, ORG), [NAME]); });
+    return { opening: true, wr, wa, wm, wsp, boxes };
+  }
+  await scene('W-PRO8-Δ34 (a), restated (second settlement S1, option A): a carried mapping that a split leaves open is said to be open, by its Keep as carried line as well, and is saved open; Undo merge stays enabled (Q-M8-13 A; CV-O2, CV-O3, SDD W-CS6-Δ50)', async (s) => {
+    const r = await ao34(s); if (r.opening !== true) return `the scene's state was not reached: ${r.opening}`; if (r.step) return r.step;
+    const sp = await anSplits(s, ORG); const it = await anItem(s, NAME); const ef = await aoEffects(s, NAME); const stale = (await thingsView(s)).stale; const u = await anUndo(s);
+    const saved = await anSave(s); const j = saved?.json || {}; const ms = j.mappings || []; const byKey = (k) => ms.find((m) => m.key === k);
+    return allF(eq([...(r.boxes || [])].sort(), [CC, NAME].sort(), 'the Split dialog lists Name and Cost Center'),
+      eq(sp.map((x) => [x.heading, x.items]), [[`Split from ${ORG}`, [NAME]]], 'after the split: a block Split from ot:Organization holding Name'),
+      eq(it?.dec, AN_OPEN_SPLIT(BY, AO_D_ORG), 'Name\'s decision text after the split'), (it?.quoted || []).includes(BY) ? true : `Name's decision text: {name} is not a quoted element: ${JSON.stringify(it?.quoted)}`,
+      eq(it?.reopened ?? null, 'split', 'Name\'s data-reopened'),
+      (it?.cells || []).length ? eq(it.cells, it.cells.map(() => AN_CELL('split')), 'Name\'s Selected for saving cells') : 'Name has no value-row',
+      (it?.fields || []).length ? eq(it.fields.map((f) => f.status), it.fields.map(() => 'open after the split'), 'Name\'s field node status') : 'Name has no field node',
+      eq(it?.outcome, { seq: ['outcome-head', 'preview-note'], head: AN_OUT, note: PREVIEW_NOTE() }, 'Name\'s outcome, outside its details'),
+      eq([it?.accept, it?.reject], ['enabled', 'enabled'], 'Accept and Reject on Name (present and enabled: the reply covers it)'),
+      eq(ef?.keep ?? null, AO_KEEP('split'), 'Name\'s Keep as carried line (data-for="keep")'),
+      eq(stale, [], 'the stale-prompts text after the split (the prompt includes Name, and the reply covers it)'),
+      eq(u.map((n) => [n.undo.map((x) => x.disabledAttr), n.blockedShown]), [[[false], false]], 'Undo merge (present and enabled, no undo-merge-blocked: the split moved only Name, which the merge did not bring)'),
+      saved ? true : 'Save SDD: nothing was downloaded', !saved ? true : savedName(saved), !saved ? true : eq(j.open, [NAME], 'the saved open'),
+      !saved ? true : eq(ms.map((m) => m.key).sort(), [CC, ORG].sort(), 'the saved mappings (none for Name)'),
+      !saved ? true : eq(canon(byKey(ORG) ?? null), canon(AO_PREV.mappings.find((m) => m.key === ORG)), 'the saved ot:Organization, byte-identical to minimal/sdd.jsonld\'s'),
+      !saved ? true : eq([byKey(CC)?.about, byKey(CC)?.acceptance?.decision, byKey(CC)?.acceptance?.by], [ORG, 'accepted', BY], 'the saved Cost Center: about, decision and name'),
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ34 (b), restated (second settlement S1, S4, S8): Keep as carried leaves Name reopened, with the reopened Reconsider line; it is in the next prompt; clearing the split restores its carried status and takes it out of the prompt (Q-M8-13 A; CV-O1, CV-O2, CV-O3)', async (s) => {
+    const r = await ao34(s); if (r.opening !== true) return `the scene's state was not reached: ${r.opening}`; if (r.step) return r.step;
+    const wk = await timed(() => s.keep(NAME)); const it = await anItem(s, NAME); const ef = await aoEffects(s, NAME);
+    await s.build(); const nb1 = await s.batches().count(); const k1 = aoDataKeys((await s.copy(0)).toString('utf8'));
+    const spl = s.page.locator(`[data-testid="thing"][data-split-from="${ORG}"]:not([data-split-elsewhere])`);
+    const wcs = (await spl.count()) ? await timed(() => blockClick(s, spl, 'Clear decision')) : null;
+    const it2 = await anItem(s, NAME); const o2 = await blockView(s, AO_CH, ORG);
+    await s.build(); const nb2 = await s.batches().count(); const k2 = aoDataKeys((await s.copy(0)).toString('utf8'));
+    const { acts } = await exportedActs(s); const X = acts || [];
+    const K = [/^reconsider$/i, /^reconsider$/i, /^reconsider$/i, /^decide$/, /^merge$/i, /^split$/i, /^keep/i, /^clear/i];
+    return allF(eq(it?.dec, AN_OPEN_SPLIT(BY, AO_D_ORG), 'Name after Keep as carried (reopened, now not reconsidered)'), eq(it?.reopened ?? null, 'split', 'Name\'s data-reopened after Keep as carried'),
+      eq(ef?.reconsider ?? null, AO_RECON('split'), 'Name\'s Reconsider line (data-for="reconsider") after Keep as carried'),
+      eq(nb1, 1, 'Build prompt after Keep as carried: one batch'), (k1 || []).includes(NAME) ? true : `the batch's DATA block holds no line for Name: ${JSON.stringify(k1)}`,
+      wcs ? true : 'no Split from ot:Organization block to Clear decision on',
+      eq(it2?.dec, `Accepted by ${BY}`, 'Name after Clear decision on the split'), eq(it2?.reopened ?? null, null, 'Name\'s data-reopened after Clear decision on the split'),
+      (o2.items || []).includes(NAME) && it2?.thing === ORG && !it2?.splitFrom ? true : `after Clear decision on the split: Name is not in the known block ot:Organization (block ${JSON.stringify([it2?.thing, it2?.splitFrom])}, the known block holds ${JSON.stringify(o2.items)})`,
+      eq(it2?.outcome ?? null, null, 'Name\'s outcome after Clear decision on the split'),
+      eq(nb2, 1, 'Build prompt after Clear decision: one batch'), k2 && !k2.includes(NAME) ? true : `the batch's DATA block after Clear decision: ${JSON.stringify(k2)}, want no line for Name`,
+      acts ? true : 'the export has no acts', eq(X.length, K.length, `the acts: the three Reconsiders, the Accept of Cost Center, the Merge, the Split, the Keep as carried of Name and the Split's Clear decision: ${JSON.stringify(anActs(X))}`),
+      ...K.map((re, i) => (X[i] ? (re.test(String(X[i].act)) ? true : `act ${i + 1}: kind ${JSON.stringify(X[i].act)}, want ${re}`) : true)),
+      X.length === K.length ? allF(actIs(X[0], /^reconsider$/i, [ORG], BY, r.wr[0], 'act 1'), actIs(X[1], /^reconsider$/i, [NAME], BY, r.wr[1], 'act 2'), actIs(X[2], /^reconsider$/i, [CC], BY, r.wr[2], 'act 3'),
+        actIs(X[3], /^decide$/, [CC, AO_CH, 'accept'], BY, r.wa, 'act 4 (the Accept of Cost Center)'), actIs(X[4], /^merge$/i, ['t1', ORG], BY, r.wm, 'act 5 (the Merge)'), actIs(X[5], /^split$/i, [ORG, NAME], BY, r.wsp, 'act 6 (the Split)'),
+        actIs(X[6], /^keep/i, [NAME], BY, wk, 'act 7 (the Keep as carried of Name)'), wcs ? actIs(X[7], /^clear/i, [ORG], BY, wcs, 'act 8 (the Split\'s Clear decision)') : true) : true,
+      X.some((a) => /^decide$/.test(String(a.act)) && a.key === NAME) ? `an Accept or Reject of Name among the acts: ${JSON.stringify(anActs(X))}` : true,
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('S4 merge forms (judge, Task AO): a carried mapping that a merge reopens reads CV-O2\'s reopened Keep as carried, Clear decision and Reconsider lines; after Undo merge its Reconsider line is the carried form again (second settlement S4, option B; CV-O2 "Controls and effect lines", UI-CONTRACT)', async (s) => {
+    const { opening } = await an33(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const e1 = await aoEffects(s, CC); const d1 = await s.decision(CC);
+    await s.accept(CC); const e2 = await aoEffects(s, CC); const d2 = await s.decision(CC);
+    await s.clear(CC); const e3 = await aoEffects(s, CC); const d3 = await s.decision(CC);
+    await s.keep(CC); const e4 = await aoEffects(s, CC); const d4 = await s.decision(CC);
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]')); const e5 = await aoEffects(s, CC); const d5 = await s.decision(CC);
+    const OPEN = AN_OPEN_MERGE(BY, AN_D_CCT, AN_D_ORG);
+    return allF(eq(d1, OPEN, '(1) Cost Center after the merge (reconsidered, reopened)'), eq(e1?.keep ?? null, AO_KEEP('merge'), '(1) its Keep as carried line'),
+      e1?.reconsider === undefined || e1.reconsider === AO_RECON('merge') ? true : `(1) its Reconsider line ${JSON.stringify(e1.reconsider)}, want ${JSON.stringify(AO_RECON('merge'))}`,
+      eq(d2, `Accepted by ${BY}`, '(2) Cost Center after Accept'), eq(e2?.clear ?? null, AO_CLEAR('merge'), '(2) its Clear decision line (clearing would leave it reopened)'),
+      eq(d3, OPEN, '(3) Cost Center after Clear decision (a cleared decision, reopened)'), eq(e3?.keep ?? null, AO_KEEP('merge'), '(3) its Keep as carried line'),
+      eq(d4, OPEN, '(4) Cost Center after Keep as carried (reopened, not reconsidered)'), eq(e4?.reconsider ?? null, AO_RECON('merge'), '(4) its Reconsider line'),
+      eq(d5, `Accepted by ${BY}`, '(5) Cost Center after Undo merge (carried)'), eq(e5?.reconsider ?? null, AO_RECON_CARRIED, '(5) its Reconsider line, the carried form'),
+      eq(s.requests, [], 'request log'));
+  });
+  // ----- end of Task AO -----
+
 }
 
 // ---------- run ----------

@@ -4759,3 +4759,220 @@ suggest the second.
   gzipped).
 
 There is no page defect, so nothing reaches U1–U5.
+
+# Task AN: independent checks for the registrar's decision round of 2026-12-20
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-an`, from prop-008 `cb874f7`. Two helper agents of the judge
+wrote the H-O1 scenes and the V-O1 clauses under the same rules. No builder file or worktree was read, and no fixture was
+made. Page `5826d9b0` (sha256 `5826d9b0…d200`) had the same hash before and after every run. Evidence is in
+`judge-an/` (JSON gzipped).*
+
+## AN1. H-O1 scenes (`harness/h-o1.mjs`, block "Task AN"): 15 checks; on 5826d9b0, 7 fail and 8 pass
+
+**The ruling changes the page, so the check must fail. It does:**
+- **W-PRO8-Δ31** (Q-M8-6 C). Name reads `Rejected by` after Reject thing; it should still read `Accepted by`.
+- **W-PRO8-Δ33 (a)** (Q-M8-13, merge). There is no `Open after the merge: …`, no `data-reopened`, no node status and
+  no outcome.
+- **W-PRO8-Δ35 (a)** (P-Q1). Undo merge is enabled, with no `undo-merge-blocked`.
+- **W-PRO8-Δ36** (Q-M8-4). After Reconsider of the uncovered type, Cost Center's chooser goes from 12 options to 1.
+- **Q-M8-7 placement (judge, Task AN)** (CV-O2 *Where an act on a thing is made* (iii), as Q-M8-7 A governs).
+  - The scene builds its replies from the page's prompt.
+  - B's block shows the confirmation, and the page shows 2 confirmations, not 1.
+- **Two scenes stop at an earlier step, not at their ruling:**
+  - **W-PRO8-Δ34** has no Split… on the known block, which holds only Cost Center. See AN-Q1.
+  - **W-PRO8-Δ38** cannot merge: the Merge dialog on B's t1 offers no choice for A's t1. See AN-Q2.
+
+**Already so, so the check must pass. It does:** W-PRO1-Δ38 (Q-M8-3); W-PRO8-Δ32; Δ33 (b) and (c); Δ35 (b) (the
+control); Δ37 (a) and (b).
+
+**The full H-O1 run:** 130 of 137. Exactly the 7 new checks fail. **H-O3:** 25 of 25.
+
+## AN2. W-CS6-Δ107 (`tools/run-witnesses.mjs`)
+
+Three checks: (a), (b) and the control (c). R_B is written by C-S4 at the run. They pass on the current CLI, since
+Q-M8-3 A is already so there. The runner: 644 pass, 0 fail.
+
+## AN3. V-O1's 2026-12-20 sentence, and V-Q1 (`harness/props/v-o10.mjs`)
+
+The new clauses, with failures across the 27 recorded sets / the fresh draw `judge-an-5826d9b0` (n 120):
+- **Reject thing's scope** (`anRtScope`, Q-M8-6 C and Q-M8-8 A): 57 / 55 fail. The ruling changes the page.
+  - The page still rejects carried attributes whose record is about another thing, and acceptances about another
+    thing.
+  - The old either-outcome admissions are removed.
+- **No E-ACC-ABOUT left on an attribute Reject thing reached** (`anRtAbout`): 2 / 1 fail. These are all carried
+  attributes that no reply covers (AN-Q8).
+- **Reopened items** (Q-M8-13): `anReopenText` 165 / 63, `anReopenAgree` 295 / 103 and `anReopenNoAttr` 165 / 63
+  fail. The ruling changes the page.
+  - `anReopenSaved` and `anReopenUndo` pass.
+  - `anReopenPrompt` is not reached.
+- **P-Q1** (`anUndoBlocked`): 152 / 78 fail. The ruling changes the page.
+- **Q-M8-7 acts** (`anQ87Acts`): pass, 12 checks. **Single confirmation** (`anQ87Conf`): not reached.
+- **Y-Q1** (`anY1`): not reached.
+- **Z-Q2 to Z-Q4, A only:** pass. `anZQ4` is not reached.
+- **Q-M8-4** (`anQ84`): **passes 146 of 146, which contradicts Δ36.** That state is ruled to change, so the clause
+  should fail where it is reached. The helper agent is reconciling this. **Open: this clause is not yet trusted.**
+- **V-Q1** (`vq1`): G2's project sessions save at their end and open the saved SDD.
+  - Agreement (`anVQ1Agree`, H-O3's `cv04Check`): recorded sets 5/0, fresh 23/1. The 1 is fresh session 89, on
+    "No relation" quoting (AN-Q9).
+  - Purity (`anVQ1Pure`): 29/0, with 526 links followed and 474 details toggled.
+
+**Regression.**
+- No other clause changed its result. The Q-M8-6 and Q-M8-8 admissions and the old Q-M8-13 clause are removed by the
+  ruling.
+- The pins pass 11 of 11.
+- The control is still caught: "acts as performed" fails 5, and 3 new deliberate failures of the scope clause appear.
+- The self-test passes, 12 of 12.
+- The random draws are unchanged, apart from recovery acts appended to two project sessions.
+
+## AN4. Questions (no answer assumed)
+
+- **AN-Q1, W-PRO8-Δ34's Split…** Should **Split…** list a carried, uncovered attribute that the block does not
+  show? A: yes, so the page is at fault. B: no, so Δ34 needs restating.
+- **AN-Q2, W-PRO8-Δ38's Merge dialog.** "the other things of the review" — does that include another shown reply's
+  thing? A: yes, so the page is at fault. B: no, so Δ38 needs restating.
+- **AN-Q3, Q-M8-7 placement while the survivor is undetermined.** Does it apply? A: yes, as scripted. B: only once
+  the survivor is determined.
+- **AN-Q4, the order of {fields} in P-Q1's text.** A: any order. B: the order made.
+- **AN-Q5, Reject thing on a split's block and a reopened carried attribute the split moved.** A: not reached.
+  B: reached.
+- **AN-Q6, a reopened item already covered by a reply.** Is it in the next Build prompt's `--keys`?
+- **AN-Q7, Reject thing on an attribute already rejected on a reply about T.** A: left as it is. B: rejected again
+  under the new name.
+- **AN-Q8, a carried attribute that (b) reaches but no reply covers.** It stays "reconsidered", so the save refuses
+  E-ACC-ABOUT. That contradicts "(b) reaches every carried attribute that would otherwise make the save refuse".
+  A: write it open. B: the clause covers only rejected items.
+- **AN-Q9, the saved view's `sdd:NoRelation`.** Is "No relation" a quoted value or fixed text?
+
+# Task AO: the checks of Task AN adjusted to the second settlement of 2026-12-20 (S1 to S11)
+
+*Written by the SDD judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-an`, branch `p8-m8judge-an`. prop-008 `1ae63e0` is merged in.
+The checks follow `spec/sdd-operator.md` ("2026-12-20, second settlement, S{n}"), `harness/UI-CONTRACT.md` (the two new
+rows) and `m8/spec.md` (*Second settlement*). No builder file or worktree was read, no fixture was made, and no helper
+agent was used. Page `5826d9b0` (sha256 `5826d9b0…d200`) had the same hash before and after every run. The evidence is
+in `judge-ao/`, with JSON gzipped. `judge-ao/tools/cmp.py` and `agg.py` compare AN's results with AO's, using
+`git show 2f18024:harness/props/v-o10.mjs` for AN's clause names. Their output is `compare-an-ao.txt` and
+`summary-an-ao.txt`.*
+
+## AO1. anQ84 (Q-M8-4): AN's "146 of 146" was vacuous
+
+The uncommitted diagnostic (`q84Probe`) was reverted unrun. As written, it could only find a state that the draws had
+already made.
+
+AN reported that V-O1's `anQ84` passed 146 of 146. That pass was vacuous:
+- no draw reached W-PRO8-Δ36's state (a carried type with no decision and no covering reply, and an attribute it owns
+  showing the Relation chooser);
+- so the chooser comparison compared no chooser.
+
+**The change.** The clause now judges an act only when an attribute owned by the type shows the chooser before it. Any
+other act is counted as `q84NoChooser` and not judged.
+
+**On 5826d9b0, `anQ84` is not reached:**
+- 0 judged in the 26 recorded sets, the pins or the fresh draw;
+- `q84NoChooser`: m4 9, the fresh draw 60.
+
+**Q-M8-4 is carried deterministically by H-O1's W-PRO8-Δ36,** which fails on 5826d9b0 as the ruling requires.
+
+## AO2. H-O1 (`harness/h-o1.mjs`, block "Task AO"): 139 checks, 9 fail
+
+**Changes:**
+- AN's W-PRO8-Δ34 scene is removed. In its place are **W-PRO8-Δ34 (a)** and **(b)**, as restated under S1, on
+  `minimal/sdd.jsonld`, `prompt-chain.txt` and `proposal-chain.txt`. (b) holds Keep as carried, the reopened Reconsider
+  line (S4), and Build prompt before and after Clear decision on the split (S8).
+- A judge-local scene, **S4 merge forms**, is added in W-PRO8-Δ33's state. It walks Keep as carried, then Accept, then
+  Clear decision, then Keep as carried, then Undo merge. It reads CV-O2's reopened Keep as carried, Clear decision and
+  Reconsider lines, and the carried Reconsider line after the undo.
+- W-PRO8-Δ38 (S2) and the Q-M8-7 placement scene (S6) are kept as scripted.
+- No H-O1 scene reaches S5 (an undetermined merge over a carried record) or S7 (a split that moves two fields the merge
+  brought). V-O1 judges both.
+
+**The new checks fail because the rulings change the page:**
+- **W-PRO8-Δ34 (a).** The scene's state is now reached: the Split dialog lists Name and Cost Center, and the split is
+  made. Name still reads the Reconsidering text. It has no `data-reopened`. Its cells read `Nothing selected.` with
+  `Save SDD lists it as open.`. Its node reads `carried from the previous SDD, reconsidered`. It shows no outcome, and its
+  Keep as carried line is the carried form.
+  - Already so on the page: the save (open `[Name]`, ot:Organization byte-identical, Cost Center about ot:Organization),
+    and Undo merge enabled.
+- **W-PRO8-Δ34 (b).**
+  - After Keep as carried, Name reads `Accepted by Aaron Damiano`.
+  - Its Reconsider line is the carried form.
+  - The next prompt's DATA block holds only `ot:Organization`, with no line for Name (S8).
+  - Already so: the restore after Clear decision on the split, the second prompt, and the eight acts.
+- **S4 merge forms.** The carried texts and lines are shown throughout. After Clear decision, Cost Center reads
+  `Carried. …`.
+
+**Unchanged:**
+- The other six failures are AN's: Δ31, Δ33 (a), Δ35 (a), Δ36, Δ38, and Q-M8-7 placement.
+- Δ38 still stops at the dialog, which has no choice for A's t1. Under S2 that is the page's fault.
+- All other scenes pass as in AN: 130 pass.
+
+**H-O3:** 25 of 25. It now carries S11 (below).
+
+## AO3. V-O1 and V-Q1 (`harness/props/v-o10.mjs`; `harness/h-o3.mjs` for S11)
+
+**The clauses:**
+
+| Ruling | Clause | Change |
+|---|---|---|
+| S3 | `anRtScope` | None needed: AN's model already left a moved carried attribute with no decision out of both Reject things' reach |
+| S4 | new `aoReopenEffect` | The reopened Reconsider and Keep as carried lines, wherever those buttons are shown. The reopened Clear decision line on a carried attribute with a decision whose clearing would leave it reopened, computed with that decision removed. The six lines are added to RV-O1's fixed texts (V-O3) |
+| S5 | new `aoUndet` | Under a standing merge whose survivor is undetermined (not refused by F3, and no split moving the item): no `data-reopened`, the carried value with the carried source, the carried node status, the carried effect lines, no reopened outcome |
+| S7 | `anUndoBlocked` | `{fields}` in skeleton order. Until now any order was admitted |
+| S8 | `anReopenPrompt` | A reopened item that a reply covers is judged too |
+| S9 | `anRtScope`'s "already rejected" | Under another name: `Rejected by {name typed}`. Under the same name: unchanged. New `aoRtRepeat`: by the same name on the same reply, no act among Reject thing's acts. Same name on another reply: AO-Q1, counted |
+| S10 | `anRtAbout` | Only attributes that a validated reply covers at the act |
+| S11 | `cv04Want` / `cv04Check` (V-Q1 and H-O3) | `No relation` is not a quoted element of the row. The details' `Saved relation` line quotes only `sdd:NoRelation` |
+
+**Failures (pass/fail), over the 26 recorded sets / the fresh draw `judge-ao-5826d9b0` (n 120):**
+
+*The ruling changes the page:*
+- **`aoReopenEffect`** (S4): 0/267 in 21 sets / 0/167. The page shows the carried lines on reopened items.
+- **`aoUndet`** (S5): 70/92 in 6 sets / 52/42. Under an undetermined merge, the page shows `Nothing selected.` with
+  `Save SDD lists it as open.`. S5 says this is the page's fault.
+- **`anRtScope`** (S9): 163/63 (AN 169/57) / 59/20.
+  - Six new failures, three each in 620b72b and bf82236, all "another name". The page leaves `Rejected by Alice` where
+    S9 requires `Rejected by Bob`. AN admitted either outcome.
+- **`anUndoBlocked`** (S7): 863/152 / 799/106. Unchanged: the page shows no blocked text, so word order is never reached.
+
+*Already so on the page:*
+- **`aoRtRepeat`** (S9): 62/0 / 22/0.
+- **`anRtAbout`** (S10): 208/0 / 256/0. AN's 2 m4 failures and 1 fresh failure were uncovered attributes; they are no
+  longer judged (`rtAboutUncovered`).
+- **`anVQ1Agree`** (S11): 5/0 / 24/0. AN's fresh failure, session 89, was the `No relation` quoting.
+
+*Not reached:*
+- `anReopenPrompt` (S8, still no Build prompt after a reopening in the draws). H-O1's Δ34 (b) judges it.
+- `anQ84` (AO1).
+- Unchanged from AN: `anQ87Conf`, `anY1`, `anZQ4`.
+
+**Regression:**
+- **Unchanged clauses.** In the recorded sets, apart from the clauses above, no clause changed its result
+  (`compare-an-ao.txt`). The exit codes are AN's, except m8-m-b, which now fails on `aoReopenEffect`.
+- **620b72b.** Its first run, with five browsers running, hit one harness exception: a click timed out behind a dialog
+  backdrop in session 53. Rerun alone, it has none (`620b72b-first-run.*` is kept). The AO harness makes no page action
+  that AN's did not.
+- **Pins:** 10 of 10, and Q-M7-1 A within m4.
+- **The control** is still caught: "acts as performed" fails 5, as in AN.
+- **Self-test:** `SELFTEST OK`, 12 of 12. The Task Z slices are unchanged.
+- **Witness runner:** 644 pass, 0 fail, the same output as AN's, with W-CS6-Δ107.
+- **The fresh draw** has one failure of an unchanged clause. It existed before AO, and it is open:
+  - **AO-F1, fresh session 103.** "Acts as performed: every Clear decision with the act it clears" fails 2.
+  - The sequence: a split of t4 is made, then t4 is merged with the known thing `th:…a-b-c-10`, and then the split is
+    cleared.
+  - The exported `clearSplit` names `{"key": "th:…a-b-c-10"}`. The model wants the thing split (its report and `t4`),
+    or a thing merged with it.
+  - Under AN's harness (2f18024) the session fails in the same way, so this is not from AO's changes.
+  - Task M's reading is that a split's acts name the thing split as made, never a key. By that reading the page is at
+    fault. But the harness's "merged with it" admission compares only an `id`, never a known `{key}`, and Q-M8-11 is open.
+  - So it is not classified here. It needs its own task (`fresh-session103-under-*-harness.*`).
+
+## AO4. Questions (no answer assumed)
+
+- **AO-Q1, S9: the same name, another reply.** S9 settles a repeated Reject by the same name on the same reply (nothing
+  changes, no act) and by another name (a new decision). Reject thing may reach an item already rejected by the same
+  name on another reply: the reply it takes now is the latest one that covers the item, not the one it was rejected on.
+  - The text does not say whether this changes nothing or is a new decision, with an act and the click's time.
+  - The decision text is the same either way. Both are admitted, and counted:
+    - m4: 2, each with an act recorded;
+    - the fresh draw: 2. One reached the act comparison, with an act recorded.

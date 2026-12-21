@@ -2847,6 +2847,24 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
       check('W-CS6-Δ106 (b) without confirmations → E-ACC-UNCONFIRMED th:at:Organization/Cost Center, nothing written', () => refused(D106({ conf: false }), 'E-ACC-UNCONFIRMED', CCK));
       check('W-CS6-Δ106 control (W-CS6-Δ104: the same known thing merged into reply A\'s referent) → minimal/sdd-org-merged-known.jsonld', () => acceptExact(D104(), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 }));
 
+      // ---- W-CS6-Δ107: a rejected type takes the referent that any supplied reply gives it (Q-M8-3 A; R-S39 Construction, R-S43) ----
+      // Written by the judge (Claude, an agent) for Task AN, from the witness text at prop-008 cb874f7 (the registrar's decision
+      // round of 2026-12-20). R_A is minimal/check-report-things.jsonld with minimal/proposal-things.txt; R_B is the CheckReport
+      // that C-S4 writes at the run for minimal/proposal-things-mappings-first.txt against minimal/prompt.txt (W-CS4-Δ39; no file
+      // is issued), with that paste. Each refusal by its exit, its {code, key} and nothing written; the control by its SDD.
+      {
+        const PA107 = MW('proposal-things.txt'), PB107 = MW('proposal-things-mappings-first.txt');
+        const cB = sdd('check', W(MIN[0]), W(MIN[1]), PB107); const RB107 = cB.code === 0 ? tmp('check-report-b-107.jsonld', cB.out) : null;
+        const A107 = (orgReport, nameDecision = 'accept') => [SK, INV, decideE({ entries: [E(NAME, nameDecision, undefined, undefined, shaOf(RT)), E(CC, 'accept', undefined, undefined, shaOf(RB107)), E(ORG, 'reject', undefined, undefined, shaOf(orgReport))] }),
+          '--checked', RT, PA107, '--checked', RB107, PB107];
+        const noB = () => (RB107 ? true : 'R_B: C-S4 did not write the report for minimal/proposal-things-mappings-first.txt: ' + exitIs(cB, 0));
+        check('W-CS6-Δ107 (a) Name accepted on R_A, Cost Center on R_B, ot:Organization rejected naming R_B → exit 1, E-ACC-ABOUT at:Organization/Name, nothing written (R_A\'s t1 is not written although the reject names R_B)', () => all(noB(), RB107 ? refused(A107(RB107), 'E-ACC-ABOUT', NAME) : true));
+        check('W-CS6-Δ107 (b) the same with the reject naming R_A → the same refusal (R-S43: a reject entry\'s report has no effect)', () => all(noB(), RB107 ? refused(A107(RT), 'E-ACC-ABOUT', NAME) : true));
+        check('W-CS6-Δ107 (c) control: (a) with at:Organization/Name rejected → exit 0; mappings exactly Cost Center\'s, with R_B\'s provenance; open exactly [at:Organization/Name, ot:Organization]', () => { if (!RB107) return noB();
+          const x = outOf(A107(RB107, 'reject')); if (!x.o) return exitIs(x.r, 0);
+          return all(deq(x.o.mappings.map((m) => m.key), [CC], 'mappings'), deq(mapOf(x.o, CC)?.provenance, provOfR(RB107), "Cost Center's provenance (R_B's)"), deq(x.o.open, [NAME, ORG], 'open')); });
+      }
+
       // ---- SDD §11: the ten files issued at 1445e10 (the judge's check, "still to come" in §11) ----
       const once = (s, x) => s.split(x).length === 2;
       const PK = MW('proposal-org-cc-known.txt'), PC_ = MW('proposal-org-cc-known-c.txt'), RC_ = MW('check-report-org-cc-known-c.jsonld');
