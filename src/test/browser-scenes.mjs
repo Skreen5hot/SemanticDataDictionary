@@ -3635,33 +3635,142 @@ try {
   try { await d37check('W-PRO8-Δ37 (N)', 0); } catch (e) { check('W-PRO8-Δ37 (N) (driver)', false, e.stack || String(e)); }
   try { await d37check('W-PRO8-Δ37 (K)', 1); } catch (e) { check('W-PRO8-Δ37 (K) (driver)', false, e.stack || String(e)); }
 
-  // W-PRO8-Δ38 (Q-M8-8 A; second settlement S2 A: the dialog lists every shown section's reply things): Reject thing
-  // reaches a type through a merge.
+  // W-PRO8-Δ38, restated 2026-12-21 (fourth settlement, V1: the second settlement's S2 A is retired; the dialog lists the
+  // reply things of the block's own section and the known things): Reject thing reaches a type through a merge. Until
+  // this revision the scene merged reply B's t1 with reply A's t1, across reply sections.
+  const PENDING = 'are to be merged; the key they will be saved as is not yet determined.';
+  /** The choices of the open Merge with… dialog: [thing, report or null, known, choice-thing, thing-known, choice-reply]. */
+  const CHOICES = `$$('[data-testid="merge-choice"]', document.querySelector('[data-testid="dialog-merge"]')).map((c) => { const r = c.querySelector('input[type="radio"]');
+    return [r.dataset.thing, r.dataset.report || null, r.hasAttribute('data-known'), txt(c.querySelector('[data-testid="choice-thing"]')), txt(c.querySelector('[data-testid="thing-known"]')), txt(c.querySelector('[data-testid="choice-reply"]'))]; })`;
   try {
     await fresh('W-PRO8-Δ38');
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const plan = await ev(`${HELPERS} const u = document.querySelector('[data-testid="plan-changed"]'); return u ? txt(u.previousElementSibling) : null;`);
+    const built = await exportOf(`click('Export review details');`);
+    const promptOk = Boolean(built.prompts && built.prompts.length === 1 && built.prompts[0].text === read('minimal/prompt-org-cc-ice.txt'));
+    await typeName(ND);
+    const st = await pasteText(read('minimal/proposal-org-new-cc-ice-a.txt'));
+    const placed = await sectionsOf();
+    const carried = await ev(`${HELPERS} const c = document.querySelector('[data-testid="carried"]'); return c ? $$('[data-testid="item"]', c).map((i) => [i.dataset.key, txt(i.querySelector('[data-testid="decision"]'))]) : null;`);
+    const dlg = await ev(`${HELPERS} click('Merge with…', ${blockAt(0, 't1')}); const cs = ${CHOICES}; const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => x.dataset.thing === ${JSON.stringify(ORGK)}).click(); click('Merge', d); return cs;`);
+    const merged = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, noteTxt(n)]);`);
+    const out = await save();
+    const n0 = await actCount();
+    const w = await timed(`click('Reject thing', $$('[data-testid="merge-note"]')[0].closest('[data-testid="thing"]'))`);
+    const after = await r20(`return { dec: [${JSON.stringify(ORGK)}, ${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map(dec), stale: stale() };`);
+    const acts = await actsAfter(n0);
+    check('W-PRO8-Δ38, restated (fourth settlement V1) minimal/sdd-thing-ice.jsonld, v2 -> Changed (1); Reconsider ot:Organization; the prompt equals minimal/prompt-org-cc-ice.txt; reply A -> t1 [ot:Organization], th:at:Organization/Cost Center [Cost Center], Name carried reading Accepted by Aaron Damiano; Merge with… on t1 lists known things only (data-known, no data-report), ot:Organization as an organizational unit (Organization) with Known from the previous SDD; Merge -> one note, the undetermined text; Save SDD refused; Reject thing on the block that shows the merge -> ot:Organization rejected, Name Reconsidering, the stale text, Cost Center undecided; after the Reconsider and the Merge, exactly two acts in key order at the click',
+      plan === 'Changed (1)' && promptOk && st.startsWith('Validated:') && placed.length === 1 &&
+      JSON.stringify(placed[0].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [ORGK]], [CCT, [CCK]]]) &&
+      JSON.stringify(carried) === JSON.stringify([[NAMEK, `Accepted by ${ND}`]]) &&
+      dlg.length > 0 && dlg.every((c) => c[2] && c[1] === null) && dlg.some((c) => c[0] === ORGK && c[3] === ORGT && c[4] === 'Known from the previous SDD') &&
+      merged.length === 1 && Boolean(merged[0][1]) && merged[0][1].includes(PENDING) && out.refused && n0 === 2 &&
+      JSON.stringify(after.dec) === JSON.stringify([`Rejected by ${ND}`, RECONS, '']) && after.stale === STALE &&
+      JSON.stringify(acts.map(actRow)) === JSON.stringify([['reconsider', NAMEK, null, ND], ['decide', ORGK, 'reject', ND]]) && acts.every((x) => within(x.at, w)),
+      JSON.stringify({ plan, promptOk, st, placed: placed.map((g) => g.blocks.map((b) => [b.name, b.items])), carried, dlg, merged, out: out.refused, n0, after, acts: acts.map(actRow) }));
+  } catch (e) { check('W-PRO8-Δ38 (driver)', false, e.stack || String(e)); }
+  // Fourth settlement V1 (UI-CONTRACT *Merge with… candidates*; the builder's own): with two reply sections shown, each
+  // reply thing's choice in the dialog carries the data-report of the reply whose block was pressed, never another's.
+  try {
+    await fresh('V1 (two sections)');
     await relayMinimal('minimal/proposal-things.txt');
     await typeName(ND);
     await acceptIn(ORGK);
     await nextSecond();
     const sB = await pasteText(read('minimal/proposal-things-mappings-first.txt'));
-    const two = await sectionsOf();
     const shas = await ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => g.dataset.report);`);
-    const dlg = await ev(`${HELPERS} click('Merge with…', ${blockAt(1, 't1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
-      const cs = $$('[data-testid="merge-choice"]', d).map((c) => { const r = c.querySelector('input[type="radio"]'); return [r.dataset.thing, r.dataset.report || null, txt(c.querySelector('[data-testid="choice-thing"]')), txt(c.querySelector('[data-testid="choice-reply"]'))]; });
-      $$('input[type="radio"]', d).find((r) => r.dataset.thing === 't1' && r.dataset.report === $$('[data-testid="reply"]')[0].dataset.report).click(); click('Merge', d); return cs;`);
+    const dlgOf = (i) => ev(`${HELPERS} click('Merge with…', ${blockAt(i, 't1')}); const cs = ${CHOICES}; click('Cancel', document.querySelector('[data-testid="dialog-merge"]')); return cs;`);
+    const dB = await dlgOf(1), dA = await dlgOf(0);
+    const h = (i) => (shas[i] ? shas[i].slice(0, 8) : '');
+    check('Fourth settlement V1 (UI-CONTRACT Merge with… candidates) Accept ot:Organization on A; B -> two sections; Merge with… on B\'s t1 lists B\'s t2 alone, with B\'s data-report and In Reply {hB}; on A\'s t1, A\'s t2 alone, with In Reply {hA}; no choice of the other section',
+      sB.startsWith('Validated:') && shas.length === 2 &&
+      JSON.stringify(dB.map((c) => [c[0], c[1], c[2], c[5]])) === JSON.stringify([['t2', shas[1], false, `In Reply ${h(1)}`]]) &&
+      JSON.stringify(dA.map((c) => [c[0], c[1], c[2], c[5]])) === JSON.stringify([['t2', shas[0], false, `In Reply ${h(0)}`]]),
+      JSON.stringify({ sB, dB, dA }));
+  } catch (e) { check('V1 (two sections) (driver)', false, e.stack || String(e)); }
+
+  // Fourth settlement V2 (the judge's AP-Q1; CV-O3; the builder's own scenes): a split never reopens a carried attribute
+  // that SDD R-S39 refuses to move: one about another thing, or about `record`. It keeps its carried presentation.
+  const KEPT = (k) => `return { dec: dec(${JSON.stringify(k)}), reopened: reopened(${JSON.stringify(k)}), cells: selCells(${JSON.stringify(k)}), node: node(${JSON.stringify(k)}),
+    outcome: outcome(${JSON.stringify(k)}), keep: ${effectOf(k, 'keep')}, split: $$('[data-testid="thing"]').filter((b) => b.dataset.splitFrom).map((b) => $$('[data-testid="item"]', b).map((x) => x.dataset.key)),
+    open: document.body.textContent.includes('Open after the split'), dash: document.body.textContent.includes('— (—)') };`;
+  const keptOk = (a, k) => a.dec === RECONS && a.reopened === null && a.cells.length > 0 &&
+    a.cells.every((c) => c[0] !== 'Nothing selected.' && c[1] === "The previous SDD's value, carried. This is not a new acceptance.") &&
+    a.node && a.node[0] === 'carried from the previous SDD, reconsidered' && a.outcome === null &&
+    a.keep === 'Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.' &&
+    JSON.stringify(a.split) === JSON.stringify([[k]]) && !a.open && !a.dash;
+  const splitIn = (block, k) => ev(`${HELPERS} click('Split…', ${block}); const d = document.querySelector('[data-testid="dialog-split"]');
+    $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === ${JSON.stringify(k)}).click(); click('Split', d);`);
+  try {
+    await fresh('V2 (another thing)');
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK, NAMEK]);
+    await typeName(ND);
+    const st = await pasteText(read('minimal/proposal-org-name-cc-known-a.txt'));
+    const placed = await sectionsOf();
+    await splitIn(blockAt(0, CCT), NAMEK);
+    const a = await r20(KEPT(NAMEK));
+    const out = await save();
+    check('Fourth settlement V2, about another thing: minimal/sdd-things.jsonld, v2, Reconsider ot:Organization and Name; minimal/proposal-org-name-cc-known-a.txt -> Name and Cost Center in the known block th:at:Organization/Cost Center; Split… of it moving Name (carried about ot:Organization) -> Name in the split block, the Reconsidering text, no data-reopened; its cells the carried value with the carried text; its node carried … reconsidered; no outcome; Keep as carried\'s carried line; no Open after the split; Save SDD refused',
+      st.startsWith('Validated:') && placed[0] && JSON.stringify(placed[0].blocks.map((b) => [b.name, b.items])) === JSON.stringify([[ORGK, [ORGK]], [CCT, [NAMEK, CCK]]]) &&
+      keptOk(a, NAMEK) && out.refused,
+      JSON.stringify({ st, placed: placed.map((g) => g.blocks.map((b) => [b.name, b.items])), a, out: out.refused }));
+  } catch (e) { check('V2 (another thing) (driver)', false, e.stack || String(e)); }
+  try {
+    // Session 1: Name accepted about `record` and saved.
+    await fresh('V2 (record), session 1');
+    await rerunInPage(null, 'minimal-organization.json', []);
+    await typeName(ND);
+    const sk1 = /skeleton: ([0-9a-f]{64})/.exec(((await exportOf(`click('Export review details');`)).prompts || [{ text: '' }])[0].text);
+    const UNIT = { id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORGK], rationale: 'Each record is about one organizational unit.' };
+    const reply1 = JSON.stringify({ skeletonSha256: sk1 ? sk1[1] : '', batch: '1/1', things: [UNIT], mappings: [{ ...ORG_M, referent: 't1' }, { ...NAME_M, about: 'record', role: null }, { ...CC_M, about: 't1' }] }, null, 2);
+    const st1 = await pasteText(reply1);
+    for (const k of [ORGK, NAMEK, CCK]) await acceptIn(k);
+    const s1 = await save();
+    const prev = path.join(WORK, 'v2-record-previous.jsonld');
+    if (s1.text) fs.writeFileSync(prev, s1.text);
+    const prevName = s1.text ? parsed(s1.text).mappings.find((m) => m.key === NAMEK) : null;
+    // Session 2: that SDD as the previous SDD; Name and Cost Center reconsidered; a reply puts both about t4; Split t4 moving Name.
+    await fresh('V2 (record), session 2');
+    await setFile('input[aria-label="Open previous SDD"]', prev, "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    for (const k of [NAMEK, CCK]) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    await typeName(ND);
+    const sk2 = /skeleton: ([0-9a-f]{64})/.exec(((await exportOf(`click('Export review details');`)).prompts || [{ text: '' }])[0].text);
+    const reply2 = JSON.stringify({ skeletonSha256: sk2 ? sk2[1] : '', batch: '1/1', things: [{ ...UNIT, id: 't4', label: 'a business unit', evidence: [NAMEK, CCK] }], mappings: [{ ...NAME_M, about: 't4' }, { ...CC_M, about: 't4' }] }, null, 2);
+    const st2 = await pasteText(reply2);
+    await splitIn(`thing('t4')`, NAMEK);
+    const a = await r20(KEPT(NAMEK));
+    const out = await save();
+    check('Fourth settlement V2, about record: session 1 accepts Name about record and saves; session 2 opens that SDD, Reconsider Name and Cost Center, a reply puts both about t4; Split… of t4 moving Name -> Name in the split block, the Reconsidering text, no data-reopened, its carried cells, node and Keep line, no outcome; no Open after the split and no — (—) on the page; Save SDD refused',
+      st1.startsWith('Validated:') && Boolean(prevName) && prevName.about === 'record' && st2.startsWith('Validated:') && keptOk(a, NAMEK) && out.refused,
+      JSON.stringify({ st1, prevName, st2, a, out: out.refused }));
+  } catch (e) { check('V2 (record) (driver)', false, e.stack || String(e)); }
+  // J-M8-19 (S10; S5, CV-O3; the builder's own scene, with the page unchanged): Reject thing on the known type ot:Organization,
+  // into which a merge put th:at:Organization/Cost Center, records nothing for Cost Center, which the merge reopened. The
+  // rejected type's thing is not written, so the merge's survivor is no longer determined: the save is refused on it, and
+  // Cost Center, reconsidered, keeps its carried presentation (S5) and reads the Reconsidering text.
+  try {
+    await fresh('J-M8-19');
+    await rerunInPage('minimal/sdd-org-cc-known.jsonld', 'minimal-organization-v2.json', [ORGK, CCK]);
+    await typeName(ND);
+    const st = await pasteText(read('minimal/proposal-org-cc-known.txt'));
+    await mergeIn(CCT, ORGK);
+    const b = await r20(`return { reopened: reopened(${JSON.stringify(CCK)}), dec: dec(${JSON.stringify(CCK)}) };`);
     const n0 = await actCount();
-    const w = await timed(`click('Reject thing', $$('[data-testid="merge-note"]')[0].closest('[data-testid="thing"]'))`);
-    const after = await r20(`return [${JSON.stringify(ORGK)}, ${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map(dec);`);
+    const w = await timed(`click('Reject thing', thing(${JSON.stringify(ORGK)}))`);
     const acts = await actsAfter(n0);
-    const hA = shas[0] ? shas[0].slice(0, 8) : '';
-    check('W-PRO8-Δ38 (Q-M8-8 A; S2 A) Accept ot:Organization on A; B -> ot:Organization in A\'s section, Name in B\'s t1, Cost Center in B\'s t2; Merge with… on B\'s t1 lists A\'s t1 (an organizational unit (Organization), In Reply {hA}); Merge; Reject thing on the block that shows the merge -> ot:Organization and Name rejected, Cost Center undecided; exactly two acts in key order at the click',
-      sB.startsWith('Validated:') && two.length === 2 && JSON.stringify(two[0].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [ORGK]], ['t2', []]]) &&
-      JSON.stringify(two[1].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [NAMEK]], ['t2', [CCK]]]) &&
-      dlg.some((c) => c[0] === 't1' && c[1] === shas[0] && c[2] === ORGT && c[3] === `In Reply ${hA}`) &&
-      JSON.stringify(after) === JSON.stringify([`Rejected by ${ND}`, `Rejected by ${ND}`, '']) &&
-      JSON.stringify(acts.map(actRow)) === JSON.stringify([['decide', NAMEK, 'reject', ND], ['decide', ORGK, 'reject', ND]]) && acts.every((x) => within(x.at, w)),
-      JSON.stringify({ sB, two: two.map((g) => g.blocks.map((b) => [b.name, b.items])), dlg, after, acts: acts.map(actRow) }));
-  } catch (e) { check('W-PRO8-Δ38 (driver)', false, e.stack || String(e)); }
+    const a = await r20(`return { reopened: reopened(${JSON.stringify(CCK)}), dec: dec(${JSON.stringify(CCK)}), org: dec(${JSON.stringify(ORGK)}), outcome: outcome(${JSON.stringify(CCK)}),
+      note: noteTxt(document.querySelector('[data-testid="merge-note"]')) };`);
+    const out = await save();
+    check('J-M8-19 (S10; S5) minimal/sdd-org-cc-known.jsonld, v2, Reconsider ot:Organization and Cost Center; minimal/proposal-org-cc-known.txt; Merge th:at:Organization/Cost Center into ot:Organization -> Cost Center Open after the merge (Dana\'s carried acceptance); Reject thing on ot:Organization -> two acts (Reconsider Name, Reject ot:Organization), none for Cost Center; the merge note undetermined; Cost Center the Reconsidering text, no data-reopened, no outcome; Save SDD refused',
+      st.startsWith('Validated:') && b.reopened === 'merge' && b.dec === OPEN_M('Dana', CCTT, ORGT) &&
+      JSON.stringify(acts.map(actRow)) === JSON.stringify([['reconsider', NAMEK, null, ND], ['decide', ORGK, 'reject', ND]]) && acts.every((x) => within(x.at, w)) &&
+      a.org === `Rejected by ${ND}` && Boolean(a.note) && a.note.includes(PENDING) && a.reopened === null && a.dec === RECONS.replace(ND, 'Dana') && a.outcome === null && out.refused,
+      JSON.stringify({ st, b, acts: acts.map(actRow), a, out: out.refused }));
+  } catch (e) { check('J-M8-19 (driver)', false, e.stack || String(e)); }
 
   // T2's own case (the builder's check; the third settlement, T2; UI-CONTRACT *Acts exported*, CV-O2; J-M8-18 was
   // withdrawn: in the judge's session the Split was made on the known thing's own block): a split of a reply's thing t4, then a merge
