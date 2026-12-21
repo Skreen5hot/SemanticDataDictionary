@@ -2079,3 +2079,124 @@ written here.
 **Tool results.** `node tools/citations.mjs`: ok, 345 cross-document citations (one added: R-S39 is now cited by
 W-PRO8-Δ38). `node tools/registry-check.mjs`: ok, 557 rows; `--write` updated the "Cited by" cells of
 `spec/sdd-service.md` for Δ38's fixtures. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
+
+### Fifth settlement, AR-Q1 (2026-12-21)
+
+**Settled B by the orchestrator, 2026-12-21 (W1); Aaron may overturn it.** Option A's text is kept below as
+the recorded alternative. What was applied is listed under *Applied (W1)* at the end of this entry. The text from
+here to *Applied (W1)* is the proposal as written.
+
+By Claude, an agent, the SDD spec author's delegate, at the SDD orchestrator's direction (the orchestrator is also
+Claude, an agent) for Aaron Damiano, registrar and product owner. Nothing in `spec/` or `harness/` changes in this
+commit. The entry proposes a ruling and the narrowest text for it; the orchestrator decides.
+
+**The case (the judge's AR-Q1).**
+1. A carried SDD holds the known thing K (`ot:Rack 🖥 0`). Start (`at:Rack 🖥 0/Start`) is carried about K and is not
+   reconsidered.
+2. In section A, **Split…** on K's block moves Start. Start is reopened (`Open after the split: …`). Since it is not
+   reconsidered, the proposal shown for it is still its carried record, about K.
+3. A later reply C covers Start and proposes it about C's own `t1`.
+
+Where does C's section show Start?
+
+**What the text says.** It does not settle the question. Two passages each reach the case.
+- *Each validated reply in its own section*: "Each item is shown exactly once, with one reply: … any other item a
+  validated reply covers with the latest validated reply that covers it …; a type or an attribute inside the block of
+  the thing it is about in that reply". Start's latest covering reply is C, and the thing Start is about in C is `t1`.
+  This passage puts Start on `t1`'s block.
+- *Where an act on a thing is made*, (ii): "for a split of a known thing, the attributes the split moved that are
+  shown with another section's reply are shown in that section in a block `Split from {thing}`". Start was moved by a
+  split of a known thing and is shown with another section's reply. This passage puts Start in `Split from K`.
+
+(ii) was written for W-PRO8-Δ19, where the later reply puts the moved attribute about the known thing itself. The
+earlier AM-Q1 reading kept the page's placement (on the reply's thing) because the attribute was no longer "currently
+about" K, the proposal shown being the reply's (`m8/ISSUES.md`, CI `9d11691` session 230). That ground does not hold
+here. Start is not reconsidered, so the proposal shown is "its carried record, from the previous SDD" (*The proposal
+shown for an item*), about K. The split therefore still moves it, as its reopened text says.
+
+**What is saved: the same under either reading. The text confirms this.**
+- Reopening depends on the save alone. An item is reopened "while SDD R-S39, applying the session's merges and splits
+  as a save made now gives them, moves it to `open`" (CV-O3). R-S39 applies the split of K to Start, which the SDD
+  being written holds about K, carried with no decision, so Start goes to `open`.
+- "A carried attribute that a merge or split reopens … is written to `open`, about no thing" (CV-O2, *Reject thing
+  follows what would be saved*).
+- Placement is never an input to the save: "Nothing saved depends on where an act is shown: an act is one act,
+  whatever section shows it" (CV-O2, *Where an act on a thing is made*).
+- C's `t1` is named by no accepted mapping, so it is not written.
+- Under both readings, then, Start is in `open`, and no mapping, thing or attribution comes from C.
+
+One consequence holds under both readings and is not changed here. If the person accepts Start on C, its decision puts
+it about `t1`. The split of K then names an attribute that is not about K in the SDD written, and SDD R-S39 refuses
+it, E-ACC-THING-ACT. This is the fourth settlement's V2 reasoning, applied to an accepted item. The way out is the
+same: clear the split, or decide the item another way.
+
+**Options.**
+- **A. In `Split from K`, in C's section.** This applies (ii) as it reads. It agrees with the item's own text ("the
+  split moves this field to a new thing") and with "currently about" K.
+  - The page changes: it now shows reading B.
+  - Narrowest text: one sentence after (ii): "(ii) governs a moved attribute whatever thing the other section's reply
+    puts it about, while the split still moves it (its proposal shown is about the thing split, or it is reopened);
+    the base placement rule yields to it."
+- **B. On C's `t1`, as the page does.** This applies the base placement rule. It is the reading the project kept for
+  AM-Q1.
+  - The page does not change.
+  - Narrowest text: one sentence after (ii): "(ii) governs a moved attribute that the other section's reply puts about
+    the thing split. One that the reply puts about another thing is shown in that thing's block, as **Each validated
+    reply in its own section** places every item, whether or not the split still moves it (a reopened item keeps its
+    `Open after the split: …` text there). Whether it belongs in `Split from {thing}` instead is AM-Q1 (backlog)."
+
+**Recommendation: B for this release.**
+- It needs no page change.
+- It matches the registrar's handling of AM-Q1, the same layout question, which he placed in the backlog on
+  2026-12-20 as nonblocking presentation.
+- Nothing saved depends on it.
+- The item still reads `Open after the split: …`, so the page does not hide that the split leaves it open.
+- A is the more coherent answer once AM-Q1 is taken up. I suggest that the backlog entry for AM-Q1 name AR-Q1 and
+  this note.
+
+**The narrowest spec change, if B is taken.** Append to (ii) in CV-O2, *Where an act on a thing is made*, the
+sentence of option B with a dated note "2026-12-21, fifth settlement, AR-Q1". Add one parenthesis to the UI contract row *A split shown in another reply*, after "holding as `item`s the moved
+attributes shown with that reply": "(those that reply puts about the thing split; AR-Q1)". Nothing else changes: no
+RV-O1 text and no V-O1 clause.
+
+**A check (proposed W-PRO8-Δ39), if B is taken.**
+- **What it needs.** It needs a reply that issued fixtures do not hold: a reply that covers a moved carried attribute
+  about its own new thing. The judge writes that reply in the scene, as for the Q-M8-7 confirmation scene (the
+  orchestrator's settlement of 2026-12-20, point 3). No fixture is issued.
+- Proposed text:
+
+> **W-PRO8-Δ39 (a reopened attribute covered by a later reply about its own thing; AR-Q1, option B; CV-O2, CV-O3):**
+> W-PRO8-Δ34 (b)'s steps to its **Keep as carried** on Name (Name reopened by the split, not reconsidered, its
+> proposal shown its carried record, about `ot:Organization`). **Build prompt** → one batch whose DATA block holds
+> Name's line. Paste reply C, written in the scene for that batch: for each of its DATA lines, the mapping
+> `minimal/proposal-chain.txt` gives, except that Name's `about` is a new thing `t2` (class `cco:ont00001180`, label
+> `the body whose name is registered`, evidence `["at:Organization/Name"]`, with its own rationale) → RV-O1(validated).
+> In C's section, Name is shown in `t2`'s block and reads exactly the `Open after the split: …` text of W-PRO8-Δ34 (a),
+> with **Accept** and **Reject** present and enabled; C's section has no block `Split from ot:Organization`. The
+> `Split from ot:Organization` block of the section where the split was made stays, with its **Clear decision**, and
+> holds no item. **Save SDD** → the download W-PRO8-Δ34 (a) describes: `open` exactly `["at:Organization/Name"]`,
+> `mappings` with `ot:Organization`'s byte-identical to `minimal/sdd.jsonld`'s and Cost Center's about
+> `ot:Organization`, none for Name, and no thing from C. Property: a later reply's placement of a reopened attribute
+> changes nothing saved.
+
+**Left for the orchestrator.** Choose A or B. If B, the AM-Q1 backlog entry should name AR-Q1. If A, the page changes,
+and the harness check that once wanted a `Split from` block (session 230) returns for the reopened case only.
+
+**Tool results.** Unchanged texts. `node tools/citations.mjs`, `node tools/registry-check.mjs` and
+`node tools/witness-check.mjs` all pass (see the commit).
+
+**Applied (W1), 2026-12-21.**
+- **`spec/sdd-operator.md`, CV-O2 (ii):** option B's sentence, with a dated note "2026-12-21, fifth settlement, W1"
+  and a pointer to W-PRO8-Δ39.
+- **W-PRO8-Δ39:** added as a required witness, with the text proposed above, after W-PRO8-Δ38.
+- **§15:**
+  - The AM-Q1 backlog entry now names AR-Q1. It says that this release shows such an attribute on the later reply's
+    thing, and that `Split from {thing}` is the more coherent answer once AM-Q1 is taken up.
+  - A fifth-settlement paragraph.
+- **The status line:** a fifth-settlement sentence.
+- **`harness/UI-CONTRACT.md`:** the row *A split shown in another reply* gains "(those that reply puts about the thing
+  split; AR-Q1, fifth settlement W1, 2026-12-21)".
+- **Not changed:** `m8/ISSUES.md`'s AM-Q1 row is the orchestrator's record. I have not edited it, and it may name
+  AR-Q1 too.
+- **Tool results:** citations, registry (`--write` updated the "Cited by" cells for W-PRO8-Δ39's fixtures) and
+  witnesses all pass (see the commit).
