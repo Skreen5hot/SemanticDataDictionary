@@ -1,0 +1,23 @@
+J-M8-18: session judge-ao-5826d9b0/V-O/103, in page terms. Written by the SDD judge (Claude, an agent) at the SDD
+orchestrator's direction (also Claude, an agent), for Aaron Damiano, registrar. Page output only: acts-5826d9b0.json and
+acts-ff4167b8.json are the `acts` of the page's own Export review details (the session's last export, parsed and written
+again with indentation; nothing added or removed); clicks.txt is each thing act of the known phase, where it was pressed.
+
+Rerun on both pages on 2026-12-20 (the same seed and session, Playwright's Chromium).
+
+On 5826d9b0 (where Task AO's fresh draw met it):
+- acts[9]  split       thing {"key": K}, K = th:at:object-type-attribute~1scan-event-1~1a-b-c-10. Split… was pressed on
+                       K's own block (known from the previous SDD) in section Reply c6ed6cf4.
+- acts[10] merge       things [{"key": K}, {"report": c6ed6cf4…, "id": "t4"}]. Merge with… was pressed on K's block, choice t4.
+                       After it the split's block reads `Split from t4` (data-split-from t4).
+- acts[17] clearSplit  thing {"key": K}, "clears": 9. Clear decision was pressed on that `Split from t4` block.
+
+The judge's model (Task AO's harness) expected acts[17] to name {"report": c6ed6cf4…, "id": "t4"}: it took the block's
+label at the time of the clear (`Split from t4`) for the thing split, and so read the split as a split of t4. That was the
+model's error. The Split act it clears (acts[9]) names K, the thing of the block where Split… was pressed, and acts[17]
+names the same thing. The model's check failed it twice because the same act was judged at two exports.
+
+On ff4167b8 the session takes another path from step known 2 (the Merge dialog now lists other sections' things, so the
+same draw picks t3), but the same shape recurs: the split on K's block (acts[9], {"key": K}), the merge of K with t3
+(acts[10]), and Clear decision on the split (acts[21], {"key": K}, "clears": 9). The session does not fail there on any
+act clause, and the Task AP check of T2 (a clearSplit names the Split act it clears and that act's thing) passes 4 of 4.

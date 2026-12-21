@@ -1,0 +1,18 @@
+== page 5826d9b0: session judge-ao-5826d9b0/V-O/103, known phase (a rerun with the session's own saved SDD as the previous SDD; name typed: Eve <b>x</b>)
+step known 0: in section Reply c6ed6cf4, on the block of the known thing th:at:object-type-attribute~1scan-event-1~1a-b-c-10 (Known from the previous SDD; class cco:ont00000614 (Mass)), pressed Split…; in the Split dialog checked ['at:object-type-attribute~1laptop-0~1capacity-gb-2-6'], then Split
+step known 2: in section Reply c6ed6cf4, on the block of the known thing th:at:object-type-attribute~1scan-event-1~1a-b-c-10 (Known from the previous SDD; class cco:ont00000614 (Mass)), pressed Merge with…; in the Merge dialog chose the choice whose thing is t4, then Merge
+step known 3: in section Reply 8d03a36c, on the block of t4 `an organizational unit (Mass)`, pressed Reject thing
+step known 5: in section Reply c6ed6cf4, on the block `Split from t4` (data-split-from t4), pressed Clear decision
+step known 7: in section Reply 8eb2b8ea, on the block of t4 `an organizational unit (Mass)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1scan-event-1~1label-18', 'at:object-type-attribute~1scan-event-1~1start-2-16', 'at:object-type-attribute~1scan-event-1~1notes-12', 'at:object-type-attribute~1scan-event-1~1cost-center-3-14'], then Split
+step known 8: in section Reply 8eb2b8ea, on the block `Split from t4` (data-split-from t4), pressed Clear decision
+step known 9: in section Reply 8eb2b8ea, on the block of t4 `an organizational unit (Mass)`, pressed Merge with…; in the Merge dialog chose the choice whose thing is t2, then Merge
+
+== page ff4167b8: session judge-ao-5826d9b0/V-O/103, known phase (a rerun with the session's own saved SDD as the previous SDD; name typed: Eve <b>x</b>)
+step known 0: in section Reply 829f0723, on the block of the known thing th:at:object-type-attribute~1scan-event-1~1a-b-c-10 (Known from the previous SDD; class cco:ont00000614 (Mass)), pressed Split…; in the Split dialog checked ['at:object-type-attribute~1laptop-0~1capacity-gb-2-6'], then Split
+step known 2: in section Reply 829f0723, on the block of the known thing th:at:object-type-attribute~1scan-event-1~1a-b-c-10 (Known from the previous SDD; class cco:ont00000614 (Mass)), pressed Merge with…; in the Merge dialog chose the choice whose thing is t3, then Merge
+step known 3: in section Reply 27fae16b, on the block of t4 `an organizational unit (Mass)`, pressed Reject thing
+step known 4: in section Reply 829f0723, on the block of the known thing th:at:object-type-attribute~1scan-event-1~1a-b-c-10 (Known from the previous SDD; class cco:ont00000614 (Mass)), pressed Reject thing
+step known 5: in section Reply 829f0723, on the block `Split from th:at:object-type-attribute~1scan-event-1~1a-b-c-10` (data-split-from th:at:object-type-attribute~1scan-event-1~1a-b-c-10), pressed Clear decision
+step known 7: in section Reply 6bf1b56f, on the block of t4 `an organizational unit (Mass)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1scan-event-1~1label-18', 'at:object-type-attribute~1scan-event-1~1start-2-16', 'at:object-type-attribute~1scan-event-1~1notes-12', 'at:object-type-attribute~1scan-event-1~1cost-center-3-14'], then Split
+step known 8: in section Reply 6bf1b56f, on the block `Split from t4` (data-split-from t4), pressed Clear decision
+step known 9: in section Reply 6bf1b56f, on the block of t4 `an organizational unit (Mass)`, pressed Merge with…; in the Merge dialog chose the choice whose thing is th:at:object-type-attribute~1scan-event-1~1a-b-c-10, then Merge
