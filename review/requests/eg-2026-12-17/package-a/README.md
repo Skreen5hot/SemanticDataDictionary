@@ -137,6 +137,8 @@ and is tracked apart. OS-13 stays open until the results establish compatibility
 ## Waiting on
 
 - **The enterprise:** results of the consumer pack, relayed by Aaron, the sole enterprise liaison. Its turnaround is
-  tracked apart from SDD's effort.
+  tracked apart from SDD's effort. The pack was released for pull on 2026-12-22 with [COVER-NOTE.md](COVER-NOTE.md);
+  turnaround counts from that date. A fresh `git clone` with `core.autocrlf=true` and GitHub's branch ZIP were both
+  checked that day and reproduce the pack hash.
 - **From NSC:** nothing new. The joint-work notice (discussion 35) is announced and awaiting their reply; SDD sends
   nothing more meanwhile.
