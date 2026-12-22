@@ -1,0 +1,19 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "PromptSet",
+  "skeletonSha256": "17bfe0de1aad68d27f47863ff1fdd52c94ae1fcbd719eaf8945217c8377588f6",
+  "previousSddSha256": null,
+  "round": 1,
+  "budget": 200000,
+  "maxLines": 120,
+  "prompts": [
+    {
+      "batch": "1/1",
+      "file": "prompt-1-of-1.txt",
+      "bytes": 69426,
+      "lines": 9,
+      "sha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7"
+    }
+  ],
+  "warnings": []
+}
