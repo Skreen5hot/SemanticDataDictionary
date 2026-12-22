@@ -81,6 +81,9 @@ product owner's decision and is not proposed.
 
 ### Confirmed estimate and assumptions
 
+*Superseded on 2026-12-22 for the pilot range, now 8-10 working weeks (`DIRECTION-2026-12-22b.md`). The text
+below is kept as written.*
+
 - **2–3 working days, package A.** SDD-side demonstration from today. The consumer check (OS-13) needs the Python
   stand-in; its clock starts when that is supplied.
 - **1–2 working weeks, first focused improvements (B).** One format revision, through the usual specification,

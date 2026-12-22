@@ -10,19 +10,28 @@ SHA-256 `19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`. Keep
 
 ## 1. Enterprise estimate to share
 
-> We can demonstrate what the released v3.0.0 already supports within 2-3 working days of kickoff and receipt of
-> the publisher/consumer interface. The first focused improvements are a 1-2 working-week increment. For a
-> coordinated end-to-end pilot of the agreed NSC extensions and SDD enhancements, use a provisional planning
-> envelope of 6-8 working weeks. This includes independent verification, one enterprise UAT/correction cycle and
-> integration contingency. It assumes NSC and NSC-GEN work in parallel and provide an agreed producer/validator
-> build early enough for SDD integration. We will confirm scope, dependencies and dates after the initial assessment
-> and the NSC team's estimate. A general OWL reasoner, unbounded multi-target redesign, optional expert-editing UI
-> and enterprise production rollout are not included in that envelope.
+> We can demonstrate what the released v3.0.0 already supports within 2-3 working days of kickoff. The first
+> targeted consumer compatibility pack is ready; the enterprise runs it in its own environment, and its turnaround
+> is tracked separately. The first focused improvements are a 1-2 working-week increment that does not wait for
+> upstream work. For a coordinated end-to-end pilot of the agreed NSC extensions and SDD enhancements, use a
+> provisional planning range of 8-10 working weeks, pending NSC's three-day assessment and NSC-GEN's estimate. This
+> includes independent verification, one enterprise UAT/correction cycle and integration contingency. The ingestion
+> work starts only when the extended contract is agreed and a compatible producer and validator are both built; NSC's
+> provisional estimate for a first validator alone is 3-4 working weeks from kickoff. We will confirm scope,
+> dependencies and dates after those estimates. A general OWL reasoner, unbounded multi-target redesign, relations
+> between two things neither of which is a record's subject, optional expert-editing UI and enterprise production
+> rollout are not included in that range.
+
+*Revised 2026-12-22 (`review/requests/eg-2026-12-17/DIRECTION-2026-12-22b.md`), on NSC's answer
+`NSC-SDD-2026-12-22-evidence-graph-joint-work-answer`: the earlier 6-8-week envelope assumed an upstream producer
+and validator by the end of week 2. That assumption is withdrawn.*
 
 Working weeks do not imply a particular holiday calendar or team availability. No calendar completion date is
 promised here. The product owner and NSC lead confirm actual kickoff, capacity and dependencies before a date is
 given to the enterprise. If the enterprise requires a production reasoning component or broad multi-target model
-in its first pilot, rebaseline the estimate after choosing those designs.
+in its first pilot, rebaseline the estimate after choosing those designs. Relations between two non-record referents
+(such as board to project, G1) are a separately scoped and estimated gap: if the enterprise requires that capability
+for pilot acceptance, bring back its impact before the pilot estimate is confirmed.
 
 ## 2. Evidence behind the forecast
 
@@ -34,7 +43,7 @@ in its first pilot, rebaseline the estimate after choosing those designs.
 | Multiline boundary review and permanent producer-output witnesses on 2026-12-10 | `16c0be1`, `55ac58f` | A small agreed boundary change is far smaller than a new contract model; real producer output is still needed |
 
 Do not infer effort from commit counts or equate round-the-clock agent work with normal enterprise working days.
-The 6-8-week envelope allows several reviewed increments and coordination rather than extrapolating a core-only
+The 8-10-week range allows several reviewed increments and coordination rather than extrapolating a core-only
 build. It is an initial range. Record actual milestone elapsed time and revise the remaining forecast at each gate.
 
 ## 3. Work packages
@@ -47,11 +56,31 @@ implementation stream with independent generator/judge support, and a separate N
 |---|---|---|---|
 | A: baseline and examples | Demonstrate job-title/role, project/board URL and Agent/application mappings on v3; test consumption of format 4 by enterprise-run testing: a frozen consumer pack (synthetic CSV, NSC, saved SDD, checksums, instructions, numbered queries, expected results, proposed projection contract) run by the enterprise inside its own environment, returning graph output or query results with the pack hash and publisher build identifier. This is open item OS-13 of the v3.0.0 release, which stays open until the results establish compatibility or document the remaining gaps; produce a confirmed gap list | SDD and Evidence Graph; the enterprise runs the pack. No proprietary implementation access is required | Pack preparation: 2-3 working days (SDD). Enterprise turnaround: tracked separately, not SDD effort |
 | B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks. Both change replayed bytes (CheckReport v4 enumerates its warning codes; the re-pin changes temporal datatypes and admission), so B ships as one coordinated format revision with v3.0.0's engine pinned for replay. Its affected artifact versions and migration paths are specified before implementation | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
-| C: authoritative source contract | Decide reuse of normalization, derivation lineage, part-established records, source-specific attributes, same-observation alignment, external references, composite matching and identity recipe; build NSC-VAL/NSC-GEN and supply real outputs | NSC leads, with NSC-GEN and Evidence Graph; SDD reviews consumer impact | NSC/NSC-GEN to estimate; availability by the end of week 2 is a planning assumption, not their commitment |
-| D: ingestion and external semantic context | Inventory the complete agreed contract; pin accepted target SDDs; check both endpoints and preserve bindings through final save; no identity equivalence | SDD after agreed NSC shape and built producer fixtures | 6-10 working days |
+| C: authoritative source contract | Decide reuse of normalization, derivation lineage, part-established records, source-specific attributes, same-observation alignment, external references, composite matching and identity recipe; build NSC-VAL/NSC-GEN and supply real outputs | NSC leads, with NSC-GEN and Evidence Graph; SDD reviews consumer impact | NSC: step 1 assessment, three working days from 2026-12-22; a first draft.4 validator provisionally 3-4 working weeks from kickoff, reviewed at the end of step 1. NSC-GEN: not yet estimated. Neither is a commitment |
+| D: ingestion and external semantic context | Inventory the complete agreed contract; pin accepted target SDDs; check both endpoints and preserve bindings through final save; no identity equivalence | SDD, after an agreed contract and a compatible built producer/validator combination (NSC-GEN's output accepted by the matching validator); the validator alone does not unblock D | 6-10 working days after that gate |
 | E: qualifications and unresolved evidence | Versioned human qualifications, unresolved reasons/source links and an agreed publisher policy; preserve explicit acceptance and historical evidence | SDD and Evidence Graph; settle representation and migration first | 4-7 working days |
 | F: bounded reasoning assessment | Reproduce shared positive/negative controls; propose profile, evidence inputs, tool/human result distinctions and integration contract | Ontology support and SDD, with Evidence Graph | 3-5 working days; production reasoner integration estimated separately after review |
 | G: joint pilot and release | Independently checked real producer output, consumer replay, focused enterprise UAT, one correction cycle, frozen release and hashes | All teams; enterprise reviewer available | 4-6 working days after component gates |
+
+### Dependency schedule (provisional, revised 2026-12-22)
+
+Working weeks from kickoff (2026-12-22 = week 1, day 1). The ranges are planning ranges, not dates. Upstream
+ranges are the other teams' own estimates, and none is a commitment.
+
+| Track | Work | When | Depends on |
+|---|---|---|---|
+| A | v3 demonstrations, frozen consumer pack v1, confirmed gap list | Week 1 (the pack is frozen) | Nothing upstream |
+| A, enterprise | Run the pack; return the graph or the query results | Tracked separately from SDD effort | Aaron sends the pack; the enterprise's turnaround. OS-13 stays open until the evidence returns |
+| B | One coordinated format revision: unchecked findings, OS-9, validator 1.1.1, pinned v3 replay. Versions and migration specified first | Weeks 1-3; first increment 1-2 working weeks of effort | Nothing upstream (NSC-VAL v0.3.3 is built). Continues independently |
+| C, NSC | Step 1: draft.3 controls and a gap list | Days 1-3 | Evidence Graph's scenarios as supplied |
+| C, NSC | Decisions D24+, then the first draft.4 validator | Provisionally to the end of week 3-4 | The architect's decisions on step 1 |
+| C, NSC-GEN | Producer for draft.4 (R9 and the needed members) | Not yet estimated | The R7/R8 members agreed |
+| C, Evidence Graph | Confirm the expected execution tables | Before any of them becomes a witness | Aaron takes the proposed corrections and questions to Evidence Graph |
+| E, F | E's representation design (with G1's minimal proposal and estimate); F's reasoning assessment | Weeks 2-4, beside C | Product-owner decisions; G1 is assessed here, not built |
+| **Gate D** | **An agreed contract, and a compatible built producer and validator** | Earliest about week 4-5, if NSC-GEN follows the validator closely | C complete. The validator alone does not open this gate |
+| D, E | The shared format revision: ingestion of the agreed contract, and qualifications | 6-10 working days after gate D | Gate D; mockup review first |
+| G | Joint pilot: real producer output, consumer replay, enterprise UAT, one correction cycle, release | 4-6 working days after D/E | All component gates |
+| Total | Provisional coordinated pilot | **8-10 working weeks** | Confirmed after NSC's step 1 and NSC-GEN's estimate. An enterprise requirement for G1 brings its impact back first |
 
 ### Coordination assumptions and schedule changes
 
@@ -61,7 +90,8 @@ implementation stream with independent generator/judge support, and a separate N
 - The initial envelope assumes approximately one agreed contract revision, one SDD representation decision round,
   timely answers and one enterprise UAT/correction cycle. Further changes are re-estimated explicitly.
 - Delayed upstream output shifts dependent milestones; report the dependency and revised date rather than counting
-  waiting time as completed SDD implementation. Escalate an unavailable week-2 producer milestone at the day-3 gate.
+  waiting time as completed SDD implementation. Review the range at the end of NSC's step 1
+  and again when NSC-GEN gives its estimate; report a slip of the producer/validator gate as a dependency change.
 - Plan D's and E's format changes as one shared revision, not two migrations, its affected artifact versions and
   migration paths specified before implementation.
 - G1, relations between two things neither of which is a record type's referent (package A), is a confirmed SDD
