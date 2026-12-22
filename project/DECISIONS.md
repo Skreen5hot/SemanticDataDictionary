@@ -379,3 +379,37 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.
+
+## ADR-012: Evidence Graph enhancement intake and coordinated planning
+
+**Date:** 2026-12-22. **Status:** accepted for correction, recording, coordination and planning by Aaron Damiano,
+the product owner. Recorded by Codex, an OpenAI agent, at his direction.
+
+**Inputs:** `EG-SDD-2026-12-21-enhancement-request` and the forwarded notice
+`EG-SDD-2026-12-21-nsc-companion-request`. Their supplied originals are preserved byte for byte in the local
+communications record, sourced from `review/requests/eg-2026-12-17/original/` at archive commit `03f3b90`.
+
+**Decision:** accept the review recommendations, correct the two request documents as separate v0.3 revisions,
+record the supplied originals, and publish the SDD coordination request
+`SDD-NSC-2026-12-22-evidence-graph-joint-work`. Aaron shares the corrected NSC request separately. NSC should have
+read access to the corrected SDD companion and shared examples; no write access or private enterprise data is
+required for this coordination.
+
+Rebase on released SDD v3.0.0 before proposing another broad model change. First demonstrate the semantic-targeting
+examples and verify the publisher/Python stand-in consumes SDD format 4. Start joint NSC scoping in parallel with
+the bounded SDD improvements (unchecked domain/range reporting and OS-9 with the validator re-pin).
+
+NSC owns structure, source-record identity, derivation and structural references; SDD owns semantic mapping and
+acceptance; the executor/publisher applies them to observations and preserves evidence. Keep one authoritative NSC,
+separate structural owner from semantic target, and do not infer real-world identity from equal source keys.
+Human qualifications need an explicit publication policy. Instance capability facts require evidence and approved
+rules. Broad reasoning integration and single-field multi-target changes need a reviewed profile/model and version
+strategy before implementation.
+
+**Plan and estimate:** `project/EG-ENHANCEMENT-PLAN.md` records a 2-3-working-day initial assessment, a 1-2-week
+focused increment and a provisional 6-8-working-week joint pilot envelope. The latter depends on agreed scope,
+upstream output and enterprise reviewer availability. NSC/NSC-GEN have made no delivery commitment; obtain their
+estimate before promising calendar dates. Confirm scope and the remaining forecast at the initial gate.
+
+This authorizes the intake and public coordination, not implementation of every requested feature. Each code or
+format change follows the usual specification, independent generator/judge, compatibility and review process.

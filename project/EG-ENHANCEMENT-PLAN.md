@@ -1,0 +1,124 @@
+# Evidence Graph: coordinated enhancement plan and planning estimate
+
+2026-12-22. Prepared by Codex, an OpenAI agent, at Aaron Damiano's direction.
+
+**State:** approved for intake, compatibility assessment, coordination and planning. This document is a forecast
+for review, not a commitment by NSC or NSC-GEN and not authority to implement every proposed feature.
+
+**Baseline:** SDD v3.0.0 (`188c8e6`), service/operator specifications v1.0, SDD format 4. The released HTML has
+SHA-256 `19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`. Keep that release unchanged.
+
+## 1. Enterprise estimate to share
+
+> We can demonstrate what the released v3.0.0 already supports within 2-3 working days of kickoff and receipt of
+> the publisher/consumer interface. The first focused improvements are a 1-2 working-week increment. For a
+> coordinated end-to-end pilot of the agreed NSC extensions and SDD enhancements, use a provisional planning
+> envelope of 6-8 working weeks. This includes independent verification, one enterprise UAT/correction cycle and
+> integration contingency. It assumes NSC and NSC-GEN work in parallel and provide an agreed producer/validator
+> build early enough for SDD integration. We will confirm scope, dependencies and dates after the initial assessment
+> and the NSC team's estimate. A general OWL reasoner, unbounded multi-target redesign, optional expert-editing UI
+> and enterprise production rollout are not included in that envelope.
+
+Working weeks do not imply a particular holiday calendar or team availability. No calendar completion date is
+promised here. The product owner and NSC lead confirm actual kickoff, capacity and dependencies before a date is
+given to the enterprise. If the enterprise requires a production reasoning component or broad multi-target model
+in its first pilot, rebaseline the estimate after choosing those designs.
+
+## 2. Evidence behind the forecast
+
+| Observed delivery | Evidence | What the estimate learns from it |
+|---|---|---|
+| V3 specification work present on 2026-12-11; release on 2026-12-21 | `bffd8d4`, `188c8e6` | Approximately ten calendar days for a substantial reviewed increment; this is elapsed time, not person-days |
+| M3 service integration on 2026-12-12 | `2e833df`, `758f7cb` | A core build can finish well before the complete operator experience and release |
+| First green v3 candidate on 2026-12-17; release on 2026-12-21 | `9c48972`, `188c8e6` | Reserve time after green automation for user clarity, independent-model corrections and release closure |
+| Multiline boundary review and permanent producer-output witnesses on 2026-12-10 | `16c0be1`, `55ac58f` | A small agreed boundary change is far smaller than a new contract model; real producer output is still needed |
+
+Do not infer effort from commit counts or equate round-the-clock agent work with normal enterprise working days.
+The 6-8-week envelope allows several reviewed increments and coordination rather than extrapolating a core-only
+build. It is an initial range. Record actual milestone elapsed time and revise the remaining forecast at each gate.
+
+## 3. Work packages
+
+Ranges below include the package's own tests and independent review. They are planning ranges, not promises.
+Some work can overlap upstream coordination; summing all maximums is not a calendar schedule. Assume one SDD
+implementation stream with independent generator/judge support, and a separate NSC/NSC-GEN stream.
+
+| Package | Deliverable and exit | Owner/dependency | Planning range |
+|---|---|---|---|
+| A: baseline and examples | Demonstrate job-title/role, project/board URL and parsed-code mapping templates on v3; inspect publisher/Python stand-in consumption of format 4; produce a confirmed gap list | SDD and Evidence Graph; access to the consumer interface and examples | 2-3 working days |
+| B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
+| C: authoritative source contract | Decide reuse of normalization, derivation lineage, part-established records, source-specific attributes, same-observation alignment, external references, composite matching and identity recipe; build NSC-VAL/NSC-GEN and supply real outputs | NSC leads, with NSC-GEN and Evidence Graph; SDD reviews consumer impact | NSC/NSC-GEN to estimate; availability by the end of week 2 is a planning assumption, not their commitment |
+| D: ingestion and external semantic context | Inventory the complete agreed contract; pin accepted target SDDs; check both endpoints and preserve bindings through final save; no identity equivalence | SDD after agreed NSC shape and built producer fixtures | 6-10 working days |
+| E: qualifications and unresolved evidence | Versioned human qualifications, unresolved reasons/source links and an agreed publisher policy; preserve explicit acceptance and historical evidence | SDD and Evidence Graph; settle representation and migration first | 4-7 working days |
+| F: bounded reasoning assessment | Reproduce shared positive/negative controls; propose profile, evidence inputs, tool/human result distinctions and integration contract | Ontology support and SDD, with Evidence Graph | 3-5 working days; production reasoner integration estimated separately after review |
+| G: joint pilot and release | Independently checked real producer output, consumer replay, focused enterprise UAT, one correction cycle, frozen release and hashes | All teams; enterprise reviewer available | 4-6 working days after component gates |
+
+### Coordination assumptions and schedule changes
+
+- A and the start of C run together. B does not wait for a new NSC schema: its temporal dependency already exists.
+- E's design and F's assessment can progress while upstream decisions are pending. D waits for an agreed, built
+  producer/validator combination; spec-text fixtures alone are insufficient for its final compatibility gate.
+- The initial envelope assumes approximately one agreed contract revision, one SDD representation decision round,
+  timely answers and one enterprise UAT/correction cycle. Further changes are re-estimated explicitly.
+- Delayed upstream output shifts dependent milestones; report the dependency and revised date rather than counting
+  waiting time as completed SDD implementation. Escalate an unavailable week-2 producer milestone at the day-3 gate.
+- Each weekly update names a pinned usable candidate, completed acceptance criteria, blockers and changed estimate.
+  Run affected checks during a package and the required gates on its final candidate; avoid whole-UAT repetition
+  when the evidence shows the affected steps only.
+
+## 4. Decisions at the initial gate
+
+1. Does one field genuinely need several simultaneous semantic targets, or do separate fields describing separate
+   things meet the user's need? If a wider model is required, approve its version/migration design and re-estimate.
+2. Which supplied constructs are already expressible with normalization, existing identity and references? Keep one
+   authoritative NSC and standard locators. Produce conforming positive controls before negative extension tests.
+3. Define canonical identity serialization, namespace, source-record assurance and the precise meaning of
+   same-observation across collections and derived parts. Do not infer real-world identity from equal names.
+4. Define external contract pins and distinguish byte hashes from canonical contract digests. Keep semantic classes
+   in accepted SDD context, not in the structural NSC. A missing context is unchecked, not established compatibility.
+5. Agree a qualification/unresolved-evidence representation and what the publisher may assert. A note does not weaken
+   an ordinary RDF predicate. Do not manufacture capability assertions or predicates to satisfy validation.
+6. Confirm the reasoning profile and the boundary between machine evidence and human interpretation. Use explicit
+   unchecked diagnostics for the first increment; production reasoning integration is a separately estimated choice.
+7. Obtain NSC/NSC-GEN ownership and dates, identify the Python RML stand-in and its version, and agree enterprise
+   reviewer availability. P3 expert correction is an adjacent backlog assessment, not automatically an implementation
+   requirement of this plan.
+
+## 5. Acceptance and compatibility
+
+- Preserve the original requests and publish corrections as separate reviewed revisions. Keep requester-reported
+  evidence distinct from checks reproduced by SDD. The reviewed originals/changes are linked below.
+- Fix whitespace-sensitive expected results and diagnostic totals before turning them into executable witnesses.
+  Specify owner-specific same-observation references, absence counts and independent positive controls.
+- NSC-GEN produces the real contract, NSC-VAL validates it and SDD inventories/proposes the full agreed content.
+  No reduced second NSC, silent dropping of required constructs or source-owner rewriting.
+- Test derived part order/lineage, empty versus unresolved outcomes, source-specific contributions, composite and
+  external matches, unsupported versions and mismatched pins. Preserve the raw original evidence in the executor.
+- Keep class-level mapping templates distinct from per-observation execution. Confirm the Python stand-in/publisher
+  reads `things`, `about` and `role` instead of using structural owner as the semantic target.
+- Temporal adoption checks stricter enum admission, actual producer forms (including Jira offset spelling) and
+  consumer compatibility. The validator does not validate the whole source dataset.
+- Final acceptance checks all mappings/contexts against the SDD actually saved, including decisions across replies;
+  newly structured mappings do not acquire historical acceptance automatically. Existing eligible carry remains.
+- Qualification notes, unresolved reasons and authorship survive export and publication under the agreed policy.
+- Pin ontology, validator, producer and reasoning profile. Keep existing artifacts/replay deterministic and establish
+  an explicit format migration before changing strict schemas or prompt/work formats.
+
+## 6. Backlog priorities
+
+Advance the v3 compatibility demonstration, unchecked findings and OS-9; start joint NSC scoping now. Assess P3 manual
+expert correction with human qualifications because the requester already has expert-reviewed interpretations.
+Keep raw-data intake, workbench folder ownership, Jira-reader retirement, general merge-label editing and unrelated
+presentation work separately governed. Do not interpret this plan as approval to implement those items.
+
+## 7. Inputs and communication
+
+- Original and reviewed requests: `review/requests/eg-2026-12-17/`.
+- Corrections and verification limits: `review/requests/eg-2026-12-17/CHANGES-v0.3.md`.
+- Incoming request: `EG-SDD-2026-12-21-enhancement-request` (forwarded NSC companion recorded separately).
+- Public coordination: `SDD-NSC-2026-12-22-evidence-graph-joint-work`.
+- Product-owner decision: `project/DECISIONS.md`, ADR-012.
+
+NSC needs read access to both corrected requests and the boundary/acceptance proposal. Write access to the SDD
+repository and private enterprise data are unnecessary. Aaron shares the corrected NSC request separately; SDD's
+notice supplies immutable links to the corrected SDD companion and the coordination inputs.
