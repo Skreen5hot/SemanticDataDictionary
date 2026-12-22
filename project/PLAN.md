@@ -54,8 +54,8 @@ sent.
 ## Current next steps (2026-12-22)
 
 1. Check the board for messages addressed to SDD and record newly received messages.
-2. Follow [the Evidence Graph enhancement plan](EG-ENHANCEMENT-PLAN.md): demonstrate current v3 targeting and verify
-   the publisher/Python stand-in reads SDD format 4 before treating delivered features as new work.
+2. Follow [the Evidence Graph enhancement plan](EG-ENHANCEMENT-PLAN.md): demonstrate current v3 targeting and verify,
+   by enterprise-run testing of a frozen consumer pack, that the publisher reads SDD format 4 before treating delivered features as new work.
 3. Coordinate the source-contract gaps with NSC and NSC-GEN using the corrected v0.3 requests and the public message
    `SDD-NSC-2026-12-22-evidence-graph-joint-work`. Their scope and delivery dates remain to be agreed.
 4. Scope the focused unchecked-domain/range and OS-9/validator changes, with the existing compatibility checks.
@@ -80,7 +80,7 @@ The v2 pilot is complete. This table separates delivered work from open backlog.
 | **N-6: retire the Jira reader** | Only after a Jira-to-NSC producer exists (R3) | NSC-GEN: fits, not scheduled |
 | **R2** | NSC-GEN writing contracts into a project's `normalized/` | Held by NSC-GEN until the workbench decides who writes to projects |
 | **R4, R6, R7** | NSC gaps: type hierarchy, source scope, entity-level `sourceId` | NSC, accepted for later editions (R6 answered: `contractId` is the source scope) |
-| **R9** | When RML applies null-equivalents, and whether the Python stand-in/publisher correctly consumes SDD format 4 targeting and roles | Consumer compatibility assessment in Evidence Graph package A; implementation ownership stays with RML/publisher |
+| **R9** | When RML applies null-equivalents, and whether the publisher correctly consumes SDD format 4 targeting, roles and relations (OS-13) | Enterprise-run testing of package A's consumer pack; no proprietary implementation access; implementation ownership stays with RML/publisher |
 | **OS-7** | Independent verification of `tools/citations.mjs` | Built and mutation-tested; independent check pending |
 | **Domain and range from Ontology-Template** | OT's property files are on its `main` (`037e464`), unreleased; SDD still derives domain and range from `vendor/cco-upstream/` | An OT release, then a re-pin |
 
