@@ -45,8 +45,8 @@ implementation stream with independent generator/judge support, and a separate N
 
 | Package | Deliverable and exit | Owner/dependency | Planning range |
 |---|---|---|---|
-| A: baseline and examples | Demonstrate job-title/role, project/board URL and parsed-code mapping templates on v3; inspect publisher/Python stand-in consumption of format 4; produce a confirmed gap list | SDD and Evidence Graph; access to the consumer interface and examples | 2-3 working days |
-| B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
+| A: baseline and examples | Demonstrate job-title/role, project/board URL and parsed-code mapping templates on v3; inspect publisher/Python stand-in consumption of format 4 (this is open item OS-13 of the v3.0.0 release, which A closes or re-scopes); produce a confirmed gap list | SDD and Evidence Graph; access to the consumer interface and examples | 2-3 working days |
+| B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks. Both change replayed bytes (CheckReport v4 enumerates its warning codes; the re-pin changes temporal datatypes and admission), so B ships as one format revision with v3.0.0's engine pinned for replay | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
 | C: authoritative source contract | Decide reuse of normalization, derivation lineage, part-established records, source-specific attributes, same-observation alignment, external references, composite matching and identity recipe; build NSC-VAL/NSC-GEN and supply real outputs | NSC leads, with NSC-GEN and Evidence Graph; SDD reviews consumer impact | NSC/NSC-GEN to estimate; availability by the end of week 2 is a planning assumption, not their commitment |
 | D: ingestion and external semantic context | Inventory the complete agreed contract; pin accepted target SDDs; check both endpoints and preserve bindings through final save; no identity equivalence | SDD after agreed NSC shape and built producer fixtures | 6-10 working days |
 | E: qualifications and unresolved evidence | Versioned human qualifications, unresolved reasons/source links and an agreed publisher policy; preserve explicit acceptance and historical evidence | SDD and Evidence Graph; settle representation and migration first | 4-7 working days |
@@ -62,6 +62,10 @@ implementation stream with independent generator/judge support, and a separate N
   timely answers and one enterprise UAT/correction cycle. Further changes are re-estimated explicitly.
 - Delayed upstream output shifts dependent milestones; report the dependency and revised date rather than counting
   waiting time as completed SDD implementation. Escalate an unavailable week-2 producer milestone at the day-3 gate.
+- Plan D's and E's format changes as one revision, not two migrations. Each page-changing package (B, D, E) gets
+  the product owner's review of a mockup before it is built, as v3 did at UAT-1; v3 needed three UAT rounds and four
+  decision rounds between its first green candidate and release, so more than one correction cycle per package
+  draws on the contingency and is reported.
 - Each weekly update names a pinned usable candidate, completed acceptance criteria, blockers and changed estimate.
   Run affected checks during a package and the required gates on its final candidate; avoid whole-UAT repetition
   when the evidence shows the affected steps only.
