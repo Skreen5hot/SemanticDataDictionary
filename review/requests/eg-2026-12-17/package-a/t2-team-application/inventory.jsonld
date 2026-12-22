@@ -1,0 +1,151 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "ecc19ee4250fd554412b266b96608784ba2e9100563fa8682689a1389a200dfe",
+    "contractId": "nsc:example:team-apps",
+    "contractSha256": "e13bb913152e9b66c7dd7db1740b2cd23e75dc100a06e33bf0bc0a34ea6d3072",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#",
+      "name": "Usage",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#",
+          "language": "rows",
+          "expression": "*",
+          "artifact": {
+            "id": "art:source",
+            "name": "team-apps.csv",
+            "mediaType": "text/csv"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:#/usage_id"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null,
+      "itemSha256": "0012dda300809030c0d1dc9dfc3426c7c127fa28f0312a4819a18953ca5622f7"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/usage_id",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "usage_id",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "usage_id",
+        "confidence": "observed"
+      },
+      "itemSha256": "9ad48033321899ba1d4ad13952ccbdd83d6ea8a83617dd38107ffc9299d3420c"
+    },
+    {
+      "key": "att:#/team",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "team",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "team",
+        "confidence": "observed"
+      },
+      "itemSha256": "99e136eb6da7bb8ced66a12741b36e23fe872f4052a2b15c550ddf7210bb9306"
+    },
+    {
+      "key": "att:#/capability",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "capability",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "capability",
+        "confidence": "observed"
+      },
+      "itemSha256": "a5ee98ab6b6af92c4b97da13cfa390b14fa50fbdc756df508a1469cf8a773eda"
+    },
+    {
+      "key": "att:#/application",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "application",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "application",
+        "confidence": "observed"
+      },
+      "itemSha256": "7e7c53c6b9383c485d299c27403ee5b5819b32c729aef1b0a1acf90d1370b66b"
+    },
+    {
+      "key": "att:#/usage_note",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "usage_note",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "usage_note",
+        "confidence": "observed"
+      },
+      "itemSha256": "4b466ad42d77ad9f0ae2d692a8f90aee4deed80da2a43fca9e142c3fc3925a62"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#"
+    }
+  ],
+  "errors": []
+}

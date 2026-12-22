@@ -1,0 +1,7 @@
+# Q09 (no invented relation): No direct edge between the record's subject and the team, for which no relation was chosen
+# Expected: false
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?v cco:ont00001765 ?v_t . FILTER(str(?v_t) = "Platform Team") ?v cco:ont00001916 ?team . ?v sddp:inRecord ?r . ?r cco:ont00001808 ?s . FILTER(?team != ?s) { ?s ?p ?team } UNION { ?team ?p ?s } }

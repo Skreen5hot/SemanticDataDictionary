@@ -1,0 +1,7 @@
+# Q11 (informational: identity): Equal team names in two records designate one node (identity inferred from equal names)
+# Expected: false
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?a cco:ont00001765 ?a_t . FILTER(str(?a_t) = "Platform Team") ?a cco:ont00001916 ?x . ?a sddp:inRecord ?r1 . ?b cco:ont00001765 ?b_t . FILTER(str(?b_t) = "Platform Team") ?b cco:ont00001916 ?x . ?b sddp:inRecord ?r2 . FILTER(?r1 != ?r2) }

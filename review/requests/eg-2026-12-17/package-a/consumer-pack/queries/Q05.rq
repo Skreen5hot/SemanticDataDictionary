@@ -1,0 +1,7 @@
+# Q05 (board/project targets): The project name designates the project, an Act
+# Expected: true
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?v cco:ont00001765 ?v_t . FILTER(str(?v_t) = "Ledger Migration") ?v cco:ont00001916 ?x . ?x rdf:type cco:ont00000005 . }

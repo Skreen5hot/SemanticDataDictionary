@@ -1,0 +1,7 @@
+# Q06 (board/project targets): The board URL and the project name never designate the same node
+# Expected: false
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?u cco:ont00001765 ?u_t . FILTER(str(?u_t) = "https://boards.example.org/b/ledger") ?u cco:ont00001916 ?x . ?p cco:ont00001765 ?p_t . FILTER(str(?p_t) = "Ledger Migration") ?p cco:ont00001916 ?x . }

@@ -1,0 +1,294 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "ecc19ee4250fd554412b266b96608784ba2e9100563fa8682689a1389a200dfe",
+    "contractId": "nsc:example:team-apps",
+    "contractSha256": "e13bb913152e9b66c7dd7db1740b2cd23e75dc100a06e33bf0bc0a34ea6d3072",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready",
+    "inventorySha256": "2414fc189a185c3a6938868c941375cd45e4be4f8e07a6680299b5671bdcbaf1"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ent:#",
+      "class": "cco:ont00000300",
+      "label": "the team",
+      "evidence": [
+        "att:#/team",
+        "ent:#"
+      ],
+      "rationale": "Each row records a team's use of an application; the team is a group of people. Nothing in the source states it is an organization.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/application",
+      "class": "cco:ont00000965",
+      "label": "the application",
+      "evidence": [
+        "att:#/application"
+      ],
+      "rationale": "The application is software; CCO 2.0 in this catalogue has no Software class, and software is directive information content (it prescribes what a computer does).",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      },
+      "confirmation": {
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "th:att:#/capability",
+      "class": "cco:ont00001379",
+      "label": "the team's capability",
+      "evidence": [
+        "att:#/capability"
+      ],
+      "rationale": "Values such as Data stewardship name a capability the team has.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "source": {
+        "name": "Usage",
+        "itemSha256": "0012dda300809030c0d1dc9dfc3426c7c127fa28f0312a4819a18953ca5622f7"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000300",
+      "rationale": "Each record describes a team and an application it uses.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/usage_id",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "usage_id",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "9ad48033321899ba1d4ad13952ccbdd83d6ea8a83617dd38107ffc9299d3420c"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000923",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value identifies the row, a team-application pairing, not the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/team",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "team",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "99e136eb6da7bb8ced66a12741b36e23fe872f4052a2b15c550ddf7210bb9306"
+      },
+      "about": "ent:#",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/capability",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "capability",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "a5ee98ab6b6af92c4b97da13cfa390b14fa50fbdc756df508a1469cf8a773eda"
+      },
+      "about": "th:att:#/capability",
+      "role": "designates",
+      "relation": "cco:ont00001954",
+      "iceClass": "cco:ont00000003",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the team's capability.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/application",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "application",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "7e7c53c6b9383c485d299c27403ee5b5819b32c729aef1b0a1acf90d1370b66b"
+      },
+      "about": "th:att:#/application",
+      "role": "designates",
+      "relation": "cco:ont00001813",
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the application.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/usage_note",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "usage_note",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "4b466ad42d77ad9f0ae2d692a8f90aee4deed80da2a43fca9e142c3fc3925a62"
+      },
+      "about": "ent:#",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000853",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The note describes how the team uses the application; it qualifies the use, which this format can attach only to the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "c9ff807160e0ec3aa6b03a4b3f586bc4d4389f534f964ba2d23a2455653c0d99",
+        "proposalSha256": "20bfd36063c8f436932307260dedcc355c176396f431e4124e6a1e716e22e961",
+        "checkReportSha256": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": [],
+  "entities": [
+    {
+      "key": "ent:#",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:#/usage_id"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null
+    }
+  ]
+}

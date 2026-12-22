@@ -1,0 +1,7 @@
+# Q08 (relation direction): The relation is not written from the person to the record's subject
+# Expected: false
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?m cco:ont00001765 ?m_t . FILTER(str(?m_t) = "Dana Example") ?m cco:ont00001916 ?person . ?m sddp:inRecord ?r . ?r cco:ont00001808 ?s . ?person obo:BFO_0000057 ?s . }
