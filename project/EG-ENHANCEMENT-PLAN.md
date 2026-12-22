@@ -31,7 +31,9 @@ promised here. The product owner and NSC lead confirm actual kickoff, capacity a
 given to the enterprise. If the enterprise requires a production reasoning component or broad multi-target model
 in its first pilot, rebaseline the estimate after choosing those designs. Relations between two non-record referents
 (such as board to project, G1) are a separately scoped and estimated gap: if the enterprise requires that capability
-for pilot acceptance, bring back its impact before the pilot estimate is confirmed.
+for pilot acceptance, bring back its impact before the pilot estimate is confirmed. *2026-12-22:* Evidence Graph
+answered that G1 is not required for its pilot acceptance; its design asserts no board entity or board-to-project
+relation (`communications/eg/incoming/2026-12-22-reply-to-review.md`). G1 stays a confirmed limitation for the D/E assessment.
 
 ## 2. Evidence behind the forecast
 
@@ -70,7 +72,7 @@ ranges are the other teams' own estimates, and none is a commitment.
 | Track | Work | When | Depends on |
 |---|---|---|---|
 | A | v3 demonstrations, frozen consumer pack v1, confirmed gap list | Week 1 (the pack is frozen) | Nothing upstream |
-| A, enterprise | Run the pack; return the graph or the query results | Tracked separately from SDD effort | Aaron sends the pack; the enterprise's turnaround. OS-13 stays open until the evidence returns |
+| A, enterprise | Run the pack; return the graph or the query results | Tracked separately from SDD effort | Aaron sends the pack; the enterprise's turnaround. OS-13 stays open until the evidence returns. *2026-12-22:* pack released for pull and accepted; interim answer: the publisher reads format 3 and falls back to designating the structural owner; it will run the pack once updated for format 4 |
 | B | One coordinated format revision: unchecked findings, OS-9, validator 1.1.1, pinned v3 replay. Versions and migration specified first | Weeks 1-3; first increment 1-2 working weeks of effort | Nothing upstream (NSC-VAL v0.3.3 is built). Continues independently |
 | C, NSC | Step 1: draft.3 controls and a gap list | Days 1-3 | Evidence Graph's scenarios as supplied |
 | C, NSC | Decisions D24+, then the first draft.4 validator | Provisionally to the end of week 3-4 | The architect's decisions on step 1 |
@@ -129,6 +131,9 @@ ranges are the other teams' own estimates, and none is a commitment.
   evidence distinct from checks reproduced by SDD. The reviewed originals/changes are linked below.
 - Fix whitespace-sensitive expected results and diagnostic totals before turning them into executable witnesses.
   Specify owner-specific same-observation references, absence counts and independent positive controls.
+  *2026-12-22:* Evidence Graph answered the expected-table questions (`communications/eg/incoming/2026-12-22-reply-to-review.md`). Appendix B's contract was altered in
+  transit (172 diagnostics, not 182), and the owner-specific `item` question is withdrawn. Evidence Graph asks for a
+  shared positive control in the joint fixture set. SDD-R2 (several targets on one field) has no concrete case yet.
 - NSC-GEN produces the real contract, NSC-VAL validates it and SDD inventories/proposes the full agreed content.
   No reduced second NSC, silent dropping of required constructs or source-owner rewriting.
 - Test derived part order/lineage, empty versus unresolved outcomes, source-specific contributions, composite and

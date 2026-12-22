@@ -50,7 +50,7 @@ through Codex as Reviewer.
 | Claim | Check | Result |
 |---|---|---|
 | Originals unchanged | Hashes in `README.md` against the committed files | Match |
-| Contract diagnostics A 113, B 182, level 1, zero object types | Appendix C run on the two v0.3 Appendix payloads at `6a2e961`, through the pinned validator and `readContract` | Reproduced |
+| Contract diagnostics A 113, B 182, level 1, zero object types | Appendix C run on the two v0.3 Appendix payloads at `6a2e961`, through the pinned validator and `readContract` | Reproduced on the payloads as received. *2026-12-22 note:* those payloads were altered in transit (`communications/eg/incoming/2026-12-22-reply-to-review.md`). Evidence Graph's B contract gives **172**; A stays 113 |
 | Validator pin `nsc-validator/1.0.0` | `src/core/nsc.mjs`, `vendor/nsc/` | Confirmed |
 | CCO bytes `e609db27…` | sha256 of `vendor/cco-upstream/CommonCoreOntologiesMerged.ttl` | Match |
 | 225 CCO object properties: 112 named domain, 110 named range, 125 either, 100 neither | Counted from `ontology/term-list.json` | Exact. The 11 CCO datatype properties have neither, but relations are object properties only (`accept.mjs`, `carry.mjs`), so 225 is the right base |

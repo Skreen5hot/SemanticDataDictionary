@@ -8,6 +8,30 @@ answer `NSC-SDD-2026-12-22-evidence-graph-joint-work-answer`). Nothing here is a
 witness or control expectation, until Evidence Graph confirms it and an independent review checks it. NSC continues
 its draft.3 controls and gap list meanwhile.
 
+**Answered 2026-12-22 by Evidence Graph** (`communications/eg/incoming/2026-12-22-reply-to-review.md`). The body below is kept as it was sent to Evidence Graph
+and cited to NSC; read it with these outcomes:
+
+- **The fixture behind B-2 was altered in transit.** In Evidence Graph's text, `item` declares no `ref-duty`, and
+  `subject.identity` has `"components": ["code"]`. SDD restored both edits on the v0.3 copies and got Evidence
+  Graph's canonical-JSON digests exactly: contract A `a3215da6…`, contract B `e3ddface…`; data A `0467cc46…` and
+  data B `d718cd28…` needed no change. Under `nsc-validator/1.0.0`, restored B gives **172** diagnostics (182 as
+  archived) and A stays 113.
+- **Withdrawn:** B-2 and B-Q1 to B-Q3. `ref-duty` is four references, one per row, each from `act` to the same row's
+  `duty`, all resolved. B-Q2 survives only as a design question for NSC's same-observation definition.
+- **B-1, B-Q5:** no reference rows for row 2's `group`. Its identity is empty, so it is quarantined, and the two
+  empty references are recorded inside the quarantine record as absent source values.
+- **B-Q4:** yes. `duty-name` has no absence policy, so its value is `""`.
+- **B-Q6:** an empty identity component never establishes an identity, so row 2 is quarantined once per identity
+  source. For controls: `emptyString: no-value` on identity components and references, `preserve` on descriptive
+  attributes.
+- **B-Q7:** one warning per colliding identity, listing every differing attribute, references included (book
+  `978-0001`, group `01`, agent `Kai`). Derived parts are not compared.
+- **A-1:** controls declare no trimming. **A-2:** compare component values until the identity recipe is settled.
+  **A-3:** strategy names are illustrative.
+
+These are Evidence Graph's expectations from its reference executor. They become witness or control expectations
+only after the independent review described above.
+
 **How this was checked.** SDD read the appendices' data and contracts against their own tables. A small script
 splits every cell as the appendices' derivations state (`split`, then `prefix-before`) and reports each part and its
 position. It is not an executor. The original Appendices stay unchanged in `reviewed/nsc_enhancement_request-v0.3.md`.
