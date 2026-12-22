@@ -45,8 +45,8 @@ implementation stream with independent generator/judge support, and a separate N
 
 | Package | Deliverable and exit | Owner/dependency | Planning range |
 |---|---|---|---|
-| A: baseline and examples | Demonstrate job-title/role, project/board URL and parsed-code mapping templates on v3; inspect publisher/Python stand-in consumption of format 4 (this is open item OS-13 of the v3.0.0 release, which A closes or re-scopes); produce a confirmed gap list | SDD and Evidence Graph; access to the consumer interface and examples | 2-3 working days |
-| B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks. Both change replayed bytes (CheckReport v4 enumerates its warning codes; the re-pin changes temporal datatypes and admission), so B ships as one format revision with v3.0.0's engine pinned for replay | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
+| A: baseline and examples | Demonstrate job-title/role, project/board URL and Agent/application mappings on v3; test consumption of format 4 by enterprise-run testing: a frozen consumer pack (synthetic CSV, NSC, saved SDD, checksums, instructions, numbered queries, expected results, proposed projection contract) run by the enterprise inside its own environment, returning graph output or query results with the pack hash and publisher build identifier. This is open item OS-13 of the v3.0.0 release, which stays open until the results establish compatibility or document the remaining gaps; produce a confirmed gap list | SDD and Evidence Graph; the enterprise runs the pack. No proprietary implementation access is required | Pack preparation: 2-3 working days (SDD). Enterprise turnaround: tracked separately, not SDD effort |
+| B: focused SDD improvements | Specify and build explicit unchecked-domain/range findings; OS-9 plus validator 1.1.1 with agreed versioning and compatibility checks. Both change replayed bytes (CheckReport v4 enumerates its warning codes; the re-pin changes temporal datatypes and admission), so B ships as one coordinated format revision with v3.0.0's engine pinned for replay. Its affected artifact versions and migration paths are specified before implementation | SDD, independent reference/judge; NSC temporal rules already exist | 4-7 working days; first useful increment about 1-2 weeks from kickoff |
 | C: authoritative source contract | Decide reuse of normalization, derivation lineage, part-established records, source-specific attributes, same-observation alignment, external references, composite matching and identity recipe; build NSC-VAL/NSC-GEN and supply real outputs | NSC leads, with NSC-GEN and Evidence Graph; SDD reviews consumer impact | NSC/NSC-GEN to estimate; availability by the end of week 2 is a planning assumption, not their commitment |
 | D: ingestion and external semantic context | Inventory the complete agreed contract; pin accepted target SDDs; check both endpoints and preserve bindings through final save; no identity equivalence | SDD after agreed NSC shape and built producer fixtures | 6-10 working days |
 | E: qualifications and unresolved evidence | Versioned human qualifications, unresolved reasons/source links and an agreed publisher policy; preserve explicit acceptance and historical evidence | SDD and Evidence Graph; settle representation and migration first | 4-7 working days |
@@ -62,7 +62,12 @@ implementation stream with independent generator/judge support, and a separate N
   timely answers and one enterprise UAT/correction cycle. Further changes are re-estimated explicitly.
 - Delayed upstream output shifts dependent milestones; report the dependency and revised date rather than counting
   waiting time as completed SDD implementation. Escalate an unavailable week-2 producer milestone at the day-3 gate.
-- Plan D's and E's format changes as one revision, not two migrations. Each page-changing package (B, D, E) gets
+- Plan D's and E's format changes as one shared revision, not two migrations, its affected artifact versions and
+  migration paths specified before implementation.
+- G1, relations between two things neither of which is a record type's referent (package A), is a confirmed SDD
+  limitation. A minimal proposal and estimate for it are brought to the D/E assessment; it is not absorbed into the
+  current estimate, and source ownership is not altered to work around it.
+- Each page-changing package (B, D, E) gets
   the product owner's review of a mockup before it is built, as v3 did at UAT-1; v3 needed three UAT rounds and four
   decision rounds between its first green candidate and release, so more than one correction cycle per package
   draws on the contingency and is reported.
@@ -84,8 +89,8 @@ implementation stream with independent generator/judge support, and a separate N
    an ordinary RDF predicate. Do not manufacture capability assertions or predicates to satisfy validation.
 6. Confirm the reasoning profile and the boundary between machine evidence and human interpretation. Use explicit
    unchecked diagnostics for the first increment; production reasoning integration is a separately estimated choice.
-7. Obtain NSC/NSC-GEN ownership and dates, identify the Python RML stand-in and its version, and agree enterprise
-   reviewer availability. P3 expert correction is an adjacent backlog assessment, not automatically an implementation
+7. Obtain NSC/NSC-GEN ownership and dates, agree the projection contract the enterprise's consumer test runs against
+   and its turnaround, and agree enterprise reviewer availability. P3 expert correction is an adjacent backlog assessment, not automatically an implementation
    requirement of this plan.
 
 ## 5. Acceptance and compatibility
@@ -98,8 +103,9 @@ implementation stream with independent generator/judge support, and a separate N
   No reduced second NSC, silent dropping of required constructs or source-owner rewriting.
 - Test derived part order/lineage, empty versus unresolved outcomes, source-specific contributions, composite and
   external matches, unsupported versions and mismatched pins. Preserve the raw original evidence in the executor.
-- Keep class-level mapping templates distinct from per-observation execution. Confirm the Python stand-in/publisher
-  reads `things`, `about` and `role` instead of using structural owner as the semantic target.
+- Keep class-level mapping templates distinct from per-observation execution. Confirm by enterprise-run testing that
+  the publisher reads `things`, `about`, `role` and `relation` instead of using structural owner as the semantic
+  target: a consumer that accepts format 4 while ignoring them can change meaning.
 - Temporal adoption checks stricter enum admission, actual producer forms (including Jira offset spelling) and
   consumer compatibility. The validator does not validate the whole source dataset.
 - Final acceptance checks all mappings/contexts against the SDD actually saved, including decisions across replies;
