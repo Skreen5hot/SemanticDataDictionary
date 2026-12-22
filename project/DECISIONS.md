@@ -411,5 +411,11 @@ focused increment and a provisional 6-8-working-week joint pilot envelope. The l
 upstream output and enterprise reviewer availability. NSC/NSC-GEN have made no delivery commitment; obtain their
 estimate before promising calendar dates. Confirm scope and the remaining forecast at the initial gate.
 
+*Amended 2026-12-22, on NSC's answer (`NSC-SDD-2026-12-22-evidence-graph-joint-work-answer`) and the product owner's
+direction (`review/requests/eg-2026-12-17/DIRECTION-2026-12-22b.md`):* the pilot range is now a provisional 8-10
+working weeks, pending NSC's three-day assessment and NSC-GEN's estimate. The assumption of an upstream producer and
+validator by week 2 is withdrawn. Package D waits for an agreed contract and a compatible built producer and
+validator. Package B continues independently.
+
 This authorizes the intake and public coordination, not implementation of every requested feature. Each code or
 format change follows the usual specification, independent generator/judge, compatibility and review process.
