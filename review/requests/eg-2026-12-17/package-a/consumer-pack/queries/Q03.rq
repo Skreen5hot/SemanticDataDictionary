@@ -1,0 +1,7 @@
+# Q03 (assignment ownership): The job title value was read from the record of assignment A-101, which is about an Act of Assignment (P1-P3)
+# Expected: true
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#>
+ASK { ?v cco:ont00001765 ?v_t . FILTER(str(?v_t) = "Senior Data Analyst") ?v sddp:inRecord ?r . ?i cco:ont00001765 ?i_t . FILTER(str(?i_t) = "A-101") ?i sddp:inRecord ?r . ?r cco:ont00001808 ?s . ?s rdf:type cco:ont00001032 . }

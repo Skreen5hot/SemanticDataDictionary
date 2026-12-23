@@ -1,0 +1,67 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "nsc/1.0",
+    "contractId": "nsc:example:roster-pack"
+  },
+  "inventorySha256": "f68a477bbee64f2f5284865721428afe351f72f8727cbebb98afd85ba8ee7a3b",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:#/assignment_id",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/member",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/team",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/role",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/job_title",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/project",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/board_url",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "6d5764b8143d7978d7dbeaa7b5cc01da0a5b3c00e6cd4bea2ca295fb0f3dac4d",
+    "contractId": "nsc:example:roster",
+    "contractSha256": "3da757f80b889dffde4d30c64aa93ba2fb7cec2f80ad93e64a187939b1205e7a",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready",
+    "inventorySha256": "98bcd3f17ae92410ee0fbe1fcb8f057442c11e08746f8726619212de993676a2"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ent:#",
+      "class": "cco:ont00001032",
+      "label": "the assignment of a member to a team",
+      "evidence": [
+        "att:#/assignment_id",
+        "ent:#"
+      ],
+      "rationale": "Each row records one assignment of a person to a team in a role; the row's identifier identifies that assignment.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/board_url",
+      "class": "cco:ont00000958",
+      "label": "the project's board",
+      "evidence": [
+        "att:#/board_url"
+      ],
+      "rationale": "The URL identifies a web board, an information resource; it does not identify the project itself.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": {
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "th:att:#/codes",
+      "class": "cco:ont00000958",
+      "label": "a subject classification",
+      "evidence": [
+        "att:#/codes"
+      ],
+      "rationale": "Each code, one per line, is a subject classification code; each code names its own classification.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": {
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T12:00:00Z"
+      }
+    },
+    {
+      "key": "th:att:#/job_title",
+      "class": "cco:ont00000984",
+      "label": "the member's occupation",
+      "evidence": [
+        "att:#/job_title"
+      ],
+      "rationale": "A job title names the occupation role the member holds, not the assignment record.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/member",
+      "class": "cco:ont00001262",
+      "label": "the member assigned",
+      "evidence": [
+        "att:#/member"
+      ],
+      "rationale": "The member column holds a personal name.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/project",
+      "class": "cco:ont00000005",
+      "label": "the project",
+      "evidence": [
+        "att:#/project"
+      ],
+      "rationale": "A project is a planned undertaking; the catalogue has no more specific class for it.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/role",
+      "class": "cco:ont00000175",
+      "label": "the member's role in the team",
+      "evidence": [
+        "att:#/role"
+      ],
+      "rationale": "Values such as Reviewer or Steward name a role a member holds within the team.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/team",
+      "class": "cco:ont00000300",
+      "label": "the team",
+      "evidence": [
+        "att:#/team"
+      ],
+      "rationale": "The team column names a group of people working together; nothing says it is a formal organization.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "source": {
+        "name": "Assignment",
+        "itemSha256": "0ae8633cf3078553e5c42e84309545e15e3f1e09ae2a8b858ce6dfd3f45fddd3"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001032",
+      "rationale": "The record describes one assignment.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/assignment_id",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "assignment_id",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "0a320a6ed719ea699fb53115402df47eadf8b43e94e300d5de34e8ab2627ccdf"
+      },
+      "about": "ent:#",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000923",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value identifies the assignment.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/member",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "member",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "8d1426ddc9791260850003ef2b9d841112fa023be71f76343156d6df29d4cec5"
+      },
+      "about": "th:att:#/member",
+      "role": "designates",
+      "relation": "bfo:BFO_0000057",
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the person assigned.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/team",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "team",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "99e136eb6da7bb8ced66a12741b36e23fe872f4052a2b15c550ddf7210bb9306"
+      },
+      "about": "th:att:#/team",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/role",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "role",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "837cb67e30a6de5c66ab44a730fffa66d8870060d3d7531ab444eecaa6a744aa"
+      },
+      "about": "th:att:#/role",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000003",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the role held in the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/job_title",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "job_title",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "f309a48179566522d7a8096ca5fba8e4afd5f9fea4ebc644027e02ddca6e7a36"
+      },
+      "about": "th:att:#/job_title",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000003",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The job title names the occupation role, not the assignment.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/project",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "project",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "9eba573e2ba5824a7f56227e7a71867319d241f67a0795cc02da42d4a8710e99"
+      },
+      "about": "th:att:#/project",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the project.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/board_url",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "board_url",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "f83ee91ab1406618db03d30b6a4f1557c93270e6ba616683595e053fc7990599"
+      },
+      "about": "th:att:#/board_url",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000649",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The URL identifies the board, not the project.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    },
+    {
+      "key": "att:#/codes",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "codes",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "a4900973dbd7a6a754d1234f3fb7777585e1f0a14f2cc09b2b71851d26f7e563"
+      },
+      "about": "th:att:#/codes",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000077",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Each code identifies a subject classification.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+        "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+        "checkReportSha256": "9143faa6a92dd870fea406336e3967932ad4a9a7fd23564a973853b120c9e26c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Demo Reviewer (synthetic)",
+        "at": "2026-12-22T09:57:19Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": [],
+  "entities": [
+    {
+      "key": "ent:#",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:#/assignment_id"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null
+    }
+  ]
+}

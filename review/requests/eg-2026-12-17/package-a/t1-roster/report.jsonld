@@ -1,0 +1,47 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "17bfe0de1aad68d27f47863ff1fdd52c94ae1fcbd719eaf8945217c8377588f6",
+  "previousSddSha256": null,
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "6d7fdbdbae902c0a06d148fe0a834ed191be684c871b7efa87eff8b7b53e4da7",
+  "proposalSha256": "ea12caabbe4540707add5db09ef2f7dd88b1e56935606ec78f8c4d81604a58bc",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-GENERIC",
+      "key": "t7",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S5",
+      "message": "class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough."
+    },
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t7",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S38",
+      "message": "class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    },
+    {
+      "code": "W-CHK-GENERIC",
+      "key": "t8",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S5",
+      "message": "class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough."
+    },
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t8",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S38",
+      "message": "class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    }
+  ]
+}

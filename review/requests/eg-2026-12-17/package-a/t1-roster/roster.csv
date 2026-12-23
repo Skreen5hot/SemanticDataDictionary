@@ -1,0 +1,8 @@
+assignment_id,member,team,role,job_title,project,board_url,codes
+A-001,Dana Example,Platform Team,Reviewer,Senior Data Analyst,Ledger Migration,https://boards.example.org/b/ledger,"QA76.9
+TJ211"
+A-002,Lee Sample,Platform Team,Steward,Data Steward,Ledger Migration,https://boards.example.org/b/ledger,QA76.9
+A-003,Kim Placeholder,Records Team,Reviewer,Records Officer,Archive Refresh,https://boards.example.org/b/archive,"Z699
+QA76.9
+TJ211"
+A-004,Rae Fictional,Records Team,Owner,Programme Lead,Archive Refresh,https://boards.example.org/b/archive,

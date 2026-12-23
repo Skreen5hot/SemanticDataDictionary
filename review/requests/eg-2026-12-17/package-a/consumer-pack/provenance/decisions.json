@@ -1,0 +1,66 @@
+{
+ "by": "Demo Reviewer (synthetic)",
+ "decisions": [
+  {
+   "key": "ent:#",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/assignment_id",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/member",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/team",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/role",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/job_title",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/project",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/board_url",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  }
+ ],
+ "relations": {
+  "att:#/member": "bfo:BFO_0000057"
+ },
+ "confirmations": [
+  {
+   "thing": {
+    "report": "c95031d19f7c280d821c72554822fe111159ab3e478d57bcbabf5bdfaae5be01",
+    "id": "t7"
+   },
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+usage_id,team,capability,application,usage_note
+U-01,Platform Team,Data stewardship,Ledger Viewer,Read-only reporting; no write access
+U-02,Records Team,Records retention,Archive Index,Used for retention lookups only
+U-03,Platform Team,Data stewardship,Archive Index,Occasional audit queries

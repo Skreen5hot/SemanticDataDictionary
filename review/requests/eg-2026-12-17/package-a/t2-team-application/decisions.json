@@ -1,0 +1,55 @@
+{
+ "by": "Demo Reviewer (synthetic)",
+ "decisions": [
+  {
+   "key": "ent:#",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/usage_id",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/team",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/capability",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/application",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  },
+  {
+   "key": "att:#/usage_note",
+   "decision": "accept",
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  }
+ ],
+ "relations": {
+  "att:#/capability": "cco:ont00001954",
+  "att:#/application": "cco:ont00001813"
+ },
+ "confirmations": [
+  {
+   "thing": {
+    "report": "494d6ec8194edc4db8401b12a946ff8687021e2910e4b4abdf9c8b3ee56812ba",
+    "id": "t3"
+   },
+   "by": "Demo Reviewer (synthetic)",
+   "at": "2026-12-22T12:00:00Z"
+  }
+ ]
+}

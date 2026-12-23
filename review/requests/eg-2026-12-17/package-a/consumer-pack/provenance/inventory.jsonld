@@ -1,0 +1,191 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "82ae7b5ae2972c9bafa18c9bf700782645ea4b07a7379f45e716ead1291bf607",
+    "contractId": "nsc:example:roster-pack",
+    "contractSha256": "3cc95b250482703932876464bb10c93c7886fc1f8a4c2b448a4df6d121dc40be",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#",
+      "name": "Assignment",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#",
+          "language": "rows",
+          "expression": "*",
+          "artifact": {
+            "id": "art:source",
+            "name": "roster.csv",
+            "mediaType": "text/csv"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:#/assignment_id"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null,
+      "itemSha256": "0ae8633cf3078553e5c42e84309545e15e3f1e09ae2a8b858ce6dfd3f45fddd3"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/assignment_id",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "assignment_id",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "assignment_id",
+        "confidence": "observed"
+      },
+      "itemSha256": "0a320a6ed719ea699fb53115402df47eadf8b43e94e300d5de34e8ab2627ccdf"
+    },
+    {
+      "key": "att:#/member",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "member",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "member",
+        "confidence": "observed"
+      },
+      "itemSha256": "8d1426ddc9791260850003ef2b9d841112fa023be71f76343156d6df29d4cec5"
+    },
+    {
+      "key": "att:#/team",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "team",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "team",
+        "confidence": "observed"
+      },
+      "itemSha256": "99e136eb6da7bb8ced66a12741b36e23fe872f4052a2b15c550ddf7210bb9306"
+    },
+    {
+      "key": "att:#/role",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "role",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "role",
+        "confidence": "observed"
+      },
+      "itemSha256": "837cb67e30a6de5c66ab44a730fffa66d8870060d3d7531ab444eecaa6a744aa"
+    },
+    {
+      "key": "att:#/job_title",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "job_title",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "job_title",
+        "confidence": "observed"
+      },
+      "itemSha256": "f309a48179566522d7a8096ca5fba8e4afd5f9fea4ebc644027e02ddca6e7a36"
+    },
+    {
+      "key": "att:#/project",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "project",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "project",
+        "confidence": "observed"
+      },
+      "itemSha256": "9eba573e2ba5824a7f56227e7a71867319d241f67a0795cc02da42d4a8710e99"
+    },
+    {
+      "key": "att:#/board_url",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "board_url",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "board_url",
+        "confidence": "observed"
+      },
+      "itemSha256": "f83ee91ab1406618db03d30b6a4f1557c93270e6ba616683595e053fc7990599"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#"
+    }
+  ],
+  "errors": []
+}

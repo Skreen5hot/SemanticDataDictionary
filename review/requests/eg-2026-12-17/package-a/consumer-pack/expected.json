@@ -1,0 +1,79 @@
+[
+ {
+  "id": "Q01",
+  "group": "job-title target",
+  "checks": "The job title designates an Occupation Role (P4, P5)",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q02",
+  "group": "job-title target",
+  "checks": "The job title does not designate the Act of Assignment, the record's subject",
+  "expected": false,
+  "required": true
+ },
+ {
+  "id": "Q03",
+  "group": "assignment ownership",
+  "checks": "The job title value was read from the record of assignment A-101, which is about an Act of Assignment (P1-P3)",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q04",
+  "group": "board/project targets",
+  "checks": "The board URL designates the board, an Information Content Entity",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q05",
+  "group": "board/project targets",
+  "checks": "The project name designates the project, an Act",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q06",
+  "group": "board/project targets",
+  "checks": "The board URL and the project name never designate the same node",
+  "expected": false,
+  "required": true
+ },
+ {
+  "id": "Q07",
+  "group": "relation direction",
+  "checks": "The record's subject has participant the person the member value designates (P6, recorded direction)",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q08",
+  "group": "relation direction",
+  "checks": "The relation is not written from the person to the record's subject",
+  "expected": false,
+  "required": true
+ },
+ {
+  "id": "Q09",
+  "group": "no invented relation",
+  "checks": "No direct edge between the record's subject and the team, for which no relation was chosen",
+  "expected": false,
+  "required": true
+ },
+ {
+  "id": "Q10",
+  "group": "job-title target",
+  "checks": "The team role value designates an Organization Member Role",
+  "expected": true,
+  "required": true
+ },
+ {
+  "id": "Q11",
+  "group": "informational: identity",
+  "checks": "Equal team names in two records designate one node (identity inferred from equal names)",
+  "expected": false,
+  "required": false
+ }
+]
