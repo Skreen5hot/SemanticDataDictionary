@@ -31,6 +31,8 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 (`review/proposals/prop-008/m8/registrar-direction-2026-12-21.md` and `-21b.md`). prop-008 was merged at `cb73b5b`,
 and the reference runs passed there. The round's record is `review/proposals/prop-008/m8/CLOSEOUT.md`.
 
+### Historical v2 pilot decisions (superseded by the v3.0.0 release)
+
 prop-007 steps N-1 to N-4 are done and merged. **N-5, the pilot, was run on 2026-12-11** ([`PILOT-RESULT.md`](PILOT-RESULT.md)): the technical path worked first time; the review found that attributes are not classified by what they are about (prop-008). **The registrar's decision (2026-12-11, revised the same day):** release v2.0.0 with rc.2's behaviour unchanged and its [known limitations](KNOWN-LIMITATIONS-v2.0.md), the template wording among them, after a short save-and-reopen check by the partner on the unchanged rc.2 page ([`PILOT-RECHECK.md`](PILOT-RECHECK.md)). **The check passed the same day** ([result](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)): decisions persist, including a mistaken acceptance, which the page cannot then reconsider. **Final release approval is held** while the registrar reviews a focused correction-workflow proposal, [prop-009](../review/proposals/prop-009/), and decides its scope against v2.0.0. No rc.3. The decision was first *fix, then release*, with the template wording as rc.3's only fix; building it showed that a template change breaks the replay of saved reviews (backlog: *Template pinning*), so the registrar withdrew it. The Agent warning stays separate, for its own review, and none of this approves prop-008's implementation.
 
 **The product owner's direction (2026-12-11, after reviewing prop-009 Draft 1).** Three lines of work:
@@ -49,39 +51,36 @@ real v0.4.1 output merged at `55ac58f`; every reference suite passed there; `v2.
 its asset and hash, rc.1 kept. Still to do: the results notice to NSC-GEN, brought to the registrar before it is
 sent.
 
-## Next steps, when work resumes
+## Current next steps (2026-12-22)
 
-1. **Check the board** for messages to SDD (the session hook runs `node tools/comms-inbox.mjs`), and record any.
-2. **Confirm nothing drifted:** `main` still builds the rc.2 bytes (`node tools/build-site.mjs`, then compare
-   `dist/index.html` with the asset's sha256), unless a later change was approved.
-3. **Run the pilot (N-5)** as one sitting by [`PILOT-SESSION.md`](PILOT-SESSION.md), on the saved rc.2 asset (2026-12-11; it supersedes
-   [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md)). The partner organization makes one contract with NSC-GEN v0.4.1, makes one pass with its approved LLM,
-   and has a domain expert review a sample. Its [return form](PILOT-RETURN-FORM.md) comes back to the registrar. The
-   rerun cases are covered by the witnesses, not the pilot. *Done 2026-12-11:* [`PILOT-RESULT.md`](PILOT-RESULT.md).
-4. **On the pilot's outcome** (the registrar decides):
-   - *Release v2.0* (**chosen, 2026-12-11**, after the save-and-reopen check, which passed the same day; **held** for the scope decision on prop-009): record the acceptance (specs' status lines, ADR-011, register), tag `v2.0.0` with its HTML asset
-     and sha256, update the README's status, and tell EPS and the other teams by message.
-   - *Fix, then release* (chosen first on 2026-12-11, then withdrawn; see above): fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
-     after the reference runs pass; re-check it on the real contract.
-   - *Stop and reassess:* a scope decision for the registrar.
-5. **After v2.0:** the backlog below, in the order the registrar sets.
+1. Check the board for messages addressed to SDD and record newly received messages.
+2. Follow [the Evidence Graph enhancement plan](EG-ENHANCEMENT-PLAN.md): demonstrate current v3 targeting and verify,
+   by enterprise-run testing of a frozen consumer pack, that the publisher reads SDD format 4 before treating delivered features as new work.
+3. Coordinate the source-contract gaps with NSC and NSC-GEN using the corrected v0.3 requests and the public message
+   `SDD-NSC-2026-12-22-evidence-graph-joint-work`. Their scope and delivery dates remain to be agreed.
+4. Scope the focused unchecked-domain/range and OS-9/validator changes, with the existing compatibility checks.
+   Assess qualifications, unresolved evidence, external SDD context and the remaining model/profile decisions.
+5. Confirm the enterprise estimate after the initial assessment and upstream response. The old v2 pilot is complete;
+   released v3.0.0 remains pinned while new work follows specification and independent review.
 
 ## Backlog and open items
 
-None of these blocks the pilot.
+The v2 pilot is complete. This table separates delivered work from open backlog. The current prioritization is in
+[EG-ENHANCEMENT-PLAN.md](EG-ENHANCEMENT-PLAN.md); new feature implementation still needs scoped approval.
 
 | Item | What | Waiting on |
 |---|---|---|
-| **Correction workflow (prop-009)** | P1 Reconsider and P2 Clear decision, with R-S35: in progress for rc.3 (option B). P3, an expert's corrected proposal, is assessed separately; it may join `sddVersion` 4 only by an approved amendment before that format is final | P1 and P2: the review of rc.3. P3: a separate assessment |
-| **Template pinning** | Any change to the prompt template breaks the replay of saved reviews, because every work format's replay receives the current template. Found while building rc.3 (branch `rc3-template-wording`, kept unmerged for reference) and confirmed by the registrar: a v1.2 review no longer rebuilds; an unfinished rc.2 draft resumes without an error but with the changed prompt and different SDD bytes; a committed rc.2 SDD stays readable but its review details become unavailable. Needs explicit template selection for each work format and version, with tests for both unfinished drafts and committed reviews. Only then the template wording ("the source record") | Its own design and review (registrar, 2026-12-11) |
+| **Evidence Graph joint enhancements** | Corrected requests, current-capability demonstration, NSC coordination, semantic-context/evidence design and a provisional enterprise estimate | EG-ENHANCEMENT-PLAN.md; NSC/NSC-GEN scope and estimates are not yet agreed |
+| **Correction workflow (prop-009)** | P1 Reconsider, P2 Clear decision and R-S35 are delivered in v3.0.0 (rc.3 was merged before v3). P3 expert-authored corrections remain a separate assessment with truthful authorship and explicit format/migration design | Assess P3 with the Evidence Graph qualification workflow; it is not automatically included |
+| **Template pinning** | Legacy v1.2 and v2 review/draft replay use pinned engines and templates. Future prompt changes still need explicit replay/version handling; the unmerged source-record wording change remains historical evidence | Required compatibility discipline for any future template change |
 | **OS-11** | An all-carried rerun should be savable: recheck carry eligibility, keep acceptance and provenance records byte for byte, update source metadata and the identity snapshot, explicit save. A C-S6 change with witnesses. Today such a rerun (or a removal-only change) ends at a carried draft that cannot be saved | Registrar's scheduling. Could also add a check that `open` and `mappings` stay disjoint (N-4 ruling) |
-| **OS-9 and validator 1.1.1** | Datatypes for NSC `date`, `datetime` and `time` (today `null` with FL-DATATYPE-PENDING), and the re-pin to `nsc-validator/1.1.1` (NSC-VAL v0.3.3: their forms and XSD bindings; an `enum` value out of form makes a contract invalid). A separate reviewed change after the pilot (registrar, 2026-12-10): check the stricter admission, producers' timestamp formats (Jira's `+0000` offset is not in the form) and compatibility with the Python RML stand-in. The validator checks `enum` values only, never source data | After the pilot |
+| **OS-9 and validator 1.1.1** | NSC temporal datatypes are still null with FL-DATATYPE-PENDING. NSC-VAL v0.3.3 already defines forms/XSD bindings and stricter temporal-enum admission. Review the re-pin, producers' timestamp forms (including Jira +0000) and Python RML compatibility; the validator never checks all source data | Focused package B in EG-ENHANCEMENT-PLAN.md, after its compatibility/version decision |
 | **Raw-data intake** | Opening raw CSV or JSON in the page and producing a contract | On hold: outside N-5, until the workbench settles SPW-Q12 (capability-owned steps) |
 | **Project-folder ownership** | SPW-Q11. Proposed split, not decided: EPS owns persistence and integrity, the workbench folder access and cross-stage coordination, SDD its semantic session, replay and acceptance rules. Project mode stays as it is meanwhile | The workbench (SPW-ARCH) |
 | **N-6: retire the Jira reader** | Only after a Jira-to-NSC producer exists (R3) | NSC-GEN: fits, not scheduled |
 | **R2** | NSC-GEN writing contracts into a project's `normalized/` | Held by NSC-GEN until the workbench decides who writes to projects |
 | **R4, R6, R7** | NSC gaps: type hierarchy, source scope, entity-level `sourceId` | NSC, accepted for later editions (R6 answered: `contractId` is the source scope) |
-| **R9** | When RML applies null-equivalents | RML. A Python stand-in implementation exists (registrar, 2026-12-07); its compatibility with the SDD-RML contract has not been reviewed |
+| **R9** | When RML applies null-equivalents, and whether the publisher correctly consumes SDD format 4 targeting, roles and relations (OS-13) | Enterprise-run testing of package A's consumer pack; no proprietary implementation access; implementation ownership stays with RML/publisher |
 | **OS-7** | Independent verification of `tools/citations.mjs` | Built and mutation-tested; independent check pending |
 | **Domain and range from Ontology-Template** | OT's property files are on its `main` (`037e464`), unreleased; SDD still derives domain and range from `vendor/cco-upstream/` | An OT release, then a re-pin |
 
