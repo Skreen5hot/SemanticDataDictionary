@@ -12,6 +12,7 @@ This archive records what was received; it does not claim that these files were 
 | `original/nsc_enhancement_request.md` | `b0768ccd8755d2b1b1a4dd62e16543e5947353f0c5e3f49408c78400ff6ab55f` |
 | `original/sdd_enhancement_request.md` | `b754481d8ece463b6d706bc6d06912137a4b12604e64ad4c4a6a954d7b6af3d8` |
 | `original/reply_to_v0_3_review.md` (received 2026-12-22) | `158abf365f0832dab0879a8866e5e39f718f3900145ae537956946b49e9a258a` |
+| `original/decisions_on_the_independent_review.md` (received 2026-12-23) | `eaca866b10028d86b2ea8b096a02bd1e1221495439399ca12babdb06d7c5f97a` |
 
 **Delivery is not byte-exact.** Evidence Graph's messages reach SDD only through the product owner, who passes them
 on as received. A text tool on that path can change them. Evidence Graph's reply of 2026-12-22 reports that the

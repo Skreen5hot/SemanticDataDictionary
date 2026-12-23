@@ -8,6 +8,12 @@ answer `NSC-SDD-2026-12-22-evidence-graph-joint-work-answer`). Nothing here is a
 witness or control expectation, until Evidence Graph confirms it and an independent review checks it. NSC continues
 its draft.3 controls and gap list meanwhile.
 
+**Updated 2026-12-23.** Evidence Graph's decisions on the independent review
+(`communications/eg/incoming/2026-12-23-decisions-on-independent-review.md`) supersede B-Q6 and the row 2
+quarantine counts below. An empty value cut into parts gives no parts and no rejection (NSC I-17), so row 2 has
+2 rejections, not 4. Absence is now declared on every attribute: components and references `no-value`,
+descriptive attributes `preserve`. See `independent-review-2026-12-23/README.md`, Outcome.
+
 **Answered 2026-12-22 by Evidence Graph** (`communications/eg/incoming/2026-12-22-reply-to-review.md`). The body below is kept as it was sent to Evidence Graph
 and cited to NSC; read it with these outcomes:
 
