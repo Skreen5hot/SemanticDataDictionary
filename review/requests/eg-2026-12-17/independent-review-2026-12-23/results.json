@@ -1,0 +1,3875 @@
+{
+  "digests": [
+    {
+      "block": "A data",
+      "computed": "0467cc46767669fda77c611b74d3cb30f8803718e49cb5a6ee7403d03f5536c5",
+      "expected": "0467cc46767669fda77c611b74d3cb30f8803718e49cb5a6ee7403d03f5536c5",
+      "match": true
+    },
+    {
+      "block": "A contract",
+      "computed": "a3215da65cd0184a3b3d1894d24a17d77f1e0e7f3693c5b1b18851aa4b4beb79",
+      "expected": "a3215da65cd0184a3b3d1894d24a17d77f1e0e7f3693c5b1b18851aa4b4beb79",
+      "match": true
+    },
+    {
+      "block": "B data",
+      "computed": "d718cd28519c709e2ad7205fc0f894fbf769f6279777f984792a874ff3a9edfe",
+      "expected": "d718cd28519c709e2ad7205fc0f894fbf769f6279777f984792a874ff3a9edfe",
+      "match": true
+    },
+    {
+      "block": "B contract",
+      "computed": "e3ddfaceb07186e84da6881e8fbad1db8c08bf5419895939379a90310d8a3337",
+      "expected": "e3ddfaceb07186e84da6881e8fbad1db8c08bf5419895939379a90310d8a3337",
+      "match": true
+    }
+  ],
+  "unrestored": {
+    "A contract (as held)": "b398ff483ff07562c1c3738df58e0aa5a2fb0802c4e65fc6a1d8a325daca497a",
+    "B contract (as held)": "fe306156e2bc22e0911f0d65fb6069eafb31b984d317fec7e52b5ad0390aaf1c"
+  },
+  "variants": {
+    "EG-proposed (components no-value, references no-value, descriptive preserve)": {
+      "A": {
+        "records": {
+          "book": [
+            {
+              "identifier": "978-0001",
+              "observations": [
+                "book-rows@/catalogue/books/0",
+                "book-rows@/catalogue/books/4"
+              ]
+            },
+            {
+              "identifier": "978-0002",
+              "observations": [
+                "book-rows@/catalogue/books/1"
+              ]
+            },
+            {
+              "identifier": "978-0003",
+              "observations": [
+                "book-rows@/catalogue/books/2"
+              ]
+            },
+            {
+              "identifier": "978-0004",
+              "observations": [
+                "book-rows@/catalogue/books/3"
+              ]
+            }
+          ],
+          "author": [
+            {
+              "identifier": "Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [0]",
+                "book-credits@/catalogue/books/4 part [0]"
+              ]
+            },
+            {
+              "identifier": " Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/1 part [0]"
+              ]
+            },
+            {
+              "identifier": " Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/3 part [0]"
+              ]
+            }
+          ],
+          "subject": [
+            {
+              "identifier": "QA166",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/0"
+              ]
+            },
+            {
+              "identifier": "QA76.9",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/1"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "author",
+            "source": "book-credits",
+            "loc": "/catalogue/books/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "book",
+            "identifier": "978-0001",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "title",
+                "outcomes": [
+                  "[\"Graphs\"]",
+                  "[\"Graphs (reprint)\"]"
+                ]
+              },
+              {
+                "attribute": "ref-subjects",
+                "outcomes": [
+                  "[\"QA166\",\"QA76.9\"]",
+                  "[\"QA166\"]"
+                ]
+              },
+              {
+                "attribute": "ref-authors",
+                "outcomes": [
+                  "[\"Ada Byron\",\" Alan Turing\"]",
+                  "[\"Ada Byron\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "TJ211",
+            "status": "unresolved",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "subject",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": " Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "author",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "author",
+            "key": " Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "produced reference not in table: [\"book.ref-subjects\",1,null,\"absent-element\",[1,0]]",
+            "expected quarantine \"author row 2\": got author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      },
+      "B": {
+        "records": {
+          "group": [
+            {
+              "identifier": "01",
+              "observations": [
+                "group-rows@/rows/0",
+                "group-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "02",
+              "observations": [
+                "group-rows@/rows/3"
+              ]
+            }
+          ],
+          "item": [
+            {
+              "identifier": "AB",
+              "observations": [
+                "item-lines@/rows/0 part [0]",
+                "item-lines@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "CD",
+              "observations": [
+                "item-lines@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "EF",
+              "observations": [
+                "item-lines@/rows/0 part [3]"
+              ]
+            },
+            {
+              "identifier": "ZZ",
+              "observations": [
+                "item-lines@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "agent": [
+            {
+              "identifier": "Kai",
+              "observations": [
+                "members@/rows/0",
+                "members@/rows/3",
+                "stewards@/rows/0 part [0]",
+                "stewards@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "Lee",
+              "observations": [
+                "members@/rows/1"
+              ]
+            },
+            {
+              "identifier": " Lee",
+              "observations": [
+                "stewards@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Ghost",
+              "observations": [
+                "stewards@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "act": [
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "act-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "act-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "act-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "act-rows@/rows/3"
+              ]
+            }
+          ],
+          "duty": [
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "duty-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "duty-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "duty-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "duty-rows@/rows/3"
+              ]
+            }
+          ]
+        },
+        "rejected": [
+          {
+            "entity": "group",
+            "source": "group-rows",
+            "loc": "/rows/2",
+            "reason": "component gid yields no value (emptyString, action no-value)"
+          },
+          {
+            "entity": "agent",
+            "source": "members",
+            "loc": "/rows/2",
+            "reason": "component member-name yields no value (emptyString, action no-value)"
+          }
+        ],
+        "noParts": [
+          {
+            "entity": "item",
+            "source": "item-lines",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          },
+          {
+            "entity": "agent",
+            "source": "stewards",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "group",
+            "identifier": "01",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "label",
+                "outcomes": [
+                  "[\"One\"]",
+                  "[\"Uno\"]"
+                ]
+              },
+              {
+                "attribute": "ref-items",
+                "outcomes": [
+                  "[\"AB\",\"CD\",null,\"EF\"]",
+                  "[\"AB\"]"
+                ]
+              },
+              {
+                "attribute": "ref-stewards",
+                "outcomes": [
+                  "[\"Kai\",\" Lee\"]",
+                  "[\"Kai\"]"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "agent",
+            "identifier": "Kai",
+            "observations": 4,
+            "differing": [
+              {
+                "attribute": "member-note",
+                "outcomes": [
+                  "[\"n1\"]",
+                  "[\"n3\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "CD",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "EF",
+            "status": "resolved",
+            "nsc": [
+              3
+            ],
+            "eg": [
+              3,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "item",
+            "key": "ZZ",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": " Lee",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "agent",
+            "key": "Ghost",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "group",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "group",
+            "key": "02",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "produced reference not in table: [\"group.ref-items\",0,null,\"absent-element\",[2,0]]",
+            "expected quarantine \"item row 2\": got item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "expected quarantine \"agent/stewards row 2\": got agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "group row 2 REJECTED",
+            "agent/members row 2 REJECTED",
+            "item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      }
+    },
+    "components preserve": {
+      "A": {
+        "records": {
+          "book": [
+            {
+              "identifier": "978-0001",
+              "observations": [
+                "book-rows@/catalogue/books/0",
+                "book-rows@/catalogue/books/4"
+              ]
+            },
+            {
+              "identifier": "978-0002",
+              "observations": [
+                "book-rows@/catalogue/books/1"
+              ]
+            },
+            {
+              "identifier": "978-0003",
+              "observations": [
+                "book-rows@/catalogue/books/2"
+              ]
+            },
+            {
+              "identifier": "978-0004",
+              "observations": [
+                "book-rows@/catalogue/books/3"
+              ]
+            }
+          ],
+          "author": [
+            {
+              "identifier": "Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [0]",
+                "book-credits@/catalogue/books/4 part [0]"
+              ]
+            },
+            {
+              "identifier": " Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/1 part [0]"
+              ]
+            },
+            {
+              "identifier": " Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/3 part [0]"
+              ]
+            }
+          ],
+          "subject": [
+            {
+              "identifier": "QA166",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/0"
+              ]
+            },
+            {
+              "identifier": "QA76.9",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/1"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "author",
+            "source": "book-credits",
+            "loc": "/catalogue/books/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "book",
+            "identifier": "978-0001",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "title",
+                "outcomes": [
+                  "[\"Graphs\"]",
+                  "[\"Graphs (reprint)\"]"
+                ]
+              },
+              {
+                "attribute": "ref-subjects",
+                "outcomes": [
+                  "[\"QA166\",\"QA76.9\"]",
+                  "[\"QA166\"]"
+                ]
+              },
+              {
+                "attribute": "ref-authors",
+                "outcomes": [
+                  "[\"Ada Byron\",\" Alan Turing\"]",
+                  "[\"Ada Byron\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "TJ211",
+            "status": "unresolved",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "subject",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": " Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "author",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "author",
+            "key": " Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "produced reference not in table: [\"book.ref-subjects\",1,null,\"absent-element\",[1,0]]",
+            "expected quarantine \"author row 2\": got author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      },
+      "B": {
+        "records": {
+          "group": [
+            {
+              "identifier": "01",
+              "observations": [
+                "group-rows@/rows/0",
+                "group-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "",
+              "observations": [
+                "group-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "02",
+              "observations": [
+                "group-rows@/rows/3"
+              ]
+            }
+          ],
+          "item": [
+            {
+              "identifier": "AB",
+              "observations": [
+                "item-lines@/rows/0 part [0]",
+                "item-lines@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "CD",
+              "observations": [
+                "item-lines@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "EF",
+              "observations": [
+                "item-lines@/rows/0 part [3]"
+              ]
+            },
+            {
+              "identifier": "ZZ",
+              "observations": [
+                "item-lines@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "agent": [
+            {
+              "identifier": "Kai",
+              "observations": [
+                "members@/rows/0",
+                "members@/rows/3",
+                "stewards@/rows/0 part [0]",
+                "stewards@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "Lee",
+              "observations": [
+                "members@/rows/1"
+              ]
+            },
+            {
+              "identifier": "",
+              "observations": [
+                "members@/rows/2"
+              ]
+            },
+            {
+              "identifier": " Lee",
+              "observations": [
+                "stewards@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Ghost",
+              "observations": [
+                "stewards@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "act": [
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "act-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "act-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "act-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "act-rows@/rows/3"
+              ]
+            }
+          ],
+          "duty": [
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "duty-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "duty-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "duty-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "duty-rows@/rows/3"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "item",
+            "source": "item-lines",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          },
+          {
+            "entity": "agent",
+            "source": "stewards",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "group",
+            "identifier": "01",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "label",
+                "outcomes": [
+                  "[\"One\"]",
+                  "[\"Uno\"]"
+                ]
+              },
+              {
+                "attribute": "ref-items",
+                "outcomes": [
+                  "[\"AB\",\"CD\",null,\"EF\"]",
+                  "[\"AB\"]"
+                ]
+              },
+              {
+                "attribute": "ref-stewards",
+                "outcomes": [
+                  "[\"Kai\",\" Lee\"]",
+                  "[\"Kai\"]"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "agent",
+            "identifier": "Kai",
+            "observations": 4,
+            "differing": [
+              {
+                "attribute": "member-note",
+                "outcomes": [
+                  "[\"n1\"]",
+                  "[\"n3\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "CD",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "EF",
+            "status": "resolved",
+            "nsc": [
+              3
+            ],
+            "eg": [
+              3,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "",
+            "ownerLoc": "/rows/2",
+            "target": "item",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "item",
+            "key": "ZZ",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": " Lee",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "",
+            "ownerLoc": "/rows/2",
+            "target": "agent",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "agent",
+            "key": "Ghost",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "group",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "group",
+            "key": "02",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "group: identities [\"01\",\"\",\"02\"], expected [\"01\",\"02\"]",
+            "agent: identities [\"Kai\",\"Lee\",\"\",\" Lee\",\"Ghost\"], expected [\"Kai\",\"Lee\",\" Lee\",\"Ghost\"]",
+            "produced reference not in table: [\"group.ref-items\",0,null,\"absent-element\",[2,0]]",
+            "produced reference not in table: [\"group.ref-items\",2,null,\"absent\",null]",
+            "produced reference not in table: [\"group.ref-stewards\",2,null,\"absent\",null]",
+            "expected quarantine \"group row 2\": got nothing",
+            "expected quarantine \"item row 2\": got item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "expected quarantine \"agent/members row 2\": got nothing",
+            "expected quarantine \"agent/stewards row 2\": got agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      }
+    },
+    "descriptive error": {
+      "A": {
+        "records": {
+          "book": [
+            {
+              "identifier": "978-0001",
+              "observations": [
+                "book-rows@/catalogue/books/0",
+                "book-rows@/catalogue/books/4"
+              ]
+            },
+            {
+              "identifier": "978-0002",
+              "observations": [
+                "book-rows@/catalogue/books/1"
+              ]
+            },
+            {
+              "identifier": "978-0003",
+              "observations": [
+                "book-rows@/catalogue/books/2"
+              ]
+            },
+            {
+              "identifier": "978-0004",
+              "observations": [
+                "book-rows@/catalogue/books/3"
+              ]
+            }
+          ],
+          "author": [
+            {
+              "identifier": "Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [0]",
+                "book-credits@/catalogue/books/4 part [0]"
+              ]
+            },
+            {
+              "identifier": " Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/1 part [0]"
+              ]
+            },
+            {
+              "identifier": " Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/3 part [0]"
+              ]
+            }
+          ],
+          "subject": [
+            {
+              "identifier": "QA166",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/0"
+              ]
+            },
+            {
+              "identifier": "QA76.9",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/1"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "author",
+            "source": "book-credits",
+            "loc": "/catalogue/books/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "book",
+            "identifier": "978-0001",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "title",
+                "outcomes": [
+                  "[\"Graphs\"]",
+                  "[\"Graphs (reprint)\"]"
+                ]
+              },
+              {
+                "attribute": "ref-subjects",
+                "outcomes": [
+                  "[\"QA166\",\"QA76.9\"]",
+                  "[\"QA166\"]"
+                ]
+              },
+              {
+                "attribute": "ref-authors",
+                "outcomes": [
+                  "[\"Ada Byron\",\" Alan Turing\"]",
+                  "[\"Ada Byron\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "TJ211",
+            "status": "unresolved",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "subject",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": " Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "author",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "author",
+            "key": " Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "produced reference not in table: [\"book.ref-subjects\",1,null,\"absent-element\",[1,0]]",
+            "expected quarantine \"author row 2\": got author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      },
+      "B": {
+        "records": {
+          "group": [
+            {
+              "identifier": "01",
+              "observations": [
+                "group-rows@/rows/0",
+                "group-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "02",
+              "observations": [
+                "group-rows@/rows/3"
+              ]
+            }
+          ],
+          "item": [
+            {
+              "identifier": "AB",
+              "observations": [
+                "item-lines@/rows/0 part [0]",
+                "item-lines@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "CD",
+              "observations": [
+                "item-lines@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "EF",
+              "observations": [
+                "item-lines@/rows/0 part [3]"
+              ]
+            },
+            {
+              "identifier": "ZZ",
+              "observations": [
+                "item-lines@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "agent": [
+            {
+              "identifier": "Kai",
+              "observations": [
+                "members@/rows/0",
+                "members@/rows/3",
+                "stewards@/rows/0 part [0]",
+                "stewards@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "Lee",
+              "observations": [
+                "members@/rows/1"
+              ]
+            },
+            {
+              "identifier": " Lee",
+              "observations": [
+                "stewards@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Ghost",
+              "observations": [
+                "stewards@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "act": [
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "act-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "act-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "act-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "act-rows@/rows/3"
+              ]
+            }
+          ],
+          "duty": [
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "duty-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "duty-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "duty-rows@/rows/3"
+              ]
+            }
+          ]
+        },
+        "rejected": [
+          {
+            "entity": "group",
+            "source": "group-rows",
+            "loc": "/rows/2",
+            "reason": "component gid yields no value (emptyString, action no-value)"
+          },
+          {
+            "entity": "agent",
+            "source": "members",
+            "loc": "/rows/2",
+            "reason": "attribute member-note: emptyString action error"
+          },
+          {
+            "entity": "duty",
+            "source": "duty-rows",
+            "loc": "/rows/2",
+            "reason": "attribute duty-name: emptyString action error"
+          }
+        ],
+        "noParts": [
+          {
+            "entity": "item",
+            "source": "item-lines",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          },
+          {
+            "entity": "agent",
+            "source": "stewards",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "group",
+            "identifier": "01",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "label",
+                "outcomes": [
+                  "[\"One\"]",
+                  "[\"Uno\"]"
+                ]
+              },
+              {
+                "attribute": "ref-items",
+                "outcomes": [
+                  "[\"AB\",\"CD\",null,\"EF\"]",
+                  "[\"AB\"]"
+                ]
+              },
+              {
+                "attribute": "ref-stewards",
+                "outcomes": [
+                  "[\"Kai\",\" Lee\"]",
+                  "[\"Kai\"]"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "agent",
+            "identifier": "Kai",
+            "observations": 4,
+            "differing": [
+              {
+                "attribute": "member-note",
+                "outcomes": [
+                  "[\"n1\"]",
+                  "[\"n3\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "CD",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "EF",
+            "status": "resolved",
+            "nsc": [
+              3
+            ],
+            "eg": [
+              3,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "item",
+            "key": "ZZ",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": " Lee",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "agent",
+            "key": "Ghost",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "group",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "group",
+            "key": "02",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+            "status": "unresolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "duty: 3 records, expected 4",
+            "expected reference not produced: [\"act.ref-duty\",2,\"same-row duty\",\"resolved\",null]",
+            "produced reference not in table: [\"group.ref-items\",0,null,\"absent-element\",[2,0]]",
+            "produced reference not in table: [\"act.ref-duty\",2,\"[\\\"duty-rows\\\",\\\"data\\\",\\\"/rows/2\\\"]\",\"unresolved\",null]",
+            "expected quarantine \"item row 2\": got item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "expected quarantine \"agent/stewards row 2\": got agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "rejection not in table: duty row 2 REJECTED"
+          ],
+          "quarantineEvents": [
+            "group row 2 REJECTED",
+            "agent/members row 2 REJECTED",
+            "duty row 2 REJECTED",
+            "item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      }
+    },
+    "trim source value": {
+      "A": {
+        "records": {
+          "book": [
+            {
+              "identifier": "978-0001",
+              "observations": [
+                "book-rows@/catalogue/books/0",
+                "book-rows@/catalogue/books/4"
+              ]
+            },
+            {
+              "identifier": "978-0002",
+              "observations": [
+                "book-rows@/catalogue/books/1"
+              ]
+            },
+            {
+              "identifier": "978-0003",
+              "observations": [
+                "book-rows@/catalogue/books/2"
+              ]
+            },
+            {
+              "identifier": "978-0004",
+              "observations": [
+                "book-rows@/catalogue/books/3"
+              ]
+            }
+          ],
+          "author": [
+            {
+              "identifier": "Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [0]",
+                "book-credits@/catalogue/books/3 part [0]",
+                "book-credits@/catalogue/books/4 part [0]"
+              ]
+            },
+            {
+              "identifier": " Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/1 part [0]"
+              ]
+            }
+          ],
+          "subject": [
+            {
+              "identifier": "QA166",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/0"
+              ]
+            },
+            {
+              "identifier": "QA76.9",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/1"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "author",
+            "source": "book-credits",
+            "loc": "/catalogue/books/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "book",
+            "identifier": "978-0001",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "title",
+                "outcomes": [
+                  "[\"Graphs\"]",
+                  "[\"Graphs (reprint)\"]"
+                ]
+              },
+              {
+                "attribute": "ref-subjects",
+                "outcomes": [
+                  "[\"QA166\",\"QA76.9\"]",
+                  "[\"QA166\"]"
+                ]
+              },
+              {
+                "attribute": "ref-authors",
+                "outcomes": [
+                  "[\"Ada Byron\",\" Alan Turing\"]",
+                  "[\"Ada Byron\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "TJ211",
+            "status": "unresolved",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "subject",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": " Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "author",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "author: identities [\"Ada Byron\",\" Alan Turing\",\"Alan Turing\"], expected [\"Ada Byron\",\" Ada Byron\",\"Alan Turing\",\" Alan Turing\"]",
+            "author \"Ada Byron\": rows [0,3,4], expected [0,4]",
+            "expected reference not produced: [\"book.ref-authors\",3,\" Ada Byron\",\"resolved\",[0,0]]",
+            "produced reference not in table: [\"book.ref-subjects\",1,null,\"absent-element\",[1,0]]",
+            "produced reference not in table: [\"book.ref-authors\",3,\"Ada Byron\",\"resolved\",[0,0]]",
+            "expected quarantine \"author row 2\": got author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      },
+      "B": {
+        "records": {
+          "group": [
+            {
+              "identifier": "01",
+              "observations": [
+                "group-rows@/rows/0",
+                "group-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "02",
+              "observations": [
+                "group-rows@/rows/3"
+              ]
+            }
+          ],
+          "item": [
+            {
+              "identifier": "AB",
+              "observations": [
+                "item-lines@/rows/0 part [0]",
+                "item-lines@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "CD",
+              "observations": [
+                "item-lines@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "EF",
+              "observations": [
+                "item-lines@/rows/0 part [3]"
+              ]
+            },
+            {
+              "identifier": "ZZ",
+              "observations": [
+                "item-lines@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "agent": [
+            {
+              "identifier": "Kai",
+              "observations": [
+                "members@/rows/0",
+                "members@/rows/3",
+                "stewards@/rows/0 part [0]",
+                "stewards@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "Lee",
+              "observations": [
+                "members@/rows/1"
+              ]
+            },
+            {
+              "identifier": " Lee",
+              "observations": [
+                "stewards@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Ghost",
+              "observations": [
+                "stewards@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "act": [
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "act-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "act-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "act-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "act-rows@/rows/3"
+              ]
+            }
+          ],
+          "duty": [
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "duty-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "duty-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "duty-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "duty-rows@/rows/3"
+              ]
+            }
+          ]
+        },
+        "rejected": [
+          {
+            "entity": "group",
+            "source": "group-rows",
+            "loc": "/rows/2",
+            "reason": "component gid yields no value (emptyString, action no-value)"
+          },
+          {
+            "entity": "agent",
+            "source": "members",
+            "loc": "/rows/2",
+            "reason": "component member-name yields no value (emptyString, action no-value)"
+          }
+        ],
+        "noParts": [
+          {
+            "entity": "item",
+            "source": "item-lines",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          },
+          {
+            "entity": "agent",
+            "source": "stewards",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "group",
+            "identifier": "01",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "label",
+                "outcomes": [
+                  "[\"One\"]",
+                  "[\"Uno\"]"
+                ]
+              },
+              {
+                "attribute": "ref-items",
+                "outcomes": [
+                  "[\"AB\",\"CD\",null,\"EF\"]",
+                  "[\"AB\"]"
+                ]
+              },
+              {
+                "attribute": "ref-stewards",
+                "outcomes": [
+                  "[\"Kai\",\" Lee\"]",
+                  "[\"Kai\"]"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "agent",
+            "identifier": "Kai",
+            "observations": 4,
+            "differing": [
+              {
+                "attribute": "member-note",
+                "outcomes": [
+                  "[\"n1\"]",
+                  "[\"n3\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "CD",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "EF",
+            "status": "resolved",
+            "nsc": [
+              3
+            ],
+            "eg": [
+              3,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "item",
+            "key": "ZZ",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": " Lee",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "agent",
+            "key": "Ghost",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "group",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "group",
+            "key": "02",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "produced reference not in table: [\"group.ref-items\",0,null,\"absent-element\",[2,0]]",
+            "expected quarantine \"item row 2\": got item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "expected quarantine \"agent/stewards row 2\": got agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "group row 2 REJECTED",
+            "agent/members row 2 REJECTED",
+            "item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      }
+    },
+    "trim final elements": {
+      "A": {
+        "records": {
+          "book": [
+            {
+              "identifier": "978-0001",
+              "observations": [
+                "book-rows@/catalogue/books/0",
+                "book-rows@/catalogue/books/4"
+              ]
+            },
+            {
+              "identifier": "978-0002",
+              "observations": [
+                "book-rows@/catalogue/books/1"
+              ]
+            },
+            {
+              "identifier": "978-0003",
+              "observations": [
+                "book-rows@/catalogue/books/2"
+              ]
+            },
+            {
+              "identifier": "978-0004",
+              "observations": [
+                "book-rows@/catalogue/books/3"
+              ]
+            }
+          ],
+          "author": [
+            {
+              "identifier": "Ada Byron",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [0]",
+                "book-credits@/catalogue/books/3 part [0]",
+                "book-credits@/catalogue/books/4 part [0]"
+              ]
+            },
+            {
+              "identifier": "Alan Turing",
+              "observations": [
+                "book-credits@/catalogue/books/0 part [1]",
+                "book-credits@/catalogue/books/1 part [0]"
+              ]
+            }
+          ],
+          "subject": [
+            {
+              "identifier": "QA166",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/0"
+              ]
+            },
+            {
+              "identifier": "QA76.9",
+              "observations": [
+                "subject-index@/catalogue/subjectIndex/1"
+              ]
+            }
+          ]
+        },
+        "rejected": [],
+        "noParts": [
+          {
+            "entity": "author",
+            "source": "book-credits",
+            "loc": "/catalogue/books/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "book",
+            "identifier": "978-0001",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "title",
+                "outcomes": [
+                  "[\"Graphs\"]",
+                  "[\"Graphs (reprint)\"]"
+                ]
+              },
+              {
+                "attribute": "ref-subjects",
+                "outcomes": [
+                  "[\"QA166\",\"QA76.9\"]",
+                  "[\"QA166\"]"
+                ]
+              },
+              {
+                "attribute": "ref-authors",
+                "outcomes": [
+                  "[\"Ada Byron\",\"Alan Turing\"]",
+                  "[\"Ada Byron\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "QA76.9",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "subject",
+            "key": "TJ211",
+            "status": "unresolved",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "subject",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-subjects",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "subject",
+            "key": "QA166",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/0",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0001",
+            "ownerLoc": "/catalogue/books/4",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0002",
+            "ownerLoc": "/catalogue/books/1",
+            "target": "author",
+            "key": "Alan Turing",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0003",
+            "ownerLoc": "/catalogue/books/2",
+            "target": "author",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "book.ref-authors",
+            "owner": "978-0004",
+            "ownerLoc": "/catalogue/books/3",
+            "target": "author",
+            "key": "Ada Byron",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "author: identities [\"Ada Byron\",\"Alan Turing\"], expected [\"Ada Byron\",\" Ada Byron\",\"Alan Turing\",\" Alan Turing\"]",
+            "author \"Ada Byron\": rows [0,3,4], expected [0,4]",
+            "author \"Alan Turing\": rows [0,1], expected [1]",
+            "expected reference not produced: [\"book.ref-authors\",0,\" Alan Turing\",\"resolved\",[1,0]]",
+            "expected reference not produced: [\"book.ref-authors\",3,\" Ada Byron\",\"resolved\",[0,0]]",
+            "produced reference not in table: [\"book.ref-subjects\",1,null,\"absent-element\",[1,0]]",
+            "produced reference not in table: [\"book.ref-authors\",0,\"Alan Turing\",\"resolved\",[1,0]]",
+            "produced reference not in table: [\"book.ref-authors\",3,\"Ada Byron\",\"resolved\",[0,0]]",
+            "expected quarantine \"author row 2\": got author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "author row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      },
+      "B": {
+        "records": {
+          "group": [
+            {
+              "identifier": "01",
+              "observations": [
+                "group-rows@/rows/0",
+                "group-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "02",
+              "observations": [
+                "group-rows@/rows/3"
+              ]
+            }
+          ],
+          "item": [
+            {
+              "identifier": "AB",
+              "observations": [
+                "item-lines@/rows/0 part [0]",
+                "item-lines@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "CD",
+              "observations": [
+                "item-lines@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "EF",
+              "observations": [
+                "item-lines@/rows/0 part [3]"
+              ]
+            },
+            {
+              "identifier": "ZZ",
+              "observations": [
+                "item-lines@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "agent": [
+            {
+              "identifier": "Kai",
+              "observations": [
+                "members@/rows/0",
+                "members@/rows/3",
+                "stewards@/rows/0 part [0]",
+                "stewards@/rows/1 part [0]"
+              ]
+            },
+            {
+              "identifier": "Lee",
+              "observations": [
+                "members@/rows/1",
+                "stewards@/rows/0 part [1]"
+              ]
+            },
+            {
+              "identifier": "Ghost",
+              "observations": [
+                "stewards@/rows/3 part [0]"
+              ]
+            }
+          ],
+          "act": [
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "act-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "act-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "act-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"act-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "act-rows@/rows/3"
+              ]
+            }
+          ],
+          "duty": [
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+              "observations": [
+                "duty-rows@/rows/0"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+              "observations": [
+                "duty-rows@/rows/1"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+              "observations": [
+                "duty-rows@/rows/2"
+              ]
+            },
+            {
+              "identifier": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+              "observations": [
+                "duty-rows@/rows/3"
+              ]
+            }
+          ]
+        },
+        "rejected": [
+          {
+            "entity": "group",
+            "source": "group-rows",
+            "loc": "/rows/2",
+            "reason": "component gid yields no value (emptyString, action no-value)"
+          },
+          {
+            "entity": "agent",
+            "source": "members",
+            "loc": "/rows/2",
+            "reason": "component member-name yields no value (emptyString, action no-value)"
+          }
+        ],
+        "noParts": [
+          {
+            "entity": "item",
+            "source": "item-lines",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          },
+          {
+            "entity": "agent",
+            "source": "stewards",
+            "loc": "/rows/2",
+            "basis": "emptyString"
+          }
+        ],
+        "collisions": [
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "group",
+            "identifier": "01",
+            "observations": 2,
+            "differing": [
+              {
+                "attribute": "label",
+                "outcomes": [
+                  "[\"One\"]",
+                  "[\"Uno\"]"
+                ]
+              },
+              {
+                "attribute": "ref-items",
+                "outcomes": [
+                  "[\"AB\",\"CD\",null,\"EF\"]",
+                  "[\"AB\"]"
+                ]
+              },
+              {
+                "attribute": "ref-stewards",
+                "outcomes": [
+                  "[\"Kai\",\"Lee\"]",
+                  "[\"Kai\"]"
+                ]
+              }
+            ]
+          },
+          {
+            "code": "NSC-E01",
+            "severity": "warning",
+            "entity": "agent",
+            "identifier": "Kai",
+            "observations": 4,
+            "differing": [
+              {
+                "attribute": "member-note",
+                "outcomes": [
+                  "[\"n1\"]",
+                  "[\"n3\"]"
+                ]
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "CD",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "status": "absent-element",
+            "basis": "empty element (D25 hole)",
+            "nsc": [
+              2
+            ],
+            "eg": [
+              2,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "item",
+            "key": "EF",
+            "status": "resolved",
+            "nsc": [
+              3
+            ],
+            "eg": [
+              3,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "item",
+            "key": "AB",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-items",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "item",
+            "key": "ZZ",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0,
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/0",
+            "target": "agent",
+            "key": "Lee",
+            "status": "resolved",
+            "nsc": [
+              1
+            ],
+            "eg": [
+              1
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "01",
+            "ownerLoc": "/rows/1",
+            "target": "agent",
+            "key": "Kai",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "group.ref-stewards",
+            "owner": "02",
+            "ownerLoc": "/rows/3",
+            "target": "agent",
+            "key": "Ghost",
+            "status": "resolved",
+            "nsc": [
+              0
+            ],
+            "eg": [
+              0
+            ]
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "group",
+            "key": "01",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "group",
+            "status": "absent",
+            "basis": "emptyString"
+          },
+          {
+            "attribute": "act.ref-group",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "group",
+            "key": "02",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/0\"]",
+            "ownerLoc": "/rows/0",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/0\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/1\"]",
+            "ownerLoc": "/rows/1",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/1\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/2\"]",
+            "ownerLoc": "/rows/2",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/2\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          },
+          {
+            "attribute": "act.ref-duty",
+            "owner": "[\"act-rows\",\"data\",\"/rows/3\"]",
+            "ownerLoc": "/rows/3",
+            "target": "duty",
+            "key": "[\"duty-rows\",\"data\",\"/rows/3\"]",
+            "status": "resolved",
+            "nsc": null,
+            "eg": null
+          }
+        ],
+        "comparison": {
+          "diffs": [
+            "agent: identities [\"Kai\",\"Lee\",\"Ghost\"], expected [\"Kai\",\"Lee\",\" Lee\",\"Ghost\"]",
+            "agent \"Lee\": rows [0,1], expected [1]",
+            "agent \"Lee\" sources [\"members\",\"stewards\"], expected [\"members\"]",
+            "expected reference not produced: [\"group.ref-stewards\",0,\" Lee\",\"resolved\",[1]]",
+            "produced reference not in table: [\"group.ref-items\",0,null,\"absent-element\",[2,0]]",
+            "produced reference not in table: [\"group.ref-stewards\",0,\"Lee\",\"resolved\",[1]]",
+            "expected quarantine \"item row 2\": got item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "expected quarantine \"agent/stewards row 2\": got agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ],
+          "quarantineEvents": [
+            "group row 2 REJECTED",
+            "agent/members row 2 REJECTED",
+            "item row 2 NO-PARTS (not a match, not a rejection: I-17)",
+            "agent/stewards row 2 NO-PARTS (not a match, not a rejection: I-17)"
+          ]
+        }
+      }
+    }
+  },
+  "equivalenceFailures": []
+}
