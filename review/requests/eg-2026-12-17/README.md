@@ -12,6 +12,10 @@ This archive records what was received; it does not claim that these files were 
 | `original/nsc_enhancement_request.md` | `b0768ccd8755d2b1b1a4dd62e16543e5947353f0c5e3f49408c78400ff6ab55f` |
 | `original/sdd_enhancement_request.md` | `b754481d8ece463b6d706bc6d06912137a4b12604e64ad4c4a6a954d7b6af3d8` |
 | `original/reply_to_v0_3_review.md` (received 2026-12-22) | `158abf365f0832dab0879a8866e5e39f718f3900145ae537956946b49e9a258a` |
+| `original/decisions_on_the_independent_review.md` (received 2026-12-23) | `eaca866b10028d86b2ea8b096a02bd1e1221495439399ca12babdb06d7c5f97a` |
+| `original/decisions_on_the_independent_review-second-delivery.md` (received 2026-12-24; the same message delivered again, see below) | `275710045976e13b7e6cbed01875a0a0d87e097dd4a09977c817d49f3f9d8ca3` |
+| `original/review_of_projection_md_v0_1.md` (received 2026-12-24) | `eaf97b7fd4cac7c18ef8e2d280da27adbf5a9b7aa20e1cb718917c08627dda59` |
+| `original/request_for_redaction_and_v0_4.md` (received 2026-12-24) | `3af71c80d8fab227224c1ffb32a4b1a4cdf9e4015951b4c28df8473218d61f1f` |
 
 **Delivery is not byte-exact.** Evidence Graph's messages reach SDD only through the product owner, who passes them
 on as received. A text tool on that path can change them. Evidence Graph's reply of 2026-12-22 reports that the
@@ -21,6 +25,15 @@ exact copy to ask for. Each file here is therefore the bytes SDD received, not p
 The content check is the SHA-256 digests the sender quotes inside its messages (for example, canonical-JSON digests
 of fixtures). Where those digests disagree with what arrived, the sender's stated digests and text govern, and SDD
 records the difference rather than editing the archive.
+
+**Second delivery (2026-12-24).** Evidence Graph's decisions message (`EG-SDD-2026-12-23-decisions-on-independent-review`)
+arrived twice. The record holds the first delivery and stays as it is (Rule 1). The second delivery is archived
+beside it and is not recorded as a separate message, since it has the same id. It differs from the first in three
+places: its refs name the repository `Skreen5hot/SemanticDataDictionary` correctly; one sentence in §1 reads "We don't
+need these rows recorded as rejections"; and §4 has its text, which the first delivery lacked. That text converts the
+tables' part chains to NSC's form by dropping the trailing scalar position (A `[0,0]`, `[1,0]`, `[2,0]` become `[0]`,
+`[1]`, `[2]`; B `ref-items` `[0,0]`, `[1,0]`, `[3,0]` become `[0]`, `[1]`, `[3]`; `ref-stewards` is already in NSC's
+form). None of the three changes a decision or what SDD sent NSC on 2026-12-23.
 
 Keep these originals unchanged. Corrections are separate revisions in `reviewed/`, with a change log. The reviewed
 copies are proposals for joint scoping, not an approved NSC design or a commitment by the NSC or NSC-GEN teams.
