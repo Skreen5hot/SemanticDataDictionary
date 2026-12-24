@@ -60,8 +60,8 @@ no holiday calendar, and nothing here is a delivery date.
 
 ## 4. The record: open threads and history
 
-**For the registrar to pass to Evidence Graph** (it is not on the board): `SDD-EG-2026-12-24-projection-answer` and
-`SDD-EG-2026-12-24-redaction-answer`. `SDD-EG-2026-12-24-positive-controls` was passed on 2026-12-24.
+**Passed to Evidence Graph by the registrar** (it is not on the board): `SDD-EG-2026-12-24-projection-answer`,
+`SDD-EG-2026-12-24-redaction-answer` and `SDD-EG-2026-12-24-positive-controls`. Nothing is waiting to be passed on.
 
 **Open threads (3), none of them a blocker for SDD's own work:**
 - `SDD-EG-2026-12-24-positive-controls`: passed on 2026-12-24; waits for Evidence Graph.
