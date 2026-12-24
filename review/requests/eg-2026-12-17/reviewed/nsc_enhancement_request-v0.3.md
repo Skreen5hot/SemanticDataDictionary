@@ -267,13 +267,7 @@ positive control to the joint fixture set.)
 
 Appendices A and B give the input data and the exact expected output of our executor (a source-neutral reference implementation, with no source-specific rules). Any implementation of R1-R6 should produce the same identities, references, positions and quarantines. We'd welcome these as candidate NSC-VAL fixtures.
 
-We also exercised the same executor, unchanged, on a real flat-file source of several thousand rows. On that source:
-- every original cell was preserved exactly once
-- every derived reference was checked against its own source row, owner, target and full derivation chain
-- every empty derived-reference cell produced one absent outcome and no target
-- replay was byte-identical
-
-That data can't be shared. The synthetic fixtures cover each capability.
+The synthetic fixtures cover each capability.
 
 ## 4. Backward compatibility
 
