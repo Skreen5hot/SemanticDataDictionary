@@ -26,6 +26,19 @@ const FILENAME = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const COMMIT = /^[0-9a-f]{40}$/;
 
+// A message's own byte versions (blob ids), newest first, following renames. `git log --follow` also reports a
+// *copy* (status C: a new file resembling one that still exists) as if it were earlier history; a copy is where
+// the file's own history starts, so the walk stops there (Rule 1, v1.1).
+function versions(rel) {
+  const raw = git('log', '--follow', '-M', '--raw', '--no-abbrev', '--format=', '--', rel).toString();
+  const out = [];
+  for (const line of raw.split('\n')) {
+    const m = /^:\d+ \d+ [0-9a-f]+ ([0-9a-f]+) ([A-Z])/.exec(line);
+    if (m && !/^0+$/.test(m[1]) && !out.includes(m[1])) out.push(m[1]);
+    if (m && m[2] === 'C') break;
+  }
+  return out;
+}
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'buffer', stdio: ['ignore', 'pipe', 'ignore'] });
 
@@ -119,6 +132,23 @@ function checkRef(ref, where) {
 }
 
 const problems = [];
+// Rule 1 (v1.3): a redaction at the sender's request is the one change a message may have. Each one is listed
+// in communications/redactions.yaml: path, the request's id, and the message's digests before and after.
+const REDACTIONS = join(ROOT, DIR, 'redactions.yaml');
+const redactions = new Map();
+if (existsSync(REDACTIONS)) {
+  try {
+    const list = parseHeader(readFileSync(REDACTIONS, 'utf8').replace(/\r\n/g, '\n')).redactions;
+    if (!Array.isArray(list)) problems.push(`${DIR}/redactions.yaml: has no list named redactions`);
+    else for (const e of list) {
+      const bad = ['path', 'request', 'before', 'after'].filter((f) => !e[f]);
+      if (bad.length) problems.push(`${DIR}/redactions.yaml: an entry lacks ${bad.join(', ')}`);
+      else if (!SHA256.test(e.before) || !SHA256.test(e.after)) problems.push(`${DIR}/redactions.yaml: ${e.path}: before and after must be 64 lowercase hex`);
+      else if (redactions.has(e.path)) problems.push(`${DIR}/redactions.yaml: ${e.path} is listed twice`);
+      else redactions.set(e.path, { ...e, seen: false });
+    }
+  } catch (e) { problems.push(`${DIR}/redactions.yaml: not readable: ${e.message}`); }
+}
 const messages = [];
 const base = join(ROOT, DIR);
 if (!existsSync(join(base, 'README.md'))) problems.push(`${DIR}/README.md, naming the protocol version, is missing`);
@@ -166,7 +196,14 @@ for (const folder of existsSync(base) ? readdirSync(base).sort() : []) {
         if (!h.source) problems.push(`${rel}: an incoming message has no source: where the original lives`);
         else {
           problems.push(...checkRef(h.source, `${rel} (source)`).filter((x) => !x.includes('does not exist')));
-          if (h.source.sha256 && sha256(body) !== h.source.sha256) problems.push(`${rel}: body hashes to ${sha256(body)}, not source.sha256 ${h.source.sha256}`);
+          const red = redactions.get(rel);
+          if (red && sha256(committed ?? onDisk) === red.after) {
+            // A redacted message's body no longer matches its source; its first version's body must (v1.3).
+            let first = null;
+            try { const v = versions(rel); first = v.length ? git('cat-file', 'blob', v[v.length - 1]) : null; } catch { /* not in git yet */ }
+            const fb = first && split(first).body;
+            if (!fb || sha256(fb) !== h.source.sha256) problems.push(`${rel}: redacted, but its first version's body does not hash to source.sha256 ${h.source.sha256}`);
+          } else if (h.source.sha256 && sha256(body) !== h.source.sha256) problems.push(`${rel}: body hashes to ${sha256(body)}, not source.sha256 ${h.source.sha256}`);
         }
       } else if (h.source) problems.push(`${rel}: an outgoing message has a source; it is the original`);
       // Rule 1 (v1.1): follow renames, and count the byte versions the message has had. A move with
@@ -174,14 +211,18 @@ for (const folder of existsSync(base) ? readdirSync(base).sort() : []) {
       // `git log --follow` also reports a *copy* (status C: a new file resembling one that still exists)
       // as if it were earlier history. A copy is where this file's own history starts, so stop there.
       try {
-        const raw = git('log', '--follow', '-M', '--raw', '--no-abbrev', '--format=', '--', rel).toString();
-        const blobs = new Set();
-        for (const line of raw.split('\n')) {
-          const m = /^:\d+ \d+ [0-9a-f]+ ([0-9a-f]+) ([A-Z])/.exec(line);
-          if (m && !/^0+$/.test(m[1])) blobs.add(m[1]);
-          if (m && m[2] === 'C') break;
-        }
-        if (blobs.size > 1) problems.push(`${rel}: its bytes were set by more than one commit (${blobs.size} versions, following renames); a committed message never changes`);
+        const order = versions(rel);
+        const red = redactions.get(rel);
+        if (red) {
+          red.seen = true; red.from = h.from;
+          const cur = sha256(committed ?? onDisk);
+          if (order.length !== 2) problems.push(`${rel}: listed as redacted, but its bytes were set by ${order.length} commit(s); a redaction is exactly one further version`);
+          else {
+            const firstBytes = git('cat-file', 'blob', order[1]);
+            if (sha256(firstBytes) !== red.before) problems.push(`${rel}: listed as redacted, but its first version hashes to ${sha256(firstBytes)}, not before ${red.before}`);
+            if (cur !== red.after) problems.push(`${rel}: listed as redacted, but it hashes to ${cur}, not after ${red.after}`);
+          }
+        } else if (order.length > 1) problems.push(`${rel}: its bytes were set by more than one commit (${order.length} versions, following renames); a committed message never changes`);
       } catch { /* not in git yet */ }
       messages.push({ path: rel, direction, team, header: h, yamlProblems });
     }
@@ -209,6 +250,12 @@ try {
 } catch { /* no history */ }
 
 const ids = new Map(messages.map((m) => [m.header.id, m]));
+for (const [path, red] of redactions) {
+  if (!red.seen) { problems.push(`${DIR}/redactions.yaml: ${path} is not a message in the record`); continue; }
+  const req = ids.get(red.request);
+  if (!req) problems.push(`${DIR}/redactions.yaml: ${path}: the request ${red.request} is not a message in the record`);
+  else if (req.header.from !== red.from) problems.push(`${DIR}/redactions.yaml: ${path}: the request ${red.request} is from ${req.header.from}, not from the redacted message's sender ${red.from}`);
+}
 
 // A header other tools cannot parse is a finding, unless a later message corrects it (Rule 1: a correction is a
 // new message whose in_reply_to names the message it corrects; the committed bytes never change).
