@@ -1,0 +1,378 @@
+{
+  "contractVersion": "1.1",
+  "kind": "normalized-source-contract",
+  "contractId": "nsc:eg-control:A",
+  "profile": "nsc-exec/2",
+  "description": "Shared positive control for Evidence Graph's scenario A (restored Appendix A), stating Evidence Graph's decisions of 2026-12-23. Expected results: expected-A.json.",
+  "source": {
+    "system": "synthetic",
+    "extractKind": "json",
+    "artifacts": [
+      {
+        "id": "art:catalogue",
+        "role": "instance-snapshot",
+        "name": "A.source.json",
+        "mediaType": "application/json",
+        "sha256": "39022cb7e7788861a4a1c2f5bc283809a613027bf580c21104cf3bcd86cceb5f"
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "col:books",
+      "entity": "ent:book",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.catalogue.books[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:catalogue"
+    },
+    {
+      "id": "col:subjects",
+      "entity": "ent:subject",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.catalogue.subjectIndex[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:catalogue"
+    },
+    {
+      "id": "col:author-credits",
+      "entity": "ent:author",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.authors",
+        "confidence": "authoritative"
+      },
+      "parent": "col:books",
+      "normalization": [
+        {
+          "operation": "split",
+          "separator": ";",
+          "id": "step:credit-parts",
+          "version": "1"
+        },
+        {
+          "operation": "regex-extract",
+          "pattern": "^.*?(?= \\(|$)",
+          "id": "step:author-name",
+          "version": "1"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent:book",
+      "name": "book",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:book/isbn"
+        ],
+        "collisionPolicy": "report",
+        "assurance": "source-key"
+      },
+      "attributes": [
+        {
+          "id": "att:book/isbn",
+          "name": "isbn",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.isbn",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:book/title",
+          "name": "title",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.title",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "preserve",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:book/subjects",
+          "name": "subjects",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.subjects",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": "*"
+            },
+            "targetEntity": "ent:subject",
+            "containment": "referenced"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "normalization": [
+            {
+              "operation": "split",
+              "separator": "|",
+              "id": "step:subject-entries",
+              "version": "1"
+            },
+            {
+              "operation": "regex-extract",
+              "pattern": "^.*?(?= - |$)",
+              "id": "step:subject-code",
+              "version": "1"
+            }
+          ]
+        },
+        {
+          "id": "att:book/authors",
+          "name": "authors",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.authors",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": "*"
+            },
+            "targetEntity": "ent:author",
+            "containment": "referenced"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "normalization": [
+            {
+              "operation": "split",
+              "separator": ";",
+              "id": "step:credit-parts",
+              "version": "1"
+            },
+            {
+              "operation": "regex-extract",
+              "pattern": "^.*?(?= \\(|$)",
+              "id": "step:author-name",
+              "version": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ent:subject",
+      "name": "subject",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "observation",
+        "components": [
+          "att:subject/code"
+        ],
+        "collisionPolicy": "report",
+        "assurance": "designation",
+        "algorithm": "concatenate"
+      },
+      "attributes": [
+        {
+          "id": "att:subject/code",
+          "name": "code",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.code",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:subject/label",
+          "name": "label",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.label",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "preserve",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ent:author",
+      "name": "author",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "observation",
+        "components": [
+          "att:author/credit"
+        ],
+        "algorithm": "concatenate",
+        "collisionPolicy": "report",
+        "assurance": "designation"
+      },
+      "attributes": [
+        {
+          "id": "att:author/credit",
+          "name": "credit",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "json-pointer",
+              "expression": "",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "failOnUnknownEntity": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnresolvedReference": false,
+    "failOnIdentityCollision": false,
+    "accounting": {
+      "inputUnit": "record",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false,
+      "classifications": [
+        "observation",
+        "rejected"
+      ]
+    }
+  },
+  "provenance": {
+    "generator": "review/eg-controls/build-controls.mjs",
+    "generatorVersion": "eg-controls/1",
+    "generatedAt": "2026-12-24T00:00:00Z",
+    "contractSha256": "627d882463eaef2bdb012e25ece1f976d860e1c20cc7a5701edc8e09ab9884f2"
+  },
+  "extensions": {
+    "nsc-eg:control": {
+      "scenario": "A",
+      "startsFrom": "test/fixtures/eg.library.json",
+      "decisions": "SDD-NSC-2026-12-23-evidence-graph-decisions",
+      "changes": [
+        "subject: observation identity with assurance designation (Evidence Graph: designation-only); the fixture has direct",
+        "title and label: emptyString preserve (descriptive)",
+        "author credit: missing, null and emptyString no-value (identity component); the fixture has error"
+      ],
+      "evidenceGraphNames": {
+        "art:catalogue": "data",
+        "col:books": "book-rows",
+        "col:author-credits": "author-credits (author.identity.sources book-credits)",
+        "col:subjects": "subject-index",
+        "ent:book": "book",
+        "ent:author": "author",
+        "ent:subject": "subject",
+        "att:book/isbn": "isbn",
+        "att:book/title": "title",
+        "att:book/subjects": "ref-subjects",
+        "att:book/authors": "ref-authors",
+        "att:author/credit": "credit",
+        "att:subject/code": "code",
+        "att:subject/label": "label",
+        "step:subject-entries": "subject-entries",
+        "step:subject-code": "subject-code (prefix-before \" - \")",
+        "step:credit-parts": "credit-parts",
+        "step:author-name": "author-name (prefix-before \" (\")"
+      }
+    }
+  }
+}
