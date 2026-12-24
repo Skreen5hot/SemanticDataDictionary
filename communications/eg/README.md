@@ -4,7 +4,9 @@ Evidence Graph's enhancement requests were supplied through Aaron Damiano, the p
 No originating repository or commit for that team was supplied. Delivery is through the product owner.
 
 The originals are preserved in `review/requests/eg-2026-12-17/original/`. Receiving records cite that committed
-archive, rather than inventing a repository for the sender. Their bodies are the supplied bytes unchanged.
+archive, rather than inventing a repository for the sender. Their bodies are the supplied bytes unchanged, except
+where the sender asked for a redaction: the two 2026-12-21 records were redacted at Evidence Graph's request
+(`communications/redactions.yaml`; `review/requests/eg-2026-12-17/README.md`, Redaction).
 The NSC companion is recorded as a forwarded notice to SDD; its original addressee remains visible in the body.
 
 Corrected proposals are separate, reviewed revisions under `review/requests/eg-2026-12-17/reviewed/`. They do not

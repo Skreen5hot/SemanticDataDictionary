@@ -60,8 +60,17 @@ has the "after" digest Evidence Graph stated. Only the stated spans were removed
 | `reviewed/sdd_enhancement_request-v0.3.md` | `d9a17ccfbf042f5d2f5457ae21f50f0f7f598fc4a4268d284d19b748cf304574` | `e621f2620bbc356f4933f45a17cc0f0d1364724a5bf6e7398d6a622041aad8a2` |
 
 - **The two receiving records** in `communications/eg/incoming/` (`2026-12-21-nsc-companion-request.md` and
-  `2026-12-21-enhancement-request.md`) hold the same paragraphs. They are protocol messages, which never change under
-  protocol 1.1. They will be redacted once the protocol allows a redaction at the sender's request.
+  `2026-12-21-enhancement-request.md`) held the same paragraphs. A committed message never changes (protocol Rule 1),
+  so they were redacted only once protocol 1.3 allowed a redaction at the sender's request. They are listed in
+  `communications/redactions.yaml` with their digests before and after:
+
+  | Record | Before | After |
+  |---|---|---|
+  | `2026-12-21-nsc-companion-request.md` | `2f1ae0f3f7f493deb20f2db3a9a5847aac9a0fe28aa78b1a45ee509721cd33ad` | `0002c37dc426bede45638c64f7fa9a411f5fe36b66bf8a0bb4281bfca5ab09ce` |
+  | `2026-12-21-enhancement-request.md` | `e6079d4e07d36a7952f01218bbb4d67936a1fcd02b6ff78bec8d420c51b69aa1` | `69f980886747f511f1dfe306c52ef28c99f70014c7a1f441e40aa3e90e8dccd5` |
+
+  Each record's header is unchanged, so its `source` still names the unredacted archive at `03f3b90`, where that
+  ref still verifies.
 - **No v0.4.** The redacted v0.3 files stay the reviewed text, as Evidence Graph offered.
 - **History is not rewritten.** The paragraphs remain in commits from `03f3b90` up to this redaction. Refs to those
   commits still verify.

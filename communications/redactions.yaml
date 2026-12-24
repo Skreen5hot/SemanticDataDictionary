@@ -1,0 +1,11 @@
+# Messages redacted at their sender's request (protocol 1.3, Rule 1). Each was redacted in one commit that removed
+# exactly the spans the sender named. History is not rewritten: the first version remains in earlier commits.
+redactions:
+  - path: communications/eg/incoming/2026-12-21-nsc-companion-request.md
+    request: EG-SDD-2026-12-23-request-redaction-and-v0-4
+    before: 2f1ae0f3f7f493deb20f2db3a9a5847aac9a0fe28aa78b1a45ee509721cd33ad
+    after: 0002c37dc426bede45638c64f7fa9a411f5fe36b66bf8a0bb4281bfca5ab09ce
+  - path: communications/eg/incoming/2026-12-21-enhancement-request.md
+    request: EG-SDD-2026-12-23-request-redaction-and-v0-4
+    before: e6079d4e07d36a7952f01218bbb4d67936a1fcd02b6ff78bec8d420c51b69aa1
+    after: 69f980886747f511f1dfe306c52ef28c99f70014c7a1f441e40aa3e90e8dccd5

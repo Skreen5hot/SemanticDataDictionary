@@ -202,10 +202,6 @@ What this shows:
 
 These are OWL 2 RL results. Positive entailments are sound. The negative and consistency results are complete only within the RL profile, not as an OWL 2 DL proof. This is exactly the kind of check, and of stated limitation, that SDD-R7 asks for.
 
-### 3.3 Semantic review (summary; not reproducible outside our environment)
-
-For one real source, we classified 8 entity types and 8 structural relations against the pinned CCO 2.0. For each one we recorded definitions, named domain/range checks, rejected alternatives and the four R7 categories. The owner approved all 16. Two predicates were accepted with recorded limitations (the SDD-R8 examples). The source data can't be shared. The patterns are reproduced generically in §4.
-
 ## 4. Proposed acceptance
 
 These use synthetic examples shared with the companion NSC request; each team tests only its own responsibility.
