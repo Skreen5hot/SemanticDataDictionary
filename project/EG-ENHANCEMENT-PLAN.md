@@ -69,6 +69,10 @@ implementation stream with independent generator/judge support, and a separate N
 Working weeks from kickoff (2026-12-22 = week 1, day 1). The ranges are planning ranges, not dates. Upstream
 ranges are the other teams' own estimates, and none is a commitment.
 
+*2026-12-24:* this schedule stays as the baseline of 2026-12-22. NSC released `nsc-validator/1.2.0` with draft.4
+frozen in week 1, and NSC-GEN estimated its draft.4 producer (v0.5, R9) at one to two working weeks. The current
+status of each deliverable and the reconciliation against this baseline are in [`STATUS.md`](STATUS.md).
+
 | Track | Work | When | Depends on |
 |---|---|---|---|
 | A | v3 demonstrations, frozen consumer pack v1, confirmed gap list | Week 1 (the pack is frozen) | Nothing upstream |
