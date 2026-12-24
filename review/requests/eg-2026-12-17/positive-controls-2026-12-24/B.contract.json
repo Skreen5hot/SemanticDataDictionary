@@ -1,0 +1,533 @@
+{
+  "contractVersion": "1.1",
+  "kind": "normalized-source-contract",
+  "contractId": "nsc:eg-control:B",
+  "profile": "nsc-exec/2",
+  "description": "Shared positive control for Evidence Graph's scenario B (restored Appendix B), stating Evidence Graph's decisions of 2026-12-23. Expected results: expected-B.json.",
+  "source": {
+    "system": "synthetic",
+    "extractKind": "json",
+    "artifacts": [
+      {
+        "id": "art:roster",
+        "role": "instance-snapshot",
+        "name": "B.source.json",
+        "mediaType": "application/json",
+        "sha256": "91eb3b3bb61d881af6f8955254602272e85fe73f189b910a523c5b5646179e86"
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "col:groups",
+      "entity": "ent:group",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.rows[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:roster"
+    },
+    {
+      "id": "col:item-lines",
+      "entity": "ent:item",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.items",
+        "confidence": "authoritative"
+      },
+      "parent": "col:groups",
+      "normalization": [
+        {
+          "operation": "split",
+          "separator": "\n",
+          "id": "step:lines",
+          "version": "1"
+        },
+        {
+          "operation": "regex-extract",
+          "pattern": "^.*?(?= - |$)",
+          "id": "step:code",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "col:agent-members",
+      "entity": "ent:agent",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.rows[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:roster",
+      "contributes": [
+        "att:agent/name",
+        "att:agent/note"
+      ],
+      "locators": {
+        "att:agent/name": {
+          "language": "jsonpath",
+          "expression": "$.member",
+          "confidence": "authoritative"
+        }
+      }
+    },
+    {
+      "id": "col:agent-stewards",
+      "entity": "ent:agent",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.stewards",
+        "confidence": "authoritative"
+      },
+      "parent": "col:groups",
+      "normalization": [
+        {
+          "operation": "split",
+          "separator": "/",
+          "id": "step:slash",
+          "version": "1"
+        }
+      ],
+      "contributes": [
+        "att:agent/name"
+      ]
+    },
+    {
+      "id": "col:acts",
+      "entity": "ent:act",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.rows[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:roster"
+    },
+    {
+      "id": "col:duties",
+      "entity": "ent:duty",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.rows[*]",
+        "confidence": "authoritative"
+      },
+      "artifact": "art:roster"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent:group",
+      "name": "group",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:group/g"
+        ],
+        "collisionPolicy": "report",
+        "assurance": "source-key"
+      },
+      "attributes": [
+        {
+          "id": "att:group/g",
+          "name": "g",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.g",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:group/label",
+          "name": "label",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.label",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "preserve",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:group/items",
+          "name": "items",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.items",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": "*"
+            },
+            "targetEntity": "ent:item",
+            "containment": "referenced"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "normalization": [
+            {
+              "operation": "split",
+              "separator": "\n",
+              "id": "step:lines",
+              "version": "1"
+            },
+            {
+              "operation": "regex-extract",
+              "pattern": "^.*?(?= - |$)",
+              "id": "step:code",
+              "version": "2"
+            }
+          ]
+        },
+        {
+          "id": "att:group/stewards",
+          "name": "stewards",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.stewards",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": "*"
+            },
+            "targetEntity": "ent:agent",
+            "containment": "referenced"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "normalization": [
+            {
+              "operation": "split",
+              "separator": "/",
+              "id": "step:slash",
+              "version": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ent:item",
+      "name": "item",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "observation",
+        "components": [
+          "att:item/code"
+        ],
+        "algorithm": "concatenate",
+        "collisionPolicy": "report",
+        "assurance": "designation"
+      },
+      "attributes": [
+        {
+          "id": "att:item/code",
+          "name": "code",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "json-pointer",
+              "expression": "",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ent:agent",
+      "name": "agent",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "observation",
+        "components": [
+          "att:agent/name"
+        ],
+        "algorithm": "concatenate",
+        "collisionPolicy": "report",
+        "assurance": "designation"
+      },
+      "attributes": [
+        {
+          "id": "att:agent/name",
+          "name": "name",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "json-pointer",
+              "expression": "",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-value",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:agent/note",
+          "name": "note",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.note",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "preserve",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ent:act",
+      "name": "act",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:act/g"
+        ]
+      },
+      "attributes": [
+        {
+          "id": "att:act/g",
+          "name": "g",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.g",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            },
+            "targetEntity": "ent:group",
+            "containment": "referenced"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:act/duty",
+          "name": "duty of the same row",
+          "discoveryStatus": "declared",
+          "value": {
+            "kind": "reference",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            },
+            "targetEntity": "ent:duty",
+            "containment": "referenced",
+            "resolution": "same-location"
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ent:duty",
+      "name": "duty",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:duty/duty"
+        ]
+      },
+      "attributes": [
+        {
+          "id": "att:duty/duty",
+          "name": "duty",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.duty",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "preserve",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "failOnUnknownEntity": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnresolvedReference": false,
+    "failOnIdentityCollision": false,
+    "accounting": {
+      "inputUnit": "record",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false,
+      "classifications": [
+        "observation",
+        "rejected"
+      ]
+    }
+  },
+  "provenance": {
+    "generator": "review/eg-controls/build-controls.mjs",
+    "generatorVersion": "eg-controls/1",
+    "generatedAt": "2026-12-24T00:00:00Z",
+    "contractSha256": "e041ee6c23dab9bce17fa725bc329b084626938e0931ca2a5227d4cf3dbd7ab9"
+  },
+  "extensions": {
+    "nsc-eg:control": {
+      "scenario": "B",
+      "startsFrom": "test/fixtures/eg.roster.json",
+      "decisions": "SDD-NSC-2026-12-23-evidence-graph-decisions",
+      "changes": [
+        "item: att:item/duty removed (the restored Appendix B has no item duty reference; spec §9.1)",
+        "item code: missing, null and emptyString no-value (identity component); the fixture has error",
+        "group label, agent note and duty name: emptyString preserve (descriptive)"
+      ],
+      "evidenceGraphNames": {
+        "art:roster": "data",
+        "col:groups": "group-rows",
+        "col:item-lines": "item-rows (item.identity.sources item-lines)",
+        "col:agent-members": "agent-rows, source members",
+        "col:agent-stewards": "agent-rows, source stewards",
+        "col:acts": "act-rows",
+        "col:duties": "duty-rows",
+        "ent:group": "group",
+        "ent:item": "item",
+        "ent:agent": "agent",
+        "ent:act": "act",
+        "ent:duty": "duty",
+        "att:group/g": "gid",
+        "att:group/label": "label",
+        "att:group/items": "ref-items",
+        "att:group/stewards": "ref-stewards",
+        "att:item/code": "item-code",
+        "att:agent/name": "member-name and steward-cell (one component, located per collection)",
+        "att:agent/note": "member-note",
+        "att:act/g": "ref-group",
+        "att:act/duty": "ref-duty",
+        "att:duty/duty": "duty-name",
+        "step:lines": "lines",
+        "step:code": "code (prefix-before \" - \")",
+        "step:slash": "slash"
+      }
+    }
+  }
+}

@@ -1,0 +1,828 @@
+{
+ "scenario": "A",
+ "contract": {
+  "file": "review/eg-controls/A.contract.json",
+  "contractId": "nsc:eg-control:A",
+  "sha256": "b7639718c4feb9460aea1c3ab485a58bf6589c81bdd1a6a1c7f6aa27d2e67d5c",
+  "computedSha256": "627d882463eaef2bdb012e25ece1f976d860e1c20cc7a5701edc8e09ab9884f2"
+ },
+ "artifact": {
+  "id": "art:catalogue",
+  "file": "review/eg-step1/scenarios/A.source.json",
+  "sha256": "39022cb7e7788861a4a1c2f5bc283809a613027bf580c21104cf3bcd86cceb5f"
+ },
+ "executedBy": "review/eg-controls/execute.mjs (reference execution from NSC-VAL v0.4 §13, D24 to D42)",
+ "records": [
+  {
+   "entity": "ent:book",
+   "identifier": "978-0001",
+   "inCollision": true,
+   "differing": [
+    "att:book/title",
+    "att:book/subjects",
+    "att:book/authors"
+   ],
+   "observations": [
+    {
+     "collection": "col:books",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/0"
+     },
+     "outcomes": {
+      "att:book/isbn": [
+       {
+        "value": "978-0001"
+       }
+      ],
+      "att:book/title": [
+       {
+        "value": "Graphs"
+       }
+      ],
+      "att:book/subjects": [
+       {
+        "value": "QA166",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       },
+       {
+        "value": "QA76.9",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 1
+         }
+        ]
+       }
+      ],
+      "att:book/authors": [
+       {
+        "value": "Ada Byron",
+        "chain": [
+         {
+          "step": "step:credit-parts",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       },
+       {
+        "value": " Alan Turing",
+        "chain": [
+         {
+          "step": "step:credit-parts",
+          "version": "1",
+          "position": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:books",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/4"
+     },
+     "outcomes": {
+      "att:book/isbn": [
+       {
+        "value": "978-0001"
+       }
+      ],
+      "att:book/title": [
+       {
+        "value": "Graphs (reprint)"
+       }
+      ],
+      "att:book/subjects": [
+       {
+        "value": "QA166",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ],
+      "att:book/authors": [
+       {
+        "value": "Ada Byron",
+        "chain": [
+         {
+          "step": "step:credit-parts",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:book",
+   "identifier": "978-0002",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:books",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/1"
+     },
+     "outcomes": {
+      "att:book/isbn": [
+       {
+        "value": "978-0002"
+       }
+      ],
+      "att:book/title": [
+       {
+        "value": "Machines"
+       }
+      ],
+      "att:book/subjects": [
+       {
+        "value": "QA76.9",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       },
+       {
+        "value": "TJ211",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 2
+         }
+        ]
+       }
+      ],
+      "att:book/authors": [
+       {
+        "value": "Alan Turing",
+        "chain": [
+         {
+          "step": "step:credit-parts",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:book",
+   "identifier": "978-0003",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:books",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/2"
+     },
+     "outcomes": {
+      "att:book/isbn": [
+       {
+        "value": "978-0003"
+       }
+      ],
+      "att:book/title": [
+       {
+        "value": "Untitled"
+       }
+      ],
+      "att:book/subjects": {
+       "noValue": true
+      },
+      "att:book/authors": {
+       "noValue": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:book",
+   "identifier": "978-0004",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:books",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/3"
+     },
+     "outcomes": {
+      "att:book/isbn": [
+       {
+        "value": "978-0004"
+       }
+      ],
+      "att:book/title": [
+       {
+        "value": "Graphs 2e"
+       }
+      ],
+      "att:book/subjects": [
+       {
+        "value": "QA166",
+        "chain": [
+         {
+          "step": "step:subject-entries",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ],
+      "att:book/authors": [
+       {
+        "value": " Ada Byron",
+        "chain": [
+         {
+          "step": "step:credit-parts",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:subject",
+   "identifier": "QA166",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:subjects",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/subjectIndex/0"
+     },
+     "outcomes": {
+      "att:subject/code": [
+       {
+        "value": "QA166"
+       }
+      ],
+      "att:subject/label": [
+       {
+        "value": "Graph theory"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:subject",
+   "identifier": "QA76.9",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:subjects",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/subjectIndex/1"
+     },
+     "outcomes": {
+      "att:subject/code": [
+       {
+        "value": "QA76.9"
+       }
+      ],
+      "att:subject/label": [
+       {
+        "value": "Data structures"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:author",
+   "identifier": "Ada Byron",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:author-credits",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/0",
+      "partChain": [
+       [
+        {
+         "step": "step:credit-parts",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:author/credit": [
+       {
+        "value": "Ada Byron"
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:author-credits",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/4",
+      "partChain": [
+       [
+        {
+         "step": "step:credit-parts",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:author/credit": [
+       {
+        "value": "Ada Byron"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:author",
+   "identifier": " Alan Turing",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:author-credits",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/0",
+      "partChain": [
+       [
+        {
+         "step": "step:credit-parts",
+         "version": "1",
+         "position": 1
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:author/credit": [
+       {
+        "value": " Alan Turing"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:author",
+   "identifier": "Alan Turing",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:author-credits",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/1",
+      "partChain": [
+       [
+        {
+         "step": "step:credit-parts",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:author/credit": [
+       {
+        "value": "Alan Turing"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:author",
+   "identifier": " Ada Byron",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:author-credits",
+     "location": {
+      "artifact": "art:catalogue",
+      "pointer": "/catalogue/books/3",
+      "partChain": [
+       [
+        {
+         "step": "step:credit-parts",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:author/credit": [
+       {
+        "value": " Ada Byron"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "noParts": [
+  {
+   "collection": "col:author-credits",
+   "parent": {
+    "artifact": "art:catalogue",
+    "pointer": "/catalogue/books/2"
+   },
+   "absence": "emptyString"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "NSC-E01",
+   "entity": "ent:book",
+   "identifier": "978-0001",
+   "attributes": [
+    "att:book/title",
+    "att:book/subjects",
+    "att:book/authors"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/0"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "QA166",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/0"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 1
+    }
+   ],
+   "key": "QA76.9",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/0"
+    }
+   },
+   "attribute": "att:book/authors",
+   "chain": [
+    {
+     "step": "step:credit-parts",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Ada Byron",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/0"
+    }
+   },
+   "attribute": "att:book/authors",
+   "chain": [
+    {
+     "step": "step:credit-parts",
+     "version": "1",
+     "position": 1
+    }
+   ],
+   "key": " Alan Turing",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0002",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/1"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "QA76.9",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0002",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/1"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 2
+    }
+   ],
+   "key": "TJ211",
+   "status": "unresolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0002",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/1"
+    }
+   },
+   "attribute": "att:book/authors",
+   "chain": [
+    {
+     "step": "step:credit-parts",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Alan Turing",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0003",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/2"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "status": "absent",
+   "absence": "emptyString"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0003",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/2"
+    }
+   },
+   "attribute": "att:book/authors",
+   "status": "absent",
+   "absence": "emptyString"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0004",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/3"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "QA166",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0004",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/3"
+    }
+   },
+   "attribute": "att:book/authors",
+   "chain": [
+    {
+     "step": "step:credit-parts",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": " Ada Byron",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/4"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "QA166",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0001",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/4"
+    }
+   },
+   "attribute": "att:book/authors",
+   "chain": [
+    {
+     "step": "step:credit-parts",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Ada Byron",
+   "status": "resolved"
+  }
+ ],
+ "holes": [
+  {
+   "owner": {
+    "entity": "ent:book",
+    "identifier": "978-0002",
+    "location": {
+     "artifact": "art:catalogue",
+     "pointer": "/catalogue/books/1"
+    }
+   },
+   "attribute": "att:book/subjects",
+   "chain": [
+    {
+     "step": "step:subject-entries",
+     "version": "1",
+     "position": 1
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "resolved": 10,
+  "unresolved": 1,
+  "absent": 2,
+  "holes": 1,
+  "rejected": 0,
+  "warnings": 1
+ },
+ "accounting": {
+  "perCollection": [
+   {
+    "collection": "col:books",
+    "matches": 5,
+    "observations": 5,
+    "transportArtifacts": 0,
+    "rejected": 0
+   },
+   {
+    "collection": "col:subjects",
+    "matches": 2,
+    "observations": 2,
+    "transportArtifacts": 0,
+    "rejected": 0
+   },
+   {
+    "collection": "col:author-credits",
+    "matches": 5,
+    "observations": 5,
+    "transportArtifacts": 0,
+    "rejected": 0
+   }
+  ],
+  "perEntity": [
+   {
+    "entity": "ent:book",
+    "records": 4,
+    "observations": 5,
+    "repeatedObservations": 1,
+    "recordsInCollision": 1
+   },
+   {
+    "entity": "ent:subject",
+    "records": 2,
+    "observations": 2,
+    "repeatedObservations": 0,
+    "recordsInCollision": 0
+   },
+   {
+    "entity": "ent:author",
+    "records": 4,
+    "observations": 5,
+    "repeatedObservations": 1,
+    "recordsInCollision": 0
+   }
+  ]
+ }
+}

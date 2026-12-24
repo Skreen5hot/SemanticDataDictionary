@@ -1,0 +1,1250 @@
+{
+ "scenario": "B",
+ "contract": {
+  "file": "review/eg-controls/B.contract.json",
+  "contractId": "nsc:eg-control:B",
+  "sha256": "d8551990bf7666eb6f016e9a5369586804eddcbeb1b830c5f0de7746feb67256",
+  "computedSha256": "e041ee6c23dab9bce17fa725bc329b084626938e0931ca2a5227d4cf3dbd7ab9"
+ },
+ "artifact": {
+  "id": "art:roster",
+  "file": "review/eg-step1/scenarios/B.source.json",
+  "sha256": "91eb3b3bb61d881af6f8955254602272e85fe73f189b910a523c5b5646179e86"
+ },
+ "executedBy": "review/eg-controls/execute.mjs (reference execution from NSC-VAL v0.4 §13, D24 to D42)",
+ "records": [
+  {
+   "entity": "ent:group",
+   "identifier": "01",
+   "inCollision": true,
+   "differing": [
+    "att:group/label",
+    "att:group/items",
+    "att:group/stewards"
+   ],
+   "observations": [
+    {
+     "collection": "col:groups",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0"
+     },
+     "outcomes": {
+      "att:group/g": [
+       {
+        "value": "01"
+       }
+      ],
+      "att:group/label": [
+       {
+        "value": "One"
+       }
+      ],
+      "att:group/items": [
+       {
+        "value": "AB",
+        "chain": [
+         {
+          "step": "step:lines",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       },
+       {
+        "value": "CD",
+        "chain": [
+         {
+          "step": "step:lines",
+          "version": "1",
+          "position": 1
+         }
+        ]
+       },
+       {
+        "value": "EF",
+        "chain": [
+         {
+          "step": "step:lines",
+          "version": "1",
+          "position": 3
+         }
+        ]
+       }
+      ],
+      "att:group/stewards": [
+       {
+        "value": "Kai",
+        "chain": [
+         {
+          "step": "step:slash",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       },
+       {
+        "value": " Lee",
+        "chain": [
+         {
+          "step": "step:slash",
+          "version": "1",
+          "position": 1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:groups",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1"
+     },
+     "outcomes": {
+      "att:group/g": [
+       {
+        "value": "01"
+       }
+      ],
+      "att:group/label": [
+       {
+        "value": "Uno"
+       }
+      ],
+      "att:group/items": [
+       {
+        "value": "AB",
+        "chain": [
+         {
+          "step": "step:lines",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ],
+      "att:group/stewards": [
+       {
+        "value": "Kai",
+        "chain": [
+         {
+          "step": "step:slash",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:group",
+   "identifier": "02",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:groups",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3"
+     },
+     "outcomes": {
+      "att:group/g": [
+       {
+        "value": "02"
+       }
+      ],
+      "att:group/label": [
+       {
+        "value": "Two"
+       }
+      ],
+      "att:group/items": [
+       {
+        "value": "ZZ",
+        "chain": [
+         {
+          "step": "step:lines",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ],
+      "att:group/stewards": [
+       {
+        "value": "Ghost",
+        "chain": [
+         {
+          "step": "step:slash",
+          "version": "1",
+          "position": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:item",
+   "identifier": "AB",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:item-lines",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0",
+      "partChain": [
+       [
+        {
+         "step": "step:lines",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:item/code": [
+       {
+        "value": "AB"
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:item-lines",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1",
+      "partChain": [
+       [
+        {
+         "step": "step:lines",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:item/code": [
+       {
+        "value": "AB"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:item",
+   "identifier": "CD",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:item-lines",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0",
+      "partChain": [
+       [
+        {
+         "step": "step:lines",
+         "version": "1",
+         "position": 1
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:item/code": [
+       {
+        "value": "CD"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:item",
+   "identifier": "EF",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:item-lines",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0",
+      "partChain": [
+       [
+        {
+         "step": "step:lines",
+         "version": "1",
+         "position": 3
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:item/code": [
+       {
+        "value": "EF"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:item",
+   "identifier": "ZZ",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:item-lines",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3",
+      "partChain": [
+       [
+        {
+         "step": "step:lines",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:item/code": [
+       {
+        "value": "ZZ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:agent",
+   "identifier": "Kai",
+   "inCollision": true,
+   "differing": [
+    "att:agent/note"
+   ],
+   "observations": [
+    {
+     "collection": "col:agent-members",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0"
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Kai"
+       }
+      ],
+      "att:agent/note": [
+       {
+        "value": "n1"
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:agent-members",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3"
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Kai"
+       }
+      ],
+      "att:agent/note": [
+       {
+        "value": "n3"
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:agent-stewards",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0",
+      "partChain": [
+       [
+        {
+         "step": "step:slash",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Kai"
+       }
+      ]
+     }
+    },
+    {
+     "collection": "col:agent-stewards",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1",
+      "partChain": [
+       [
+        {
+         "step": "step:slash",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Kai"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:agent",
+   "identifier": "Lee",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:agent-members",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1"
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Lee"
+       }
+      ],
+      "att:agent/note": [
+       {
+        "value": "n2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:agent",
+   "identifier": " Lee",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:agent-stewards",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0",
+      "partChain": [
+       [
+        {
+         "step": "step:slash",
+         "version": "1",
+         "position": 1
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": " Lee"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:agent",
+   "identifier": "Ghost",
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:agent-stewards",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3",
+      "partChain": [
+       [
+        {
+         "step": "step:slash",
+         "version": "1",
+         "position": 0
+        }
+       ]
+      ]
+     },
+     "outcomes": {
+      "att:agent/name": [
+       {
+        "value": "Ghost"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:act",
+   "identifier": [
+    "col:acts",
+    "art:roster",
+    "/rows/0"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:acts",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0"
+     },
+     "outcomes": {
+      "att:act/g": [
+       {
+        "value": "01"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:act",
+   "identifier": [
+    "col:acts",
+    "art:roster",
+    "/rows/1"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:acts",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1"
+     },
+     "outcomes": {
+      "att:act/g": [
+       {
+        "value": "01"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:act",
+   "identifier": [
+    "col:acts",
+    "art:roster",
+    "/rows/2"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:acts",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/2"
+     },
+     "outcomes": {
+      "att:act/g": {
+       "noValue": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:act",
+   "identifier": [
+    "col:acts",
+    "art:roster",
+    "/rows/3"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:acts",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3"
+     },
+     "outcomes": {
+      "att:act/g": [
+       {
+        "value": "02"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:duty",
+   "identifier": [
+    "col:duties",
+    "art:roster",
+    "/rows/0"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:duties",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/0"
+     },
+     "outcomes": {
+      "att:duty/duty": [
+       {
+        "value": "lead"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:duty",
+   "identifier": [
+    "col:duties",
+    "art:roster",
+    "/rows/1"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:duties",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/1"
+     },
+     "outcomes": {
+      "att:duty/duty": [
+       {
+        "value": "x"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:duty",
+   "identifier": [
+    "col:duties",
+    "art:roster",
+    "/rows/2"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:duties",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/2"
+     },
+     "outcomes": {
+      "att:duty/duty": [
+       {
+        "value": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entity": "ent:duty",
+   "identifier": [
+    "col:duties",
+    "art:roster",
+    "/rows/3"
+   ],
+   "inCollision": false,
+   "differing": [],
+   "observations": [
+    {
+     "collection": "col:duties",
+     "location": {
+      "artifact": "art:roster",
+      "pointer": "/rows/3"
+     },
+     "outcomes": {
+      "att:duty/duty": [
+       {
+        "value": "y"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "collection": "col:groups",
+   "location": {
+    "artifact": "art:roster",
+    "pointer": "/rows/2"
+   },
+   "reasons": [
+    "att:group/g: the identity component yields no value (I-21)"
+   ],
+   "evidence": {
+    "att:group/g": "",
+    "att:group/label": "None",
+    "att:group/items": "",
+    "att:group/stewards": ""
+   }
+  },
+  {
+   "collection": "col:agent-members",
+   "location": {
+    "artifact": "art:roster",
+    "pointer": "/rows/2"
+   },
+   "reasons": [
+    "att:agent/name: the identity component yields no value (I-21)"
+   ],
+   "evidence": {
+    "att:agent/name": "",
+    "att:agent/note": ""
+   }
+  }
+ ],
+ "noParts": [
+  {
+   "collection": "col:item-lines",
+   "parent": {
+    "artifact": "art:roster",
+    "pointer": "/rows/2"
+   },
+   "absence": "emptyString"
+  },
+  {
+   "collection": "col:agent-stewards",
+   "parent": {
+    "artifact": "art:roster",
+    "pointer": "/rows/2"
+   },
+   "absence": "emptyString"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "NSC-E01",
+   "entity": "ent:group",
+   "identifier": "01",
+   "attributes": [
+    "att:group/label",
+    "att:group/items",
+    "att:group/stewards"
+   ]
+  },
+  {
+   "code": "NSC-E01",
+   "entity": "ent:agent",
+   "identifier": "Kai",
+   "attributes": [
+    "att:agent/note"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "AB",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 1
+    }
+   ],
+   "key": "CD",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 3
+    }
+   ],
+   "key": "EF",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/stewards",
+   "chain": [
+    {
+     "step": "step:slash",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Kai",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/stewards",
+   "chain": [
+    {
+     "step": "step:slash",
+     "version": "1",
+     "position": 1
+    }
+   ],
+   "key": " Lee",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/1"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "AB",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/1"
+    }
+   },
+   "attribute": "att:group/stewards",
+   "chain": [
+    {
+     "step": "step:slash",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Kai",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "02",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/3"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "ZZ",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "02",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/3"
+    }
+   },
+   "attribute": "att:group/stewards",
+   "chain": [
+    {
+     "step": "step:slash",
+     "version": "1",
+     "position": 0
+    }
+   ],
+   "key": "Ghost",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/0"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:act/g",
+   "chain": [],
+   "key": "01",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/0"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:act/duty",
+   "key": [
+    "col:duties",
+    "art:roster",
+    "/rows/0"
+   ],
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/1"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/1"
+    }
+   },
+   "attribute": "att:act/g",
+   "chain": [],
+   "key": "01",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/1"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/1"
+    }
+   },
+   "attribute": "att:act/duty",
+   "key": [
+    "col:duties",
+    "art:roster",
+    "/rows/1"
+   ],
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/2"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/2"
+    }
+   },
+   "attribute": "att:act/g",
+   "status": "absent",
+   "absence": "emptyString"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/2"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/2"
+    }
+   },
+   "attribute": "att:act/duty",
+   "key": [
+    "col:duties",
+    "art:roster",
+    "/rows/2"
+   ],
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/3"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/3"
+    }
+   },
+   "attribute": "att:act/g",
+   "chain": [],
+   "key": "02",
+   "status": "resolved"
+  },
+  {
+   "owner": {
+    "entity": "ent:act",
+    "identifier": [
+     "col:acts",
+     "art:roster",
+     "/rows/3"
+    ],
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/3"
+    }
+   },
+   "attribute": "att:act/duty",
+   "key": [
+    "col:duties",
+    "art:roster",
+    "/rows/3"
+   ],
+   "status": "resolved"
+  }
+ ],
+ "holes": [
+  {
+   "owner": {
+    "entity": "ent:group",
+    "identifier": "01",
+    "location": {
+     "artifact": "art:roster",
+     "pointer": "/rows/0"
+    }
+   },
+   "attribute": "att:group/items",
+   "chain": [
+    {
+     "step": "step:lines",
+     "version": "1",
+     "position": 2
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "resolved": 16,
+  "unresolved": 0,
+  "absent": 1,
+  "holes": 1,
+  "rejected": 2,
+  "warnings": 2
+ },
+ "accounting": {
+  "perCollection": [
+   {
+    "collection": "col:groups",
+    "matches": 4,
+    "observations": 3,
+    "transportArtifacts": 0,
+    "rejected": 1
+   },
+   {
+    "collection": "col:item-lines",
+    "matches": 5,
+    "observations": 5,
+    "transportArtifacts": 0,
+    "rejected": 0
+   },
+   {
+    "collection": "col:agent-members",
+    "matches": 4,
+    "observations": 3,
+    "transportArtifacts": 0,
+    "rejected": 1
+   },
+   {
+    "collection": "col:agent-stewards",
+    "matches": 4,
+    "observations": 4,
+    "transportArtifacts": 0,
+    "rejected": 0
+   },
+   {
+    "collection": "col:acts",
+    "matches": 4,
+    "observations": 4,
+    "transportArtifacts": 0,
+    "rejected": 0
+   },
+   {
+    "collection": "col:duties",
+    "matches": 4,
+    "observations": 4,
+    "transportArtifacts": 0,
+    "rejected": 0
+   }
+  ],
+  "perEntity": [
+   {
+    "entity": "ent:group",
+    "records": 2,
+    "observations": 3,
+    "repeatedObservations": 1,
+    "recordsInCollision": 1
+   },
+   {
+    "entity": "ent:item",
+    "records": 4,
+    "observations": 5,
+    "repeatedObservations": 1,
+    "recordsInCollision": 0
+   },
+   {
+    "entity": "ent:agent",
+    "records": 4,
+    "observations": 7,
+    "repeatedObservations": 3,
+    "recordsInCollision": 1
+   },
+   {
+    "entity": "ent:act",
+    "records": 4,
+    "observations": 4,
+    "repeatedObservations": 0,
+    "recordsInCollision": 0
+   },
+   {
+    "entity": "ent:duty",
+    "records": 4,
+    "observations": 4,
+    "repeatedObservations": 0,
+    "recordsInCollision": 0
+   }
+  ]
+ }
+}
