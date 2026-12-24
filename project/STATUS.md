@@ -18,7 +18,7 @@ no holiday calendar, and nothing here is a delivery date.
 | **A. PROJECTION v0.2**, a new file beside the frozen pack | SDD | Promised to Evidence Graph 2026-12-24 (P4 per observation, two clarifications, datatypes from `value.kind`, `about: "record"`); not written | Nothing | The registrar approves it before it is passed on |
 | **B. Focused SDD improvements** (prop-010) | SDD | Draft 1 2026-12-23; [consolidated review](https://github.com/Skreen5hot/SemanticDataDictionary/blob/prop-010/review/proposals/prop-010/REVIEW-2026-12-24.md) 2026-12-24, on branch `prop-010` (`review/proposals/prop-010/REVIEW-2026-12-24.md`). Nothing built | Nothing upstream: validator 1.2.0 is released | **Registrar: rule Q1 to Q11**, including the validator 1.2.0 adoption (Q11) and deferring temporal datatypes (Q2) |
 | **C. NSC: draft.4 and its validator** | NSC | **Done 2026-12-24.** Schema `1.0-draft.4` frozen; `nsc-validator/1.2.0` released (`v1.2.0`, `d1452d4`) | — | None |
-| **C. Shared positive controls, scenarios A and B** | NSC built them; Evidence Graph executes them | Built at `88cd5b2`; SDD checked them (valid, ready, equal to SDD's independent review) and archived copies. The request to Evidence Graph is `SDD-EG-2026-12-24-positive-controls` | **The registrar passes the request to Evidence Graph** | Evidence Graph: confirm the results or list differences; NSC then treats the controls as shared |
+| **C. Shared positive controls, scenarios A and B** | NSC built them; Evidence Graph executes them | Built at `88cd5b2`; SDD checked them (valid, ready, equal to SDD's independent review) and archived copies. The request to Evidence Graph, `SDD-EG-2026-12-24-positive-controls`, was passed on by the registrar on 2026-12-24 | Evidence Graph's executor | Evidence Graph: confirm the results or list differences; NSC then treats the controls as shared |
 | **C. Expected execution tables** | Evidence Graph | 52 of 53 items settled 2026-12-23. A-1b (default trimming) is open | A-1b: NSC-GEN's choice of whether its output declares a default trim | NSC-GEN: whether its output for Evidence Graph declares a default trim |
 | **C. NSC-GEN v0.5: references (R9), vendoring 1.2.0** | NSC-GEN | Proposal of 2026-12-24. G15 decided; G16 to G25 for its architect, with G22 open. **Estimate: one to two working weeks from 2026-12-24.** v0.4.1 (`effddf0`, validator 1.0.0) stays the pilot's producer | NSC-GEN architect's decisions | NSC-GEN architect: G16 to G25 |
 | **C. Evidence Graph's full contracts from NSC-GEN** | NSC-GEN | Not started | Evidence Graph confirming scenarios A and B (the controls) | NSC-GEN architect: estimate, after that confirmation |
@@ -60,12 +60,11 @@ no holiday calendar, and nothing here is a delivery date.
 
 ## 4. The record: open threads and history
 
-**For the registrar to pass to Evidence Graph:** three SDD messages are committed for that, and Evidence Graph is not on the
-board: `SDD-EG-2026-12-24-projection-answer`, `SDD-EG-2026-12-24-redaction-answer` and
-`SDD-EG-2026-12-24-positive-controls`.
+**For the registrar to pass to Evidence Graph** (it is not on the board): `SDD-EG-2026-12-24-projection-answer` and
+`SDD-EG-2026-12-24-redaction-answer`. `SDD-EG-2026-12-24-positive-controls` was passed on 2026-12-24.
 
 **Open threads (3), none of them a blocker for SDD's own work:**
-- `SDD-EG-2026-12-24-positive-controls`: waits for the registrar to pass it on, then for Evidence Graph.
+- `SDD-EG-2026-12-24-positive-controls`: passed on 2026-12-24; waits for Evidence Graph.
 - `NSC-SDD-2026-12-24-eg-positive-controls`: SDD answers NSC when Evidence Graph has answered.
 - `EG-SDD-2026-12-21-enhancement-request`: Evidence Graph's umbrella request. The plan answers it in substance, and
   it closes with the pilot's outcome. It is not waiting on anyone.
