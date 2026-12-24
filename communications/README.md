@@ -1,7 +1,7 @@
 # Communications
 
-This record follows the communications protocol, version 1.2:
-Skreen5hot/communications, PROTOCOL.md at 3a3a1ec7f9518bb061139e26def6d30dab7709ff, sha256 7d406a8e7fa959297d006ded9f43fdf9792b176c9db2345d0a07778a3b74d46d.
+This record follows the communications protocol, version 1.3:
+Skreen5hot/communications, PROTOCOL.md at 462837486feeb42c44544aca306342b828b7fe0d, sha256 aff207fc553b29cf6dd120f14d0898ce02f1f7b2a2a649e22a4d22a5a767cdec.
 
 That file is the authority; the rules are not copied here. Team codes are in `correspondents.yaml` in the same
 repository. This repository's code is **`SDD`**.
@@ -37,3 +37,7 @@ copies use `OT` in our own header; the original below the header is unchanged.
 - **Before v1.2:** this record followed v1.1 (`PROTOCOL.md` at `7f994a91f40d763aacfc53bd9fafa89ef89dac16`, sha256
   `fb3a06309eb5ecd5920a7737789df524000e5447f86c008ec16fee6203d9d74d`). v1.2 changed only how teams register on the
   board; nothing in this record or its tools changed.
+- **Before v1.3:** this record followed v1.2 (`PROTOCOL.md` at `3a3a1ec7f9518bb061139e26def6d30dab7709ff`, sha256
+  `7d406a8e7fa959297d006ded9f43fdf9792b176c9db2345d0a07778a3b74d46d`). Adopting v1.3 taught `tools/communications.mjs`
+  the redaction at the sender's request (Rule 1) and added `communications/redactions.yaml`, which lists the two
+  Evidence Graph records redacted at that team's request on 2026-12-24.
