@@ -9,8 +9,8 @@ This archive records what was received; it does not claim that these files were 
 
 | Original | SHA-256 |
 |---|---|
-| `original/nsc_enhancement_request.md` | `b0768ccd8755d2b1b1a4dd62e16543e5947353f0c5e3f49408c78400ff6ab55f` |
-| `original/sdd_enhancement_request.md` | `b754481d8ece463b6d706bc6d06912137a4b12604e64ad4c4a6a954d7b6af3d8` |
+| `original/nsc_enhancement_request.md` (redacted 2026-12-24, see below) | `32feb13a6fc996b7ebac7412d578030e3763bed81f99b6ea2c435f43e7a16ba1` |
+| `original/sdd_enhancement_request.md` (redacted 2026-12-24, see below) | `ed690bc07e23fe843cf94d047acf32273e759de1abcf5d4974080780f6e1b7c2` |
 | `original/reply_to_v0_3_review.md` (received 2026-12-22) | `158abf365f0832dab0879a8866e5e39f718f3900145ae537956946b49e9a258a` |
 | `original/decisions_on_the_independent_review.md` (received 2026-12-23) | `eaca866b10028d86b2ea8b096a02bd1e1221495439399ca12babdb06d7c5f97a` |
 | `original/decisions_on_the_independent_review-second-delivery.md` (received 2026-12-24; the same message delivered again, see below) | `275710045976e13b7e6cbed01875a0a0d87e097dd4a09977c817d49f3f9d8ca3` |
@@ -35,7 +35,7 @@ tables' part chains to NSC's form by dropping the trailing scalar position (A `[
 `[1]`, `[2]`; B `ref-items` `[0,0]`, `[1,0]`, `[3,0]` become `[0]`, `[1]`, `[3]`; `ref-stewards` is already in NSC's
 form). None of the three changes a decision or what SDD sent NSC on 2026-12-23.
 
-Keep these originals unchanged. Corrections are separate revisions in `reviewed/`, with a change log. The reviewed
+Keep these originals unchanged, except for a redaction the sender asks for (below). Corrections are separate revisions in `reviewed/`, with a change log. The reviewed
 copies are proposals for joint scoping, not an approved NSC design or a commitment by the NSC or NSC-GEN teams.
 
 Formal receiving copies in `communications/eg/incoming/` cite this committed archive as the source of the supplied
@@ -43,3 +43,25 @@ bytes. This intermediary source is explicit because the sender's own repository 
 
 The implementation and delivery proposal is in `project/EG-ENHANCEMENT-PLAN.md`. The formal coordination request to
 NSC is recorded separately under `communications/nsc/outgoing/` and announced on the shared board.
+
+## Redaction at Evidence Graph's request (2026-12-24)
+
+Evidence Graph asked (`communications/eg/incoming/2026-12-23-request-redaction-and-v0-4.md`) that one paragraph be
+removed from each of its two enhancement requests, wherever SDD holds them. The paragraphs should not have been sent,
+and no requirement, fixture, expected table or decision depends on them. The registrar approved the redaction on
+2026-12-24. Each file's "before" digest and deleted span matched Evidence Graph's stated digests, and each file now
+has the "after" digest Evidence Graph stated. Only the stated spans were removed.
+
+| File | Before | After |
+|---|---|---|
+| `original/nsc_enhancement_request.md` | `b0768ccd8755d2b1b1a4dd62e16543e5947353f0c5e3f49408c78400ff6ab55f` | `32feb13a6fc996b7ebac7412d578030e3763bed81f99b6ea2c435f43e7a16ba1` |
+| `reviewed/nsc_enhancement_request-v0.3.md` | `4ad7951327bb09d8c7685cf30201e257fbb0eacce10de8206a4fc329f4ebf0c9` | `4569a363f82b25cbf2500938414a47ba79a186e1f86deb6e1b4c2fcaf6f0fbb0` |
+| `original/sdd_enhancement_request.md` | `b754481d8ece463b6d706bc6d06912137a4b12604e64ad4c4a6a954d7b6af3d8` | `ed690bc07e23fe843cf94d047acf32273e759de1abcf5d4974080780f6e1b7c2` |
+| `reviewed/sdd_enhancement_request-v0.3.md` | `d9a17ccfbf042f5d2f5457ae21f50f0f7f598fc4a4268d284d19b748cf304574` | `e621f2620bbc356f4933f45a17cc0f0d1364724a5bf6e7398d6a622041aad8a2` |
+
+- **The two receiving records** in `communications/eg/incoming/` (`2026-12-21-nsc-companion-request.md` and
+  `2026-12-21-enhancement-request.md`) hold the same paragraphs. They are protocol messages, which never change under
+  protocol 1.1. They will be redacted once the protocol allows a redaction at the sender's request.
+- **No v0.4.** The redacted v0.3 files stay the reviewed text, as Evidence Graph offered.
+- **History is not rewritten.** The paragraphs remain in commits from `03f3b90` up to this redaction. Refs to those
+  commits still verify.
