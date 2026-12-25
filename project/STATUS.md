@@ -1,6 +1,6 @@
 # Evidence Graph pilot: current status
 
-**As of 2026-12-24**, working week 1, day 3, counted from kickoff on 2026-12-22. Maintained by Claude, an agent, at
+**As of 2026-12-25**, working week 1, day 4, counted from kickoff on 2026-12-22. Maintained by Claude, an agent, at
 the direction of Aaron Damiano, registrar and product owner.
 
 This is the one current view of the pilot's deliverables. The plan, [`EG-ENHANCEMENT-PLAN.md`](EG-ENHANCEMENT-PLAN.md),
@@ -20,9 +20,9 @@ no holiday calendar, and nothing here is a delivery date.
 | **C. NSC: draft.4 and its validator** | NSC | **Done 2026-12-24.** Schema `1.0-draft.4` frozen; `nsc-validator/1.2.0` released (`v1.2.0`, `d1452d4`) | — | None |
 | **C. Shared positive controls, scenarios A and B** | NSC built them; Evidence Graph executes them | Built at `88cd5b2`; SDD checked them (valid, ready, equal to SDD's independent review) and archived copies. The request to Evidence Graph, `SDD-EG-2026-12-24-positive-controls`, was passed on by the registrar on 2026-12-24 | Evidence Graph's executor | Evidence Graph: confirm the results or list differences; NSC then treats the controls as shared |
 | **C. Expected execution tables** | Evidence Graph | 52 of 53 items settled 2026-12-23. A-1b (default trimming) is open | A-1b: NSC-GEN's choice of whether its output declares a default trim | NSC-GEN: whether its output for Evidence Graph declares a default trim |
-| **C. NSC-GEN v0.5: references (R9), vendoring 1.2.0** | NSC-GEN | Proposal of 2026-12-24. G15 decided; G16 to G25 for its architect, with G22 open. **Estimate: one to two working weeks from 2026-12-24.** v0.4.1 (`effddf0`, validator 1.0.0) stays the pilot's producer | NSC-GEN architect's decisions | NSC-GEN architect: G16 to G25 |
-| **C. Evidence Graph's full contracts from NSC-GEN** | NSC-GEN | Not started | Evidence Graph confirming scenarios A and B (the controls) | NSC-GEN architect: estimate, after that confirmation |
-| **Gate D**: an agreed contract, and a compatible producer and validator, both built | — | Contract: draft.4 frozen ✓. Validator: 1.2.0 ✓. Producer: NSC-GEN v0.5, not built | NSC-GEN v0.5 | Opens when NSC-GEN v0.5 is built and its output is accepted by 1.2.0 |
+| **C. NSC-GEN v0.5: references (R9), vendoring 1.2.0** | NSC-GEN | **Built 2026-12-24** at `d0a701c`, `nsc-gen/1.3.0`, inside its estimate of one to two working weeks. Specification accepted for build 2026-12-24. Its Annex D contracts are ready under 1.2.0 (SDD checked, 2026-12-25). v0.4.1 (`effddf0`, validator 1.0.0) stays the pilot's producer | NSC-GEN architect's testing | NSC-GEN architect: accept the build after testing |
+| **C. Evidence Graph's full contracts from NSC-GEN** | NSC-GEN | Not started. Not in v0.5 | Evidence Graph confirming scenarios A and B (the controls) | NSC-GEN architect: estimate, after that confirmation |
+| **Gate D**: an agreed contract, and a compatible producer and validator, both built | — | Contract: draft.4 frozen ✓. Validator: 1.2.0 ✓. Producer: NSC-GEN v0.5 built; its Annex D output is ready under 1.2.0; its architect's acceptance is pending. Package C is not complete: Evidence Graph's confirmation of the controls and A-1b remain | NSC-GEN's acceptance of v0.5; the rest of package C | Registrar: open gate D when NSC-GEN accepts v0.5 and package C is complete |
 | **D. Ingestion of the agreed contract** (SDD reads NSC 1.1) | SDD | Not started | Gate D; a mockup review first | Registrar: D and E as one shared format revision, specified before building |
 | **E. Qualifications and unresolved evidence** | SDD with Evidence Graph | Not started (baseline: design in weeks 2 to 4) | Product-owner representation decisions | Registrar: representation and migration |
 | **F. Bounded reasoning assessment** | Ontology support and SDD, with Evidence Graph | Not started (baseline: weeks 2 to 4) | Shared controls: positive controls built; negative controls not yet | Registrar: when to start |
@@ -30,27 +30,27 @@ no holiday calendar, and nothing here is a delivery date.
 
 ## 2. The schedule, reconciled
 
-| Milestone | Baseline (plan, 2026-12-22) | Now (2026-12-24) | Effect |
+| Milestone | Baseline (plan, 2026-12-22) | Now (2026-12-25) | Effect |
 |---|---|---|---|
 | NSC step 1: draft.3 controls, gap list | Days 1 to 3 | Done, corrected on the restored appendices; acknowledged by NSC 2026-12-24 | On time |
 | NSC's first draft.4 validator | Provisionally the end of week 3 to 4 | **Released and frozen**, week 1, day 3 | About two to three weeks ahead. The validator is off the critical path |
 | Evidence Graph's expected tables | Before any becomes a witness | 52 of 53 settled; positive controls built | Waiting on Evidence Graph's execution of the controls |
-| NSC-GEN's producer for draft.4 | Not estimated | **One to two working weeks from week 1, day 3**, after its architect's decisions | Now the critical path to gate D |
+| NSC-GEN's producer for draft.4 | Not estimated | Estimated 2026-12-24 at one to two working weeks; **built** the same day, week 1, day 3. Its architect's acceptance after testing is pending | No longer the critical path. Gate D now waits on package C: Evidence Graph's execution of the controls, then A-1b |
 | Package A pack | Week 1 | Done; results tracked separately | — |
 | Package B | Weeks 1 to 3; 4 to 7 working days of effort | Design draft and review only; building waits for the rulings | Stays inside weeks 1 to 3 only if the rulings come early in week 2 |
 | E design, F assessment | Weeks 2 to 4 | Not started | Due to start in week 2 |
-| **Gate D** | Earliest week 4 to 5 | Earliest about week 2, day 3 to week 3, day 3, if NSC-GEN meets its estimate | About one to two weeks earlier than the baseline, on NSC-GEN's estimate |
+| **Gate D** | Earliest week 4 to 5 | Producer, validator and contract are built. The gate's date now depends on Evidence Graph's execution of the controls, which has no stated turnaround | Earlier than the baseline if Evidence Graph answers in week 2; no date is given until it does |
 | D and E | 6 to 10 working days after gate D | Unchanged | Follows gate D |
 | G | 4 to 6 working days after D and E | Unchanged | Follows D and E |
-| **Total** | **8 to 10 working weeks**, provisional | **Unchanged**, provisional | The upstream path now points to the low end of the range. The range stays until NSC-GEN v0.5 is accepted for build and Evidence Graph confirms the controls; it is reviewed then (registrar's decision) |
+| **Total** | **8 to 10 working weeks**, provisional | **Unchanged**, provisional | The upstream path now points to the low end of the range. NSC-GEN v0.5 was accepted for build and built on 2026-12-24. The range stays until Evidence Graph confirms the controls; it is reviewed then (registrar's decision) |
 
 ## 3. What remains unestimated
 
 - **Evidence Graph's format-4 publisher and its run of the frozen pack** (OS-13). Tracked separately; it is not SDD
   effort.
-- **Evidence Graph's execution of the positive controls.** No turnaround is stated.
-- **Evidence Graph's full contracts from NSC-GEN.** NSC-GEN's architect estimates them after Evidence Graph confirms
-  scenarios A and B. Package G needs this real producer output.
+- **Evidence Graph's execution of the positive controls.** No turnaround is stated. Gate D now waits on it.
+- **Evidence Graph's full contracts from NSC-GEN.** Not in v0.5. NSC-GEN's architect estimates them after Evidence
+  Graph confirms scenarios A and B. Package G needs this real producer output.
 - **A-1b.** NSC-GEN's choice on default trimming. It is small, but nothing schedules it.
 - **PROJECTION v0.2.** SDD's work, small, and not in the plan's ranges.
 - **G1's minimal proposal and estimate.** For the D/E assessment. Evidence Graph does not need G1 for the pilot.
@@ -61,7 +61,10 @@ no holiday calendar, and nothing here is a delivery date.
 ## 4. The record: open threads and history
 
 **Passed to Evidence Graph by the registrar** (it is not on the board): `SDD-EG-2026-12-24-projection-answer`,
-`SDD-EG-2026-12-24-redaction-answer` and `SDD-EG-2026-12-24-positive-controls`. Nothing is waiting to be passed on.
+`SDD-EG-2026-12-24-redaction-answer` and `SDD-EG-2026-12-24-positive-controls`.
+
+**Waiting for the registrar's approval to pass on:** `SDD-EG-2026-12-25-nsc-gen-r9-built`, NSC-GEN's note to Evidence
+Graph on R9, with the specification and Annex D archived in our repository. It is a notice and asks nothing.
 
 **Open threads (3), none of them a blocker for SDD's own work:**
 - `SDD-EG-2026-12-24-positive-controls`: passed on 2026-12-24; waits for Evidence Graph.
@@ -71,5 +74,5 @@ no holiday calendar, and nothing here is a delivery date.
 
 **History, closed in the record:** the draft.4 review cycle (ending with NSC's release notice of 2026-12-24); the
 fixture correction and the independent review (acknowledged by NSC, 2026-12-24); Evidence Graph's decisions and
-NSC's answer on U1 and U2; Evidence Graph's projection review and its redaction request (answered 2026-12-24). The
-earlier 6-to-8-week envelope and its week-2 assumption were withdrawn on 2026-12-22.
+NSC's answer on U1 and U2; Evidence Graph's projection review and its redaction request (answered 2026-12-24); NSC-GEN's notices on v0.5 of 2026-12-24 and
+2026-12-25. The earlier 6-to-8-week envelope and its week-2 assumption were withdrawn on 2026-12-22.
