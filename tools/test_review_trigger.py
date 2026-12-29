@@ -402,6 +402,37 @@ class Trigger(Base):
     def git(self, *args):
         subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True)
 
+    def test_rename_in_the_work_tree_does_not_shift_the_entries(self):
+        # Found by NSC (NSCGEN-SDD-2026-12-29-review-guide-updated): git writes the original path after a rename in the work
+        # tree too (Y = R, after git add -N). Read as an entry, it was cut to a path such as "txt".
+        (self.repo / "z.txt").write_text("z\n")
+        self.git("add", "z.txt")
+        self.git("commit", "-q", "-m", "z")
+        os.rename(self.repo / "src.txt", self.repo / "moved.txt")
+        self.git("add", "-N", "moved.txt")
+        (self.repo / "z.txt").write_text("z edited\n")
+        outside = rt.git_snapshot(self.repo)["outside"]
+        self.assertEqual(sorted(outside), ["moved.txt", "src.txt", "z.txt"])
+        self.assertEqual(outside["src.txt"], rt.DELETED)
+
+    def test_rename_into_review_records_its_source(self):
+        # A tracked file moved from outside review/ into it: the move hides the destination, but the
+        # source is gone from outside review/, and that is a change.
+        before = rt.git_snapshot(self.repo)
+        self.git("mv", "src.txt", "review/src.txt")
+        after = rt.git_snapshot(self.repo)
+        self.assertEqual(after["outside"], {"src.txt": rt.DELETED})
+        self.assertEqual(rt.guard_result(before, after)["outside"], ["src.txt"])
+
+    def test_rename_inside_review_is_not_flagged(self):
+        # Before the fix, a work-tree rename inside review/ cut its source to a path outside it, a false warning.
+        before = rt.git_snapshot(self.repo)
+        os.rename(self.review / "PROTOCOL.md", self.review / "PROTOCOL-old.md")
+        self.git("add", "-N", "review/PROTOCOL-old.md")
+        after = rt.git_snapshot(self.repo)
+        self.assertEqual(after["outside"], {})
+        self.assertEqual(rt.guard_result(before, after)["outside"], [])
+
     def test_unreadable_dirty_file_beside_a_readable_change(self):
         # TG-07: a file git lists but whose content cannot be read is reported; the readable change is kept.
         (self.repo / "locked.txt").write_text("dirty before the run\n")      # untracked, so git lists it
@@ -844,6 +875,10 @@ class Configuration(Base):
         self.assertLess(run.index("--add-dir"), run.index("--ephemeral"))
         self.assertEqual(run.count("--add-dir"), 1)
         self.assertIn("sandbox_workspace_write.network_access=false", run)
+        # Web search is off, by the option Codex 0.180 asks for: the web_search config key is deprecated
+        self.assertEqual(run[run.index("--web-search") + 1], "disabled")
+        self.assertEqual(run.count("--web-search"), 1)
+        self.assertFalse(any(a.startswith("web_search=") for a in run))
         self.assertEqual(run[-1], "-")
         other = rt.load_command(path, program="elsewhere.exe")
         self.assertEqual((other["run"][0], other["preflight"][0]), ("elsewhere.exe", "elsewhere.exe"))
