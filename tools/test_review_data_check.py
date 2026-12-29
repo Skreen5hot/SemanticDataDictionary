@@ -1,4 +1,8 @@
-"""Tests for tools/review_data_check.py. Run: python -B -m unittest tools.test_review_data_check"""
+"""Tests for tools/review_data_check.py. Run: python -B -m unittest tools.test_review_data_check
+
+Every repository here is a temporary one with synthetic files. Restricted names occur only as synthetic paths in
+those repositories, never as the project's own.
+"""
 
 import contextlib
 import hashlib
@@ -9,19 +13,33 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_data_check as dc  # noqa: E402
 
 MARKER = "C:\\Users\\someone\\private.txt"
+RESTRICTED = [
+    "review/proposals/p/judge-m4/a.json",
+    "review/judge.md",
+    "review/proposals/p/aids/a.py",
+    "review/proposals/p/m7/ci-1/a.log",
+    "review/proposals/p/m8/ci-2/a.log",
+    "review/snapshots/BLD-2026-01-01-001/harness/a.mjs",
+    "review/snapshots/BLD-2026-01-01-001/tools/lib/a.mjs",
+    "review/snapshots/BLD-2026-01-01-001/tools/oracle/a.py",
+    "review/snapshots/BLD-2026-01-01-001/tools/run-witnesses.mjs",
+]
+UI_CONTRACT = "review/snapshots/BLD-2026-01-01-001/harness/UI-CONTRACT.md"
 
 
 class Repo:
     def __init__(self, root: Path):
         self.root = root
         subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "config", "core.autocrlf", "false"], check=True)
 
-    def write(self, rel: str, data: str | bytes, add: bool = True):
+    def write(self, rel: str, data, add: bool = True):
         p = self.root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data.encode("utf-8") if isinstance(data, str) else data)
@@ -38,29 +56,35 @@ class ReviewDataCheckTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
+    def failed(self, **kw):
+        return dc.check(self.repo.root, **kw)["failed"]
+
     def run_main(self, *args):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = dc.main(["--repo", str(self.repo.root), *args])
         return code, out.getvalue()
 
+    # --- the pattern -------------------------------------------------------------------------------------------
+
     def test_clean_files_pass(self):
         self.repo.write("review/proposals/p/spec.md", "Runs were made in a scratch folder outside the repository.\n")
         self.assertEqual(self.run_main()[0], 0)
 
     def test_private_paths_fail(self):
-        for i, text in enumerate([MARKER, "C:/Users/x/y", "C:\\\\Users\\\\x", "/home/x/y", "/Users/x", "a\\AppData\\b",
-                                  "file:///C:/work/x", "OneDrive/Documents"]):
+        texts = [MARKER, "C:/Users/x/y", "C:\\\\Users\\\\x", "/home/x/y", "/Users/x", "a\\AppData\\b",
+                 "file:///C:/work/x", "OneDrive/Documents"]
+        for i, text in enumerate(texts):
             self.repo.write(f"review/f{i}.md", f"see {text}\n")
-        failed, screened, _ = dc.check(self.repo.root)
-        self.assertEqual(screened, 8)
-        self.assertEqual(len(failed), 8)
+        r = dc.check(self.repo.root)
+        self.assertEqual(r["screened"], len(texts))
+        self.assertEqual(len(r["failed"]), len(texts))
 
     def test_output_names_the_file_never_the_text(self):
         self.repo.write("review/a.md", f"path {MARKER}\n")
         code, out = self.run_main()
         self.assertEqual(code, 1)
-        self.assertIn("private-path  review/a.md", out)
+        self.assertIn("private-path  review/a.md  (index)", out)
         self.assertNotIn("someone", out)
         self.assertNotIn("Users", out)
 
@@ -69,41 +93,12 @@ class ReviewDataCheckTest(unittest.TestCase):
                         "%LOCALAPPDATA%\\Programs and $env:USERPROFILE\\.vscode\n")
         self.assertEqual(self.run_main()[0], 0)
 
-    def test_only_review_is_screened(self):
-        self.repo.write("tools/x.py", f"# {MARKER}\n")
-        self.assertEqual(dc.check(self.repo.root)[0], [])
-
-    def test_untracked_files_need_the_flag(self):
-        self.repo.write("review/new.md", f"{MARKER}\n", add=False)
-        self.assertEqual(dc.check(self.repo.root)[0], [])
-        self.assertEqual(dc.check(self.repo.root, untracked=True)[0], ["review/new.md"])
-
-    def test_restricted_paths_are_not_read(self):
-        for rel in ["review/proposals/p/judge-m4/a.json", "review/judge.md", "review/proposals/p/aids/a.py",
-                    "review/proposals/p/m7/ci-1/a.log", "review/proposals/p/m8/ci-2/a.log"]:
-            self.repo.write(rel, f"{MARKER}\n")
-            self.assertTrue(dc.restricted(rel), rel)
-        self.assertFalse(dc.restricted("review/proposals/p/m8/mutants/a.log"))
-        self.assertFalse(dc.restricted("review/proposals/p/m8/r19-ci/a.log"))
-        self.assertEqual(dc.check(self.repo.root), ([], 0, 0))
-
-    def test_binary_files_are_skipped(self):
-        self.repo.write("review/a.bin", b"\0" + MARKER.encode())
-        self.assertEqual(dc.check(self.repo.root)[0], [])
-
-    def test_legacy_file_passes_only_while_unchanged(self):
-        p = self.repo.write("review/old.log", f"{MARKER}\n")
-        digest = hashlib.sha256(p.read_bytes()).hexdigest()
-        self.repo.write("tools/review_data_legacy.json", json.dumps({"files": {"review/old.log": digest}}), add=False)
-        code, out = self.run_main()
-        self.assertEqual(code, 0)
-        self.assertIn("1 legacy file(s) unchanged", out)
-        p.write_text(f"{MARKER}\nmore\n", encoding="utf-8")
-        self.assertEqual(self.run_main()[0], 1)
-
-    def test_malformed_legacy_list_is_a_usage_error(self):
-        self.repo.write("tools/review_data_legacy.json", json.dumps({"files": ["review/old.log"]}), add=False)
-        self.assertEqual(self.run_main()[0], 2)
+    def test_a_path_after_an_environment_variable_is_still_found(self):        # RV-03
+        text = "word$env:TEMP\\" + "C:\\Users\\someone\\x"
+        self.assertTrue(dc.PRIVATE_PATH_RE.search(text))
+        self.assertTrue(dc.private_path_in(text))
+        self.assertTrue(dc.private_path_in("x%TEMP%\\C:/Users/someone/x"))
+        self.assertFalse(dc.private_path_in("word$env:TEMP\\folder"))
 
     def test_pattern_matches_the_mailbox(self):
         try:
@@ -112,6 +107,100 @@ class ReviewDataCheckTest(unittest.TestCase):
             self.skipTest("review_mailbox needs PyYAML")
         self.assertEqual(dc.PRIVATE_PATH_RE.pattern, review_mailbox.PRIVATE_PATH_RE.pattern)
         self.assertEqual(dc.PRIVATE_PATH_RE.flags, review_mailbox.PRIVATE_PATH_RE.flags)
+
+    # --- encodings (RV-04) -------------------------------------------------------------------------------------
+
+    def test_utf16_text_is_screened(self):
+        self.repo.write("review/bom.log", b"\xff\xfe" + f"see {MARKER}\r\n".encode("utf-16-le"))
+        self.repo.write("review/nobom.log", f"see {MARKER}\r\n".encode("utf-16-le"))
+        self.repo.write("review/be.log", b"\xfe\xff" + f"see {MARKER}\n".encode("utf-16-be"))
+        self.assertEqual(sorted(p for p, _ in self.failed()), ["review/be.log", "review/bom.log", "review/nobom.log"])
+
+    def test_binary_files_are_reported_not_screened(self):
+        self.repo.write("review/a.bin", b"\x89PNG\0\x01\x02" + MARKER.encode())
+        r = dc.check(self.repo.root)
+        self.assertEqual(r["failed"], [])
+        self.assertEqual(r["binary"], [("review/a.bin", "index")])
+        self.assertIn("binary, not screened  review/a.bin", self.run_main()[1])
+
+    # --- what is screened (RV-02) ------------------------------------------------------------------------------
+
+    def test_only_review_is_screened(self):
+        self.repo.write("tools/x.py", f"# {MARKER}\n")
+        self.assertEqual(self.failed(), [])
+
+    def test_staged_bytes_are_screened_when_the_working_copy_is_clean(self):
+        p = self.repo.write("review/a.md", f"{MARKER}\n")
+        p.write_text("clean now\n", encoding="utf-8")                  # only the working copy changes
+        self.assertEqual(self.failed(), [("review/a.md", "index")])
+
+    def test_working_copy_is_screened_when_it_differs_from_the_index(self):
+        p = self.repo.write("review/a.md", "clean\n")
+        p.write_text(f"{MARKER}\n", encoding="utf-8")
+        self.assertEqual(self.failed(), [("review/a.md", "working-tree")])
+
+    def test_staged_file_missing_from_the_working_copy_is_screened(self):
+        p = self.repo.write("review/a.md", f"{MARKER}\n")
+        p.unlink()
+        self.assertEqual(self.failed(), [("review/a.md", "index")])
+
+    def test_untracked_files_need_the_flag(self):
+        self.repo.write("review/new.md", f"{MARKER}\n", add=False)
+        self.assertEqual(self.failed(), [])
+        self.assertEqual(self.failed(untracked=True), [("review/new.md", "untracked")])
+
+    # --- the legacy list ---------------------------------------------------------------------------------------
+
+    def legacy_file(self):
+        p = self.repo.write("review/old.log", f"{MARKER}\n")
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        self.repo.write("tools/review_data_legacy.json", json.dumps({"files": {"review/old.log": digest}}), add=False)
+        return p
+
+    def test_legacy_file_passes_only_while_unchanged(self):
+        p = self.legacy_file()
+        code, out = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertIn("1 legacy version(s) unchanged", out)
+        p.write_text(f"{MARKER}\nmore\n", encoding="utf-8")
+        self.assertEqual(self.run_main()[0], 1)
+
+    def test_a_staged_legacy_change_is_not_hidden_by_the_working_copy(self):
+        p = self.legacy_file()
+        original = p.read_bytes()
+        self.repo.write("review/old.log", f"{MARKER}\nchanged\n")            # staged
+        p.write_bytes(original)                                         # working copy restored
+        self.assertEqual(self.failed(legacy=dc.load_legacy(self.repo.root / dc.DEFAULT_LEGACY)),
+                         [("review/old.log", "index")])
+
+    def test_malformed_legacy_list_is_a_usage_error(self):
+        self.repo.write("tools/review_data_legacy.json", json.dumps({"files": ["review/old.log"]}), add=False)
+        self.assertEqual(self.run_main()[0], 2)
+
+    # --- read limits (RV-01) -----------------------------------------------------------------------------------
+
+    def test_restricted_paths(self):
+        for rel in RESTRICTED:
+            self.assertTrue(dc.restricted(rel), rel)
+        for rel in [UI_CONTRACT, "review/proposals/p/m8/mutants/a.log", "review/proposals/p/m8/r19-ci/a.log",
+                    "review/snapshots/X/tools/review_mailbox.py", "review/proposals/p/tools/liberal.md"]:
+            self.assertFalse(dc.restricted(rel), rel)
+
+    def test_restricted_paths_are_never_listed_or_read(self):
+        for rel in RESTRICTED:
+            self.repo.write(rel, f"{MARKER}\n")
+            if not rel.endswith("run-witnesses.mjs"):        # that restriction names one file
+                self.repo.write(rel + ".untracked", f"{MARKER}\n", add=False)
+        self.repo.write(UI_CONTRACT, "contract\n")
+        listed = list(dc.index_entries(self.repo.root)) + dc.untracked_files(self.repo.root)
+        self.assertEqual(listed, [UI_CONTRACT])
+        read = []
+        real_read_bytes = Path.read_bytes
+        with mock.patch.object(Path, "read_bytes", lambda self: read.append(str(self)) or real_read_bytes(self)):
+            r = dc.check(self.repo.root, untracked=True)
+        self.assertEqual(r["failed"], [])
+        self.assertEqual(r["screened"], 1)
+        self.assertFalse([p for p in read if dc.restricted(Path(p).relative_to(self.repo.root).as_posix())])
 
 
 if __name__ == "__main__":
