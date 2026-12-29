@@ -12,3 +12,8 @@ tools/oracle/**  -text
 review/core-v0/evidence/**  -text
 communications/**  -text
 review/requests/eg-2026-12-17/**  -text
+review/PROTOCOL.md  -text
+review/builder-to-reviewer/**  -text
+review/reviewer-to-builder/**  -text
+review/decisions/**  -text
+review/snapshots/**  -text
