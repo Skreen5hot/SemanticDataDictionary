@@ -37,6 +37,8 @@ CONTRACT_UNDER_RESTRICTED = [
     "review/snapshots/BLD-2026-01-01-001/aids/harness/UI-CONTRACT.md",
     "review/proposals/p/m8/ci-3/harness/UI-CONTRACT.md",
     "review/snapshots/BLD-2026-01-01-001/tools/lib/harness/UI-CONTRACT.md",
+    "review/proposals/example/harness/nested/harness/UI-CONTRACT.md",
+    "review/snapshots/BLD-2026-01-01-001/harness/harness/UI-CONTRACT.md",
 ]
 
 
@@ -237,6 +239,26 @@ class ReviewDataCheckTest(unittest.TestCase):
         self.assertEqual(requested, [ok_blob])
         self.assertEqual(read, ["review/ok.md"])
         self.assertEqual(r["screened"], 1)
+
+
+    def test_every_enumeration_query_keeps_the_contract_bounded(self):
+        """Mocked git: both enumerations pass each query with every exclusion the contract query needs."""
+        calls = []
+        with mock.patch.object(dc, "_git", lambda repo, *args, **kw: calls.append(args) or b""):
+            dc.index_entries(self.repo.root)
+            dc.untracked_files(self.repo.root)
+        contract_calls = [c for c in calls if dc.UI_CONTRACT_PATHSPEC in c]
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(contract_calls), 2)
+        self.assertEqual(sum("--others" in c for c in contract_calls), 1)
+        for c in contract_calls:
+            self.assertIn(dc.NESTED_HARNESS_PATHSPEC, c)
+            for spec in dc.EXCLUDE_PATHSPECS:
+                if spec != ":(exclude,glob)review/**/harness/**":
+                    self.assertIn(spec, c)
+        for c in calls:
+            if dc.UI_CONTRACT_PATHSPEC not in c:
+                self.assertTrue(set(dc.EXCLUDE_PATHSPECS) <= set(c))
 
 
 if __name__ == "__main__":

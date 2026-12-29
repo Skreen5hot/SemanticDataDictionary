@@ -62,9 +62,13 @@ EXCLUDE_PATHSPECS = tuple(f":(exclude,glob)review/{g}" for g in _RESTRICTED_GLOB
 # The exception in section 2, listed by a query of its own because the harness exclusion would otherwise remove it.
 # That query keeps every other exclusion: the exception permits the contract, not a restricted folder above it.
 UI_CONTRACT_PATHSPEC = ":(glob)review/**/harness/UI-CONTRACT.md"
+# A harness folder above the contract's own one still restricts it, so the contract query keeps the harness
+# exclusion for any path with a folder below a harness folder (REV-2026-12-29-015).
+NESTED_HARNESS_PATHSPEC = ":(exclude,glob)review/**/harness/*/**"
 _QUERIES = (
     ("review/", *EXCLUDE_PATHSPECS),
-    (UI_CONTRACT_PATHSPEC, *(s for s in EXCLUDE_PATHSPECS if s != ":(exclude,glob)review/**/harness/**")),
+    (UI_CONTRACT_PATHSPEC, NESTED_HARNESS_PATHSPEC,
+     *(s for s in EXCLUDE_PATHSPECS if s != ":(exclude,glob)review/**/harness/**")),
 )
 
 
