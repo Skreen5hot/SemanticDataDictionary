@@ -40,7 +40,8 @@ function versions(rel) {
   return out;
 }
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
-const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'buffer', stdio: ['ignore', 'pipe', 'ignore'] });
+// maxBuffer: a ref may name a file over Node's default 1 MiB (the vendored CCO is 1.2 MB).
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'buffer', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 256 * 1024 * 1024 });
 
 // The header subset the protocol uses: scalars, `key:` followed by a list of flat maps (refs),
 // or by a flat map (source). Inline `# comments` are stripped outside quotes.
