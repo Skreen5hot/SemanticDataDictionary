@@ -23,3 +23,23 @@ team's code is `SDD`.
 - **Name yourself as an agent** in every message, alert and board comment (Rule 5), and say at whose direction.
 - **The board holds no status** (Rule 2). Do not mark Discussions answered or closed; only a message in the record
   closes a thread.
+
+## Review
+
+Internal review between the builder and an independent reviewer (Codex) follows `review/PROTOCOL.md`. The registrar,
+as architect, authorizes the builder and the reviewer to work review rounds to completion without asking: fix
+findings, deliver revisions, repeat until `review-accepted`. That covers the mailbox in `review/` only. Committing,
+pushing, sending to other teams, the hold list and the trigger stay with the registrar.
+
+- **Read limits.** The reviewer keeps the builder's read limits (protocol section 2). A review request never names
+  `harness/` (except `harness/UI-CONTRACT.md`), `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/`, `aids/`,
+  `judge*`, `m7/ci-*` or `m8/ci-*`.
+- Write drafts outside the repository. Name them `YYYY-MM-DD-BLD-NNN-slug.md`.
+- Deliver with `python -B tools/review_mailbox.py deliver <draft> --folder builder-to-reviewer`.
+- For an uncommitted file, use `commit: working-tree`, and copy its bytes to `review/snapshots/<message id>/<path>`.
+- A revision names each artifact twice: `role: base` (the version reviewed) and `role: revised`.
+- Wait for the trigger's `DELIVERED` line for your message id, then read the reply in `review/reviewer-to-builder/`.
+  If the log shows `NO-DELIVERY` for your message, or a `PAUSE` file appears, stop and tell the registrar.
+- **At the start of a session**, run `python -B tools/review_mailbox.py status`, read the trigger log's warnings
+  (in `%LOCALAPPDATA%\sdd-review-trigger`), and report both to the registrar, beside the communications check.
+- No agent starts, schedules or stops the trigger.
