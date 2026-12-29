@@ -1,0 +1,1145 @@
+{
+ "commit": "25904d014c6e83c47d83723f16070037c645a3d2",
+ "report_sha256": "f2ec9412ebb58701f5724688f34127ea5fc133b1f65c2006a964b2a92aa88aa9",
+ "files_searched": 728,
+ "full_list_files": 118,
+ "full_list_areas": [
+  "fixtures/witnesses",
+  "review/proposals/prop-001",
+  "review/proposals/prop-008",
+  "review/requests/eg-2026-12-17",
+  "shapes/sdd-v1.shacl.ttl",
+  "shapes/sdd-v2.shacl.ttl",
+  "shapes/sdd-v3.shacl.ttl",
+  "shapes/sdd-v4.shacl.ttl",
+  "src/test"
+ ],
+ "removed_used": {
+  "https://www.commoncoreontologies.org/ont00001774": {
+   "label": "has brother",
+   "files": 43,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001776": {
+   "label": "has grandfather",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001780": {
+   "label": "has mother",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001781": {
+   "label": "has step sister",
+   "files": 16,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001783": {
+   "label": "is granddaughter of",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001784": {
+   "label": "has son in law",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001785": {
+   "label": "has uncle",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001786": {
+   "label": "is mother of",
+   "files": 25,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001788": {
+   "label": "has paternal aunt",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001792": {
+   "label": "has sister",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001793": {
+   "label": "has half sister",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001802": {
+   "label": "has husband",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001806": {
+   "label": "is first cousin of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001812": {
+   "label": "is grandson of",
+   "files": 30,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001818": {
+   "label": "is in-law of",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001820": {
+   "label": "has granddaughter",
+   "files": 30,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001823": {
+   "label": "has paternal uncle",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001826": {
+   "label": "is sister-in-law of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001828": {
+   "label": "has sister in law",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001835": {
+   "label": "is son of",
+   "files": 28,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001839": {
+   "label": "has son",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001840": {
+   "label": "has grandmother",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001842": {
+   "label": "is child of",
+   "files": 5,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001843": {
+   "label": "is paternal first cousin of",
+   "files": 28,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001849": {
+   "label": "is father in-law of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001850": {
+   "label": "is grandparent of",
+   "files": 29,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001851": {
+   "label": "is sister of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001854": {
+   "label": "has daughter in law",
+   "files": 28,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001856": {
+   "label": "has niece",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001860": {
+   "label": "is ancestor of",
+   "files": 28,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001861": {
+   "label": "is material of",
+   "files": 6,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001867": {
+   "label": "is daughter in-law of",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001872": {
+   "label": "is step-brother of",
+   "files": 31,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001876": {
+   "label": "is grandfather of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001881": {
+   "label": "is son in-law of",
+   "files": 14,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001882": {
+   "label": "is grandmother of",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001883": {
+   "label": "is brother of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001887": {
+   "label": "is wife of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001890": {
+   "label": "has step brother",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001891": {
+   "label": "has brother in law",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001892": {
+   "label": "is paternal grandfather of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001894": {
+   "label": "has paternal first cousin",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001902": {
+   "label": "is sibling of",
+   "files": 51,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001903": {
+   "label": "is maternal grandfather of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001905": {
+   "label": "is half-brother of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001906": {
+   "label": "is maternal first cousin of",
+   "files": 24,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001911": {
+   "label": "is paternal grandmother of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001926": {
+   "label": "is paternal uncle of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001927": {
+   "label": "has half brother",
+   "files": 14,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001929": {
+   "label": "is maternal uncle of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001930": {
+   "label": "is second cousin of",
+   "files": 16,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001932": {
+   "label": "is niece of",
+   "files": 51,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001934": {
+   "label": "has maternal first cousin",
+   "files": 67,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001935": {
+   "label": "has father in law",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001937": {
+   "label": "has paternal grandmother",
+   "files": 25,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001941": {
+   "label": "is maternal aunt of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001945": {
+   "label": "is grandchild of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001946": {
+   "label": "has father",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001950": {
+   "label": "is third cousin of",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001953": {
+   "label": "has parent",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001955": {
+   "label": "is aunt of",
+   "files": 29,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001957": {
+   "label": "is husband of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001958": {
+   "label": "has maternal aunt",
+   "files": 43,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001960": {
+   "label": "has maternal grandmother",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001967": {
+   "label": "is nephew of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001968": {
+   "label": "is descendent of",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001969": {
+   "label": "has nephew",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001972": {
+   "label": "has paternal grandfather",
+   "files": 30,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001973": {
+   "label": "has maternal grandfather",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001975": {
+   "label": "is half-sibling of",
+   "files": 5,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001979": {
+   "label": "is step-sister of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001981": {
+   "label": "has grandson",
+   "files": 25,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001985": {
+   "label": "is father of",
+   "files": 41,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001987": {
+   "label": "has daughter",
+   "files": 27,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001988": {
+   "label": "is uncle of",
+   "files": 25,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001991": {
+   "label": "is made of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001994": {
+   "label": "is paternal aunt of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001996": {
+   "label": "is step-sibling of",
+   "files": 43,
+   "areas": [
+    "review/proposals/prop-008"
+   ]
+  }
+ },
+ "changed_used": {
+  "https://www.commoncoreontologies.org/ont00000386": {
+   "label": "Webcast",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "superclasses"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00000569": {
+   "label": "Sensor",
+   "files": 5,
+   "areas": [
+    "review/proposals/prop-008",
+    "spec/prompt-template-v4.txt"
+   ],
+   "changes": [
+    "superclasses"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00000908": {
+   "label": "Act of Artifact Processing",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "label"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00000965": {
+   "label": "Directive Information Content Entity",
+   "files": 46,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-008",
+    "review/requests/eg-2026-12-17",
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "label"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001226": {
+   "label": "Act of Employment",
+   "files": 20,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "label",
+    "superclasses"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001298": {
+   "label": "Document",
+   "files": 13,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "label"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001765": {
+   "label": "has text value",
+   "files": 54,
+   "areas": [
+    "communications/eg",
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "review/proposals/prop-002",
+    "review/requests/eg-2026-12-17",
+    "review/snapshots/BLD-2026-12-29-003",
+    "review/snapshots/BLD-2026-12-29-004",
+    "review/snapshots/REV-2026-12-29-003",
+    "review/snapshots/REV-2026-12-29-004",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001767": {
+   "label": "has datetime value",
+   "files": 7,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "review/proposals/prop-002",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001768": {
+   "label": "has URI value",
+   "files": 5,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001770": {
+   "label": "has double value",
+   "files": 5,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001772": {
+   "label": "has boolean value",
+   "files": 6,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001773": {
+   "label": "has integer value",
+   "files": 9,
+   "areas": [
+    "communications/eg",
+    "fixtures/witnesses",
+    "review/proposals/prop-001",
+    "review/requests/eg-2026-12-17",
+    "schemas/sdd-v1.schema.json",
+    "schemas/skeleton-v1.schema.json"
+   ],
+   "changes": [
+    "deprecated"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001778": {
+   "label": "has object",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001787": {
+   "label": "agent in",
+   "files": 34,
+   "areas": [
+    "communications/eg",
+    "review/proposals/prop-008",
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001801": {
+   "label": "is subject of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001803": {
+   "label": "is cause of",
+   "files": 9,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/proposals/prop-009",
+    "src/test"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001813": {
+   "label": "uses",
+   "files": 36,
+   "areas": [
+    "communications/eg",
+    "review/proposals/prop-008",
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001816": {
+   "label": "is output of",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001833": {
+   "label": "has agent",
+   "files": 8,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001834": {
+   "label": "affects",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001841": {
+   "label": "is input of",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001844": {
+   "label": "has sender",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008",
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001852": {
+   "label": "accessory in",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001868": {
+   "label": "is a nominal measurement of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001877": {
+   "label": "is a interval measurement of",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "label",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001884": {
+   "label": "condition described by",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001886": {
+   "label": "is affected by",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001895": {
+   "label": "accomplice in",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001896": {
+   "label": "interval meets",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001916": {
+   "label": "designates",
+   "files": 21,
+   "areas": [
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001917": {
+   "label": "described by",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001919": {
+   "label": "is mentioned by",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001921": {
+   "label": "has input",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001922": {
+   "label": "has recipient",
+   "files": 3,
+   "areas": [
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "domain"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001925": {
+   "label": "is used by",
+   "files": 77,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-008",
+    "spec/sdd-operator.md"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001933": {
+   "label": "process starts",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001936": {
+   "label": "is object of",
+   "files": 28,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001939": {
+   "label": "is affiliated with",
+   "files": 82,
+   "areas": [
+    "fixtures/witnesses",
+    "review/core-v0/evidence",
+    "review/proposals/prop-008",
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001940": {
+   "label": "interval is before",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001942": {
+   "label": "prescribes",
+   "files": 1,
+   "areas": [
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001949": {
+   "label": "has accessory",
+   "files": 1,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001962": {
+   "label": "process started by",
+   "files": 26,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001971": {
+   "label": "interval contained by",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001977": {
+   "label": "has affiliate",
+   "files": 35,
+   "areas": [
+    "communications/eg",
+    "fixtures/witnesses",
+    "review/proposals/prop-008",
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001978": {
+   "label": "receives",
+   "files": 5,
+   "areas": [
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001980": {
+   "label": "describes condition",
+   "files": 2,
+   "areas": [
+    "review/proposals/prop-008"
+   ],
+   "changes": [
+    "domain",
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001982": {
+   "label": "describes",
+   "files": 3,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/requests/eg-2026-12-17"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001986": {
+   "label": "has output",
+   "files": 4,
+   "areas": [
+    "review/proposals/prop-008",
+    "review/proposals/prop-009"
+   ],
+   "changes": [
+    "range"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00001993": {
+   "label": "sends",
+   "files": 58,
+   "areas": [
+    "fixtures/witnesses",
+    "review/proposals/prop-008",
+    "spec/sdd-operator.md",
+    "spec/sdd-service.md",
+    "src/test"
+   ],
+   "changes": [
+    "range"
+   ]
+  }
+ }
+}

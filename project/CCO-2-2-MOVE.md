@@ -17,15 +17,30 @@ This document says what the move changes, what it depends on, and a provisional 
 The 2.2 file was fetched from `raw.githubusercontent.com` at the tag commit and hashed. It has LF line endings.
 Evidence Graph's request cites `e11d15a3…`. That file is on CCO's `develop` branch at
 `662f3a6fbb4de40804f970863e0ac0dbd2153460` (2026-11-17), a later commit that writes *is curated in ontology* values as
-IRIs instead of `xsd:anyURI` literals. It carries the same versionIRI. **The two files are identical term for term:**
-the comparison in section 2 finds no term added, removed or changed between them. Only annotation values differ.
+IRIs instead of `xsd:anyURI` literals. It carries the same versionIRI. A full graph comparison (`graphdiff.py`, with
+rdflib's isomorphism up to blank-node renaming) finds 11,949 triples in both and 1,926 on each side only. All of them
+are annotation values:
+
+- 1,924 values of *is curated in ontology* (`ont00001760`), written as `xsd:anyURI` literals in the tag and as IRIs
+  in `develop`;
+- 2 values of *definition source* (`ont00001754`), on *is supervised by* and *is subsidiary of*, which lose a stray
+  closing bracket in `develop`.
+
+So no term, axiom, label or class expression differs.
 
 ## 2. What changes, term by term
 
 The comparison reads both merged files with rdflib 7.6.0 (`compare.py` in the evidence folder). It counts terms in
-CCO's namespace by OWL type, and for each term compares its English label, its named direct superclasses, its named
-and anonymous `rdfs:domain` and `rdfs:range`, `owl:deprecated` and named `owl:disjointWith`. BFO is pinned
-separately and does not change.
+CCO's namespace by OWL type. For each term it compares:
+
+- its English label;
+- its named direct superclasses;
+- its named `rdfs:domain` and `rdfs:range`, and the number of anonymous ones;
+- `owl:deprecated`;
+- named `owl:disjointWith`.
+
+It does not compare other axioms or the content of anonymous class expressions. BFO is pinned separately and does
+not change.
 
 | Kind | 2.0 | 2.2 | Removed | Added |
 |---|---|---|---|---|
@@ -61,13 +76,27 @@ These figures agree with Evidence Graph's report: 24 classes and 90 object prope
 These count CCO's namespace only, the way SDD's term list reads CCO (`vendor/cco-upstream/PROVENANCE.md`).
 BFO's 40 object properties come from the BFO extract and are unchanged.
 
+**How each named domain or range changes,** among the 105 domain and range changes of terms kept in 2.2:
+
+| Change | Domains | Ranges | Object properties |
+|---|---|---|---|
+| Gained: no named side, then a named one | 25 | 24 | 37 |
+| Replaced: a different named side | 23 | 23 | 27 |
+| Lost: a named side, then only an anonymous expression | 4 | 4 | 7 |
+| Other: no named side before or after | 1 | 1 | 2 |
+
+Replacements include the temporal relations, whose sides move from one- and zero-dimensional temporal regions to
+temporal interval and instant. The seven relations that lose a named side are *has input*, *is input of*, *has
+output*, *is output of*, *affects*, *is affected by* and *is part of process*.
+
 ## 3. What it does to SDD
 
-The usage search (`usage.py`) reads main at `25904d0` within the builder's read limits. It sets aside the 118
-files that list nearly every permitted term: the SHACL shapes and the prompt test cases. Those are regenerated in any
-case.
+The usage search (`usage.py`) reads the tree at commit `25904d0`. It applies the builder's read limits at every
+depth, so they also cover copies below a snapshot prefix (`readlimits.py`, checked by `test_readlimits.py`). It sets
+aside the 118 files that list nearly every permitted term: the SHACL shapes and the prompt test cases. Those are
+regenerated in any case.
 
-**Removed terms.** None of the 114 is used by current SDD material. 88 occur only in prop-008's historical
+**Removed terms.** None of the 114 is used by current SDD material. 78 occur only in prop-008's historical
 evidence (mutation and replay records). These are the kinship relations, *is material of* and *is made of*. No
 specification, schema, source file, current test case or the Evidence Graph pack uses a removed term.
 
@@ -81,8 +110,11 @@ specification, schema, source file, current test case or the Evidence Graph pack
 - *has double value*
 
 A seventh deprecated term is not used anywhere. `tools/build-term-list.mjs` (line 153) makes a deprecated term not
-permitted. These six appear only in superseded test cases (`fixtures/witnesses/superseded/`) and in the v1 SDD and
-Skeleton schemas, whose `valueProperty` predates format 4. Current material does not use them. The registrar's
+permitted. These six appear in superseded test cases (`fixtures/witnesses/superseded/`) and in the v1 SDD and Skeleton
+schemas, whose `valueProperty` predates format 4. *has text value* also appears in current tests that check
+`valueProperty` is refused as a retired field (`spec/sdd-service.md`, W-CS4-Δ20; `src/test`). The shape check
+refuses that field before any term is looked up, so deprecation does not change those tests. No current mapping
+uses any of the six. The registrar's
 ruling that P3 uses a declared `sddp:value` does not depend on them. Evidence Graph's request did not mention the
 deprecation.
 
@@ -91,7 +123,7 @@ pack use.
 
 | Term | 2.0 | 2.2 | Where used |
 |---|---|---|---|
-| *is affiliated with* `ont00001939` | anonymous domain and range | Agent / Agent | test cases, specifications, `src/test` |
+| *is affiliated with* `ont00001939` | anonymous domain and range | Agent / Agent | test cases, specifications, `src/test`, `review/core-v0` evidence |
 | *sends* `ont00001993` | no range | Act of Communication | test cases, specifications, `src/test` |
 | *is used by* `ont00001925` | neither | material entity / Agent | test cases, `spec/sdd-operator.md` |
 | *has affiliate* `ont00001977` | anonymous / anonymous | Agent / Agent | test cases, pack |
@@ -114,9 +146,19 @@ apart from the rename of `ont00000965`.
 
 1. **Every accepted mapping reopens once.** The term list's digest changes, so under ADR-005 and R-S17 R2 every
    accepted SDD that cites the old digest is superseded, and a rerun asks for each mapping again.
-2. **The domain and range check (R-S8) applies to more relations.** 37 CCO relations kept in 2.2 gain a named side
-   (25 domains and 24 ranges), and 8 named sides are replaced. A mapping that passes today can draw a finding. For example, *is used by* now requires a material entity as its subject.
-   Which current test cases change can only be shown by rebuilding them on 2.2.
+2. **The domain and range check (R-S8) changes in three ways.** It reads named sides only
+   (`src/core/terms.mjs`, lines 67 to 71).
+   - **Added:** 37 relations gain a named side, 49 sides in all. A mapping that passes today can draw a finding. For
+     example, *is used by* now requires a material entity as its subject.
+   - **Changed:** 46 named sides on 27 relations are replaced. A mapping can pass where it failed, or fail where it
+     passed.
+   - **Removed:** 8 named sides on 7 relations become anonymous expressions only. R-S8 stops checking those sides.
+     A mapping that draws a finding today can pass after the move. No current specification, test case or the pack
+     uses these 7 relations; they appear only in prop-008 and prop-009.
+
+   The move therefore relaxes some checks as well as adding and tightening others. Only rebuilding the test cases
+   on 2.2 shows which current results change. The review in step 3 of section 5 covers findings that disappear as
+   well as new ones. Whether SDD should begin to read anonymous expressions is not part of this move.
 3. **prop-010 changes shape.** Its group (c), relations that name neither a domain nor a range, falls from 104
    (100 CCO and 4 BFO) to about 5. Its count of 24 relations with an anonymous side is recomputed. The unchecked
    findings remain worth building, but they concern far fewer relations. Q4, Q5, Q6 and Q10 stand; their effect
@@ -147,22 +189,27 @@ time is not estimated here.
 |---|---|---|
 | 1 | Re-pin: copy Ontology-Template's files, update provenance, build the term list from its property registers, retire `vendor/cco-upstream/` | 1–2 days |
 | 2 | Specify the change: the term-list digest, the reopened mappings, the shapes and prompts, the release's version | 1–2 days |
-| 3 | Rebuild the test cases (generator and judge), and review every new R-S8 finding | 2–3 days |
+| 3 | Rebuild the test cases (generator and judge), and review every R-S8 result that changes, new or gone | 2–3 days |
 | 4 | Re-issue the pack, with PROJECTION v0.2 | 1–2 days |
 | 5 | Release closure | 1 day |
 | | **Total** | **6–10 working days**, part of it overlapping |
 
 This is a planning range, not a promise. Step 3 is the least certain: it depends on how many current test cases the
-new domains and ranges affect. It moves the enhancement plan's forecast (`project/EG-ENHANCEMENT-PLAN.md`). Package
+changed domains and ranges affect. It moves the enhancement plan's forecast (`project/EG-ENHANCEMENT-PLAN.md`). Package
 B's 4 to 7 days are re-estimated in Draft 2.
 
 ## 6. Evidence
 
 The folder `review/requests/eg-2026-12-17/cco-2-2-2026-12-29/` holds:
 
-- `compare.py`, which compares two merged files and writes the term-level report;
-- `usage.py`, which searches SDD's material for the changed terms;
-- `report-2.0-to-2.2.json`, the term-level report;
-- `report-2.2-tag-to-develop.json`, the term-level report between the tag and Evidence Graph's `develop` file.
+- `compare.py`, which compares two merged files term by term. Its report gives both files' digests, the counts,
+  removed and added terms, changed terms, the classification of domain and range changes, and the domain-and-range
+  aggregates.
+- `graphdiff.py`, which compares two whole graphs.
+- `usage.py`, which searches SDD's material at a given commit and records that commit, with `readlimits.py` and
+  `test_readlimits.py`.
+- `report-2.0-to-2.2.json`: `compare.py` on 2.0 and the 2.2 tag.
+- `graphdiff-2.2-tag-to-develop.json`: `graphdiff.py` on the 2.2 tag and Evidence Graph's `develop` file.
+- `usage-25904d0.json`: `usage.py` at `25904d0` on that report.
 
 The CCO files are not vendored here. They can be fetched at the commits in section 1, and their digests checked.
