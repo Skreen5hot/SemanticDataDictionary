@@ -17,12 +17,12 @@ This document says what the move changes, what it depends on, and a provisional 
 The 2.2 file was fetched from `raw.githubusercontent.com` at the tag commit and hashed. It has LF line endings.
 Evidence Graph's request cites `e11d15a3…`. That file is on CCO's `develop` branch at
 `662f3a6fbb4de40804f970863e0ac0dbd2153460` (2026-11-17), a later commit that writes *is curated in ontology* values as
-IRIs instead of `xsd:anyURI` literals. It carries the same versionIRI. A full graph comparison (`graphdiff.py`, with
+IRIs instead of literals. It carries the same versionIRI. A full graph comparison (`graphdiff.py`, with
 rdflib's isomorphism up to blank-node renaming) finds 11,949 triples in both and 1,926 on each side only. All of them
 are annotation values:
 
-- 1,924 values of *is curated in ontology* (`ont00001760`), written as `xsd:anyURI` literals in the tag and as IRIs
-  in `develop`;
+- 1,924 values of *is curated in ontology* (`ont00001760`), written as literals in the tag and as IRIs in
+  `develop`. 1,923 of the literals are typed `xsd:anyURI`, and one (on `ont00000140`) is a plain string;
 - 2 values of *definition source* (`ont00001754`), on *is supervised by* and *is subsidiary of*, which lose a stray
   closing bracket in `develop`.
 
