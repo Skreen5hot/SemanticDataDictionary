@@ -29,7 +29,8 @@ team's code is `SDD`.
 Internal review between the builder and an independent reviewer (Codex) follows `review/PROTOCOL.md`. The registrar,
 as architect, authorizes the builder and the reviewer to work review rounds to completion without asking: fix
 findings, deliver revisions, repeat until `review-accepted`. That covers the mailbox in `review/` only. Committing,
-pushing, sending to other teams, the hold list and the trigger stay with the registrar.
+pushing, sending to other teams and the hold list stay with the registrar. At the registrar's direction
+(2026-12-29), the builder runs the trigger, under protocol section 10.
 
 - **Read limits.** The reviewer keeps the builder's read limits (protocol section 2). A review request never names
   `harness/` (except `harness/UI-CONTRACT.md`), `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/`, `aids/`,
@@ -39,10 +40,19 @@ pushing, sending to other teams, the hold list and the trigger stay with the reg
 - For an uncommitted file, use `commit: working-tree`, and copy its bytes to `review/snapshots/<message id>/<path>`.
 - A revision names each artifact twice: `role: base` (the version reviewed) and `role: revised`.
 - Wait for the trigger's `DELIVERED` line for your message id, then read the reply in `review/reviewer-to-builder/`.
-  If the log shows `NO-DELIVERY` for your message, or a `PAUSE` file appears, stop and tell the registrar.
+  If the log shows `NO-DELIVERY` for your message, or a `PAUSE` file appears, stop and act as below.
 - **At the start of a session**, make the checks of protocol section 8, rule 5, and report them to the registrar,
   beside the communications check: run `python -B tools/review_mailbox.py status` for the open threads and any
   message waiting on the registrar; read the trigger log in `%LOCALAPPDATA%\sdd-review-trigger` for every warning
   since the last attended session; and read each unattended run's summary since then, in `runs/<run id>/last.txt`
   there, including any assigned item a run skipped.
-- No agent starts, schedules or stops the trigger.
+- **Running the trigger** (protocol section 10). Start it in the background with the reviewer's Python first on
+  PATH: the protocol gives the command, and the interpreter's folder is in the builder's memory, not in the repository.
+  - While a run is active, change no file outside `review/`.
+  - When the trigger pauses itself, check that the run's processes have exited and what it delivered, tell the
+    registrar both, then remove `PAUSE`.
+  - On `NO-DELIVERY`, find the cause in the run's folder, and tell the registrar the cause and its fix before any
+    `--retry`.
+  - Report each trigger warning to the registrar when it is logged.
+  - Stop or pause only a trigger you started. Never schedule it, and never create, repair or change the hold list:
+    if the trigger refuses to start because `hold.json` is missing or unreadable, stop and tell the registrar.

@@ -1,13 +1,18 @@
 # Internal review protocol: SDD
 
-Version 1.0, approved by the architect on 2026-12-29. It was proposed in `BLD-2026-12-29-001` and accepted by the
-reviewer in `REV-2026-12-29-002`, after one advisory finding on `CLAUDE.md`. The approved text is this file at commit
-`a54e8aa`, and this file differs from it only in this paragraph. It is NSC-GEN's version 0.3.1
+Version 1.1, approved by the architect on 2026-12-29. It was proposed in `BLD-2026-12-29-006` and accepted by the
+reviewer in `REV-2026-12-29-007`, after one required finding on the hold list. The approved text is
+`snapshots/BLD-2026-12-29-007/review/PROTOCOL.md`, and this file differs from it only in this paragraph. It changes
+three things from version 1.0: the builder may run the review trigger at the architect's direction (sections 2, 10 and
+11); the reviewer's Python must be reachable from its sandbox (section 10); and the Codex command file uses
+`--web-search` (section 13). Version 1.0, approved by the architect on 2026-12-29 after review in
+`BLD-2026-12-29-001`, is at commit `b85848bc24432be3a686606d19953804ffc3b29e` (SHA-256
+`4bbc07d437822d485aa8e0d8d2279960c89b510463d04e5e4179ae0d0118c9ac`). It is NSC-GEN's version 0.3.1
 (`Skreen5hot/cism2nsc` commit `da010d4bbb2f375768a911fdbdedd4c5f855adc5`, `review/PROTOCOL.md`, SHA-256
 `7609191b4da6e152b016e87d7f3695a4f911319ff65b792143e7844206688e0f`), adapted for SDD in five places: the parties
-(section 1), SDD's read limits (section 2), the layout beside SDD's other review material (section 4), the session-start
-checks (section 8, rule 5, and section 10), and the git attributes (section 9). Section 13 lists the tools and how they
-differ from NSC-GEN's.
+(section 1), SDD's read limits (section 2), the layout beside SDD's other review material (section 4), the
+session-start checks (section 8, rule 5, and section 10), and the git attributes (section 9). Section 13 lists the
+tools and how they differ from NSC-GEN's.
 
 This protocol governs review between SDD's builder and its reviewer. It is internal to this project. It does not
 replace or change the communications protocol in [`../communications/`](../communications/README.md), which governs
@@ -37,6 +42,8 @@ An agent is always named as an agent, with the direction it worked under.
 | Commit, push or merge | No | No | Yes, or by explicit approval |
 | Send external correspondence | No | No | Yes, or by explicit approval |
 | Release | No | No | Yes |
+| Run the review trigger: start, pause, stop and recover it (section 10) | By direction | No | Yes |
+| Change the trigger's hold list | No | No | Yes |
 
 **Read limits.** SDD keeps its builder, its judge and its spec delegate independent of one another. The reviewer
 reviews the builder's work, so it reads only what the builder may read. Neither agent opens, lists, searches or runs:
@@ -314,10 +321,23 @@ about open.
 
 ## 10. Unattended reviewer runs
 
-The architect may run `tools/review_trigger.py`. It starts the reviewer, with nobody watching, when a builder
-message waits for it. Such a run is the reviewer acting under this protocol, within the limits below.
+The architect, or the builder at the architect's direction, may run `tools/review_trigger.py`. It starts the reviewer,
+with nobody watching, when a builder message waits for it. Such a run is the reviewer acting under this protocol,
+within the limits below.
 
-**When a run starts.** Only while the architect has the trigger running. No agent starts or schedules it.
+**When a run starts.** Only while the trigger is running. The architect runs it, or directs the builder to run it.
+The architect so directed on 2026-12-29. No one schedules it or starts it at logon (section 11), and the reviewer
+never starts, pauses or stops it.
+
+**When the builder runs it.** The builder runs it in the background of an attended session, and:
+
+- changes no file outside `review/` while a run is active, so that the trigger's comparison stays meaningful;
+- stops or pauses only a trigger it started;
+- when the trigger has paused itself, checks that the run's processes have exited and what the run delivered, reports
+  both to the architect, and then removes `PAUSE`;
+- on `NO-DELIVERY`, finds the cause in the run's folder, and reports the cause and its fix to the architect before any
+  `--retry`;
+- never creates, repairs or changes the hold list (see "The hold list" below).
 
 **Pausing and stopping.** These are different:
 
@@ -328,8 +348,8 @@ message waits for it. Such a run is the reviewer acting under this protocol, wit
 
 The trigger also writes `PAUSE` itself, with the reason inside, when it cannot confirm how a run ended or its
 pre-run check fails. It writes the file before it clears its record that the run started. After a stop during a run,
-or whenever the trigger has paused itself, the architect checks that the run's processes have exited and what it
-delivered before removing `PAUSE`.
+or whenever the trigger has paused itself, whoever runs the trigger checks that the run's processes have exited and
+what it delivered before removing `PAUSE`.
 
 **What a run is given.** An assignment. Each item names a thread root, the message waiting for the reviewer, and that
 message's SHA-256. A thread is not assigned while:
@@ -392,29 +412,49 @@ If git cannot be read, the trigger logs that the comparison could not be made, a
 log means only that this comparison found nothing. It does not prove that nothing changed. The limits on what a run
 may write do not depend on this comparison.
 
-**Reporting.** The architect sees each warning as the trigger logs it. The builder also reports the warnings, and each
-run's summary, at its next attended session under section 8, rule 5. A `decision-required` from a run reaches the
-architect through that same report.
+**Reporting.** When the architect runs the trigger, the architect sees each warning as the trigger logs it. When the
+builder runs it, the builder reports each warning to the architect as it is logged. The builder also reports the
+warnings, and each run's summary, at its next attended session under section 8, rule 5. A `decision-required` from a
+run reaches the architect through that same report.
 
 **Session-start checks.** An unattended run is not a session under section 8, rule 5, or under the communications
 inbox check in `CLAUDE.md`. It makes neither check, and it has no access to the communications repository. The
 builder's next attended session makes both checks and reports them to the architect.
 
 **SDD's runtime folder** is `%LOCALAPPDATA%\sdd-review-trigger`, and both tools default to SDD's own folder names, so
-that SDD's trigger never shares NSC-GEN's ledger on the same machine. The architect starts the trigger from the
-repository root:
+that SDD's trigger never shares NSC-GEN's ledger on the same machine.
+
+**The reviewer's Python.** A run delivers its replies with `tools/review_mailbox.py`, inside Codex's sandbox. So the
+sandbox must reach a Python 3.11 or later with PyYAML, as `python`, first on PATH in the trigger's environment.
+Codex's Windows sandbox could not read the per-user installs under `%LOCALAPPDATA%\Programs\Python`, and its PATH
+held no Python, so SDD's first run could not deliver (2026-12-29). SDD uses a separate interpreter, in a folder the
+sandbox can read. Whoever runs the trigger starts it from the repository root, with that interpreter's folder in
+place of the placeholder:
 
 ```powershell
+$env:Path = "<folder of the reviewer's Python>;$env:Path"
 $codex = (Get-ChildItem "$env:USERPROFILE\.vscode\extensions\openai.chatgpt-*-win32-x64\bin\windows-x86_64\codex.exe" | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
 $rt = "$env:LOCALAPPDATA\sdd-review-trigger"
-New-Item -ItemType Directory -Force $rt | Out-Null
-if (-not (Test-Path "$rt\hold.json")) { Set-Content -Path "$rt\hold.json" -Value "[]" -Encoding ascii }
 python -B tools/review_trigger.py --command-file tools/review_trigger_codex.json --program $codex --runtime $rt
 ```
 
+**The hold list** is `hold.json` in the runtime folder: a JSON list of thread roots never worked on unattended. It
+may be empty. The trigger refuses to start without a readable list. Only the architect creates or changes it, for
+example:
+
+```powershell
+$rt = "$env:LOCALAPPDATA\sdd-review-trigger"
+New-Item -ItemType Directory -Force $rt | Out-Null
+if (-not (Test-Path "$rt\hold.json")) { Set-Content -Path "$rt\hold.json" -Value "[]" -Encoding ascii }
+```
+
+When the builder starts the trigger and it refuses because the list is missing or cannot be read, the builder stops
+and reports this to the architect. It does not create, repair or replace the list.
+
 ## 11. Not in this version
 
-- **A scheduled or always-on reviewer.** The trigger in section 10 runs only while the architect has it running.
+- **A scheduled or always-on reviewer.** The trigger in section 10 runs only while the architect, or the builder at
+  the architect's direction, has it running.
   Scheduling it, or starting it at logon, is a separate decision for the architect.
 - **A session-start hook for the builder.** `tools/review_mailbox.py` validates messages and lists open threads,
   findings and pending decisions. A hook that runs it at session start needs the architect's approval. Until then
@@ -437,7 +477,7 @@ the originals' CRLF:
 | `tools/review_trigger.py` | `0dc5a2c1bb44857004ed649fe8911abe0a675cbaa66fc1269d42bcc068e35997` | Default runtime folder `sdd-review-trigger` |
 | `tools/test_review_mailbox.py` | `fe35e6d74195fbb5eac72af81fd4fb0ad67cde3d0ed13a5b19b8cba5485d82f3` | None |
 | `tools/test_review_trigger.py` | `749ecb89521cd5c9ddbd76647657d2f93fde019792379aa094089afd92bc9063` | None |
-| `tools/review_trigger_codex.json` | `0f4961e7425a985d8b38abc5f469e1b5e99fc2b4acc6c3854de68b7d7ed11da8` | None |
+| `tools/review_trigger_codex.json` | `0f4961e7425a985d8b38abc5f469e1b5e99fc2b4acc6c3854de68b7d7ed11da8` | `--web-search disabled` in place of `-c web_search="disabled"`, which Codex 0.180 reports as deprecated |
 | `tools/review_trigger_prompt.md` | `e1bd88c7f86de9dd9b420225f824282b5fc49d3b7d87e657700c156a05f86854` | Adds SDD's read limits (section 2) and machine rules |
 
 NSC-GEN's setup guide is `docs/CODEX-REVIEW-GUIDE.md` at the same commit, SHA-256
