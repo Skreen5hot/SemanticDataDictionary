@@ -1,6 +1,8 @@
 # Internal review protocol: SDD
 
-Version 1.0, proposed on 2026-12-29 and not yet approved by the architect. It is NSC-GEN's version 0.3.1
+Version 1.0, approved by the architect on 2026-12-29. It was proposed in `BLD-2026-12-29-001` and accepted by the
+reviewer in `REV-2026-12-29-002`, after one advisory finding on `CLAUDE.md`. The approved text is this file at commit
+`a54e8aa`, and this file differs from it only in this paragraph. It is NSC-GEN's version 0.3.1
 (`Skreen5hot/cism2nsc` commit `da010d4bbb2f375768a911fdbdedd4c5f855adc5`, `review/PROTOCOL.md`, SHA-256
 `7609191b4da6e152b016e87d7f3695a4f911319ff65b792143e7844206688e0f`), adapted for SDD in five places: the parties
 (section 1), SDD's read limits (section 2), the layout beside SDD's other review material (section 4), the session-start

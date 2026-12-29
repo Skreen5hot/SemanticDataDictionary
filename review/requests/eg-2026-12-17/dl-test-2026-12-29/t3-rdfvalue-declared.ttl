@@ -1,0 +1,10 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/t#> .
+@prefix sddp: <https://skreen5hot.github.io/SemanticDataDictionary/ns/projection#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+<http://example.org/t3> a owl:Ontology .
+ex:ICE a owl:Class .
+rdf:value a owl:DatatypeProperty .
+ex:V a owl:NamedIndividual , ex:ICE ; rdf:value "5"^^xsd:integer .
