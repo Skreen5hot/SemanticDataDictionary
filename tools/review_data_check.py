@@ -10,8 +10,8 @@ What it screens, for each file under review/:
   - with --untracked, the working-copy bytes of each file git would add.
 
 Paths the builder may not read (section 2) are excluded when git lists the files, so the tool never receives
-their names, and again by a second filter before any read. The protocol's one exception, the UI contract, is
-kept. Each version of a file named in the legacy list passes only while its bytes match the digest recorded there
+their names, and again by a second filter before any bytes are read. The protocol's one exception, the UI contract,
+is kept, unless a restricted folder lies above it. Each version of a file named in the legacy list passes only while its bytes match the digest recorded there
 (ARCH-2026-12-29-002). Text is decoded as UTF-8, or as UTF-16 where it has a byte-order mark or the shape of UTF-16.
 Other content holding NUL bytes is counted as binary and is not screened.
 
@@ -59,8 +59,13 @@ _RESTRICTED_GLOBS = (
     "**/m8/ci-*/**",
 )
 EXCLUDE_PATHSPECS = tuple(f":(exclude,glob)review/{g}" for g in _RESTRICTED_GLOBS)
-# The exception in section 2, listed by its own pathspec because an exclusion would otherwise remove it.
+# The exception in section 2, listed by a query of its own because the harness exclusion would otherwise remove it.
+# That query keeps every other exclusion: the exception permits the contract, not a restricted folder above it.
 UI_CONTRACT_PATHSPEC = ":(glob)review/**/harness/UI-CONTRACT.md"
+_QUERIES = (
+    ("review/", *EXCLUDE_PATHSPECS),
+    (UI_CONTRACT_PATHSPEC, *(s for s in EXCLUDE_PATHSPECS if s != ":(exclude,glob)review/**/harness/**")),
+)
 
 
 def restricted(path: str) -> bool:
@@ -110,20 +115,20 @@ def _split(out: bytes) -> list[str]:
 def index_entries(repo: Path) -> dict[str, str]:
     """path -> blob id for every file staged under review/ that the builder may read."""
     entries = {}
-    for spec in (("review/", *EXCLUDE_PATHSPECS), (UI_CONTRACT_PATHSPEC,)):
+    for spec in _QUERIES:
         for line in _split(_git(repo, "ls-files", "-s", "-z", "--", *spec)):
             meta, path = line.split("\t", 1)
             mode, blob, _stage = meta.split()
-            if mode != "160000":                 # not a submodule
+            if mode != "160000" and not restricted(path):     # not a submodule; second filter, before any read
                 entries[path] = blob
     return entries
 
 
 def untracked_files(repo: Path) -> list[str]:
     out = []
-    for spec in (("review/", *EXCLUDE_PATHSPECS), (UI_CONTRACT_PATHSPEC,)):
+    for spec in _QUERIES:
         out += _split(_git(repo, "ls-files", "-z", "--others", "--exclude-standard", "--", *spec))
-    return sorted(set(out))
+    return sorted({p for p in out if not restricted(p)})       # second filter, before any read
 
 
 def read_blobs(repo: Path, blobs: list[str]) -> dict[str, bytes]:
@@ -156,8 +161,6 @@ def check(repo: Path, untracked: bool = False, legacy: dict[str, str] | None = N
     result = {"failed": [], "screened": 0, "legacy": 0, "binary": []}
 
     def screen(rel: str, version: str, data: bytes):
-        if restricted(rel):                      # second filter; git's exclusions should already have removed it
-            return
         if legacy.get(rel) == hashlib.sha256(data).hexdigest():
             result["legacy"] += 1
             return
@@ -169,7 +172,7 @@ def check(repo: Path, untracked: bool = False, legacy: dict[str, str] | None = N
         if private_path_in(text):
             result["failed"].append((rel, version))
 
-    staged = index_entries(repo)
+    staged = {rel: blob for rel, blob in index_entries(repo).items() if not restricted(rel)}
     blobs = read_blobs(repo, sorted(set(staged.values())))
     for rel, blob in sorted(staged.items()):
         data = blobs[blob]
@@ -181,7 +184,7 @@ def check(repo: Path, untracked: bool = False, legacy: dict[str, str] | None = N
                 screen(rel, "working-tree", wt)
     if untracked:
         for rel in untracked_files(repo):
-            if rel not in staged and (repo / rel).is_file():
+            if not restricted(rel) and rel not in staged and (repo / rel).is_file():
                 screen(rel, "untracked", (repo / rel).read_bytes())
     return result
 

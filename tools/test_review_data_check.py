@@ -31,6 +31,13 @@ RESTRICTED = [
     "review/snapshots/BLD-2026-01-01-001/tools/run-witnesses.mjs",
 ]
 UI_CONTRACT = "review/snapshots/BLD-2026-01-01-001/harness/UI-CONTRACT.md"
+# The contract's name beneath a folder that section 2 restricts on its own account.
+CONTRACT_UNDER_RESTRICTED = [
+    "review/proposals/p/judge-m4/harness/UI-CONTRACT.md",
+    "review/snapshots/BLD-2026-01-01-001/aids/harness/UI-CONTRACT.md",
+    "review/proposals/p/m8/ci-3/harness/UI-CONTRACT.md",
+    "review/snapshots/BLD-2026-01-01-001/tools/lib/harness/UI-CONTRACT.md",
+]
 
 
 class Repo:
@@ -180,7 +187,7 @@ class ReviewDataCheckTest(unittest.TestCase):
     # --- read limits (RV-01) -----------------------------------------------------------------------------------
 
     def test_restricted_paths(self):
-        for rel in RESTRICTED:
+        for rel in RESTRICTED + CONTRACT_UNDER_RESTRICTED:
             self.assertTrue(dc.restricted(rel), rel)
         for rel in [UI_CONTRACT, "review/proposals/p/m8/mutants/a.log", "review/proposals/p/m8/r19-ci/a.log",
                     "review/snapshots/X/tools/review_mailbox.py", "review/proposals/p/tools/liberal.md"]:
@@ -191,6 +198,8 @@ class ReviewDataCheckTest(unittest.TestCase):
             self.repo.write(rel, f"{MARKER}\n")
             if not rel.endswith("run-witnesses.mjs"):        # that restriction names one file
                 self.repo.write(rel + ".untracked", f"{MARKER}\n", add=False)
+        for rel in CONTRACT_UNDER_RESTRICTED:
+            self.repo.write(rel, f"{MARKER}\n")
         self.repo.write(UI_CONTRACT, "contract\n")
         listed = list(dc.index_entries(self.repo.root)) + dc.untracked_files(self.repo.root)
         self.assertEqual(listed, [UI_CONTRACT])
@@ -201,6 +210,33 @@ class ReviewDataCheckTest(unittest.TestCase):
         self.assertEqual(r["failed"], [])
         self.assertEqual(r["screened"], 1)
         self.assertFalse([p for p in read if dc.restricted(Path(p).relative_to(self.repo.root).as_posix())])
+
+    def test_rejected_candidates_are_never_read(self):
+        """Mocked enumeration offers restricted names; neither their blobs nor their files are read."""
+        self.repo.write("review/ok.md", "clean\n")
+        ok_blob = dc.index_entries(self.repo.root)["review/ok.md"]
+        offered = {rel: "0" * 40 for rel in RESTRICTED + CONTRACT_UNDER_RESTRICTED}
+        offered["review/ok.md"] = ok_blob
+        requested, read = [], []
+        real_read_blobs, real_read_bytes = dc.read_blobs, Path.read_bytes
+
+        def spy_blobs(repo, blobs):
+            requested.extend(blobs)
+            return real_read_blobs(repo, blobs)
+
+        def spy_bytes(path):
+            read.append(Path(path).relative_to(self.repo.root).as_posix())
+            return real_read_bytes(path)
+
+        with mock.patch.object(dc, "index_entries", lambda repo: dict(offered)), \
+                mock.patch.object(dc, "untracked_files", lambda repo: sorted(offered)), \
+                mock.patch.object(dc, "read_blobs", spy_blobs), \
+                mock.patch.object(Path, "read_bytes", spy_bytes), \
+                mock.patch.object(Path, "is_file", lambda self: True):
+            r = dc.check(self.repo.root, untracked=True)
+        self.assertEqual(requested, [ok_blob])
+        self.assertEqual(read, ["review/ok.md"])
+        self.assertEqual(r["screened"], 1)
 
 
 if __name__ == "__main__":
