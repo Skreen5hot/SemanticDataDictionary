@@ -36,6 +36,9 @@ pushing, sending to other teams and the hold list stay with the registrar. At th
   `harness/` (except `harness/UI-CONTRACT.md`), `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/`, `aids/`,
   `judge*`, `m7/ci-*` or `m8/ci-*`.
 - Write drafts outside the repository. Name them `YYYY-MM-DD-BLD-NNN-slug.md`.
+- **Before committing anything under `review/`,** run `python -B tools/review_data_check.py --untracked`. It must
+  report `ok`. It screens for private paths (protocol section 3), skips what the builder may not read, and passes a
+  file on its legacy list only while that file is unchanged (ARCH-2026-12-29-002).
 - Deliver with `python -B tools/review_mailbox.py deliver <draft> --folder builder-to-reviewer`.
 - For an uncommitted file, use `commit: working-tree`, and copy its bytes to `review/snapshots/<message id>/<path>`.
 - A revision names each artifact twice: `role: base` (the version reviewed) and `role: revised`.
