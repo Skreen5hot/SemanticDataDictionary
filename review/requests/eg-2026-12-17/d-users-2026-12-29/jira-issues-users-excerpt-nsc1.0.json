@@ -1,0 +1,387 @@
+{
+  "collections": [
+    {
+      "artifact": "art:source",
+      "discoveryStatus": "observed",
+      "entity": "ent:#/issues/[]",
+      "id": "col:#/issues/[]",
+      "locator": {
+        "confidence": "observed",
+        "expression": "$.issues[*]",
+        "language": "jsonpath"
+      }
+    },
+    {
+      "artifact": "art:source",
+      "discoveryStatus": "declared",
+      "entity": "ent:user",
+      "id": "col:users-assignee",
+      "locator": {
+        "confidence": "authoritative",
+        "expression": "$.issues[*].fields.assignee",
+        "language": "jsonpath"
+      }
+    },
+    {
+      "artifact": "art:source",
+      "discoveryStatus": "declared",
+      "entity": "ent:user",
+      "id": "col:users-reporter",
+      "locator": {
+        "confidence": "authoritative",
+        "expression": "$.issues[*].fields.reporter",
+        "language": "jsonpath"
+      }
+    },
+    {
+      "artifact": "art:source",
+      "discoveryStatus": "declared",
+      "entity": "ent:user",
+      "id": "col:users-creator",
+      "locator": {
+        "confidence": "authoritative",
+        "expression": "$.issues[*].fields.creator",
+        "language": "jsonpath"
+      }
+    }
+  ],
+  "contractId": "nsc:eg:jira-issues-users-excerpt-v0.1",
+  "contractVersion": "1.0",
+  "description": "Excerpt of Evidence Graph's Jira Issues contract with embedded users (checkpoint D), for SDD. Issue identity, key and summary; the User entity; the three Issue -> User references. Other Issue attributes are out of scope for this request.",
+  "entities": [
+    {
+      "attributes": [
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "error",
+            "missing": "error",
+            "null": "error"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:#/issues/[]/id",
+          "name": "id",
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "$.id",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 1
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-observation",
+            "null": "no-value"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:#/issues/[]/key",
+          "name": "key",
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "$.key",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-observation",
+            "null": "no-value"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:#/issues/[]/fields/summary",
+          "name": "fields.summary",
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "$.fields.summary",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-value",
+            "null": "no-value"
+          },
+          "discoveryStatus": "declared",
+          "id": "att:#/issues/[]/ref/assignee",
+          "name": "assignee (reference)",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.fields.assignee.accountId",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "containment": "referenced",
+            "kind": "reference",
+            "targetEntity": "ent:user"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-value",
+            "null": "no-value"
+          },
+          "discoveryStatus": "declared",
+          "id": "att:#/issues/[]/ref/reporter",
+          "name": "reporter (reference)",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.fields.reporter.accountId",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "containment": "referenced",
+            "kind": "reference",
+            "targetEntity": "ent:user"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-value",
+            "null": "no-value"
+          },
+          "discoveryStatus": "declared",
+          "id": "att:#/issues/[]/ref/creator",
+          "name": "creator (reference)",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.fields.creator.accountId",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "containment": "referenced",
+            "kind": "reference",
+            "targetEntity": "ent:user"
+          }
+        }
+      ],
+      "discoveryStatus": "observed",
+      "id": "ent:#/issues/[]",
+      "identity": {
+        "collisionPolicy": "error",
+        "components": [
+          "att:#/issues/[]/id"
+        ],
+        "strategy": "direct"
+      },
+      "name": "Issues"
+    },
+    {
+      "attributes": [
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "error",
+            "missing": "error",
+            "null": "error"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:user/accountId",
+          "name": "accountId",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.accountId",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 1
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-observation",
+            "null": "no-value"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:user/displayName",
+          "name": "displayName",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.displayName",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-observation",
+            "null": "no-value"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:user/accountType",
+          "name": "accountType",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.accountType",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          }
+        },
+        {
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "missing": "no-observation",
+            "null": "no-value"
+          },
+          "discoveryStatus": "observed",
+          "id": "att:user/active",
+          "name": "active",
+          "source": {
+            "locator": {
+              "confidence": "authoritative",
+              "expression": "$.active",
+              "language": "jsonpath"
+            }
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "boolean"
+          }
+        }
+      ],
+      "discoveryStatus": "declared",
+      "id": "ent:user",
+      "identity": {
+        "collisionPolicy": "report",
+        "components": [
+          "att:user/accountId"
+        ],
+        "strategy": "direct"
+      },
+      "name": "Jira user (embedded in issues)"
+    }
+  ],
+  "extensions": {
+    "eg:notCarried": {
+      "decision": "owner, 2026-12-29 (checkpoint D scope)",
+      "fields": {
+        "avatarUrls": "presentation only",
+        "emailAddress": "personal data, not needed for identity",
+        "self": "API URL, derivable from accountId",
+        "timeZone": "personal data, not needed for identity"
+      },
+      "roles": [
+        "assignee",
+        "reporter",
+        "creator"
+      ]
+    }
+  },
+  "kind": "normalized-source-contract",
+  "provenance": {
+    "contractSha256": "e79562adff5a0f2ec89795d35d53d13fff9a790ea7a1e3ee39687862996ee2b3",
+    "generatedAt": "2026-12-29T00:00:00Z",
+    "generator": "evidence-graph build_jira_issues_nsc_users_v01 (excerpt for SDD)",
+    "generatorVersion": "0.1"
+  },
+  "source": {
+    "artifacts": [
+      {
+        "id": "art:source",
+        "mediaType": "application/json",
+        "name": "jira-issues.json",
+        "role": "instance-snapshot",
+        "sha256": "14c82c90193fb66a01ccf32f6c4f157bf8ddc06e965546f4cd9de3b92f5e9b01"
+      }
+    ],
+    "extractKind": "json",
+    "system": "jira"
+  },
+  "validation": {
+    "accounting": {
+      "classifications": [
+        "observation",
+        "rejected"
+      ],
+      "inputUnit": "record",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false
+    },
+    "failOnUnknownAttribute": false,
+    "failOnUnknownEntity": true,
+    "failOnUnresolvedReference": true
+  }
+}
