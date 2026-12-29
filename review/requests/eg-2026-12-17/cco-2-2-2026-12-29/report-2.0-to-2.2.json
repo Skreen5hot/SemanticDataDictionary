@@ -1,0 +1,3481 @@
+{
+ "old": {
+  "sha256": "e609db27478a2c8b52b9bb5eb5ac979ac323510e851c368e4d9ec7d1c153fe5b",
+  "counts": {
+   "class": 1385,
+   "individual": 350,
+   "object_property": 225,
+   "annotation_property": 24,
+   "datatype_property": 11
+  },
+  "object_property_aggregates": {
+   "object_properties": 225,
+   "named_domain": 112,
+   "named_range": 110,
+   "both_named": 97,
+   "neither_named": 100,
+   "anonymous_side": 7
+  }
+ },
+ "new": {
+  "sha256": "a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42",
+  "counts": {
+   "class": 1400,
+   "individual": 350,
+   "object_property": 137,
+   "annotation_property": 24,
+   "datatype_property": 11
+  },
+  "object_property_aggregates": {
+   "object_properties": 137,
+   "named_domain": 131,
+   "named_range": 128,
+   "both_named": 123,
+   "neither_named": 1,
+   "anonymous_side": 14
+  }
+ },
+ "removed": [
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000014",
+   "kind": "class",
+   "label": "Aztec Code"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000241",
+   "kind": "class",
+   "label": "Two-Dimensional Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000242",
+   "kind": "class",
+   "label": "Data Matrix Code"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000258",
+   "kind": "class",
+   "label": "One-Dimensional Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000326",
+   "kind": "class",
+   "label": "UPC Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000429",
+   "kind": "class",
+   "label": "Codabar Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000461",
+   "kind": "class",
+   "label": "ISSN Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000505",
+   "kind": "class",
+   "label": "Center of Mass"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000559",
+   "kind": "class",
+   "label": "QR Code"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000582",
+   "kind": "class",
+   "label": "Code 93 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000596",
+   "kind": "class",
+   "label": "JAN-13 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000602",
+   "kind": "class",
+   "label": "ITF Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000899",
+   "kind": "class",
+   "label": "MSI Plessey Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000931",
+   "kind": "class",
+   "label": "UPC-A Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000966",
+   "kind": "class",
+   "label": "EAN Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00000972",
+   "kind": "class",
+   "label": "EAN-13 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001012",
+   "kind": "class",
+   "label": "GS1 DataBar Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001131",
+   "kind": "class",
+   "label": "EAN-8 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001209",
+   "kind": "class",
+   "label": "UPC-E Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001245",
+   "kind": "class",
+   "label": "PDF417 Code"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001260",
+   "kind": "class",
+   "label": "Code 39 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001264",
+   "kind": "class",
+   "label": "Code 128 Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001268",
+   "kind": "class",
+   "label": "ISBN Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001273",
+   "kind": "class",
+   "label": "Sensor Modality Function"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001774",
+   "kind": "object_property",
+   "label": "has brother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001776",
+   "kind": "object_property",
+   "label": "has grandfather"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001780",
+   "kind": "object_property",
+   "label": "has mother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001781",
+   "kind": "object_property",
+   "label": "has step sister"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001783",
+   "kind": "object_property",
+   "label": "is granddaughter of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001784",
+   "kind": "object_property",
+   "label": "has son in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001785",
+   "kind": "object_property",
+   "label": "has uncle"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001786",
+   "kind": "object_property",
+   "label": "is mother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001788",
+   "kind": "object_property",
+   "label": "has paternal aunt"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001789",
+   "kind": "object_property",
+   "label": "has aunt"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001790",
+   "kind": "object_property",
+   "label": "has maternal uncle"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001792",
+   "kind": "object_property",
+   "label": "has sister"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001793",
+   "kind": "object_property",
+   "label": "has half sister"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001802",
+   "kind": "object_property",
+   "label": "has husband"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001804",
+   "kind": "object_property",
+   "label": "is spouse of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001806",
+   "kind": "object_property",
+   "label": "is first cousin of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001812",
+   "kind": "object_property",
+   "label": "is grandson of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001818",
+   "kind": "object_property",
+   "label": "is in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001820",
+   "kind": "object_property",
+   "label": "has granddaughter"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001823",
+   "kind": "object_property",
+   "label": "has paternal uncle"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001826",
+   "kind": "object_property",
+   "label": "is sister-in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001828",
+   "kind": "object_property",
+   "label": "has sister in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001835",
+   "kind": "object_property",
+   "label": "is son of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001839",
+   "kind": "object_property",
+   "label": "has son"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001840",
+   "kind": "object_property",
+   "label": "has grandmother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001842",
+   "kind": "object_property",
+   "label": "is child of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001843",
+   "kind": "object_property",
+   "label": "is paternal first cousin of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001849",
+   "kind": "object_property",
+   "label": "is father in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001850",
+   "kind": "object_property",
+   "label": "is grandparent of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001851",
+   "kind": "object_property",
+   "label": "is sister of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001853",
+   "kind": "object_property",
+   "label": "is mother in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001854",
+   "kind": "object_property",
+   "label": "has daughter in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001856",
+   "kind": "object_property",
+   "label": "has niece"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001858",
+   "kind": "object_property",
+   "label": "is daughter of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001860",
+   "kind": "object_property",
+   "label": "is ancestor of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001861",
+   "kind": "object_property",
+   "label": "is material of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001865",
+   "kind": "object_property",
+   "label": "has familial relationship to"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001867",
+   "kind": "object_property",
+   "label": "is daughter in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001871",
+   "kind": "object_property",
+   "label": "has wife"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001872",
+   "kind": "object_property",
+   "label": "is step-brother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001876",
+   "kind": "object_property",
+   "label": "is grandfather of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001881",
+   "kind": "object_property",
+   "label": "is son in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001882",
+   "kind": "object_property",
+   "label": "is grandmother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001883",
+   "kind": "object_property",
+   "label": "is brother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001885",
+   "kind": "object_property",
+   "label": "has mother in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001887",
+   "kind": "object_property",
+   "label": "is wife of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001890",
+   "kind": "object_property",
+   "label": "has step brother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001891",
+   "kind": "object_property",
+   "label": "has brother in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001892",
+   "kind": "object_property",
+   "label": "is paternal grandfather of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001894",
+   "kind": "object_property",
+   "label": "has paternal first cousin"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001897",
+   "kind": "object_property",
+   "label": "is maternal grandmother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001902",
+   "kind": "object_property",
+   "label": "is sibling of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001903",
+   "kind": "object_property",
+   "label": "is maternal grandfather of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001905",
+   "kind": "object_property",
+   "label": "is half-brother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001906",
+   "kind": "object_property",
+   "label": "is maternal first cousin of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001911",
+   "kind": "object_property",
+   "label": "is paternal grandmother of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001926",
+   "kind": "object_property",
+   "label": "is paternal uncle of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001927",
+   "kind": "object_property",
+   "label": "has half brother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001929",
+   "kind": "object_property",
+   "label": "is maternal uncle of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001930",
+   "kind": "object_property",
+   "label": "is second cousin of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001932",
+   "kind": "object_property",
+   "label": "is niece of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001934",
+   "kind": "object_property",
+   "label": "has maternal first cousin"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001935",
+   "kind": "object_property",
+   "label": "has father in law"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001937",
+   "kind": "object_property",
+   "label": "has paternal grandmother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001941",
+   "kind": "object_property",
+   "label": "is maternal aunt of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001945",
+   "kind": "object_property",
+   "label": "is grandchild of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001946",
+   "kind": "object_property",
+   "label": "has father"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001948",
+   "kind": "object_property",
+   "label": "is half sister of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001950",
+   "kind": "object_property",
+   "label": "is third cousin of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001952",
+   "kind": "object_property",
+   "label": "is brother-in-law of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001953",
+   "kind": "object_property",
+   "label": "has parent"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001955",
+   "kind": "object_property",
+   "label": "is aunt of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001957",
+   "kind": "object_property",
+   "label": "is husband of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001958",
+   "kind": "object_property",
+   "label": "has maternal aunt"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001960",
+   "kind": "object_property",
+   "label": "has maternal grandmother"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001967",
+   "kind": "object_property",
+   "label": "is nephew of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001968",
+   "kind": "object_property",
+   "label": "is descendent of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001969",
+   "kind": "object_property",
+   "label": "has nephew"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001972",
+   "kind": "object_property",
+   "label": "has paternal grandfather"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001973",
+   "kind": "object_property",
+   "label": "has maternal grandfather"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001975",
+   "kind": "object_property",
+   "label": "is half-sibling of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001979",
+   "kind": "object_property",
+   "label": "is step-sister of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001981",
+   "kind": "object_property",
+   "label": "has grandson"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001985",
+   "kind": "object_property",
+   "label": "is father of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001987",
+   "kind": "object_property",
+   "label": "has daughter"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001988",
+   "kind": "object_property",
+   "label": "is uncle of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001991",
+   "kind": "object_property",
+   "label": "is made of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001994",
+   "kind": "object_property",
+   "label": "is paternal aunt of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001995",
+   "kind": "object_property",
+   "label": "is parent of"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00001996",
+   "kind": "object_property",
+   "label": "is step-sibling of"
+  }
+ ],
+ "added": [
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002000",
+   "kind": "class",
+   "label": "Center of Mass"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002001",
+   "kind": "class",
+   "label": "Media Content Entity"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002002",
+   "kind": "class",
+   "label": "Certificate"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002003",
+   "kind": "class",
+   "label": "Academic Degree"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002004",
+   "kind": "class",
+   "label": "Image"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002005",
+   "kind": "class",
+   "label": "Chart"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002006",
+   "kind": "class",
+   "label": "Database"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002007",
+   "kind": "class",
+   "label": "List"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002008",
+   "kind": "class",
+   "label": "Code List"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002009",
+   "kind": "class",
+   "label": "Video"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002010",
+   "kind": "class",
+   "label": "Message"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002011",
+   "kind": "class",
+   "label": "Warning Message"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002012",
+   "kind": "class",
+   "label": "Email Message"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002013",
+   "kind": "class",
+   "label": "Notification Message"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002014",
+   "kind": "class",
+   "label": "Barcode"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002037",
+   "kind": "class",
+   "label": "Information Line"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002038",
+   "kind": "class",
+   "label": "Document Field Content"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002039",
+   "kind": "class",
+   "label": "Document Content Entity"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002040",
+   "kind": "class",
+   "label": "Book"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002041",
+   "kind": "class",
+   "label": "Transcript"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002042",
+   "kind": "class",
+   "label": "Spreadsheet"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002043",
+   "kind": "class",
+   "label": "Report"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002044",
+   "kind": "class",
+   "label": "Form Document"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002045",
+   "kind": "class",
+   "label": "Journal Article"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002066",
+   "kind": "class",
+   "label": "Explosive Mine"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002067",
+   "kind": "class",
+   "label": "Explosive Naval Mine"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002068",
+   "kind": "class",
+   "label": "Display Instrument"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002069",
+   "kind": "class",
+   "label": "Image Display Artifact Function"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002070",
+   "kind": "class",
+   "label": "Email Address"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002071",
+   "kind": "class",
+   "label": "Act of Employment"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002073",
+   "kind": "class",
+   "label": "Sensor Role"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002074",
+   "kind": "class",
+   "label": "Sensor Platform Role"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002075",
+   "kind": "class",
+   "label": "Sensing Process"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002076",
+   "kind": "class",
+   "label": "Act of Communication Mediated by Artifact"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002077",
+   "kind": "class",
+   "label": "Act of Publishing"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002078",
+   "kind": "class",
+   "label": "Act of Issuing"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002079",
+   "kind": "class",
+   "label": "Communication Transmission Artifact Function"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002080",
+   "kind": "object_property",
+   "label": "process has first instant"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002081",
+   "kind": "object_property",
+   "label": "process has last instant"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002082",
+   "kind": "class",
+   "label": "Act of Refrain"
+  },
+  {
+   "iri": "https://www.commoncoreontologies.org/ont00002083",
+   "kind": "class",
+   "label": "Act of Censuring"
+  }
+ ],
+ "changed": {
+  "https://www.commoncoreontologies.org/ont00000021": {
+   "label": "Sensor Platform",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000995"
+     ],
+     [
+      "http://purl.obolibrary.org/obo/BFO_0000040"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000064": {
+   "label": "Book",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Book",
+     "Material Copy of a Book"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000798"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00001298"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000069": {
+   "label": "Transcript",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Transcript",
+     "Material Copy of a Transcript"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000149": {
+   "label": "Instant Messaging",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000159": {
+   "label": "Timekeeping Instrument",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Timekeeping Instrument",
+     "Material Copy of a Timekeeping Instrument"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000189": {
+   "label": "Certificate",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Certificate",
+     "Material Copy of a Certificate"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000356": {
+   "label": "Act of Publishing Mass Media Article",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002077"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000382": {
+   "label": "Spreadsheet",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Spreadsheet",
+     "Material Copy of a Spreadsheet"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000798"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00001298"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000386": {
+   "label": "Webcast",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000416": {
+   "label": "Act of Publishing Mass Media Press Release",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002077"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000422": {
+   "label": "Communication Reception Artifact Function",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000323"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00000727"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000470": {
+   "label": "Academic Degree",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Academic Degree",
+     "Material Copy of a Academic Degree"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000471": {
+   "label": "Warning Message",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Warning Message",
+     "Material Copy of a Warning Message"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000492": {
+   "label": "Email Messaging",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000493": {
+   "label": "Code List",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Code List",
+     "Material Copy of a Code List"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000517": {
+   "label": "Act of Communication by Media",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Act of Communication by Media",
+     "Act of Communication by Movement of Information Bearing Artifact"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000569": {
+   "label": "Sensor",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000736"
+     ],
+     [
+      "http://purl.obolibrary.org/obo/BFO_0000040"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000597": {
+   "label": "Instrument Display Panel",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Instrument Display Panel",
+     "Material Copy of a Instrument Display Panel"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000624": {
+   "label": "Report",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Report",
+     "Material Copy of a Report"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000628": {
+   "label": "Electromagnetic Radiation Property",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Electromagnetic Radiation Property",
+     "Disposition to Interact with Electromagnetic Radiation"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000640": {
+   "label": "Email Message",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Email Message",
+     "Material Copy of a Email Message"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000702": {
+   "label": "Image",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Image",
+     "Material Copy of an Image"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000703": {
+   "label": "System Clock",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "System Clock",
+     "Material Copy of a System Clock"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000704": {
+   "label": "Tunnel",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Tunnel",
+     "Constructed Tunnel"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00001326"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00000254"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000734": {
+   "label": "Land Mine",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Land Mine",
+     "Explosive Land Mine"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000552"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002066"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000743": {
+   "label": "Chart",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Chart",
+     "Material Copy of a Chart"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000750": {
+   "label": "Text Messaging",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000756": {
+   "label": "Database",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Database",
+     "Material Copy of a Database"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000799": {
+   "label": "List",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "List",
+     "Material Copy of a List"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000859": {
+   "label": "Television Broadcast",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000866": {
+   "label": "Radio Broadcast",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000874": {
+   "label": "Video",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Video",
+     "Material Copy of a Video"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000908": {
+   "label": "Act of Artifact Processing",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Act of Artifact Processing",
+     "Act of Material Artifact Processing"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000965": {
+   "label": "Directive Information Content Entity",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Directive Information Content Entity",
+     "Prescriptive Information Content Entity"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00000977": {
+   "label": "Act of Publishing Mass Media Documentary",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002077"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001002": {
+   "label": "Message",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Message",
+     "Material Copy of a Message"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001046": {
+   "label": "Notification Message",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Notification Message",
+     "Material Copy of a Notification Message"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001057": {
+   "label": "Act of Issuing Mass Media Press Release",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002078"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001064": {
+   "label": "Barcode",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Barcode",
+     "Material Copy of a Barcode"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001119": {
+   "label": "Document Form",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Document Form",
+     "Material Copy of a Form Document"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001143": {
+   "label": "Facsimile Transmission",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001156": {
+   "label": "Information Line",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Information Line",
+     "Material Copy of a Information Line"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001169": {
+   "label": "Communication Relay Artifact Function",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000323"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00000727"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001190": {
+   "label": "Telephone Call",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000517"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002076"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001226": {
+   "label": "Act of Employment",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Act of Employment",
+     "Act of Employment by an Organization"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000433"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002071"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001228": {
+   "label": "Journal Article",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Journal Article",
+     "Material Copy of a Journal Article"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000798"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00001298"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001241": {
+   "label": "Sensor Artifact Function",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Sensor Artifact Function",
+     "Sensor Function"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000323"
+     ],
+     [
+      "http://purl.obolibrary.org/obo/BFO_0000034"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001243": {
+   "label": "Document Field",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Document Field",
+     "Material Copy of a Document Field"
+    ],
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000253"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00000798"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001244": {
+   "label": "Act of Issuing Mass Media Article",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002078"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001263": {
+   "label": "Act of Issuing Mass Media Documentary",
+   "kind": "class",
+   "diff": {
+    "superclasses": [
+     [
+      "https://www.commoncoreontologies.org/ont00000588"
+     ],
+     [
+      "https://www.commoncoreontologies.org/ont00002078"
+     ]
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001298": {
+   "label": "Document",
+   "kind": "class",
+   "diff": {
+    "label": [
+     "Document",
+     "Material Copy of a Document"
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001765": {
+   "label": "has text value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001767": {
+   "label": "has datetime value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001768": {
+   "label": "has URI value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001769": {
+   "label": "has decimal value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001770": {
+   "label": "has double value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001772": {
+   "label": "has boolean value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001773": {
+   "label": "has integer value",
+   "kind": "datatype_property",
+   "diff": {
+    "deprecated": [
+     false,
+     true
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001778": {
+   "label": "has object",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001779": {
+   "label": "has inside instant",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001787": {
+   "label": "agent in",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001795": {
+   "label": "has inside interval",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001801": {
+   "label": "is subject of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001803": {
+   "label": "is cause of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000003"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000003"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001811": {
+   "label": "is a ordinal measurement of",
+   "kind": "object_property",
+   "diff": {
+    "label": [
+     "is a ordinal measurement of",
+     "is an ordinal measurement of"
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001813": {
+   "label": "uses",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001814": {
+   "label": "interval finishes",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001816": {
+   "label": "is output of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001821": {
+   "label": "interval finished by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001822": {
+   "label": "interval equals",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001825": {
+   "label": "interval overlaps",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001830": {
+   "label": "has accomplice",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001833": {
+   "label": "has agent",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001834": {
+   "label": "affects",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001841": {
+   "label": "is input of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001844": {
+   "label": "has sender",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000402"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001847": {
+   "label": "interval is after",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001848": {
+   "label": "is inside instant of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001852": {
+   "label": "accessory in",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001857": {
+   "label": "is part of process",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001862": {
+   "label": "interval disjoint",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001868": {
+   "label": "is a nominal measurement of",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001869": {
+   "label": "interval during",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001870": {
+   "label": "interval overlapped by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001873": {
+   "label": "represented by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001875": {
+   "label": "interval started by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001877": {
+   "label": "is a interval measurement of",
+   "kind": "object_property",
+   "diff": {
+    "label": [
+     "is a interval measurement of",
+     "is an interval measurement of"
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001878": {
+   "label": "is mention of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000253"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001879": {
+   "label": "designated by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001880": {
+   "label": "capability of aggregate",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000300"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000027"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001884": {
+   "label": "condition described by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000127"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001886": {
+   "label": "is affected by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001893": {
+   "label": "instant is after",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001895": {
+   "label": "accomplice in",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001896": {
+   "label": "interval meets",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001898": {
+   "label": "aggregate has capability",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000300"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000027"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001904": {
+   "label": "is measured by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001914": {
+   "label": "is measured by nominal",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001915": {
+   "label": "interval met by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001916": {
+   "label": "designates",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001917": {
+   "label": "described by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001919": {
+   "label": "is mentioned by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000253"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001920": {
+   "label": "prescribed by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001921": {
+   "label": "has input",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001922": {
+   "label": "has recipient",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000402"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001923": {
+   "label": "interval starts",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001924": {
+   "label": "interval contains",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001925": {
+   "label": "is used by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001933": {
+   "label": "process starts",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001936": {
+   "label": "is object of",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001938": {
+   "label": "represents",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001939": {
+   "label": "is affiliated with",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 1
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 1
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001940": {
+   "label": "interval is before",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001942": {
+   "label": "prescribes",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001949": {
+   "label": "has accessory",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000040"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001962": {
+   "label": "process started by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000015"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001963": {
+   "label": "is measured by ordinal",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001964": {
+   "label": "is measured by interval",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001965": {
+   "label": "is measured by ratio",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001966": {
+   "label": "is a measurement of",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001971": {
+   "label": "interval contained by",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000038"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000202"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001977": {
+   "label": "has affiliate",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 1
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 1
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00001017"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001978": {
+   "label": "receives",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000402"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001980": {
+   "label": "describes condition",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000127"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001982": {
+   "label": "describes",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001983": {
+   "label": "is a ratio measurement of",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000001"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001986": {
+   "label": "has output",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000002"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [],
+      "anonymous": 1
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001990": {
+   "label": "instant is before",
+   "kind": "object_property",
+   "diff": {
+    "domain": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ],
+    "range": [
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000148"
+      ],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "http://purl.obolibrary.org/obo/BFO_0000203"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  },
+  "https://www.commoncoreontologies.org/ont00001993": {
+   "label": "sends",
+   "kind": "object_property",
+   "diff": {
+    "range": [
+     {
+      "named": [],
+      "anonymous": 0
+     },
+     {
+      "named": [
+       "https://www.commoncoreontologies.org/ont00000402"
+      ],
+      "anonymous": 0
+     }
+    ]
+   }
+  }
+ },
+ "change_categories": {
+  "superclasses": 26,
+  "label": 35,
+  "deprecated": 7,
+  "domain": 53,
+  "range": 52
+ },
+ "domain_range_changes": {
+  "domain": {
+   "gained": {
+    "sides": 25,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001778",
+     "https://www.commoncoreontologies.org/ont00001787",
+     "https://www.commoncoreontologies.org/ont00001801",
+     "https://www.commoncoreontologies.org/ont00001813",
+     "https://www.commoncoreontologies.org/ont00001833",
+     "https://www.commoncoreontologies.org/ont00001844",
+     "https://www.commoncoreontologies.org/ont00001873",
+     "https://www.commoncoreontologies.org/ont00001878",
+     "https://www.commoncoreontologies.org/ont00001879",
+     "https://www.commoncoreontologies.org/ont00001884",
+     "https://www.commoncoreontologies.org/ont00001904",
+     "https://www.commoncoreontologies.org/ont00001914",
+     "https://www.commoncoreontologies.org/ont00001917",
+     "https://www.commoncoreontologies.org/ont00001919",
+     "https://www.commoncoreontologies.org/ont00001920",
+     "https://www.commoncoreontologies.org/ont00001922",
+     "https://www.commoncoreontologies.org/ont00001925",
+     "https://www.commoncoreontologies.org/ont00001933",
+     "https://www.commoncoreontologies.org/ont00001939",
+     "https://www.commoncoreontologies.org/ont00001962",
+     "https://www.commoncoreontologies.org/ont00001963",
+     "https://www.commoncoreontologies.org/ont00001964",
+     "https://www.commoncoreontologies.org/ont00001965",
+     "https://www.commoncoreontologies.org/ont00001977",
+     "https://www.commoncoreontologies.org/ont00001980"
+    ]
+   },
+   "lost": {
+    "sides": 4,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001816",
+     "https://www.commoncoreontologies.org/ont00001841",
+     "https://www.commoncoreontologies.org/ont00001857",
+     "https://www.commoncoreontologies.org/ont00001886"
+    ]
+   },
+   "other": {
+    "sides": 1,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001936"
+    ]
+   },
+   "replaced": {
+    "sides": 23,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001795",
+     "https://www.commoncoreontologies.org/ont00001803",
+     "https://www.commoncoreontologies.org/ont00001814",
+     "https://www.commoncoreontologies.org/ont00001821",
+     "https://www.commoncoreontologies.org/ont00001822",
+     "https://www.commoncoreontologies.org/ont00001825",
+     "https://www.commoncoreontologies.org/ont00001847",
+     "https://www.commoncoreontologies.org/ont00001848",
+     "https://www.commoncoreontologies.org/ont00001852",
+     "https://www.commoncoreontologies.org/ont00001862",
+     "https://www.commoncoreontologies.org/ont00001869",
+     "https://www.commoncoreontologies.org/ont00001870",
+     "https://www.commoncoreontologies.org/ont00001875",
+     "https://www.commoncoreontologies.org/ont00001893",
+     "https://www.commoncoreontologies.org/ont00001895",
+     "https://www.commoncoreontologies.org/ont00001896",
+     "https://www.commoncoreontologies.org/ont00001898",
+     "https://www.commoncoreontologies.org/ont00001915",
+     "https://www.commoncoreontologies.org/ont00001923",
+     "https://www.commoncoreontologies.org/ont00001924",
+     "https://www.commoncoreontologies.org/ont00001940",
+     "https://www.commoncoreontologies.org/ont00001971",
+     "https://www.commoncoreontologies.org/ont00001990"
+    ]
+   }
+  },
+  "range": {
+   "gained": {
+    "sides": 24,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001787",
+     "https://www.commoncoreontologies.org/ont00001811",
+     "https://www.commoncoreontologies.org/ont00001813",
+     "https://www.commoncoreontologies.org/ont00001833",
+     "https://www.commoncoreontologies.org/ont00001868",
+     "https://www.commoncoreontologies.org/ont00001877",
+     "https://www.commoncoreontologies.org/ont00001878",
+     "https://www.commoncoreontologies.org/ont00001884",
+     "https://www.commoncoreontologies.org/ont00001916",
+     "https://www.commoncoreontologies.org/ont00001919",
+     "https://www.commoncoreontologies.org/ont00001925",
+     "https://www.commoncoreontologies.org/ont00001933",
+     "https://www.commoncoreontologies.org/ont00001936",
+     "https://www.commoncoreontologies.org/ont00001938",
+     "https://www.commoncoreontologies.org/ont00001939",
+     "https://www.commoncoreontologies.org/ont00001942",
+     "https://www.commoncoreontologies.org/ont00001962",
+     "https://www.commoncoreontologies.org/ont00001966",
+     "https://www.commoncoreontologies.org/ont00001977",
+     "https://www.commoncoreontologies.org/ont00001978",
+     "https://www.commoncoreontologies.org/ont00001980",
+     "https://www.commoncoreontologies.org/ont00001982",
+     "https://www.commoncoreontologies.org/ont00001983",
+     "https://www.commoncoreontologies.org/ont00001993"
+    ]
+   },
+   "lost": {
+    "sides": 4,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001834",
+     "https://www.commoncoreontologies.org/ont00001857",
+     "https://www.commoncoreontologies.org/ont00001921",
+     "https://www.commoncoreontologies.org/ont00001986"
+    ]
+   },
+   "other": {
+    "sides": 1,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001778"
+    ]
+   },
+   "replaced": {
+    "sides": 23,
+    "terms": [
+     "https://www.commoncoreontologies.org/ont00001779",
+     "https://www.commoncoreontologies.org/ont00001795",
+     "https://www.commoncoreontologies.org/ont00001803",
+     "https://www.commoncoreontologies.org/ont00001814",
+     "https://www.commoncoreontologies.org/ont00001821",
+     "https://www.commoncoreontologies.org/ont00001822",
+     "https://www.commoncoreontologies.org/ont00001825",
+     "https://www.commoncoreontologies.org/ont00001830",
+     "https://www.commoncoreontologies.org/ont00001847",
+     "https://www.commoncoreontologies.org/ont00001862",
+     "https://www.commoncoreontologies.org/ont00001869",
+     "https://www.commoncoreontologies.org/ont00001870",
+     "https://www.commoncoreontologies.org/ont00001875",
+     "https://www.commoncoreontologies.org/ont00001880",
+     "https://www.commoncoreontologies.org/ont00001893",
+     "https://www.commoncoreontologies.org/ont00001896",
+     "https://www.commoncoreontologies.org/ont00001915",
+     "https://www.commoncoreontologies.org/ont00001923",
+     "https://www.commoncoreontologies.org/ont00001924",
+     "https://www.commoncoreontologies.org/ont00001940",
+     "https://www.commoncoreontologies.org/ont00001949",
+     "https://www.commoncoreontologies.org/ont00001971",
+     "https://www.commoncoreontologies.org/ont00001990"
+    ]
+   }
+  },
+  "properties": {
+   "gained": 37,
+   "replaced": 27,
+   "lost": 7,
+   "other": 2
+  }
+ }
+}
