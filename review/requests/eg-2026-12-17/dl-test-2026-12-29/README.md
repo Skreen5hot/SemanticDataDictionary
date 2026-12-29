@@ -14,7 +14,11 @@ Damiano, product owner.
   `vendor/ontology-template/bfo-disjointness.ttl` (`a4447e93…`). Merged, these two are within OWL 2 DL, and HermiT
   finds them consistent.
 
-To rerun: `sh run.sh <path to robot.jar> <path to an SDD checkout>`. It writes only in `out/` beside the script.
+To rerun: `sh run.sh <path to robot.jar> <path to an SDD checkout>`. It writes only in `out/` beside the script. It
+compares each result with the expected one in the tables below and prints both. It exits 0 only when every command ran
+and every result is as expected, 1 when a result differs or a command failed, and 2 when the jar, Java or an input is
+missing. A tool that fails is reported as `ERROR`, never as a result: `consistent` only after HermiT succeeds, and
+`inconsistent` only on ROBOT's own inconsistency report.
 
 ## The cases
 
@@ -60,7 +64,7 @@ the things whose value under the carrier is `5`, and asks HermiT for the class a
 | `B-rdfvalue.ttl` | `af656bdaba703fece7b0e217028da287b42ec4dd41316c78caebe26e08b218b5` |
 | `C-sddpvalue.ttl` | `9ca80ea91a3c0ed9a0fd65612cf5a816241b556bb0358c272f01caac6bbfc48c` |
 | `D-ccointeger.ttl` | `4140f448ed94244b74a925f1f63de40570a78eee12c24b79a12f050bfcb3618e` |
-| `run.sh` | `13bd33c3a41f27c04fd92674a2abaeb8b4aa287f7b2975127332b993860a756a` |
+| `run.sh` | `35a61997747e604c9250eb5a87711f16221d57e1b9106253cae4b2d6e17e33ff` |
 | `t1-rdfvalue-five.ttl` | `1bd152dcbdb4ab17c21b378286c62a6826c2551d4702b4f10ab3cef55a79b392` |
 | `t1-rdfvalue.ttl` | `d4308365596508a15ac7b7d37e9f02d8c06a8571d408a6462f25ef82de9a90ab` |
 | `t2-sddpvalue-five.ttl` | `5947321a00064151a4a5e4e2f828f2aa5a009f75d5923ae59933c22dc95dd84d` |
