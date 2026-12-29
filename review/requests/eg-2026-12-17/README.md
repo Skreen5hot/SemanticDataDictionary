@@ -16,6 +16,11 @@ This archive records what was received; it does not claim that these files were 
 | `original/decisions_on_the_independent_review-second-delivery.md` (received 2026-12-24; the same message delivered again, see below) | `275710045976e13b7e6cbed01875a0a0d87e097dd4a09977c817d49f3f9d8ca3` |
 | `original/review_of_projection_md_v0_1.md` (received 2026-12-24) | `eaf97b7fd4cac7c18ef8e2d280da27adbf5a9b7aa20e1cb718917c08627dda59` |
 | `original/request_for_redaction_and_v0_4.md` (received 2026-12-24) | `3af71c80d8fab227224c1ffb32a4b1a4cdf9e4015951b4c28df8473218d61f1f` |
+| `original/positive_controls_results.md` (received 2026-12-29) | `afa1bd5515ad1be119e005a8202e870bc81de6254154177a658d55e389fa2640` |
+| `original/cco_2_2_request.md` (received 2026-12-29) | `b454a185b7d0ec8f2ef93768def4cf8d94d957278d048453183b5ce174ab0764` |
+| `original/d_users_sdd_request.md` (received 2026-12-29) | `087621d617c072cb0514595535c40016678043683687178b63fedde3d6ff3824` |
+| `original/nsc_q8_view.md` (received 2026-12-29; pasted as text, see below) | `dbb3e52cc6ff09239ce87b780de20a1b64cfa83b2109579c4273d116166ad3a5` |
+| `original/d_accounts_answer.md` (received 2026-12-29; see below) | `24a5a370d801df0d3c09d7a17fec1438982f00689a94dcc2e7bf6882d00dc516` |
 
 **Delivery is not byte-exact.** Evidence Graph's messages reach SDD only through the product owner, who passes them
 on as received. A text tool on that path can change them. Evidence Graph's reply of 2026-12-22 reports that the
@@ -34,6 +39,13 @@ need these rows recorded as rejections"; and §4 has its text, which the first d
 tables' part chains to NSC's form by dropping the trailing scalar position (A `[0,0]`, `[1,0]`, `[2,0]` become `[0]`,
 `[1]`, `[2]`; B `ref-items` `[0,0]`, `[1,0]`, `[3,0]` become `[0]`, `[1]`, `[3]`; `ref-stewards` is already in NSC's
 form). None of the three changes a decision or what SDD sent NSC on 2026-12-23.
+
+**Stale status lines (2026-12-29).** `nsc_q8_view.md` and `d_accounts_answer.md` arrived with the header line
+`status: DRAFT, not sent (review artifact; owner corrections of 2026-12-29 applied; awaiting final approval)`. The
+product owner, who is also Evidence Graph's architect, confirmed on 2026-12-29 that both are final and sent: the line
+should have read "final, sent" and was not updated before delivery. The files keep the line as received.
+`nsc_q8_view.md` was pasted into the conversation as text rather than supplied as a file, so its bytes are the text
+as pasted, with LF line endings and one final newline.
 
 Keep these originals unchanged, except for a redaction the sender asks for (below). Corrections are separate revisions in `reviewed/`, with a change log. The reviewed
 copies are proposals for joint scoping, not an approved NSC design or a commitment by the NSC or NSC-GEN teams.
