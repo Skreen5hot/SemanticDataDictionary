@@ -40,6 +40,9 @@ pushing, sending to other teams, the hold list and the trigger stay with the reg
 - A revision names each artifact twice: `role: base` (the version reviewed) and `role: revised`.
 - Wait for the trigger's `DELIVERED` line for your message id, then read the reply in `review/reviewer-to-builder/`.
   If the log shows `NO-DELIVERY` for your message, or a `PAUSE` file appears, stop and tell the registrar.
-- **At the start of a session**, run `python -B tools/review_mailbox.py status`, read the trigger log's warnings
-  (in `%LOCALAPPDATA%\sdd-review-trigger`), and report both to the registrar, beside the communications check.
+- **At the start of a session**, make the checks of protocol section 8, rule 5, and report them to the registrar,
+  beside the communications check: run `python -B tools/review_mailbox.py status` for the open threads and any
+  message waiting on the registrar; read the trigger log in `%LOCALAPPDATA%\sdd-review-trigger` for every warning
+  since the last attended session; and read each unattended run's summary since then, in `runs/<run id>/last.txt`
+  there, including any assigned item a run skipped.
 - No agent starts, schedules or stops the trigger.
