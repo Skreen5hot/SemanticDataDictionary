@@ -34,8 +34,8 @@ The CLI was run only as a black box (§2). I opened nothing else in the scratchp
 
 ## 2. Black-box checks and their results
 
-Every run is `node src/cli/sdd.mjs …` at `aaf40fc` (v3.0.0), or NSC's validator run directly. The scratch folder is
-`C:/Users/aaron/AppData/Local/Temp/claude/s/945613247032/scratchpad/p10spec-runs/`. Its scripts are `anon.py`,
+Every run is `node src/cli/sdd.mjs …` at `aaf40fc` (v3.0.0), or NSC's validator run directly. The runs were made in a
+scratch folder outside the repository, which is not part of the record. Its scripts are `anon.py`,
 `anon2.py`, `cmp.mjs`, `val.mjs`, `mk.mjs`, `predict.mjs` and `closure.mjs`.
 
 1. **Unchecked relations pass silently.** `sdd check full/skeleton.jsonld full/prompt.txt full/proposal-valid.txt` gives output identical to `full/check-report-valid.jsonld`: validated, with the only warning W-CHK-THING-ICE on `t9`. The reply uses four relations with an unchecked side:
