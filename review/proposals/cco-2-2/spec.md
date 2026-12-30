@@ -152,7 +152,7 @@ The files, by folder:
 `minimal/` 4, `nsc/` 21), `minimal/keys-open.json` and `minimal/keys-rerun.json`.
 
 **Outside `fixtures/witnesses/`:** `shapes/sdd-v4.shacl.ttl` (pins `be994b77…` and `cb4d874a…`; term sets 154,
-1,436 and 177; Q-CCO-6); `ontology/term-list.json`'s registry row (done in this change). Unchanged: `schemas/`,
+1,436 and 177; regenerated in place by the builder, Q-CCO-6); `ontology/term-list.json`'s registry row (done in this change). Unchanged: `schemas/`,
 `context/`, `spec/prompt-template-v*.txt`, `fixtures/jira-assets/`, `fixtures/nsc/`, `fixtures/invalid-input/`,
 shapes v1 to v3, and every file already under `superseded/`. The prompt test cases under `src/test` are the
 builder's and outside this list.
@@ -230,8 +230,8 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
 
 ## 7. Open questions for the architect
 
-**Q-CCO-1 to Q-CCO-4 and Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into the
-specification; Q-CCO-5, Q-CCO-6 and Q-CCO-8 are open, and no answer to them is assumed.
+**Q-CCO-1 to Q-CCO-4, Q-CCO-6 and Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into
+the specification; Q-CCO-5 and Q-CCO-8 are open, and no answer to them is assumed.
 
 - **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *Answered 2026-12-30 by the registrar: option B
   (restate with *uses*).* *receives* now names a range that Organization
@@ -268,7 +268,9 @@ specification; Q-CCO-5, Q-CCO-6 and Q-CCO-8 are open, and no answer to them is a
 - **Q-CCO-5. Versions.** The specification is marked v1.1 (formats unchanged; an environment change, as v0.6 was for
   ADR-009). The application's version for the release (v3.0.0 now; for example v3.1.0), and whether to release
   before Ontology-Template releases its own CCO 2.2 registers (ADR-013, interim), are the registrar's.
-- **Q-CCO-6. The shapes.** `shapes/sdd-v4.shacl.ttl` must pin the new digest and commit and carry the new term sets.
+- **Q-CCO-6. The shapes.** *Answered 2026-12-30 by the registrar: "Regenerate the shapes in place, builder does it." The
+  builder regenerates the file in place; as under ADR-009, no v1.0 bytes are kept apart from git history.*
+  `shapes/sdd-v4.shacl.ttl` must pin the new digest and commit and carry the new term sets.
   Its header says the build derives its lists from the term list. Who regenerates it (the builder, as at M1), whether
   it is regenerated in place (as ADR-009 did for `sdd-v2.shacl.ttl`) and whether its v1.0 bytes are kept (ADR-009
   kept none) are open.
