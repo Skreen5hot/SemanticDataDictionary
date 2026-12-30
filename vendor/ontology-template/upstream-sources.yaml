@@ -98,6 +98,7 @@ sources:
     extract: vendor/bfo/bfo-core-extract.ttl
     register: vendor/bfo/bfo-register.json
     hierarchy: vendor/bfo/bfo-hierarchy.json
+    properties: vendor/bfo/bfo-properties.json
     disjointness: vendor/bfo/bfo-disjointness.ttl
     licence:
       spdx: CC-BY-4.0
@@ -113,33 +114,31 @@ sources:
 
   - id: cco
     project: Common Core Ontologies
-    release: v2.0-2024-11-06
-    commit: 510dad76be0ef710b65a421075af912af25342b7
+    release: v2.2
+    commit: 0bc7d33e1bc09fd4693366119ab4e03cb0340042
     url: >-
-      https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/510dad76be0ef710b65a421075af912af25342b7/src/cco-merged/CommonCoreOntologiesMerged.ttl
-    sha256: e609db27478a2c8b52b9bb5eb5ac979ac323510e851c368e4d9ec7d1c153fe5b
+      https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/0bc7d33e1bc09fd4693366119ab4e03cb0340042/src/cco-merged/CommonCoreOntologiesMerged.ttl
+    sha256: a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42
     namespace: https://www.commoncoreontologies.org/
     prefix: cco
     select: named
     extract: vendor/cco/cco-extract.ttl
     register: vendor/cco/cco-register.json
     hierarchy: vendor/cco/cco-hierarchy.json
+    properties: vendor/cco/cco-properties.json
     licence:
       spdx: BSD-3-Clause
       url: >-
-        https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/510dad76be0ef710b65a421075af912af25342b7/LICENSE
+        https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/0bc7d33e1bc09fd4693366119ab4e03cb0340042/LICENSE
       licence_statement_contains: BSD 3-Clause
       attribution: >-
-        Common Core Ontologies v2.0. Copyright (c) 2017 CUBRC, Inc.,
+        Common Core Ontologies v2.2. Copyright (c) 2017 CUBRC, Inc.,
         licensed BSD-3-Clause.
     note: >-
-      v2.0, the target of the v2.0-2024-11-06 tag, resolved through the
-      GitHub API rather than taken from the tag name. The file declares
-      version IRI
-      https://www.commoncoreontologies.org/2024-11-06/CommonCoreOntologiesMerged.
-      The same pin the Business Capability Ontology and the Business
-      Process Ontology use, so terms shared between them anchor to the
-      same CCO IRIs.
+      v2.2, the target of the v2.2 tag. Interim pin made by the Semantic
+      Data Dictionary team in a local copy of this repository, not by
+      Ontology-Template. The file declares version IRI
+      https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged.
 
   # ---- A sister ontology: a worked entry --------------------------------
   #

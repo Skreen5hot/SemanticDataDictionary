@@ -4,7 +4,7 @@
 // tags, datatypes, blank-node property lists, collections, `a`, `;` and `,`). It throws on
 // anything it cannot read rather than skipping it. Only edges whose subject and object are
 // both IRIs are returned; anonymous class expressions are counted, not followed.
-// Validated against rdflib by tools/verify-hierarchy.py (see vendor/cco-upstream/PROVENANCE.md).
+// Validated against rdflib by tools/verify-hierarchy.py (ADR-008). Since ADR-013 the term list no longer uses it.
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const SUBCLASS = 'http://www.w3.org/2000/01/rdf-schema#subClassOf';

@@ -1,10 +1,10 @@
 {
- "attribution": "Common Core Ontologies v2.0. Copyright (c) 2017 CUBRC, Inc., licensed BSD-3-Clause.",
- "commit": "510dad76be0ef710b65a421075af912af25342b7",
+ "attribution": "Common Core Ontologies v2.2. Copyright (c) 2017 CUBRC, Inc., licensed BSD-3-Clause.",
+ "commit": "0bc7d33e1bc09fd4693366119ab4e03cb0340042",
  "files": [
   {
-   "sha256": "e609db27478a2c8b52b9bb5eb5ac979ac323510e851c368e4d9ec7d1c153fe5b",
-   "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/510dad76be0ef710b65a421075af912af25342b7/src/cco-merged/CommonCoreOntologiesMerged.ttl"
+   "sha256": "a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42",
+   "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/0bc7d33e1bc09fd4693366119ab4e03cb0340042/src/cco-merged/CommonCoreOntologiesMerged.ttl"
   }
  ],
  "format_version": 1,
@@ -14,7 +14,7 @@
  "namespace": "https://www.commoncoreontologies.org/",
  "note": "Every term the pinned files describe in this namespace, not only the ones vendored: what exists, and what it is called. Generated -- do not edit. The labels are the upstream's, under the upstream's licence.",
  "project": "Common Core Ontologies",
- "release": "v2.0-2024-11-06",
+ "release": "v2.2",
  "source": "cco",
  "terms": {
   "https://www.commoncoreontologies.org/ont00000001": {
@@ -167,18 +167,6 @@
     {
      "lang": "en",
      "value": "Gain of Generically Dependent Continuant"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000014": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Aztec Code"
     }
    ],
    "types": [
@@ -778,7 +766,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Book"
+     "value": "Material Copy of a Book"
     }
    ],
    "types": [
@@ -838,7 +826,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Transcript"
+     "value": "Material Copy of a Transcript"
     }
    ],
    "types": [
@@ -1918,7 +1906,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Timekeeping Instrument"
+     "value": "Material Copy of a Timekeeping Instrument"
     }
    ],
    "types": [
@@ -2278,7 +2266,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Certificate"
+     "value": "Material Copy of a Certificate"
     }
    ],
    "types": [
@@ -2897,30 +2885,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000241": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Two-Dimensional Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000242": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Data Matrix Code"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000243": {
    "deprecated": false,
    "labels": [
@@ -3095,18 +3059,6 @@
     {
      "lang": "en",
      "value": "Radiopaque"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000258": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "One-Dimensional Barcode"
     }
    ],
    "types": [
@@ -3917,18 +3869,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000326": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "UPC Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000327": {
    "deprecated": false,
    "labels": [
@@ -4594,7 +4534,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Spreadsheet"
+     "value": "Material Copy of a Spreadsheet"
     }
    ],
    "types": [
@@ -5153,18 +5093,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000429": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Codabar Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000430": {
    "deprecated": false,
    "labels": [
@@ -5537,18 +5465,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000461": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "ISSN Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000462": {
    "deprecated": false,
    "labels": [
@@ -5650,7 +5566,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Academic Degree"
+     "value": "Material Copy of a Academic Degree"
     }
    ],
    "types": [
@@ -5662,7 +5578,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Warning Message"
+     "value": "Material Copy of a Warning Message"
     }
    ],
    "types": [
@@ -5926,7 +5842,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Code List"
+     "value": "Material Copy of a Code List"
     }
    ],
    "types": [
@@ -6059,18 +5975,6 @@
     {
      "lang": "en",
      "value": "Optical Processing Artifact Function"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000505": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Center of Mass"
     }
    ],
    "types": [
@@ -6214,7 +6118,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Act of Communication by Media"
+     "value": "Act of Communication by Movement of Information Bearing Artifact"
     }
    ],
    "types": [
@@ -6713,18 +6617,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000559": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "QR Code"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000560": {
    "deprecated": false,
    "labels": [
@@ -6989,18 +6881,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000582": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Code 93 Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000583": {
    "deprecated": false,
    "labels": [
@@ -7157,24 +7037,12 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000596": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "JAN-13 Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000597": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
-     "value": "Instrument Display Panel"
+     "value": "Material Copy of a Instrument Display Panel"
     }
    ],
    "types": [
@@ -7223,18 +7091,6 @@
     {
      "lang": "en",
      "value": "Imaging Artifact Function"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000602": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "ITF Barcode"
     }
    ],
    "types": [
@@ -7498,7 +7354,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Report"
+     "value": "Material Copy of a Report"
     }
    ],
    "types": [
@@ -7546,7 +7402,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Electromagnetic Radiation Property"
+     "value": "Disposition to Interact with Electromagnetic Radiation"
     }
    ],
    "types": [
@@ -7690,7 +7546,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Email Message"
+     "value": "Material Copy of a Email Message"
     }
    ],
    "types": [
@@ -8434,7 +8290,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Image"
+     "value": "Material Copy of an Image"
     }
    ],
    "types": [
@@ -8446,7 +8302,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "System Clock"
+     "value": "Material Copy of a System Clock"
     }
    ],
    "types": [
@@ -8458,7 +8314,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Tunnel"
+     "value": "Constructed Tunnel"
     }
    ],
    "types": [
@@ -8818,7 +8674,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Land Mine"
+     "value": "Explosive Land Mine"
     }
    ],
    "types": [
@@ -8926,7 +8782,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Chart"
+     "value": "Material Copy of a Chart"
     }
    ],
    "types": [
@@ -9082,7 +8938,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Database"
+     "value": "Material Copy of a Database"
     }
    ],
    "types": [
@@ -9598,7 +9454,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "List"
+     "value": "Material Copy of a List"
     }
    ],
    "types": [
@@ -10498,7 +10354,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Video"
+     "value": "Material Copy of a Video"
     }
    ],
    "types": [
@@ -10793,18 +10649,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000899": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "MSI Plessey Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000900": {
    "deprecated": false,
    "labels": [
@@ -10906,7 +10750,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Act of Artifact Processing"
+     "value": "Act of Material Artifact Processing"
     }
    ],
    "types": [
@@ -11171,18 +11015,6 @@
     {
      "lang": "en",
      "value": "Nickel-metal Hydride Electric Battery"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000931": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "UPC-A Barcode"
     }
    ],
    "types": [
@@ -11590,19 +11422,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Directive Information Content Entity"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000966": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "EAN Barcode"
+     "value": "Prescriptive Information Content Entity"
     }
    ],
    "types": [
@@ -11663,18 +11483,6 @@
     {
      "lang": "en",
      "value": "Act of Deceptive Communication"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000972": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "EAN-13 Barcode"
     }
    ],
    "types": [
@@ -12034,7 +11842,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Message"
+     "value": "Material Copy of a Message"
     }
    ],
    "types": [
@@ -12143,18 +11951,6 @@
     {
      "lang": "en",
      "value": "Automobile"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001012": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "GS1 DataBar Barcode"
     }
    ],
    "types": [
@@ -12562,7 +12358,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Notification Message"
+     "value": "Material Copy of a Notification Message"
     }
    ],
    "types": [
@@ -12778,7 +12574,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Barcode"
+     "value": "Material Copy of a Barcode"
     }
    ],
    "types": [
@@ -13438,7 +13234,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Document Form"
+     "value": "Material Copy of a Form Document"
     }
    ],
    "types": [
@@ -13571,18 +13367,6 @@
     {
      "lang": "en",
      "value": "Geospatial Polygon"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001131": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "EAN-8 Barcode"
     }
    ],
    "types": [
@@ -13882,7 +13666,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Information Line"
+     "value": "Material Copy of a Information Line"
     }
    ],
    "types": [
@@ -14513,18 +14297,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001209": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "UPC-E Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001210": {
    "deprecated": false,
    "labels": [
@@ -14722,7 +14494,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Act of Employment"
+     "value": "Act of Employment by an Organization"
     }
    ],
    "types": [
@@ -14746,7 +14518,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Journal Article"
+     "value": "Material Copy of a Journal Article"
     }
    ],
    "types": [
@@ -14902,7 +14674,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Sensor Artifact Function"
+     "value": "Sensor Function"
     }
    ],
    "types": [
@@ -14926,7 +14698,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Document Field"
+     "value": "Material Copy of a Document Field"
     }
    ],
    "types": [
@@ -14939,18 +14711,6 @@
     {
      "lang": "en",
      "value": "Act of Issuing Mass Media Article"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001245": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "PDF417 Code"
     }
    ],
    "types": [
@@ -15125,18 +14885,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001260": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Code 39 Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001261": {
    "deprecated": false,
    "labels": [
@@ -15173,18 +14921,6 @@
     "http://www.w3.org/2002/07/owl#Class"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001264": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Code 128 Barcode"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001265": {
    "deprecated": false,
    "labels": [
@@ -15215,18 +14951,6 @@
     {
      "lang": "en",
      "value": "Act of Propaganda"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001268": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "ISBN Barcode"
     }
    ],
    "types": [
@@ -15275,18 +14999,6 @@
     {
      "lang": "en",
      "value": "Act of Murder"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#Class"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001273": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "Sensor Modality Function"
     }
    ],
    "types": [
@@ -15586,7 +15298,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "Document"
+     "value": "Material Copy of a Document"
     }
    ],
    "types": [
@@ -21500,7 +21212,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001765": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21524,7 +21236,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001767": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21536,7 +21248,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001768": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21548,7 +21260,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001769": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21560,7 +21272,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001770": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21584,7 +21296,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001772": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21596,7 +21308,7 @@
    ]
   },
   "https://www.commoncoreontologies.org/ont00001773": {
-   "deprecated": false,
+   "deprecated": true,
    "labels": [
     {
      "lang": "en",
@@ -21607,36 +21319,12 @@
     "http://www.w3.org/2002/07/owl#DatatypeProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001774": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has brother"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001775": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is successor of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001776": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has grandfather"
     }
    ],
    "types": [
@@ -21679,84 +21367,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001780": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has mother"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001781": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has step sister"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001782": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "has all members located in"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001783": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is granddaughter of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001784": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has son in law"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001785": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has uncle"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001786": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is mother of"
     }
    ],
    "types": [
@@ -21775,72 +21391,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001788": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has paternal aunt"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001789": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has aunt"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001790": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has maternal uncle"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001791": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "coincides with"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001792": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has sister"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001793": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has half sister"
     }
    ],
    "types": [
@@ -21943,36 +21499,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001802": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has husband"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001803": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is cause of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001804": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is spouse of"
     }
    ],
    "types": [
@@ -21989,19 +21521,6 @@
    ],
    "types": [
     "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001806": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is first cousin of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001807": {
@@ -22057,19 +21576,7 @@
    "labels": [
     {
      "lang": "en",
-     "value": "is a ordinal measurement of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001812": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is grandson of"
+     "value": "is an ordinal measurement of"
     }
    ],
    "types": [
@@ -22136,36 +21643,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001818": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001819": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "caused by"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001820": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has granddaughter"
     }
    ],
    "types": [
@@ -22197,18 +21680,6 @@
     "http://www.w3.org/2002/07/owl#SymmetricProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001823": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has paternal uncle"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001824": {
    "deprecated": false,
    "labels": [
@@ -22233,36 +21704,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001826": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is sister-in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001827": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "nontangential part of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001828": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has sister in law"
     }
    ],
    "types": [
@@ -22341,18 +21788,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001835": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is son of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001836": {
    "deprecated": false,
    "labels": [
@@ -22389,60 +21824,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001839": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has son"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001840": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has grandmother"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001841": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is input of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001842": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is child of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001843": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is paternal first cousin of"
     }
    ],
    "types": [
@@ -22509,72 +21896,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001849": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is father in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001850": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is grandparent of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001851": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is sister of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001852": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "accessory in"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001853": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is mother in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001854": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has daughter in law"
     }
    ],
    "types": [
@@ -22593,18 +21920,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001856": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has niece"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001857": {
    "deprecated": false,
    "labels": [
@@ -22617,48 +21932,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001858": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is daughter of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001859": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is delimited by"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001860": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is ancestor of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001861": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is material of"
     }
    ],
    "types": [
@@ -22701,37 +21980,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001865": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has familial relationship to"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001866": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is interest of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001867": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is daughter in-law of"
     }
    ],
    "types": [
@@ -22774,30 +22028,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001871": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has wife"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001872": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is step-brother of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001873": {
    "deprecated": false,
    "labels": [
@@ -22834,24 +22064,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001876": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is grandfather of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001877": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
-     "value": "is a interval measurement of"
+     "value": "is an interval measurement of"
     }
    ],
    "types": [
@@ -22894,42 +22112,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001881": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is son in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001882": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is grandmother of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001883": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is brother of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001884": {
    "deprecated": false,
    "labels": [
@@ -22942,36 +22124,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001885": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has mother in law"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001886": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is affected by"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001887": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is wife of"
     }
    ],
    "types": [
@@ -23002,42 +22160,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001890": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has step brother"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001891": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has brother in law"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001892": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is paternal grandfather of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001893": {
    "deprecated": false,
    "labels": [
@@ -23049,18 +22171,6 @@
    "types": [
     "http://www.w3.org/2002/07/owl#ObjectProperty",
     "http://www.w3.org/2002/07/owl#TransitiveProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001894": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has paternal first cousin"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001895": {
@@ -23085,18 +22195,6 @@
    ],
    "types": [
     "http://www.w3.org/2002/07/owl#IrreflexiveProperty",
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001897": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is maternal grandmother of"
-    }
-   ],
-   "types": [
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
@@ -23148,61 +22246,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001902": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is sibling of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001903": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is maternal grandfather of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001904": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is measured by"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001905": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is half-brother of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001906": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is maternal first cousin of"
     }
    ],
    "types": [
@@ -23251,18 +22300,6 @@
     {
      "lang": "en",
      "value": "permits"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001911": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is paternal grandmother of"
     }
    ],
    "types": [
@@ -23438,30 +22475,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001926": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is paternal uncle of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001927": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has half brother"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001928": {
    "deprecated": false,
    "labels": [
@@ -23474,49 +22487,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001929": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is maternal uncle of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001930": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is second cousin of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001931": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "externally connects with"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001932": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is niece of"
     }
    ],
    "types": [
@@ -23535,48 +22511,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001934": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has maternal first cousin"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001935": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has father in law"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001936": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "is object of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001937": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has paternal grandmother"
     }
    ],
    "types": [
@@ -23619,18 +22559,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001941": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is maternal aunt of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001942": {
    "deprecated": false,
    "labels": [
@@ -23667,48 +22595,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001945": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is grandchild of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001946": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has father"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001947": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "quality of aggregate"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001948": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is half sister of"
     }
    ],
    "types": [
@@ -23727,49 +22619,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001950": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is third cousin of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001951": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "has subordinate role"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001952": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is brother-in-law of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001953": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has parent"
     }
    ],
    "types": [
@@ -23788,18 +22643,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001955": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is aunt of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001956": {
    "deprecated": false,
    "labels": [
@@ -23812,48 +22655,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001957": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is husband of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001958": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has maternal aunt"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001959": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "inhibits"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001960": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has maternal grandmother"
     }
    ],
    "types": [
@@ -23932,42 +22739,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001967": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is nephew of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001968": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is descendent of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001969": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has nephew"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001970": {
    "deprecated": false,
    "labels": [
@@ -23992,30 +22763,6 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001972": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has paternal grandfather"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001973": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has maternal grandfather"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001974": {
    "deprecated": false,
    "labels": [
@@ -24026,19 +22773,6 @@
    ],
    "types": [
     "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001975": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is half-sibling of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty",
-    "http://www.w3.org/2002/07/owl#SymmetricProperty"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001976": {
@@ -24077,36 +22811,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001979": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is step-sister of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001980": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "describes condition"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001981": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has grandson"
     }
    ],
    "types": [
@@ -24149,48 +22859,12 @@
     "http://www.w3.org/2002/07/owl#ObjectProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001985": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is father of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001986": {
    "deprecated": false,
    "labels": [
     {
      "lang": "en",
      "value": "has output"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001987": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "has daughter"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001988": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is uncle of"
     }
    ],
    "types": [
@@ -24222,18 +22896,6 @@
     "http://www.w3.org/2002/07/owl#TransitiveProperty"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001991": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is made of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001992": {
    "deprecated": false,
    "labels": [
@@ -24252,42 +22914,6 @@
     {
      "lang": "en",
      "value": "sends"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001994": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is paternal aunt of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001995": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is parent of"
-    }
-   ],
-   "types": [
-    "http://www.w3.org/2002/07/owl#ObjectProperty"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001996": {
-   "deprecated": false,
-   "labels": [
-    {
-     "lang": "en",
-     "value": "is step-sibling of"
     }
    ],
    "types": [
@@ -24324,6 +22950,500 @@
     {
      "lang": "en",
      "value": "Filter Function"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002000": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Center of Mass"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002001": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Media Content Entity"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002002": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Certificate"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002003": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Academic Degree"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002004": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Image"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002005": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Chart"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002006": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Database"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002007": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "List"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002008": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Code List"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002009": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Video"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002010": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Message"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002011": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Warning Message"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002012": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Email Message"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002013": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Notification Message"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002014": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Barcode"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002037": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Information Line"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002038": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Document Field Content"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002039": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Document Content Entity"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002040": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Book"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002041": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Transcript"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002042": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Spreadsheet"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002043": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Report"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002044": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Form Document"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002045": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Journal Article"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002066": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Explosive Mine"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002067": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Explosive Naval Mine"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002068": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Display Instrument"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002069": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Image Display Artifact Function"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002070": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Email Address"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002071": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Employment"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002073": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Sensor Role"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002074": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Sensor Platform Role"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002075": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Sensing Process"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002076": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Communication Mediated by Artifact"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002077": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Publishing"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002078": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Issuing"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002079": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Communication Transmission Artifact Function"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002080": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "process has first instant"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#FunctionalProperty",
+    "http://www.w3.org/2002/07/owl#ObjectProperty"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002081": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "process has last instant"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#FunctionalProperty",
+    "http://www.w3.org/2002/07/owl#ObjectProperty"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002082": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Refrain"
+    }
+   ],
+   "types": [
+    "http://www.w3.org/2002/07/owl#Class"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002083": {
+   "deprecated": false,
+   "labels": [
+    {
+     "lang": "en",
+     "value": "Act of Censuring"
     }
    ],
    "types": [

@@ -419,3 +419,60 @@ validator. Package B continues independently.
 
 This authorizes the intake and public coordination, not implementation of every requested feature. Each code or
 format change follows the usual specification, independent generator/judge, compatibility and review process.
+
+## ADR-013: Interim CCO 2.2 registers built by SDD with Ontology-Template's own tool
+
+**Date:** 2026-12-30 · **Status:** Accepted (registrar), interim
+**Departs from:** ADR-005 (terms come from Ontology-Template's pinned artifacts) and ADR-009 (re-pin in
+Ontology-Template first), for as long as Ontology-Template has not released CCO 2.2 registers. **Retires** ADR-008's
+remaining part: domain and range are no longer read from a vendored copy of CCO's Turtle.
+**Context:** ARCH-2026-12-29-003 moves SDD to CCO v2.2 (tag commit `0bc7d33e1bc09fd4693366119ab4e03cb0340042`,
+`src/cco-merged/CommonCoreOntologiesMerged.ttl`, SHA-256 `a9453382…`). The request to Ontology-Template
+(`SDD-OT-2026-12-29-cco-2-2-repin`) is unanswered, and Ontology-Template is offline until after the new year. The
+registrar directed that SDD build the interim registers itself (ARCH-2026-12-29-009). He ruled the two points left
+open by the review in ARCH-2026-12-30-010.
+
+**Decision.** SDD generates the CCO 2.2 registers with Ontology-Template's own tool, so that they take its format
+and its derivation exactly:
+
+1. Ontology-Template at `cb4d874a0c6bb022b076ec7f714b4ae04d01db62` (its `main`, 2026-11-20), in a local copy that is
+   never pushed. Its tool, `tools/ontology/vendor_upstream.py --confirm`, first reproduced every file that commit
+   carries, byte for byte, with rdflib 7.6.0 and PyYAML 6.0.3, as its requirements pin.
+2. One change: the `cco` entry of `config/upstream-sources.yaml` names the v2.2 tag commit, its file's URL and
+   SHA-256, the licence URL at that commit, and the attribution for v2.2. The vendored `upstream-sources.yaml` is
+   that file.
+3. `vendor_upstream.py --rebuild`. The BFO register, extract, disjointness file and hierarchy came out byte-identical
+   to the files SDD already vendors. SDD vendors the CCO register, the CCO hierarchy, both property registers
+   (`bfo-properties.json`, `cco-properties.json`), the manifest and `NOTICE.md`. The CCO extract is not vendored.
+4. **Domain and range come from the property registers** (ARCH-010). The builder reads each object property's
+   asserted, top-level `domain` and `range`, after checking the register against the manifest's `properties_sha256`.
+   It never reads the registers' `derived` fields. `vendor/cco-upstream/` is removed. `tools/turtle-subclass.mjs`
+   stays, but the term list no longer uses it.
+5. **The term list's `ontology_template_commit` is `cb4d874…`** (ARCH-010). That is the commit whose tool and
+   configuration generated the files, with the one change above. It is not a commit that carries them.
+
+**Checks.**
+- The rebuilt term list agrees with the move's assessment (`project/CCO-2-2-MOVE.md`):
+  - 114 terms removed and 41 added;
+  - 7 newly deprecated;
+  - 137 CCO object properties, 131 with a named domain, 128 with a named range, 123 with both and 1 with neither.
+- **Before switching:** for all 177 object properties, the named domain and range read from the 2.2 Turtle and the BFO
+  extract equal the asserted domain and range in the property registers.
+- **After switching:** `terms_sha256` is unchanged, at `be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a`.
+  Every class reaches a BFO class. The source records' edge counts now follow the registers' own scope: 28 and 31
+  named edges for BFO, 131 and 128 for CCO.
+
+**Consequences.**
+- **R-S8 checks the same sides.** The asserted fields are exactly what ADR-008 read from the Turtle. Reading the
+  `derived` fields would change what R-S8 checks; that would be a separate decision.
+- **The move's step 1 only.** The term list's digest changes, so every accepted SDD and every test case that cites
+  the old digest is superseded (ADR-005, R-S17 R2). The rest of the move follows `project/CCO-2-2-MOVE.md` section 5:
+  - the shapes, which pin `ontologyTemplateCommit`;
+  - the prompts;
+  - the test cases, re-issued by the independent generator and judged, with every changed R-S8 result reviewed;
+  - the pack.
+
+  Until then, the interim registers stay off `main`.
+- **Interim.** When Ontology-Template releases its CCO 2.2 registers, SDD compares them with these, byte for byte
+  where the format is the same, and re-pins to its release. A difference is reported to Ontology-Template and
+  resolved before the re-pin.

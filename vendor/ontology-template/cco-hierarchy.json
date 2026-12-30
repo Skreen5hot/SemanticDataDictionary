@@ -1,5 +1,5 @@
 {
- "attribution": "Common Core Ontologies v2.0. Copyright (c) 2017 CUBRC, Inc., licensed BSD-3-Clause.",
+ "attribution": "Common Core Ontologies v2.2. Copyright (c) 2017 CUBRC, Inc., licensed BSD-3-Clause.",
  "classes": {
   "https://www.commoncoreontologies.org/ont00000001": {
    "superclasses": [
@@ -66,11 +66,6 @@
     "https://www.commoncoreontologies.org/ont00000554"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000014": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000241"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000015": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001104"
@@ -103,7 +98,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000021": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000995"
+    "http://purl.obolibrary.org/obo/BFO_0000040"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000022": {
@@ -318,7 +313,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000064": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000798"
+    "https://www.commoncoreontologies.org/ont00001298"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000065": {
@@ -743,7 +738,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000149": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000150": {
@@ -1201,16 +1196,6 @@
     "https://www.commoncoreontologies.org/ont00001162"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000241": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00001064"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000242": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000241"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000243": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000995"
@@ -1284,11 +1269,6 @@
   "https://www.commoncoreontologies.org/ont00000257": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000620"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000258": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00001064"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000259": {
@@ -1626,11 +1606,6 @@
     "https://www.commoncoreontologies.org/ont00000903"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000326": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000327": {
    "superclasses": [
     "http://purl.obolibrary.org/obo/BFO_0000019"
@@ -1778,7 +1753,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000356": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
+    "https://www.commoncoreontologies.org/ont00002077"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000357": {
@@ -1908,7 +1883,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000382": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000798"
+    "https://www.commoncoreontologies.org/ont00001298"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000383": {
@@ -1928,7 +1903,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000386": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000387": {
@@ -2078,7 +2053,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000416": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
+    "https://www.commoncoreontologies.org/ont00002077"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000417": {
@@ -2108,7 +2083,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000422": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000323"
+    "https://www.commoncoreontologies.org/ont00000727"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000423": {
@@ -2139,11 +2114,6 @@
   "https://www.commoncoreontologies.org/ont00000428": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001326"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000429": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000430": {
@@ -2301,11 +2271,6 @@
     "https://www.commoncoreontologies.org/ont00001152"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000461": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000966"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000462": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000609"
@@ -2458,7 +2423,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000492": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000493": {
@@ -2519,11 +2484,6 @@
   "https://www.commoncoreontologies.org/ont00000504": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000323"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000505": {
-   "superclasses": [
-    "http://purl.obolibrary.org/obo/BFO_0000018"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000506": {
@@ -2791,11 +2751,6 @@
     "https://www.commoncoreontologies.org/ont00000099"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000559": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000241"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000560": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001360"
@@ -2843,7 +2798,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000569": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000736"
+    "http://purl.obolibrary.org/obo/BFO_0000040"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000570": {
@@ -2904,11 +2859,6 @@
   "https://www.commoncoreontologies.org/ont00000581": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000995"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000582": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000583": {
@@ -2976,11 +2926,6 @@
     "https://www.commoncoreontologies.org/ont00000065"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000596": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000966"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000597": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000798"
@@ -3004,11 +2949,6 @@
   "https://www.commoncoreontologies.org/ont00000601": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000323"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000602": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000603": {
@@ -3518,7 +3458,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000704": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00001326"
+    "https://www.commoncoreontologies.org/ont00000254"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000705": {
@@ -3668,7 +3608,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000734": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000552"
+    "https://www.commoncoreontologies.org/ont00002066"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000735": {
@@ -3748,7 +3688,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000750": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000751": {
@@ -4293,7 +4233,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000859": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000860": {
@@ -4328,7 +4268,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000866": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000867": {
@@ -4491,11 +4431,6 @@
     "http://purl.obolibrary.org/obo/BFO_0000023"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000899": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000900": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001169"
@@ -4649,11 +4584,6 @@
   "https://www.commoncoreontologies.org/ont00000930": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001105"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00000931": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000326"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000932": {
@@ -4826,11 +4756,6 @@
     "https://www.commoncoreontologies.org/ont00000958"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000966": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000967": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001367"
@@ -4856,11 +4781,6 @@
     "https://www.commoncoreontologies.org/ont00000402"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00000972": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000966"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00000973": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000827"
@@ -4883,7 +4803,7 @@
   },
   "https://www.commoncoreontologies.org/ont00000977": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
+    "https://www.commoncoreontologies.org/ont00002077"
    ]
   },
   "https://www.commoncoreontologies.org/ont00000978": {
@@ -5054,11 +4974,6 @@
   "https://www.commoncoreontologies.org/ont00001011": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000053"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001012": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001013": {
@@ -5283,7 +5198,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001057": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
+    "https://www.commoncoreontologies.org/ont00002078"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001058": {
@@ -5651,11 +5566,6 @@
     "https://www.commoncoreontologies.org/ont00000817"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001131": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000966"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001132": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000246"
@@ -5713,7 +5623,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001143": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001144": {
@@ -5843,7 +5753,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001169": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000323"
+    "https://www.commoncoreontologies.org/ont00000727"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001170": {
@@ -5948,7 +5858,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001190": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000517"
+    "https://www.commoncoreontologies.org/ont00002076"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001191": {
@@ -6041,11 +5951,6 @@
     "https://www.commoncoreontologies.org/ont00000150"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001209": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000326"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001210": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00001301"
@@ -6128,7 +6033,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001226": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000433"
+    "https://www.commoncoreontologies.org/ont00002071"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001227": {
@@ -6138,7 +6043,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001228": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000798"
+    "https://www.commoncoreontologies.org/ont00001298"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001229": {
@@ -6203,7 +6108,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001241": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000323"
+    "http://purl.obolibrary.org/obo/BFO_0000034"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001242": {
@@ -6213,17 +6118,12 @@
   },
   "https://www.commoncoreontologies.org/ont00001243": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000253"
+    "https://www.commoncoreontologies.org/ont00000798"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001244": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001245": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000241"
+    "https://www.commoncoreontologies.org/ont00002078"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001246": {
@@ -6296,11 +6196,6 @@
     "http://purl.obolibrary.org/obo/BFO_0000024"
    ]
   },
-  "https://www.commoncoreontologies.org/ont00001260": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
-   ]
-  },
   "https://www.commoncoreontologies.org/ont00001261": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000379"
@@ -6313,12 +6208,7 @@
   },
   "https://www.commoncoreontologies.org/ont00001263": {
    "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000588"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001264": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000258"
+    "https://www.commoncoreontologies.org/ont00002078"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001265": {
@@ -6334,11 +6224,6 @@
   "https://www.commoncoreontologies.org/ont00001267": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000971"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001268": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00000966"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001269": {
@@ -6359,11 +6244,6 @@
   "https://www.commoncoreontologies.org/ont00001272": {
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000191"
-   ]
-  },
-  "https://www.commoncoreontologies.org/ont00001273": {
-   "superclasses": [
-    "https://www.commoncoreontologies.org/ont00001241"
    ]
   },
   "https://www.commoncoreontologies.org/ont00001274": {
@@ -6925,14 +6805,209 @@
    "superclasses": [
     "https://www.commoncoreontologies.org/ont00000323"
    ]
+  },
+  "https://www.commoncoreontologies.org/ont00002000": {
+   "superclasses": [
+    "http://purl.obolibrary.org/obo/BFO_0000147"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002001": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000958"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002002": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002003": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002002"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002004": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002005": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002004"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002006": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002007": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002008": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002007"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002009": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002010": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002011": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002010"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002012": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002010"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002013": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002010"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002014": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002037": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002038": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002039": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002001"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002040": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002041": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002042": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002043": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002044": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002045": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002039"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002066": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000552"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002067": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00002066"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002068": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000995"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002069": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000323"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002070": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000003"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002071": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000433"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002073": {
+   "superclasses": [
+    "http://purl.obolibrary.org/obo/BFO_0000023"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002074": {
+   "superclasses": [
+    "http://purl.obolibrary.org/obo/BFO_0000023"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002075": {
+   "superclasses": [
+    "http://purl.obolibrary.org/obo/BFO_0000015"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002076": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000402"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002077": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000588"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002078": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000588"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002079": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000727"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002082": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000228"
+   ]
+  },
+  "https://www.commoncoreontologies.org/ont00002083": {
+   "superclasses": [
+    "https://www.commoncoreontologies.org/ont00000123"
+   ]
   }
  },
- "commit": "510dad76be0ef710b65a421075af912af25342b7",
- "dropped_anonymous_superclass_axioms": 80,
+ "commit": "0bc7d33e1bc09fd4693366119ab4e03cb0340042",
+ "dropped_anonymous_superclass_axioms": 114,
  "files": [
   {
-   "sha256": "e609db27478a2c8b52b9bb5eb5ac979ac323510e851c368e4d9ec7d1c153fe5b",
-   "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/510dad76be0ef710b65a421075af912af25342b7/src/cco-merged/CommonCoreOntologiesMerged.ttl"
+   "sha256": "a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42",
+   "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/0bc7d33e1bc09fd4693366119ab4e03cb0340042/src/cco-merged/CommonCoreOntologiesMerged.ttl"
   }
  ],
  "format_version": 1,
@@ -6951,6 +7026,6 @@
  "outside_namespace_note": "Superclasses outside this source's namespace that no other pinned source lists, as this source's own files describe them. Not this source's terms, and not the other source's: a term the other source's pinned release does not have.",
  "project": "Common Core Ontologies",
  "relation": "rdfs:subClassOf, direct, named objects only; anonymous class expressions dropped and counted",
- "release": "v2.0-2024-11-06",
+ "release": "v2.2",
  "source": "cco"
 }

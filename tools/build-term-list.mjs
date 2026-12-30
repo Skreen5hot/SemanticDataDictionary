@@ -8,24 +8,21 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { namedSubclassEdges } from './turtle-subclass.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VENDOR = join(ROOT, 'vendor', 'ontology-template');
 const OUT = join(ROOT, 'ontology', 'term-list.json');
 
 // Class hierarchy (ADR-009): Ontology-Template's hierarchy register for each source, whose sha256 is read from its
-// manifest (upstream-extracts.json `hierarchy_sha256`). Named domain and range (SDD OS-2, R-S8) are not in those
-// registers, so they are still read from the Turtle: BFO's full extract, and for CCO the pinned upstream file vendored
-// under vendor/cco-upstream/ (ADR-008), whose expected sha256 is read from Ontology-Template's CCO register.
-const DOMAIN_RANGE_FILES = {
-  bfo: { path: 'vendor/ontology-template/bfo-core-extract.ttl', expected: (m) => m.extract_sha256 },
-  cco: { path: 'vendor/cco-upstream/CommonCoreOntologiesMerged.ttl', expected: (m, reg) => reg.files[0].sha256 },
-};
+// manifest (upstream-extracts.json `hierarchy_sha256`). Named domain and range (SDD OS-2, R-S8): the asserted, top-level
+// `domain` and `range` of each object property in Ontology-Template's property register for each source, whose sha256
+// is read from the manifest (`properties_sha256`). The register's `derived` fields are never read (ADR-013).
 const BFO_NS = 'http://purl.obolibrary.org/obo/BFO_';
 
 // Recorded in vendor/ontology-template/PROVENANCE.md; changing it is a re-pin (ADR-005).
-const ONTOLOGY_TEMPLATE_COMMIT = '7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb';
+// Interim CCO 2.2 registers (ADR-013): the Ontology-Template commit whose own tool and configuration, with only the
+// CCO pin changed to the v2.2 tag, generated the vendored files. Ontology-Template has not released them.
+const ONTOLOGY_TEMPLATE_COMMIT = 'cb4d874a0c6bb022b076ec7f714b4ae04d01db62';
 
 const OWL = 'http://www.w3.org/2002/07/owl#';
 const PREFIXES = {
@@ -64,8 +61,8 @@ const manifest = JSON.parse(readFileSync(join(VENDOR, 'upstream-extracts.json'),
 const sources = [];
 const terms = [];
 const superOf = new Map(); // class IRI -> Set of named direct superclass IRIs, across all sources
-const domainOf = new Map(); // property IRI -> Set of named rdfs:domain IRIs (SDD OS-2, R-S8)
-const rangeOf = new Map(); // property IRI -> Set of named rdfs:range IRIs
+const domainOf = new Map(); // property IRI -> Set of asserted named rdfs:domain IRIs (SDD OS-2, R-S8)
+const rangeOf = new Map(); // property IRI -> Set of asserted named rdfs:range IRIs
 for (const id of Object.keys(manifest).sort()) {
   const m = manifest[id];
   const file = m.register.split('/').pop();
@@ -101,19 +98,29 @@ for (const id of Object.keys(manifest).sort()) {
       for (const o of v.superclasses) { superOf.get(s).add(o); hEdges++; }
     }
   }
-  const dr = DOMAIN_RANGE_FILES[id];
-  const drBytes = readFileSync(join(ROOT, dr.path));
-  const drActual = sha256(drBytes);
-  if (drActual !== dr.expected(m, reg)) {
-    console.error(`REFUSED: ${dr.path} sha256 ${drActual} does not match the pinned ${dr.expected(m, reg)}`);
+  const pFile = m.properties.split('/').pop();
+  const pBytes = readFileSync(join(VENDOR, pFile));
+  const pActual = sha256(pBytes);
+  if (pActual !== m.properties_sha256) {
+    console.error(`REFUSED: ${pFile} sha256 ${pActual} does not match Ontology-Template's manifest ${m.properties_sha256}`);
     process.exit(2);
   }
-  const parsed = namedSubclassEdges(drBytes.toString('utf8'));
-  for (const [map, list] of [[domainOf, parsed.domain], [rangeOf, parsed.range]]) {
-    for (const [s, o] of list) {
-      if (!map.has(s)) map.set(s, new Set());
-      map.get(s).add(o);
+  const props = JSON.parse(pBytes.toString('utf8'));
+  if (props.commit !== m.commit || props.release !== m.release) {
+    console.error(`REFUSED: ${pFile} names ${props.release}@${props.commit}, manifest says ${m.release}@${m.commit}`);
+    process.exit(2);
+  }
+  let namedDomain = 0;
+  let namedRange = 0;
+  let anonymous = 0;
+  for (const [iri, v] of Object.entries(props.properties)) {
+    for (const [map, list] of [[domainOf, v.domain], [rangeOf, v.range]]) {
+      if (!map.has(iri)) map.set(iri, new Set());
+      for (const o of list) map.get(iri).add(o);
     }
+    namedDomain += v.domain.length;
+    namedRange += v.range.length;
+    anonymous += v.anonymous_domain + v.anonymous_range;
   }
   sources.push({
     id,
@@ -132,11 +139,11 @@ for (const id of Object.keys(manifest).sort()) {
       anonymous_superclass_axioms_dropped: hier.dropped_anonymous_superclass_axioms,
     },
     domain_range_from: {
-      path: dr.path,
-      sha256: drActual,
-      named_domain_edges: parsed.domain.length,
-      named_range_edges: parsed.range.length,
-      anonymous_domain_or_range_expressions_dropped: parsed.anonymousDomain + parsed.anonymousRange,
+      path: `vendor/ontology-template/${pFile}`,
+      sha256: pActual,
+      named_domain_edges: namedDomain,
+      named_range_edges: namedRange,
+      anonymous_domain_or_range_expressions_dropped: anonymous,
     },
     licence: m.licence_spdx,
   });
@@ -189,7 +196,7 @@ for (const t of terms) counts[t.kind] = (counts[t.kind] ?? 0) + 1;
 
 const out = {
   description:
-    'Every term described by the BFO and CCO pins in Skreen5hot/Ontology-Template, with the subset a v1 mapping may use (permitted). Classes carry their named direct superclasses, from the Ontology-Template hierarchy registers, and BFO ancestors (ADR-009); object properties carry their named rdfs:domain and rdfs:range (SDD OS-2). Generated by tools/build-term-list.mjs; do not edit.',
+    'Every term described by the BFO and CCO pins in Skreen5hot/Ontology-Template, with the subset a v1 mapping may use (permitted). Classes carry their named direct superclasses, from the Ontology-Template hierarchy registers, and BFO ancestors (ADR-009); object properties carry their asserted named rdfs:domain and rdfs:range, from the Ontology-Template property registers (SDD OS-2). Generated by tools/build-term-list.mjs; do not edit.',
   ontology_template_commit: ONTOLOGY_TEMPLATE_COMMIT,
   sources,
   permitted_kinds: [...PERMITTED_KINDS].sort(),
