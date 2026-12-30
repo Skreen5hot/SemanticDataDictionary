@@ -1,0 +1,120 @@
+Here is the mapping:
+
+```json
+{
+  "skeletonSha256": "faad3cbfa3fb306fa53a7924c807e4dfdffdd244a9072aada273bacc999cd4be",
+  "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000141",
+      "label": "the act of inspecting it",
+      "evidence": [
+        "ot:Ticket 0",
+        "at:Ticket 0/Code"
+      ],
+      "rationale": "The records of ot:Ticket 0 are about this."
+    },
+    {
+      "id": "t2",
+      "evidence": [
+        "at:Ticket 0/Notes 2"
+      ],
+      "class": "cco:ont00000862",
+      "label": "an organizational unit",
+      "rationale": "Evidence 1 for ot:Ticket 0."
+    },
+    {
+      "id": "t3",
+      "evidence": [
+        "at:Ticket 0/Cost~0Center"
+      ],
+      "class": "cco:ont00000276",
+      "label": "a piece of equipment",
+      "rationale": "Evidence 2 for ot:Ticket 0."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Ticket 0",
+      "referent": "t1",
+      "referentClass": "cco:ont00000141",
+      "recordClass": "cco:ont00001176",
+      "rationale": "Records of ot:Ticket 0."
+    },
+    {
+      "key": "at:Ticket 0/Ports~1Protocols",
+      "about": "t1",
+      "role": "prescribes",
+      "iceClass": "cco:ont00000067",
+      "rationale": "Column at:Ticket 0/Ports~1Protocols."
+    },
+    {
+      "key": "at:Ticket 0/IP Address",
+      "about": "t3",
+      "role": "describes",
+      "iceClass": "cco:ont00000731",
+      "rationale": "Column at:Ticket 0/IP Address."
+    },
+    {
+      "key": "at:Ticket 0/Notes",
+      "about": "t1",
+      "role": "prescribes",
+      "iceClass": "cco:ont00001351",
+      "rationale": "Column at:Ticket 0/Notes."
+    },
+    {
+      "key": "at:Ticket 0/Cost~0Center",
+      "about": "t3",
+      "role": "prescribes",
+      "iceClass": "cco:ont00000293",
+      "rationale": "Column at:Ticket 0/Cost~0Center."
+    },
+    {
+      "key": "at:Ticket 0/Ports~1Protocols 2",
+      "about": "t2",
+      "role": "prescribes",
+      "iceClass": "cco:ont00001238",
+      "rationale": "Column at:Ticket 0/Ports~1Protocols 2."
+    },
+    {
+      "key": "at:Ticket 0/Status",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000003",
+      "rationale": "Column at:Ticket 0/Status."
+    },
+    {
+      "key": "at:Ticket 0/Notes 2",
+      "about": "t1",
+      "role": "prescribes",
+      "iceClass": "cco:ont00000275",
+      "rationale": "Column at:Ticket 0/Notes 2."
+    },
+    {
+      "key": "at:Ticket 0/Code",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00001352",
+      "rationale": "Column at:Ticket 0/Code."
+    },
+    {
+      "key": "at:Ticket 0/IP Address 2",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000630",
+      "rationale": "Column at:Ticket 0/IP Address 2."
+    },
+    {
+      "key": "at:Ticket 0/Größe",
+      "relation": "cco:ont00001775",
+      "rationale": "Reference at:Ticket 0/Größe."
+    },
+    {
+      "key": "at:Ticket 0/Ports~1Protocols 3",
+      "relation": "cco:ont00001994",
+      "rationale": "Reference at:Ticket 0/Ports~1Protocols 3."
+    }
+  ]
+}
+```

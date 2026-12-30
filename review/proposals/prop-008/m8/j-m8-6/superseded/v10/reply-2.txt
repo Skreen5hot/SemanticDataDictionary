@@ -1,0 +1,93 @@
+{
+    "skeletonSha256": "26f5964e8431a4fca1c137e2068764ad9b378a020ec6fddcf7aed76f0eddb008",
+    "batch": "2/4",
+    "things": [
+        {
+            "id": "t1",
+            "class": "cco:ont00000039",
+            "label": "-----BEGIN CATALOGUE-----",
+            "evidence": [
+                "ot:object-type~1contract-1-1",
+                "at:object-type-attribute~1contract-1~1label-4",
+                "at:object-type-attribute~1contract-1~1email-7"
+            ],
+            "rationale": "The records of ot:object-type~1contract-1-1 are about this."
+        },
+        {
+            "id": "t2",
+            "evidence": [
+                "at:object-type-attribute~1contract-1~1label-4",
+                "at:object-type-attribute~1contract-1~1name-3"
+            ],
+            "class": "cco:ont00001146",
+            "label": "the act of inspecting it",
+            "rationale": "Evidence 1 for ot:object-type~1contract-1-1."
+        }
+    ],
+    "mappings": [
+        {
+            "key": "ot:object-type~1contract-1-1",
+            "referent": "t1",
+            "referentClass": "cco:ont00000039",
+            "recordClass": "cco:ont00000749",
+            "rationale": "Records of ot:object-type~1contract-1-1."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1serial-number-2",
+            "about": "th:at:object-type-attribute~1contract-1~1label-4",
+            "role": "designates",
+            "iceClass": "cco:ont00000686",
+            "rationale": "Column at:object-type-attribute~1contract-1~1serial-number-2."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1name-3",
+            "about": "t1",
+            "role": "prescribes",
+            "iceClass": null,
+            "rationale": "Column at:object-type-attribute~1contract-1~1name-3."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1label-4",
+            "about": "t1",
+            "role": "prescribes",
+            "iceClass": "cco:ont00001340",
+            "rationale": "Column at:object-type-attribute~1contract-1~1label-4."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+            "about": "record",
+            "role": null,
+            "iceClass": "cco:ont00000852",
+            "rationale": "Column at:object-type-attribute~1contract-1~1purchase-date-5."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1ip-address-6",
+            "about": "th:at:object-type-attribute~1contract-1~1label-4",
+            "role": "designates",
+            "iceClass": "cco:ont00000529",
+            "rationale": "Column at:object-type-attribute~1contract-1~1ip-address-6."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1email-7",
+            "about": "t1",
+            "role": "describes",
+            "iceClass": "cco:ont00000276",
+            "rationale": "Column at:object-type-attribute~1contract-1~1email-7."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1notes-21",
+            "relation": "bfo:BFO_0000129",
+            "rationale": "Reference at:object-type-attribute~1contract-1~1notes-21."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+            "relation": "bfo:BFO_0000129",
+            "rationale": "Reference at:object-type-attribute~1contract-1~1notes-2-22."
+        },
+        {
+            "key": "at:object-type-attribute~1contract-1~1ip-address-2-23",
+            "relation": "bfo:BFO_0000129",
+            "rationale": "Reference at:object-type-attribute~1contract-1~1ip-address-2-23."
+        }
+    ]
+}

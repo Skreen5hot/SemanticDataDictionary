@@ -2,7 +2,7 @@ Here is the mapping:
 
 ```json
 {
-  "skeletonSha256": "faad3cbfa3fb306fa53a7924c807e4dfdffdd244a9072aada273bacc999cd4be",
+  "skeletonSha256": "1529aefca6adc92be97e614125bc999e4eff423df856d605f8cea7322e015a81",
   "batch": "1/1",
   "things": [
     {
@@ -112,7 +112,7 @@ Here is the mapping:
     },
     {
       "key": "at:Ticket 0/Ports~1Protocols 3",
-      "relation": "cco:ont00001994",
+      "relation": "bfo:BFO_0000183",
       "rationale": "Reference at:Ticket 0/Ports~1Protocols 3."
     }
   ]

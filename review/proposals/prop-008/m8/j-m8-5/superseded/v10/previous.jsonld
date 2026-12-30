@@ -1,0 +1,812 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "10b4f45eee685a7b50f3e6a7ff8c25a99d31d59e42804cd5b6bf9daafa031754",
+    "schemaName": "G1 schema rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891/V-O/101/g1",
+    "identification": "name",
+    "inventorySha256": "f50cfcaf2d481c022998eb7fdf1393b547c60795c7172472b8b57bd15bf14b74"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:Data \"Center\" 0",
+      "class": "cco:ont00001305",
+      "label": "a team",
+      "evidence": [
+        "at:Data \"Center\" 0/Active",
+        "ot:Data \"Center\" 0"
+      ],
+      "rationale": "The records of ot:Data \"Center\" 0 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "ot:Server 1",
+      "class": "cco:ont00000958",
+      "label": "the act of inspecting it",
+      "evidence": [
+        "at:Server 1/Capacity GB 3",
+        "at:Server 1/Notes 2",
+        "ot:Server 1"
+      ],
+      "rationale": "The records of ot:Server 1 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      },
+      "confirmation": {
+        "by": "Alice",
+        "at": "2026-12-16T03:49:41Z"
+      }
+    },
+    {
+      "key": "th:at:Server 1/Capacity GB 3",
+      "class": "cco:ont00001223",
+      "label": "an organizational unit",
+      "evidence": [
+        "at:Server 1/Capacity GB 3",
+        "at:Server 1/Notes 2"
+      ],
+      "rationale": "Evidence 2 for ot:Server 1.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:Server 1/Notes 2",
+      "class": "cco:ont00001021",
+      "label": "Created 2024-01-15T10:00:00Z by the nightly import; due 2025-12-31",
+      "evidence": [
+        "at:Server 1/Notes 2"
+      ],
+      "rationale": "Evidence 1 for ot:Server 1.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Data \"Center\" 0",
+      "kind": "type",
+      "source": {
+        "name": "Data \"Center\" 0",
+        "externalId": null,
+        "itemSha256": "efae4949ff8584ebe4c5468e4e084e6c965278cd6f86274928c4f464dd89bf3b"
+      },
+      "recordClass": "cco:ont00001175",
+      "referentClass": "cco:ont00001305",
+      "rationale": "Records of ot:Data \"Center\" 0.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Notes",
+      "kind": "attribute",
+      "source": {
+        "name": "Notes",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "date_time",
+        "itemSha256": "ccbe7b6adc2d6cb6c97773f269acfa15c0ceab393b20eb65671f3ab52577ddda"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000958",
+      "datatype": "xsd:dateTime",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Notes.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Purchase Date",
+      "kind": "attribute",
+      "source": {
+        "name": "Purchase Date",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "double",
+        "itemSha256": "a7908e6059b7823db3b645ba6d71caed51fe286e5996f81118cd9fe7f5e0b7b3"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000649",
+      "datatype": "xsd:double",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Purchase Date.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/a~1b~0c",
+      "kind": "attribute",
+      "source": {
+        "name": "a/b~c",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "text",
+        "itemSha256": "5745bf9b2e2d5ec49e40c6b88548d946b25789fc61608be6c6aefeccd684ae53"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "describes",
+      "relation": null,
+      "iceClass": null,
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/a~1b~0c.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Active",
+      "kind": "attribute",
+      "source": {
+        "name": "Active",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "textarea",
+        "itemSha256": "57fff36d89570b43561f523b4a972f84df7c54063456fcbc693a3f5399662dfb"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000589",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Active.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Owner",
+      "kind": "attribute",
+      "source": {
+        "name": "Owner",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "date_time",
+        "itemSha256": "0e4d57ef201065d0ffa83916c9e641244b34a52ed7537e4e76acda4d998d058b"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000976",
+      "datatype": "xsd:dateTime",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Owner.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Capacity GB",
+      "kind": "attribute",
+      "source": {
+        "name": "Capacity GB",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "time",
+        "itemSha256": "ab0331b770c81722d35f79617a8a12db80a145b6e4146f74667c7f7208b6d086"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000146",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Capacity GB.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Label 🏷",
+      "kind": "attribute",
+      "source": {
+        "name": "Label 🏷",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "url",
+        "itemSha256": "24e0612eae0a528003fa02a9b370c58c7fd6496e1f777b09bce7e5f9d2551d25"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000029",
+      "datatype": "xsd:anyURI",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Label 🏷.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/a~1b~0c 2",
+      "kind": "attribute",
+      "source": {
+        "name": "a/b~c 2",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "url",
+        "itemSha256": "88a506b52f4df4b0476ea6c00937c6370954471809c04a118f332844d3a8acd0"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00001090",
+      "datatype": "xsd:anyURI",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/a~1b~0c 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Version",
+      "kind": "attribute",
+      "source": {
+        "name": "Version",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "select",
+        "itemSha256": "5488a0c9dd9bb90bb1304c561f0a26e9a9ba9405b287b9d2121dfc036134f87b"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "describes",
+      "relation": null,
+      "iceClass": null,
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Version.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Status",
+      "kind": "attribute",
+      "source": {
+        "name": "Status",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "text",
+        "itemSha256": "20918aaf72b14d978af407afd8f2252eb5acb826f5afee1a6c06380d5e71fe5b"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000616",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Status.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Cost~0Center",
+      "kind": "attribute",
+      "source": {
+        "name": "Cost~Center",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "url",
+        "itemSha256": "f7dd31212081d6aab68f0940781cf2898ee4b64e9e0bd0fad3f85d25900e14c1"
+      },
+      "about": "ot:Data \"Center\" 0",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000829",
+      "datatype": "xsd:anyURI",
+      "nullEquivalents": [],
+      "rationale": "Column at:Data \"Center\" 0/Cost~0Center.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Cost~0Center 2",
+      "kind": "reference",
+      "source": {
+        "name": "Cost~Center 2",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "referenced_object",
+        "target": "ot:Data \"Center\" 0",
+        "itemSha256": "5fef6f98f5466325b034d8e7536235007a561a4b5e46f35a6355e5634877e7db"
+      },
+      "relation": "bfo:BFO_0000139",
+      "rationale": "Reference at:Data \"Center\" 0/Cost~0Center 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Code",
+      "kind": "reference",
+      "source": {
+        "name": "Code",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "referenced_object",
+        "target": "ot:Data \"Center\" 0",
+        "itemSha256": "0a5026674faf9d01bf548d1c02312ce0185d7fc3532ca050b666d639ff6532d9"
+      },
+      "relation": "bfo:BFO_0000132",
+      "rationale": "Reference at:Data \"Center\" 0/Code.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Data \"Center\" 0/Größe",
+      "kind": "reference",
+      "source": {
+        "name": "Größe",
+        "externalId": null,
+        "owner": "ot:Data \"Center\" 0",
+        "jiraType": "referenced_object",
+        "target": "ot:Server 1",
+        "itemSha256": "1524a3f383af2d8c468a811aaebd1bfe5d66bbe58dc5a2b7e90d9965c518839c"
+      },
+      "relation": "cco:ont00001774",
+      "rationale": "Reference at:Data \"Center\" 0/Größe.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "ct:ot:Data \"Center\" 0",
+      "kind": "containment",
+      "source": {
+        "child": "ot:Data \"Center\" 0",
+        "container": "ot:Server 1",
+        "selector": "sel1.n0",
+        "itemSha256": "9a23f355305fe7cc5a4ccfa07661a68c9266fa59884c9c5683bb2eba11eb929c"
+      },
+      "relation": "cco:ont00001834",
+      "rationale": "Containment ct:ot:Data \"Center\" 0.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "ot:Server 1",
+      "kind": "type",
+      "source": {
+        "name": "Server 1",
+        "externalId": null,
+        "itemSha256": "91e69f0e433fe5bb6ae848434cf3cf27c54dd3044a1587f7dae704e8ff274e1e"
+      },
+      "recordClass": "cco:ont00001304",
+      "referentClass": "cco:ont00000958",
+      "rationale": "Records of ot:Server 1.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Email",
+      "kind": "attribute",
+      "source": {
+        "name": "Email",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "select",
+        "itemSha256": "428d35f7a6e0d02c84bad00db61ab0882533667ece877f37e9ad8e2f18f17c22"
+      },
+      "about": "th:at:Server 1/Notes 2",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000833",
+      "datatype": "xsd:string",
+      "nullEquivalents": [
+        "?",
+        "unknown",
+        "—"
+      ],
+      "rationale": "Column at:Server 1/Email.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Capacity GB 2",
+      "kind": "attribute",
+      "source": {
+        "name": "Capacity GB 2",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "date_time",
+        "itemSha256": "bf5f5e739c0186d0f8090f8d6fa59b791b9233dccf5e796fa88623e3c99eebd0"
+      },
+      "about": "th:at:Server 1/Capacity GB 3",
+      "role": "prescribes",
+      "relation": "cco:ont00001823",
+      "iceClass": null,
+      "datatype": "xsd:dateTime",
+      "nullEquivalents": [],
+      "rationale": "Column at:Server 1/Capacity GB 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Capacity GB 3",
+      "kind": "attribute",
+      "source": {
+        "name": "Capacity GB 3",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "textarea",
+        "itemSha256": "a79c0d1fce9b7bcce3b278a3e4fdb5bdc0c4ed67ed1a55cb5e1385e9788ac27f"
+      },
+      "about": "th:at:Server 1/Capacity GB 3",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001045",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Server 1/Capacity GB 3.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Notes 2",
+      "kind": "attribute",
+      "source": {
+        "name": "Notes 2",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "url",
+        "itemSha256": "6e5f32b8e4ba4ae16b8e8e0a70a98c95b43a0c5677243d9e6983615bf356def2"
+      },
+      "about": "ot:Server 1",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000735",
+      "datatype": "xsd:anyURI",
+      "nullEquivalents": [],
+      "rationale": "Column at:Server 1/Notes 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Ports~1Protocols",
+      "kind": "reference",
+      "source": {
+        "name": "Ports/Protocols",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "referenced_object",
+        "target": "ot:Server 1",
+        "itemSha256": "b941ea7fcf3943729553fee47d5d2d1aeb0dabf4b183737976fab3f6dfcb6ed6"
+      },
+      "relation": "cco:ont00001925",
+      "rationale": "Reference at:Server 1/Ports~1Protocols.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Größe 2",
+      "kind": "reference",
+      "source": {
+        "name": "Größe 2",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "referenced_object",
+        "target": "ot:Server 1",
+        "itemSha256": "f7a3fe72e97f51e43ed0365db048498535788af9eaf8dab66d72b43f0562da77"
+      },
+      "relation": "bfo:BFO_0000084",
+      "rationale": "Reference at:Server 1/Größe 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    },
+    {
+      "key": "at:Server 1/Name",
+      "kind": "reference",
+      "source": {
+        "name": "Name",
+        "externalId": null,
+        "owner": "ot:Server 1",
+        "jiraType": "referenced_object",
+        "target": "ot:Data \"Center\" 0",
+        "itemSha256": "e891a4ff5dc808651c51eb7fe2c4c149c2c1f63004c7fb0f7fdc677fb3fa9860"
+      },
+      "relation": "cco:ont00001816",
+      "rationale": "Reference at:Server 1/Name.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "43e933150c2c6ae35e474b8f11508821d191fab5f119e00b336b1a568d6d64c6",
+        "proposalSha256": "5a6f2b13631048cd242fe692f450a627ac7f54f6abeda3bf8d43f2554be29daf",
+        "checkReportSha256": "8d39f3d2d2e626235eaa3f8e76f0ac25911aaf5ec6897589eae0401cd0b7f730"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2026-12-16T03:50:03Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": []
+}

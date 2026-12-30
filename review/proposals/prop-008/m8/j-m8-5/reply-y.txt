@@ -1,5 +1,5 @@
 {
-  "skeletonSha256": "bf54147e394465b4c62cb39cd9b4835f712799c46206b9adeadf7a503c6be1c1",
+  "skeletonSha256": "9c5b902ddba9e8d254513d809ba5a8b7213846cb26a03b0c2588001ebb230613",
   "batch": "2/2",
   "things": [
     {
@@ -60,7 +60,7 @@
     },
     {
       "key": "at:Server 1/Ports~1Protocols",
-      "relation": "cco:ont00001925",
+      "relation": "bfo:BFO_0000124",
       "rationale": "Reference at:Server 1/Ports~1Protocols."
     },
     {

@@ -91,3 +91,27 @@ whether there is a defect.
 
 - Whether the confirmation may be shown in both sections: Q-M8-7. V-O admits either place, and counts it.
 - Which block shows the merge of the two type keys `ot:Server 1` and `ot:Data "Center" 0`: Q-M8-2.
+
+## Re-issued on CCO 2.2 (SDD v1.1, 2026-12-30)
+
+The judge (Claude, an agent) re-issued this folder's inputs on the CCO 2.2 term list (`terms_sha256` `be994b77…`,
+Ontology-Template commit `cb4d874a…`) at the registrar's direction, relayed by the builder and orchestrator, so that
+the scene still occurs after the move. The method is SDD §11 rule C's. The v1.0 bytes of every changed file are kept,
+byte for byte, in `superseded/v10/` here. The page, hashes and recordings named above are v1.0's and are kept as the
+record of what was found. In particular, `Reply …` prefixes in the steps are v1.0 report hashes, and the page shows
+the new ones.
+
+- Every reply's `skeletonSha256` is the sha256 of the Skeleton C-S2 makes from this schema on the CCO 2.2 term list
+  (`9c5b902d…`). Rule C (1): that Skeleton differs from v1.0's only in `termListSha256`, and with that member set back to
+  `a9e01756…` it hashes to the v1.0 value the replies carried.
+- `reply-x.txt`: `at:Data "Center" 0/Größe`'s `relation` `cco:ont00001774` (*has brother*, removed) becomes
+  `bfo:BFO_0000183` (*environs*).
+- `reply-y.txt`: `at:Server 1/Ports~1Protocols`'s `cco:ont00001925` (*is used by*) becomes `bfo:BFO_0000124`
+  (*location of*). On CCO 2.2 *is used by* has domain material entity and range Agent, which `ot:Server 1`,
+  classed Information Content Entity, fails by errors (E-CHK-RANGE). At v1.0 it named neither, and *location of*
+  names neither.
+- `previous.jsonld`: re-pinned to `be994b77…` and `cb4d874a…`. The same two relations change as in the replies.
+  `at:Server 1/Capacity GB 2`'s attribute relation `cco:ont00001823` (*has paternal uncle*, removed) becomes
+  `bfo:BFO_0000066` (*occurs in*), so that R-S17 R6 carries each mapping as at v1.0. No other byte changes.
+- Each replacement names no domain or range, like the term it replaces at v1.0, so R-S8 checks nothing for these
+  pairs. The relations are not part of the scene (the merges, the split and the confirmation are).

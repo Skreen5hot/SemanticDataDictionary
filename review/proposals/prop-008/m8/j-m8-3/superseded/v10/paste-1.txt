@@ -1,0 +1,115 @@
+{
+  "skeletonSha256": "ba0510ad11020e41e4ba7a7e27886610f4ddda263818d21654fd0f99c8764bd6",
+  "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000253",
+      "label": "a software product",
+      "evidence": [
+        "ot:object-type~1ports-protocols-0-0",
+        "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+        "at:object-type-attribute~1ports-protocols-0~1version-8"
+      ],
+      "rationale": "The records of ot:object-type~1ports-protocols-0-0 are about this."
+    },
+    {
+      "id": "t2",
+      "evidence": [
+        "at:object-type-attribute~1ports-protocols-0~1version-8"
+      ],
+      "class": "cco:ont00000013",
+      "label": "a team",
+      "rationale": "Evidence 1 for ot:object-type~1ports-protocols-0-0."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:object-type~1ports-protocols-0-0",
+      "referent": "t1",
+      "referentClass": "cco:ont00000253",
+      "recordClass": "cco:ont00000974",
+      "rationale": "Records of ot:object-type~1ports-protocols-0-0."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1purchase-date-6",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00001041",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1purchase-date-6."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1ip-address-1",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00000919",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1ip-address-1."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1version-8",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000073",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1version-8."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1owner-10",
+      "relation": "cco:ont00001933",
+      "rationale": "Reference at:object-type-attribute~1ports-protocols-0~1owner-10."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1email-5",
+      "about": "t2",
+      "role": "prescribes",
+      "iceClass": "cco:ont00000844",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1email-5."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1code-7",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00001328",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1code-7."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1url-0",
+      "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+      "role": "designates",
+      "iceClass": "cco:ont00000540",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1url-0."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+      "about": "t1",
+      "role": "describes",
+      "iceClass": "cco:ont00001235",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1capacity-gb-2."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1label-9",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000469",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1label-9."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1name-11",
+      "relation": "cco:ont00001861",
+      "rationale": "Reference at:object-type-attribute~1ports-protocols-0~1name-11."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1start-4",
+      "about": "t2",
+      "role": "describes",
+      "iceClass": "cco:ont00000958",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1start-4."
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1a-b-c-3",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00001149",
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1a-b-c-3."
+    }
+  ]
+}

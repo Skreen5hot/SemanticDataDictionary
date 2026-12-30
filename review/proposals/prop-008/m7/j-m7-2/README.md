@@ -86,3 +86,20 @@ hold the attribute that was checked.
 
 Where the block of a known thing shown in several sections fits in the text is open (Q-M7-1 asks that for merges).
 That does not change this report: in both cases the dialog offers the split, and then the page refuses it.
+
+## Re-issued on CCO 2.2 (SDD v1.1, 2026-12-30)
+
+The judge (Claude, an agent) re-issued this folder's inputs on the CCO 2.2 term list (`terms_sha256` `be994b77…`,
+Ontology-Template commit `cb4d874a…`) at the registrar's direction, relayed by the builder and orchestrator, so that
+the scene still occurs after the move. The method is SDD §11 rule C's. The v1.0 bytes of every changed file are kept,
+byte for byte, in `superseded/v10/` here. The page, hashes and recordings named above are v1.0's and are kept as the
+record of what was found. In particular, `Reply …` prefixes in the steps are v1.0 report hashes, and the page shows
+the new ones.
+
+- Every reply's `skeletonSha256` is the sha256 of the Skeleton C-S2 makes from this schema on the CCO 2.2 term list
+  (`b48da358…`). Rule C (1): that Skeleton differs from v1.0's only in `termListSha256`, and with that member set back to
+  `a9e01756…` it hashes to the v1.0 value the replies carried.
+- `previous-sdd.jsonld`: `environment.termListSha256` `be994b77…` and `environment.ontologyTemplateCommit` `cb4d874a…`
+  (were `a9e01756…` and `7cfdfbfe…`). On `a9e01756…`, R-S17 R2 carries nothing, and there would be no carried item to
+  reconsider at step 2. No other byte changes. Every term in it and in both replies is permitted on CCO 2.2 and passes
+  R-S8 as before.

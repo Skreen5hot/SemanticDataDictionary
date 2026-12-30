@@ -1,0 +1,77 @@
+{
+  "skeletonSha256": "bf54147e394465b4c62cb39cd9b4835f712799c46206b9adeadf7a503c6be1c1",
+  "batch": "2/2",
+  "things": [
+    {
+      "id": "t1",
+      "evidence": [
+        "at:Server 1/Notes 2"
+      ],
+      "class": "cco:ont00001021",
+      "label": "Created 2024-01-15T10:00:00Z by the nightly import; due 2025-12-31",
+      "rationale": "Evidence 1 for ot:Server 1."
+    },
+    {
+      "id": "t2",
+      "evidence": [
+        "at:Server 1/Notes 2",
+        "at:Server 1/Capacity GB 3"
+      ],
+      "class": "cco:ont00001223",
+      "label": "an organizational unit",
+      "rationale": "Evidence 2 for ot:Server 1."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Server 1",
+      "referent": "ot:Server 1",
+      "referentClass": "cco:ont00000958",
+      "recordClass": "cco:ont00001304",
+      "rationale": "Records of ot:Server 1."
+    },
+    {
+      "key": "at:Server 1/Email",
+      "about": "ot:Server 1",
+      "role": "designates",
+      "iceClass": "cco:ont00000833",
+      "rationale": "Column at:Server 1/Email."
+    },
+    {
+      "key": "at:Server 1/Capacity GB 2",
+      "about": null,
+      "role": null,
+      "iceClass": null,
+      "rationale": "Column at:Server 1/Capacity GB 2."
+    },
+    {
+      "key": "at:Server 1/Capacity GB 3",
+      "about": "ot:Server 1",
+      "role": "designates",
+      "iceClass": "cco:ont00001045",
+      "rationale": "Column at:Server 1/Capacity GB 3."
+    },
+    {
+      "key": "at:Server 1/Notes 2",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000735",
+      "rationale": "Column at:Server 1/Notes 2."
+    },
+    {
+      "key": "at:Server 1/Ports~1Protocols",
+      "relation": "cco:ont00001925",
+      "rationale": "Reference at:Server 1/Ports~1Protocols."
+    },
+    {
+      "key": "at:Server 1/Größe 2",
+      "relation": "bfo:BFO_0000084",
+      "rationale": "Reference at:Server 1/Größe 2."
+    },
+    {
+      "key": "at:Server 1/Name",
+      "relation": "cco:ont00001816",
+      "rationale": "Reference at:Server 1/Name."
+    }
+  ]
+}

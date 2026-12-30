@@ -1,5 +1,5 @@
 {
-  "skeletonSha256": "cc2db401b40af2ef578fd2d5d20d8d168f9cddc142dcd5a99343047e306a84b1",
+  "skeletonSha256": "b48da3582f7302364c714a9f7067eb290f2ba2ee8711bb79b83a83c8512bc569",
   "batch": "1/1",
   "things": [
     {

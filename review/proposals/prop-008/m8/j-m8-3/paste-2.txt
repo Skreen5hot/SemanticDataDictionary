@@ -1,5 +1,5 @@
 {
-    "skeletonSha256": "ba0510ad11020e41e4ba7a7e27886610f4ddda263818d21654fd0f99c8764bd6",
+    "skeletonSha256": "8355f8a7e900b373eb288cb1af476b5c89a80998a8f2f3886adcb04b0e857b5d",
     "batch": "1/1",
     "things": [
         {
@@ -54,7 +54,7 @@
         },
         {
             "key": "at:object-type-attribute~1ports-protocols-0~1owner-10",
-            "relation": "cco:ont00001933",
+            "relation": "bfo:BFO_0000183",
             "rationale": "Reference at:object-type-attribute~1ports-protocols-0~1owner-10."
         },
         {
@@ -94,7 +94,7 @@
         },
         {
             "key": "at:object-type-attribute~1ports-protocols-0~1name-11",
-            "relation": "cco:ont00001861",
+            "relation": "bfo:BFO_0000176",
             "rationale": "Reference at:object-type-attribute~1ports-protocols-0~1name-11."
         },
         {
