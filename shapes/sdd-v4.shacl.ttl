@@ -30,7 +30,7 @@
 # does not conform: these lists cannot check it (R-S17, SDD-F72). *v1.1 (SDD §11, The CCO 2.2 move; ADR-013):* the
 # lists and pins are regenerated in place from the CCO 2.2 term list (until v1.0: terms_sha256 a9e01756, Ontology-Template
 # 7cfdfbfe, 130, 1421 and 265 terms; version 3's lists, unchanged); the earlier bytes are in git history, as ADR-009 did
-# for version 2.
+# for version 2. tools/build-shapes.mjs writes the generated lists and the pins (--check verifies them).
 #
 # Not expressible in SHACL Core on this graph alone (left to C-S4, C-S6 and to the JSON Schema schemas/sdd-v4.schema.json):
 # domain and range (R-S8, R-S35, R-S42; they join a relation to type mappings and things by key string); uniqueness of
