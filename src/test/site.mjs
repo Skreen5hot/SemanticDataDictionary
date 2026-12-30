@@ -467,10 +467,11 @@ test('W-PRO4-Δ3 / W-PRO5-Δ1: unknown key "approved"; every key suffixed X -> 6
 });
 // v1.0 (M4 reading): W-PRO6-Δ1 still says budget 69,000; it cites SDD W-CS3-Δ2, restated in v1.0 as 69,000 + Δ_T
 // (R-S12, Δ_T = 4,805 bytes: 68,376 - 63,571, W-CS3-N) for the re-issued template-v4 files. The page is given 73,805.
-test('W-PRO6-Δ1: full fixture, budget 69000 + Δ_T = 73805 -> Batch 1 of 2, Batch 2 of 2, bytes = full/prompt-*-of-2.txt', () => {
+// v1.1 (SDD-operator W-PRO6-Δ1; SDD W-CS3-Δ2, v1.1): 69,000 + Δ_T + Δ_C, Δ_C = -1,839 on the CCO 2.2 term list, so 71,966.
+test('W-PRO6-Δ1: full fixture, budget 69000 + Δ_T + Δ_C = 71966 -> Batch 1 of 2, Batch 2 of 2, bytes = full/prompt-*-of-2.txt', () => {
   const s = fresh();
   s.openSchema(F('synthetic-it-assets.json'));
-  const { prompts } = s.buildPromptSet(String(69000 + 4805));
+  const { prompts } = s.buildPromptSet(String(69000 + 4805 - 1839));
   return all(expect(prompts.length === 2 && prompts.every((p, i) => p.index === i + 1 && p.count === 2), 'labels'),
     expect(same(prompts[0].bytes, W('full/prompt-1-of-2.txt')) && same(prompts[1].bytes, W('full/prompt-2-of-2.txt')), 'bytes'));
 });
