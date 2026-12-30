@@ -2,7 +2,7 @@ Here is the mapping:
 
 ```json
 {
-  "skeletonSha256": "f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77",
+  "skeletonSha256": "91001c3ed55b51b95cb4159ce66b8a8252656acdc92cb6274070662dad7e2549",
   "batch": "1/1",
   "things": [
     {

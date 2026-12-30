@@ -1,13 +1,13 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "CheckReport",
-  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
-  "previousSddSha256": "0e81e7a6d839cd2d0f043277a8b78ab197f18edac7feede62f70a07451ac1147",
+  "skeletonSha256": "3fe844303f3ebb26900778eb8502cf294d4a4e9d31e87e82d48e34166cfbf865",
+  "previousSddSha256": "69323e87c2876af0b29b025b38d4e8d0bc992d0038e2f0f710a3ecb0a3fdead2",
   "batch": "1/1",
   "round": 1,
-  "promptSha256": "d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44",
-  "proposalSha256": "44eee59590a09e139263aa371f25b47acb2d4482b3f33b3433648eeac390d622",
-  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "promptSha256": "5dbfd907b70132f4c07a1ad998db33c27a58d050e952598f282215ea647a2c3e",
+  "proposalSha256": "eb2908f87a35c224ff0f39271c6ceac7db30808469e64a6e4fc4edf26beeb592",
+  "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
   "status": "validated",
   "errors": [],
   "warnings": [

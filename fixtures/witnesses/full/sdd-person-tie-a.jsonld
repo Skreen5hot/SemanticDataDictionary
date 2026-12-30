@@ -10,8 +10,8 @@
     "inventorySha256": "bf299f40fad25fd88301b2218a74f31fd9ecb28818455e764c0a047478a51031"
   },
   "environment": {
-    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
-    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
+    "ontologyTemplateCommit": "cb4d874a0c6bb022b076ec7f714b4ae04d01db62",
     "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
   },
   "absenceKinds": [
@@ -34,9 +34,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -57,9 +57,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -80,9 +80,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -103,9 +103,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -126,9 +126,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -149,9 +149,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -162,19 +162,19 @@
     },
     {
       "key": "ot:Person",
-      "class": "bfo:BFO_0000015",
+      "class": "cco:ont00001180",
       "label": "Person",
       "evidence": [
         "ot:Person"
       ],
-      "rationale": "Reply a: Person read as a process.",
+      "rationale": "Reply a (a test of a wrong reading): the Person type classified as an organization.",
       "splitFrom": null,
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44",
-        "proposalSha256": "607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff",
-        "checkReportSha256": "6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f"
+        "promptSha256": "5dbfd907b70132f4c07a1ad998db33c27a58d050e952598f282215ea647a2c3e",
+        "proposalSha256": "a5f0fbe60c76c7ee60185431d00a4b5717ca9b2a2cba7573a5934d70a70d6627",
+        "checkReportSha256": "7e8515f5cf9653f4d73cabf004f231f64b1d14baf73535a81b653f8b70499391"
       },
       "acceptance": {
         "decision": "accepted",
@@ -195,9 +195,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -218,9 +218,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -241,9 +241,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -271,9 +271,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -301,9 +301,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -331,9 +331,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -350,14 +350,14 @@
         "itemSha256": "22f8085f5623b963d61ffc3c07191f45bfc838b04c27f9504bedeebab0bc74cb"
       },
       "recordClass": "cco:ont00000853",
-      "referentClass": "bfo:BFO_0000015",
-      "rationale": "Reply a: Person read as a process.",
+      "referentClass": "cco:ont00001180",
+      "rationale": "Reply a (a test of a wrong reading): the Person type classified as an organization.",
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44",
-        "proposalSha256": "607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff",
-        "checkReportSha256": "6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f"
+        "promptSha256": "5dbfd907b70132f4c07a1ad998db33c27a58d050e952598f282215ea647a2c3e",
+        "proposalSha256": "a5f0fbe60c76c7ee60185431d00a4b5717ca9b2a2cba7573a5934d70a70d6627",
+        "checkReportSha256": "7e8515f5cf9653f4d73cabf004f231f64b1d14baf73535a81b653f8b70499391"
       },
       "acceptance": {
         "decision": "accepted",
@@ -385,9 +385,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -415,9 +415,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -445,9 +445,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -475,9 +475,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -505,9 +505,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -531,9 +531,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -552,14 +552,14 @@
         "target": "ot:Person",
         "itemSha256": "63b18f0a1f1de98270d6d6aad32a173fde0e9d76d0ca378d690f5472822a53a0"
       },
-      "relation": "bfo:BFO_0000063",
-      "rationale": "Reply a: a person precedes their manager.",
+      "relation": "cco:ont00001794",
+      "rationale": "Reply a (a test of a wrong reading): Manager mapped as has subsidiary.",
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44",
-        "proposalSha256": "607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff",
-        "checkReportSha256": "6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f"
+        "promptSha256": "5dbfd907b70132f4c07a1ad998db33c27a58d050e952598f282215ea647a2c3e",
+        "proposalSha256": "a5f0fbe60c76c7ee60185431d00a4b5717ca9b2a2cba7573a5934d70a70d6627",
+        "checkReportSha256": "7e8515f5cf9653f4d73cabf004f231f64b1d14baf73535a81b653f8b70499391"
       },
       "acceptance": {
         "decision": "accepted",
@@ -581,9 +581,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -611,9 +611,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -641,9 +641,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -671,9 +671,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -701,9 +701,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -731,9 +731,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -761,9 +761,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -785,9 +785,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -815,9 +815,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -845,9 +845,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -875,9 +875,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -905,9 +905,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -935,9 +935,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -965,9 +965,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -991,9 +991,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1017,9 +1017,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1041,9 +1041,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1071,9 +1071,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1101,9 +1101,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1125,9 +1125,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1155,9 +1155,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1185,9 +1185,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1215,9 +1215,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1245,9 +1245,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1275,9 +1275,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1299,9 +1299,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1329,9 +1329,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1353,9 +1353,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1377,9 +1377,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1407,9 +1407,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1431,9 +1431,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1455,9 +1455,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1485,9 +1485,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1515,9 +1515,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1545,9 +1545,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1575,9 +1575,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1601,9 +1601,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1631,9 +1631,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1655,9 +1655,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1685,9 +1685,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",
@@ -1715,9 +1715,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-        "proposalSha256": "faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b",
-        "checkReportSha256": "6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc"
+        "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+        "proposalSha256": "1808e10266bdb5c0a60053f292f542e4b30f0cfb2827ee24eba04e6d276de3a6",
+        "checkReportSha256": "e723099bf7de7eb14ec6f30bef89ef4a1c886913a31122fd9aa3fbe501139bb6"
       },
       "acceptance": {
         "decision": "accepted",

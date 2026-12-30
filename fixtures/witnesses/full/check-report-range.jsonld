@@ -1,13 +1,13 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "CheckReport",
-  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "skeletonSha256": "3fe844303f3ebb26900778eb8502cf294d4a4e9d31e87e82d48e34166cfbf865",
   "previousSddSha256": null,
   "batch": "1/1",
   "round": 1,
-  "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
-  "proposalSha256": "7eca33ea1f6a41c9306568d72b7d2cfe9c3b8851ef45d5638a36d93e34fb2e56",
-  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "promptSha256": "33191cb22bfe5745116f4335a1678e33831120fd6e54058f96aae8db8215e914",
+  "proposalSha256": "3ca72b7a93b7b8f48183e48f4f9dc66cebcd78f48480751c28e4e01e2cda1e4c",
+  "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
   "status": "rejected",
   "errors": [
     {
@@ -27,6 +27,22 @@
       "value": "cco:ont00000853",
       "rule": "R-S38",
       "message": "class cco:ont00000853 (Descriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    },
+    {
+      "code": "W-CHK-RANGE-AGENT",
+      "key": "at:Person/Department",
+      "field": "relation",
+      "value": "cco:ont00001939",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001939 (is affiliated with) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent), nor that cco:ont00001180 (Organization) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things."
+    },
+    {
+      "code": "W-CHK-RANGE-AGENT",
+      "key": "at:Hardware/Owner",
+      "field": "relation",
+      "value": "cco:ont00001925",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001925 (is used by) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things."
     }
   ]
 }
