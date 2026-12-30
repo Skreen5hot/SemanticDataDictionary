@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT, DRAFT_NOT_CONTINUED_TEXT } from '../../site/project-mode.mjs';
+import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT, DRAFT_NOT_CONTINUED_TEXT, V30_REVIEW_TEXT, MISMATCH_TEXT, savedReviewView, isV30Review } from '../../site/project-mode.mjs';
 import { createSession, EARLIER_SDD_TEXT, DRAFT_V3_TEXT, CONFIRMATION_TEXT, replyToken, thingsHeading } from '../../site/session.mjs';
 import { relationRangeFailure } from '../core/accept.mjs';
 import { buildSlots } from '../core/skeleton.mjs';
@@ -1298,6 +1298,59 @@ await test('UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card mo
     expect(eq(actsReject, [[KEYS[0], 'accept'], [KEYS[1], 'accept'], [KEYS[2], 'accept'], [KEYS[2], 'reject']]), JSON.stringify(actsReject)),
     expect(sameBytes(Buffer.from(maskAt(built.bytes)), Buffer.from(maskAt(SDD_WITNESS))), 'the SDD is not minimal/sdd.jsonld except at'),
     expect(eq(sdd.mappings.map((m) => [m.key, m.acceptance.at]).sort((a, b) => (a[0] < b[0] ? -1 : 1)), [[KEYS[2], T14(6)], [KEYS[1], T14(2)], [KEYS[0], T14(1)]].sort((a, b) => (a[0] < b[0] ? -1 : 1))), JSON.stringify(sdd.mappings.map((m) => [m.key, m.acceptance.at]))));
+});
+
+// ---------- v1.1: a review committed with v3.0.0 (sdd-work/4, basis.version 3.0.0) is shown with a notice, not rebuilt ----------
+const V300 = JSON.parse(text('src/test/fixtures/v300-build-project.json'));
+const v300Backend = () => memoryBackend({ tree: treeFrom(V300.files) });
+// SDD-operator CV-O4 and RV-O1 (v1.1, the registrar's ruling ARCH-2026-12-30-011), word for word.
+const V30_SPEC_TEXT = "This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.";
+
+await test('W-PRJ-Δ22: the frozen v3.0.0 project: its SDD shows what it records with the v3.0 notice, not the mismatch text; no review details; neither Export nor Remove review details; New SDD from this is enabled; opening writes nothing', async () => {
+  const backend = v300Backend();
+  const before = hashTree(backend.tree);
+  const p = await pm(backend);
+  const r = await p.evaluate();
+  const { sdds } = await p.listSdds(r);
+  await p.listDrafts(r);
+  const entry = sdds.find((x) => x.path === V300.sdd.path);
+  const o = await p.openSdd(V300.sdd.path, r);
+  const view = savedReviewView(o);
+  const work = await docAt(backend, V300.sdd.review);
+  return all(
+    expect(V30_REVIEW_TEXT === V30_SPEC_TEXT && text('spec/sdd-operator.md').includes(V30_SPEC_TEXT), 'the notice is not the spec\'s text'),
+    expect(work.format === 'sdd-work/4' && work.basis.version === '3.0.0' && work.basis.termsSha256.startsWith('a9e01756') && isV30Review(work), `work ${work.format} ${JSON.stringify(work.basis)}`),
+    expect(o.sha256 === V300.sdd.sha256 && o.sdd && o.sdd.sddVersion === 4 && sameBytes(o.bytes, Buffer.from(V300.files[V300.sdd.path], 'base64')), 'the SDD is not shown as it is saved'),
+    expect(view.notice === V30_SPEC_TEXT && view.notice !== MISMATCH_TEXT, `notice ${JSON.stringify(view.notice)}`),
+    expect(o.review === null && o.found === 1 && o.v30 === true, `review ${JSON.stringify({ review: Boolean(o.review), found: o.found, v30: o.v30 })}`),
+    expect(view.exportReview === false && view.removeReview === false, `actions ${JSON.stringify(view)}`),
+    expect(entry && p.rerunTarget(entry) === entry.schema?.newest && p.rerunTarget(entry) !== null, `New SDD from this ${JSON.stringify(entry?.schema)}`),
+    expect(eq(hashTree(backend.tree), before), 'opening the frozen project or its SDD wrote something'));
+});
+
+await test('W-PRJ-Δ22 (control, W-PRJ-N): a review committed by this release (sdd-work/4, basis.version 3.1.0) is rebuilt and shown, with Export and Remove review details', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s);
+  const out = await (await pm(backend)).commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
+  const p2 = await pm(backend);
+  const o = await p2.openSdd(out.sdd.path, await p2.evaluate());
+  const view = savedReviewView(o);
+  const work = o.review ? o.review.file.doc : null;
+  return all(
+    expect(work && work.format === 'sdd-work/4' && work.basis.version === '3.1.0' && !isV30Review(work), `work ${JSON.stringify(work?.basis)}`),
+    expect(o.review && !o.mismatch && o.v30 === false && sameBytes(o.review.op.buildSdd().bytes, o.bytes), 'not rebuilt'),
+    expect(view.notice === null && view.exportReview && view.removeReview, `view ${JSON.stringify(view)}`));
+});
+
+await test('W-PRJ-Δ22: a v3.0 review is a sdd-work/4 file whose basis.version is major 3, minor 0; other versions and formats are not', async () => {
+  const doc = (format, version) => ({ format, basis: { version }, committed: { sdd: 'sdd/x.jsonld' } });
+  return all(
+    expect(isV30Review(doc('sdd-work/4', '3.0.0')), '3.0.0'),
+    expect(!isV30Review(doc('sdd-work/4', '3.1.0')) && !isV30Review(doc('sdd-work/4', '3.10.0')) && !isV30Review(doc('sdd-work/4', '30.0.0')), 'another release'),
+    expect(!isV30Review(doc('sdd-work/3', '3.0.0')) && !isV30Review(doc('sdd-work/4', undefined)), 'another format, or no version'));
 });
 
 let fails = 0;

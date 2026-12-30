@@ -14,7 +14,7 @@ import { folderAccess, explainFolderError } from '../vendor/edge-project-store/b
 import { saveFolder, loadFolder } from '../vendor/edge-project-store/browser/handle-store.mjs';
 import { browserBackend } from '../vendor/edge-project-store/src/browser-backend.mjs';
 import { STAGES } from '../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT } from './project-mode.mjs';
+import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT, savedReviewView } from './project-mode.mjs';
 import { EARLIER_SDD_TEXT } from './session.mjs';
 
 const HANDLE_KEY = 'sdd-project-folder';
@@ -25,8 +25,6 @@ export const DISCARD_TEXT = 'This discards the draft and every decision in it. N
 export const NO_RERUN_TEXT = 'The schema this SDD was made from is not in this project. Add it to start a new SDD from this one.';
 /** CV-O4 (rc.3 UX review): a draft started from an SDD on the same version of its schema, by either route. */
 export const REOPENED_TEXT = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
-const NO_REVIEW_TEXT = 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.';
-const MISMATCH_TEXT = 'Review details were found, but they don\'t rebuild this SDD. This shows what the SDD records.';
 const CONFLICT_TEXT = 'This project has two current SDDs, saved on two PCs. Choose the one to keep.';
 const DEEP_HINT = 'The project folder is probably too deep: browsers on Windows cannot write long paths, so keep the folder\'s own path under about 140 characters.';
 const FINDING_TEXT = {
@@ -632,6 +630,7 @@ export function createProjectView(ui) {
   function sddPane() {
     const s = sddOf(st.open.key);
     const o = st.view?.opened;
+    const rv = o ? savedReviewView(o) : null;
     const target = s && st.pm.rerunTarget(s);
     const head = paneHead('SDD', [q(s?.name ?? st.open.key), s && ver(s.schema?.version) ? ` ${ver(s.schema.version)}` : ''], {
       readOnly: true,
@@ -641,9 +640,8 @@ export function createProjectView(ui) {
       buttons: [h('button', { type: 'button', onclick: () => onDownloadSdd(st.open.key) }, 'Download SDD'),
         h('button', { type: 'button', disabled: !target, title: target ? null : NO_RERUN_TEXT, 'data-testid': 'new-from', onclick: () => onNewFrom(s) }, 'New SDD from this'),
         ...(st.conflicted && s?.head ? [h('button', { type: 'button', onclick: () => onKeep(st.open.key) }, 'Keep this SDD')] : [])],
-      more: o?.review ? [{ label: 'Export review details', run: () => exportReview(o.review.op, o.review.file.doc) },
-        { label: 'Remove review details', run: () => { st.dialog = { kind: 'remove', path: st.open.key, review: o.review }; ui.render(); } }]
-        : o?.found ? [{ label: 'Remove review details', run: () => { st.dialog = { kind: 'remove', path: st.open.key, review: null }; ui.render(); } }] : [],
+      more: [...(rv?.exportReview ? [{ label: 'Export review details', run: () => exportReview(o.review.op, o.review.file.doc) }] : []),
+        ...(rv?.removeReview ? [{ label: 'Remove review details', run: () => { st.dialog = { kind: 'remove', path: st.open.key, review: o.review ?? null }; ui.render(); } }] : [])],
     });
     if (st.view?.error) return [head, h('p', { class: 'banner' }, `The SDD could not be read (${st.view.error}).`)];
     if (!o) return [head];
@@ -654,7 +652,7 @@ export function createProjectView(ui) {
       return [head, o.copies ? h('p', { class: 'note', 'data-testid': 'review-copies' }, `This review is also kept in ${o.copies} other ${o.copies === 1 ? 'copy' : 'copies'}.`) : null,
         sv ? sv.sections : null, h('div', { 'data-testid': 'review' }, reviewBody(o.review.op, sv))];
     }
-    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT), sv ? sv.sections : null, sddOnlyBody(o.sdd, sv)];
+    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, rv.notice), sv ? sv.sections : null, sddOnlyBody(o.sdd, sv)];
   }
 
   function renderPane() {

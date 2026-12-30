@@ -82,6 +82,27 @@ export const DRAFT_NOT_CONTINUED_TEXT = {
   'sdd-work/2': 'This draft cannot be continued: it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.',
   'sdd-work/3': "This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.",
 };
+/** CV-O4: a committed SDD whose work files name it but do not rebuild it, and one with no work file (RV-O1). */
+export const MISMATCH_TEXT = 'Review details were found, but they don\'t rebuild this SDD. This shows what the SDD records.';
+export const NO_REVIEW_TEXT = 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.';
+/** CV-O4 (v1.1, ARCH-2026-12-30-011): an SDD whose review was committed under v3.0, which this release does not rebuild (RV-O1). */
+export const V30_REVIEW_TEXT = "This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.";
+/**
+ * CV-O4 (v1.1, ARCH-2026-12-30-011): a review committed under v3.0 is a sdd-work/4 file whose basis.version, the tool
+ * version that wrote it, is a 3.0 release (major 3, minor 0). Its pastes answer Skeletons of the CCO 2.0 term list, which
+ * this release does not bundle, so it is never replayed.
+ */
+export const isV30Review = (doc) => {
+  const [major, minor] = String(doc?.basis?.version ?? '').split('.');
+  return doc?.format === 'sdd-work/4' && Boolean(doc?.committed) && major === '3' && minor === '0';
+};
+/**
+ * CV-O4: what the view of an opened SDD (openSdd) says in place of its review, and which review actions its ⋯ offers.
+ * {notice: null | text, exportReview, removeReview}.
+ */
+export const savedReviewView = (o) => (o.review ? { notice: null, exportReview: true, removeReview: true }
+  : o.v30 ? { notice: V30_REVIEW_TEXT, exportReview: false, removeReview: false }
+    : { notice: o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT, exportReview: false, removeReview: o.found > 0 });
 const WORK_DIR = 'sdd/work';
 const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
 const enc = new TextEncoder();
@@ -615,7 +636,8 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
    * Opens an SDD read-only (prop-006 §2). Returns {path, sha256, bytes, sdd, review, copies, found, mismatch}:
    * - `review` is {file, op}: a work file whose replay rebuilds the SDD byte for byte, or null;
    * - when several do (copies of one session, D4), the earliest saved, then by file name, and `copies` counts the rest;
-   * - `found` counts work files that name this SDD; `mismatch` is true when some do but none rebuilds it.
+   * - `found` counts work files that name this SDD; `mismatch` is true when some do but none rebuilds it;
+   * - `v30` (v1.1) is true when, besides, one of them is a review committed under v3.0 (isV30Review), never replayed.
    * Writes nothing.
    */
   async function openSdd(path, report) {
@@ -626,7 +648,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     const matches = [];
     for (const f of files) {
       const r = WORK_FORMATS[f.doc.format];
-      if (!r || sdd.sddVersion !== r.sddVersion) continue;
+      if (!r || sdd.sddVersion !== r.sddVersion || isV30Review(f.doc)) continue;
       try {
         const op = await replay(f.doc, report);
         const built = op.buildSdd().bytes;
@@ -638,6 +660,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       path, sha256: sha256(bytes), bytes, sdd,
       review: matches[0] ?? null, copies: Math.max(0, matches.length - 1),
       found: files.length, mismatch: files.length > 0 && matches.length === 0,
+      v30: matches.length === 0 && files.some((f) => isV30Review(f.doc)),
     };
   }
 
