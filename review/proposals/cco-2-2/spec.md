@@ -230,8 +230,8 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
 
 ## 7. Open questions for the architect
 
-**Q-CCO-1 to Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into the specification;
-Q-CCO-8 is open, and no answer to it is assumed.
+**Q-CCO-1 to Q-CCO-8 were all answered by the registrar on 2026-12-30** and are written into the specification;
+none is open.
 
 - **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *Answered 2026-12-30 by the registrar: option B
   (restate with *uses*).* *receives* now names a range that Organization
@@ -281,7 +281,8 @@ Q-CCO-8 is open, and no answer to it is assumed.
   new witness? Add its C-S6 counterpart (`--previous` on a v1.0 SDD carries no
   mapping and no thing, R-S17, R-S40)? It was not specified here, because its expected SDD needs choices about the
   decisions that the specification does not make.
-- **Q-CCO-8. The later re-pin.** When Ontology-Template releases its CCO 2.2 registers and they equal these byte for
+- **Q-CCO-8. The later re-pin.** *Answered 2026-12-30 by the registrar: "Confirm the Q-CCO-8 re-pin path as described."
+  The path below is confirmed, and the interim commit `cb4d874a…` stays recorded as it is now (SDD §11 item 1, OS-15).* When Ontology-Template releases its CCO 2.2 registers and they equal these byte for
   byte, `terms_sha256` stays `be994b77…` and only `ontologyTemplateCommit` changes. As under ADR-009, acceptances
   then carry (R-S17 keys on `termListSha256`), but every SDD witness, and every witness that embeds an SDD's hash,
   is re-issued again. Confirm that this is the intended path, or say whether the interim commit should be recorded
