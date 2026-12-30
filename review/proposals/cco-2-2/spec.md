@@ -232,6 +232,11 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
   W-PRJ-N), since `tools/registry-check.mjs` reads a bare backticked 8-hex string as a file-hash prefix;
   SDD-operator W-PRO1-Δ37 (b) gains the v1.1 cause sentence and step 2 for reply a as restated, derived from
   SDD-operator §5's recovery template (they agree with the page's texts the judge quotes).
+- *On the registrar's ruling on W-PRJ-Δ16 (2026-12-30): the scene is retired.* From v3.1.0 every draft from an
+  earlier page has another tool version and another term list, so D5 applies and the draft is not continued; an act
+  with no name from an earlier page can never reach a save (the judge confirmed it on page 96c1b02e with v1.0's
+  paste). The scene's text is kept, marked retired, in SDD-operator; W-PRO1-Δ28 and W-PRO1-Δ29 cover the no-name rule
+  on the current page. Its "Cited by" entries stay, since the citation rule still reads its kept text.
 
 ## 7. Open questions for the architect
 
