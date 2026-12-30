@@ -251,9 +251,15 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
   `src/test/fixtures/v300-build-project.json`, holding `minimal-organization.json`, the SDD committed from it (equal
   to `superseded/v10/minimal/sdd.jsonld` except each `acceptance.at`, made with the paste
   `superseded/v10/minimal/proposal-pasted.txt`) and its `sdd-work/4` work file (`basis.version` `3.0.0`).
-  *Not decided here, for the builder to report:* what the draft started by **New SDD from this** on a v1.0 SDD says.
-  CV-O4's same-version text `Every mapping is carried. …` would be untrue for it, since nothing carries; the
-  specification states the outcome (every item open) and no text for it.
+  *The draft's text, set by the registrar (Aaron Damiano, 2026-12-30):* the builder confirmed that the draft started
+  by **New SDD from this** on a v3.0 SDD showed CV-O4's same-version text `Every mapping is carried. …`, untrue there,
+  since nothing carries. **The condition:** a draft from **New SDD from this**, or by the same rule the schema's
+  **Rerun from current SDD**, whose previous SDD is `sddVersion` 4 and whose `environment.termListSha256` is not the
+  bundled list's (SDD R-S17 R2). **The text** (exact):
+  `This SDD was made with an earlier release of SDD on another term list, so no mapping is carried: every mapping is open and is decided again. Build prompt makes the prompt for them.`
+  `Every mapping is carried. …` stays the text when the term list is the same, and a version-3 SDD keeps its own
+  text. SDD-operator CV-O4 and RV-O1 state it, §15 item (7) names it, and W-PRJ-Δ22 gains the step: **New SDD from
+  this** on the v3.0 SDD → a draft with exactly this text, its three items open and none carried.
 - *Also on REV-2026-12-30-005:* SDD's status entry and §11 item 3 now say that no R-S8 finding disappears, and name
   the one finding that does: W-CHK-GENERIC on `t1` in `full/check-report-person-a.jsonld` and `-b.jsonld`.
 
