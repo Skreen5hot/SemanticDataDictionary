@@ -230,8 +230,8 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
 
 ## 7. Open questions for the architect
 
-**Q-CCO-1 to Q-CCO-4, Q-CCO-6 and Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into
-the specification; Q-CCO-5 and Q-CCO-8 are open, and no answer to them is assumed.
+**Q-CCO-1 to Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into the specification;
+Q-CCO-8 is open, and no answer to it is assumed.
 
 - **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *Answered 2026-12-30 by the registrar: option B
   (restate with *uses*).* *receives* now names a range that Organization
@@ -265,7 +265,10 @@ the specification; Q-CCO-5 and Q-CCO-8 are open, and no answer to them is assume
   (§5a gives the exact strings); the option stays B.
 - **Q-CCO-4. The folder for v1.0's bytes.** *Answered 2026-12-30 by the registrar: `fixtures/witnesses/superseded/v10/`.* Proposed `fixtures/witnesses/superseded/v10/` (spec v1.0; `v1/` already
   holds v0.1's). Alternatives: `v1.0/`, `v1-0/`. Only paths change.
-- **Q-CCO-5. Versions.** The specification is marked v1.1 (formats unchanged; an environment change, as v0.6 was for
+- **Q-CCO-5. Versions.** *Answered 2026-12-30 by the registrar: "Release as v3.1.0 before Ontology-Template publishes."
+  The application release is v3.1.0, on the interim registers (ADR-013); the specification stays v1.1, and
+  `sddVersion` and the formats are unchanged. SDD-operator W-PRJ-N's record names tool `sdd` 3.1.0, and a draft
+  saved under v3.0.0 shows D5 (the tool version and the term list both differ).* The specification is marked v1.1 (formats unchanged; an environment change, as v0.6 was for
   ADR-009). The application's version for the release (v3.0.0 now; for example v3.1.0), and whether to release
   before Ontology-Template releases its own CCO 2.2 registers (ADR-013, interim), are the registrar's.
 - **Q-CCO-6. The shapes.** *Answered 2026-12-30 by the registrar: "Regenerate the shapes in place, builder does it." The
