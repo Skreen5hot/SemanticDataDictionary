@@ -1,0 +1,29 @@
+{
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "batch": "1/1",
+  "things": [],
+  "mappings": [
+    {
+      "key": "ot:Person",
+      "referent": "ot:Person",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Department",
+      "relation": "bfo:BFO_0000063",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Person/Manager",
+      "relation": "cco:ont00001993",
+      "rationale": "Witness mapping."
+    },
+    {
+      "key": "at:Hardware/Owner",
+      "relation": "cco:ont00001984",
+      "rationale": "Witness mapping."
+    }
+  ]
+}

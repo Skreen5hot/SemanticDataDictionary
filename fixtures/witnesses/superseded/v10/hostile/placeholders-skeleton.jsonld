@@ -1,0 +1,31 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "jira-assets-import/2021_09_15"
+  },
+  "inventorySha256": "065424b25d8712c06861bcb641a14dc81e15a1a05396bd5e6f8accf70a1ca7f0",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ot:Organization",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Organization/Name",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Organization/Cost Center",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    }
+  ]
+}

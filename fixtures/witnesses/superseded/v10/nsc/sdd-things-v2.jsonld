@@ -1,0 +1,261 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "aa6e0beef221ec08c3eb93f10c7c4c3ebbe1d578a87805af6b627376573c00e4",
+    "contractId": "nsc:gen:4a022d9dbb2b84f1",
+    "contractSha256": "39cda03e3611392ac09f592307958b7fae3625e4fafb4029f885c8de1cf9dab7",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "readiness": "ready",
+    "inventorySha256": "2c9b7507a37a4f5bea154c26a7d9571a599d9e542d50766283434a36faa780ad"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ent:#",
+      "class": "cco:ont00000300",
+      "label": "a team",
+      "evidence": [
+        "att:#/Team%20ID",
+        "att:#/Team%20Name",
+        "ent:#"
+      ],
+      "rationale": "Each row is about one team, a group of people, identified and named by its columns.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/App%20Codes",
+      "class": "cco:ont00000117",
+      "label": "the applications the team maintains",
+      "evidence": [
+        "att:#/App%20Codes"
+      ],
+      "rationale": "The App Codes column lists software applications, which run on information processing artifacts.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:att:#/Maintainer",
+      "class": "cco:ont00001017",
+      "label": "the maintainer of the team's applications",
+      "evidence": [
+        "att:#/Maintainer"
+      ],
+      "rationale": "The Maintainer column names whoever maintains the applications; it could be a person or a group, so it is classed as an agent.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "source": {
+        "name": "row",
+        "itemSha256": "1c5509fb2298e4ba0821fde5e4e3f6b7c0cdc42879d9d62b4bb0994fcefd2542"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000300",
+      "rationale": "Each row is a descriptive record about a team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/Team%20ID",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Team ID",
+        "valueKind": "integer",
+        "sourceId": null,
+        "itemSha256": "f01b1b9fea749dbbfd86f4b5a826c520539996e349307112f8cb8ef3d4c5ff6b"
+      },
+      "about": "ent:#",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000923",
+      "datatype": "xsd:integer",
+      "nullEquivalents": [],
+      "rationale": "The team ID is an arbitrary identifier of the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/Team%20Name",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Team Name",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "1a9ae54b2238dbc8134b3836d64319db0c845d753af75b9e8d1e97e8317ef463"
+      },
+      "about": "ent:#",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The team's proper name.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/App%20Codes",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "App Codes",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "6682dca097cf511192a8ff117e9f0d4caf4bcde98c7563c1221a057a2c2b96bf"
+      },
+      "about": "th:att:#/App%20Codes",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000077",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Application codes are code identifiers of the applications.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229",
+        "proposalSha256": "2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c",
+        "checkReportSha256": "a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:#/Maintainer",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Maintainer",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "115cacaa3de3f689e8c8a1d00f3d8284d4dd67d4a75c9b077453597eadbf3293"
+      },
+      "about": "th:att:#/Maintainer",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000003",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The value names the maintainer.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2f9e8182061f7daec5ad29a78d80e541abea4800fd087317f377efd39cf2c5df",
+        "proposalSha256": "fde0a0a2c62b95afec5a58b68ba8df1e4e407a46253379029aba2f15670e3135",
+        "checkReportSha256": "f1512f258f9a741081b0e9de9139fdc228762615f640f84be3732f98d5fc49e9"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": [],
+  "entities": [
+    {
+      "key": "ent:#",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Team%20ID"
+        ]
+      },
+      "display": null
+    }
+  ]
+}

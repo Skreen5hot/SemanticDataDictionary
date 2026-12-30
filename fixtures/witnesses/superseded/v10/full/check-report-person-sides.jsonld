@@ -1,0 +1,39 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": "0e81e7a6d839cd2d0f043277a8b78ab197f18edac7feede62f70a07451ac1147",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44",
+  "proposalSha256": "5ecd16635cffe5bccb6de3ff5be19698a4f8adbe7153004226cca477c1fb9e6b",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-RANGE-UNRESOLVED",
+      "key": "at:Person/Department",
+      "field": "relation",
+      "value": "bfo:BFO_0000063",
+      "rule": "R-S8",
+      "message": "relation bfo:BFO_0000063: the domain/range check needs a referentClass not yet mapped."
+    },
+    {
+      "code": "W-CHK-RANGE-AGENT",
+      "key": "at:Person/Manager",
+      "field": "relation",
+      "value": "cco:ont00001993",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001993 (sends) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things."
+    },
+    {
+      "code": "W-CHK-RANGE-UNRESOLVED",
+      "key": "at:Hardware/Owner",
+      "field": "relation",
+      "value": "cco:ont00001984",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001984: the domain/range check needs a referentClass not yet mapped."
+    }
+  ]
+}

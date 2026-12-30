@@ -1,0 +1,23 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": null,
+  "batch": "1/2",
+  "round": 1,
+  "promptSha256": "30dbe5ab47c78ef899d8eff6e9363758a68c77c96498d82809e06e4c9f775b18",
+  "proposalSha256": "418f4363ad9032f762cbff6545c5098511029b4cd261dd733e423af2a2ad5968",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-GENERIC",
+      "key": "t6",
+      "field": "class",
+      "value": "bfo:BFO_0000015",
+      "rule": "R-S5",
+      "message": "class bfo:BFO_0000015 (process) is a top-level class; check it is specific enough."
+    }
+  ]
+}
