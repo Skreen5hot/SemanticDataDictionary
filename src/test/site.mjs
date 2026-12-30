@@ -843,8 +843,10 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
   /**
    * The registrar's rc.3 review (2026-12-12): previous full/sdd.jsonld; Reconsider ot:Person (its Department, Manager and
    * Hardware/Owner come with it); two validated replies, each with Person a process and Manager `precedes` (an
-   * occurrent relation, which Person's old class fails). `order` gives which reply each of Manager and Person is
-   * accepted on and when. The saved SDD must record exactly those decisions (CV-O3 v0.10, revised).
+   * occurrent relation, which Person's old class fails); v1.1 (SDD Q-CCO-3, option B): each with Person an
+   * organization (cco:ont00001180) and Manager `has subsidiary` (cco:ont00001794), SDD W-CS6-Δ69 (v1.1). `order`
+   * gives which reply each of Manager and Person is accepted on and when. The saved SDD must record exactly those
+   * decisions (CV-O3 v0.10, revised).
    */
   const PRECEDES = 'bfo:BFO_0000063';
   function personTwoReplies(order) {
@@ -921,8 +923,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const s = fresh();
     s.openSchema(F('synthetic-it-assets.json'));
     // v1.0: budget 69,000 + Δ_T (SDD W-CS3-Δ2 restated) and the issued replies of SDD W-CS6-Δ16; until rc.3 the first
-    // reply was composed from proposal-valid.txt.
-    const { prompts } = s.buildPromptSet(String(69000 + 4805));
+    // reply was composed from proposal-valid.txt. v1.1: 69,000 + Δ_T + Δ_C = 71,966 (SDD W-CS3-Δ2, v1.1).
+    const { prompts } = s.buildPromptSet(String(69000 + 4805 - 1839));
     s.activate(prompts[0].id);
     const c1 = s.checkPaste(text(W('full/proposal-batch1-process.txt')));
     s.activate(prompts[1].id);
@@ -1022,7 +1024,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const v = JSON.parse(text(out.bytes || '{}'));
     const th = (v.things || []).find((x) => x.key === CC.replace(/^/, 'th:'));
     return all(expect(o.status === M.VALIDATED_TEXT && o.rows.length === 0, o.status),
-      expect(eq(rows, [[t2, "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."]]), JSON.stringify(rows)),
+      expect(eq(rows, [[t2, "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Prescriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."]]), JSON.stringify(rows)),
       expect(b2.ice && b2.rows.length === 1 && M.ICE_NOTE_TEXT === 'Information content: assess its evidence and rationale, then confirm.' && b2.confirmation === null && b2.confirmToken === t2, 'the ICE note and Confirm assessed'),
       expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-UNCONFIRMED' && refused.rows[0].key === 'th:at:Organization/Cost Center', JSON.stringify(refused)),
       expect(view.rows.length === 0 && (view.thingRows.get(t2) || [])[0] === refused.rows[0], 'the refusal is not on t2\'s block'),
@@ -1080,11 +1082,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-split.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from full/sdd-split.jsonld'));
   });
 
-  test('W-PRO8-Δ4: the Relation chooser: No relation selected; groups (12), (4), (104) in order; 178 in (a), 1798 in none; nothing chosen -> relation null; 171 -> the unchecked note; 178 -> none', () => {
+  test('W-PRO8-Δ4: the Relation chooser: No relation selected; groups (12), (4), (5) in order (v1.1); 178 in (a), 1798 in none; nothing chosen -> relation null; 171 -> the unchecked note; 178 -> none', () => {
     const s = fresh();
     pasteMinimal(s, 'minimal/proposal-things.txt');
     const g = itemIn(s, CC).relation.groups;
-    const four = ['cco:ont00001844', 'cco:ont00001922', 'cco:ont00001978', 'cco:ont00001993'];
+    // v1.1, the CCO 2.2 term list (SDD-operator W-PRO8-Δ4; SDD R-S42): the four Agent candidates, and group (c)'s five.
+    const four = ['cco:ont00001813', 'cco:ont00001925', 'cco:ont00001939', 'cco:ont00001977'];
+    const five = ['bfo:BFO_0000066', 'bfo:BFO_0000124', 'bfo:BFO_0000171', 'bfo:BFO_0000183', 'cco:ont00001857'];
     s.setName(NAME);
     accept3(s);
     const v0 = JSON.parse(text(s.buildSdd().bytes));
@@ -1094,8 +1098,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const r178 = itemIn(s, CC).relation;
     const sorted = (xs) => eq(xs, [...xs].sort());
     return all(expect(M.NO_RELATION_TEXT === 'No relation' && itemIn(s, NAMEK).relation === null, 'No relation / Name'),
-      expect(g.a.length === 12 && g.b.length === 4 && g.c.length === 104 && eq([...g.b].sort(), four) && sorted(g.a) && sorted(g.b) && sorted(g.c), `groups ${g.a.length} ${g.b.length} ${g.c.length}`),
-      expect(eq(M.relationGroupHeadings(g.a.length, g.b.length, g.c.length), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (104)']), 'headings'),
+      expect(g.a.length === 12 && g.b.length === 4 && g.c.length === 5 && eq([...g.b].sort(), four) && eq(g.c, five) && sorted(g.a) && sorted(g.b) && sorted(g.c), `groups ${g.a.length} ${g.b.length} ${g.c.length}`),
+      expect(eq(M.relationGroupHeadings(g.a.length, g.b.length, g.c.length), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (5)']), 'headings'),
       expect(g.a.includes('bfo:BFO_0000178') && !g.all.has('cco:ont00001798') && g.c.includes('bfo:BFO_0000171'), 'membership'),
       expect(v0.mappings.find((m) => m.key === CC).relation === null, 'nothing chosen does not save null'),
       expect(r171.effective === 'bfo:BFO_0000171' && r171.unchecked && fill(M.RELATION_NOTE_TEXT, 'bfo:BFO_0000171', s.terms.label('bfo:BFO_0000171')) === 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.', 'the 171 note'),
@@ -1383,7 +1387,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(!out.bytes && out.rows && out.rows.length === 1 && cli.refusal && eq(out.rows[0], cli.refusal) && cli.refusal.code === 'E-ACC-RANGE' && cli.refusal.key === CC, `${JSON.stringify(out.rows || out.message)} / ${JSON.stringify(cli.refusal)}`));
     });
 
-    test('M6 limit 2 on two replies: Reconsider ot:Person; Dana accepts Department on reply a, Aaron Damiano ot:Person (a process) on reply b; Manager carried -> the CLI\'s one act with each entry\'s report (its row, or its SDD)', () => {
+    test('M6 limit 2 on two replies: Reconsider ot:Person; Dana accepts Department on reply a, Aaron Damiano ot:Person (an organization, v1.1) on reply b; Manager carried -> the CLI\'s one act with each entry\'s report (its row, or its SDD)', () => {
       const { s } = rerun('full/sdd.jsonld', 'synthetic-it-assets.json', ['ot:Person']);
       const a = s.checkPaste(text(W('full/proposal-person-a.txt')));
       s.setName('Dana');

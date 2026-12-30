@@ -144,13 +144,14 @@ witness('W-CS2-Δ3', () => {
 
 // ---------- C-S3 ----------
 const DT = 4805; // Δ_T (v1.0): template v4's size over template v3's, R-S12
+const DC = -1839; // Δ_C (v1.1): the CCO 2.2 CATALOGUE's size over v1.0's (SDD §11, The CCO 2.2 move, item 3)
 const promptDir = (sk, inv, ...extra) => { const d = tmp('prompts'); const r = sdd('prompt', sk, inv, ...extra, '--out-dir', d); return { r, d }; };
 const dataLinesOf = (text) => { const L = text.split('\n'); const b = L.indexOf('-----BEGIN DATA (untrusted)-----'); const e = L.indexOf('-----END DATA-----', b + 1); return L.slice(b + 1, e); };
 witness('W-CS3-N', () => {
   const { r, d } = promptDir(W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'));
   const files = fs.readdirSync(d).sort();
   return all(expect(r.status === 0, `exit ${r.status}`), expect(eq(files, ['prompt-1-of-1.txt', 'prompt-set.jsonld']), files.join()),
-    expect(read(path.join(d, 'prompt-1-of-1.txt')).length === 68376, 'size (63,571 + Δ_T, v1.0)'),
+    expect(read(path.join(d, 'prompt-1-of-1.txt')).length === 68376 + DC && 68376 + DC === 66537, 'size (68,376 + Δ_C = 66,537, v1.1)'),
     expect(same(read(path.join(d, 'prompt-1-of-1.txt')), read(W('minimal/prompt.txt'))), 'prompt bytes differ'),
     expect(same(read(path.join(d, 'prompt-set.jsonld')), read(W('minimal/prompt-set.jsonld'))), 'prompt-set bytes differ'));
 });
@@ -167,18 +168,18 @@ witness('W-CS3-Δ1', () => {
     expect(same(read(path.join(d, 'prompt-1-of-1.txt')), read(W('full/prompt.txt'))), 'bytes differ from full/prompt.txt'));
 });
 witness('W-CS3-Δ2', () => {
-  const { r, d } = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', String(69000 + DT));
+  const { r, d } = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', String(69000 + DT + DC)); // v1.1: 71,966
   const p1 = read(path.join(d, 'prompt-1-of-2.txt')), p2 = read(path.join(d, 'prompt-2-of-2.txt'));
   const l1 = dataLinesOf(p1.toString('utf8')), l2 = dataLinesOf(p2.toString('utf8'));
   let range = true;
-  for (const b of [67136, 67137, 71026, 71027].map((x) => x + DT)) {
+  for (const b of [67136, 67137, 71026, 71027].map((x) => x + DT + DC)) { // v1.1: 70,103 to 73,992
     const x = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', String(b));
     const nb = json(read(path.join(x.d, 'prompt-set.jsonld'))).prompts.length;
-    const want = b >= 67137 + DT && b <= 71026 + DT ? 2 : nb; // outside the stated range: informational only
+    const want = b >= 67137 + DT + DC && b <= 71026 + DT + DC ? 2 : nb; // outside the stated range: informational only
     if (nb !== want) range = `budget ${b}: ${nb} batches`;
   }
   return all(expect(r.status === 0, `exit ${r.status}`), expect(fs.readdirSync(d).length === 3, 'batch count'),
-    expect(p1.length === 68975 + DT && p2.length === 65151 + DT, `sizes ${p1.length} ${p2.length}`),
+    expect(p1.length === 71941 && p2.length === 68117 && 68975 + DT + DC === 71941 && 65151 + DT + DC === 68117, `sizes ${p1.length} ${p2.length}`),
     expect(l1.length === 39 && l2.length === 13, `lines ${l1.length} ${l2.length}`),
     expect(same(p1, read(W('full/prompt-1-of-2.txt'))) && same(p2, read(W('full/prompt-2-of-2.txt'))), 'bytes differ'), range);
 });
@@ -190,11 +191,13 @@ witness('W-CS3-Δ3', () => {
     expect(lines.length === 1 && JSON.parse(lines[0]).key === 'at:Organization/Cost Center', JSON.stringify(lines)));
 });
 witness('W-CS3-Δ4', () => {
-  const { r, d } = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', String(63700 + DT));
+  const { r, d } = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', String(63700 + DT + DC)); // v1.1: 66,666
   const set = json(read(path.join(d, 'prompt-set.jsonld')));
   const wk = set.warnings.map((w) => [w.code, w.key]);
+  const wb = set.warnings.map((w) => [w.bytes, w.budget]); // v1.1: each 1,839 smaller than at v1.0
   return all(expect(r.status === 0, `exit ${r.status}`), expect(set.prompts.length === 10, `batches ${set.prompts.length}`),
-    expect(eq(wk, ['ot:Person', 'ot:Location', 'ot:Hardware', 'ot:Server', 'ot:Software'].map((k) => ['W-PROMPT-OVERSIZE', k])), JSON.stringify(wk)));
+    expect(eq(wk, ['ot:Person', 'ot:Location', 'ot:Hardware', 'ot:Server', 'ot:Software'].map((k) => ['W-PROMPT-OVERSIZE', k])), JSON.stringify(wk)),
+    expect(eq(wb, [67243, 67095, 67423, 67000, 67226].map((n) => [n, 66666])), JSON.stringify(wb)));
 });
 witness('W-CS3-Δ5', () => {
   const { r, d } = promptDir(W('full/skeleton.jsonld'), W('full/inventory.jsonld'), '--budget', '50000');
@@ -668,7 +671,8 @@ witness('C-S6 merge after W-CS7-Δ1 (removed key → retired with its acceptance
 
 // ---------- C-S6 term-list change (SDD-F72) ----------
 const ZERO64 = '0'.repeat(64);
-const TERMS_SHA = 'a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39';
+// The bundled term list's digest, read from the term list itself so that the next re-pin (ADR-013) needs no edit here.
+const TERMS_SHA = JSON.parse(read(path.join(ROOT, 'ontology', 'term-list.json')).toString('utf8')).terms_sha256;
 const zeroTermsSdd = (file = 'minimal/sdd.jsonld') => {
   const text = read(W(file)).toString('utf8');
   if (!text.includes(`"termListSha256": "${TERMS_SHA}"`)) throw new Error('fixture term-list hash not found');
@@ -1201,13 +1205,13 @@ witness('W-CS3-Δ19 (a previous SDD of another contract: E-USAGE, the contract d
   const got = lines.slice(lines.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----') + 1, lines.indexOf('-----END KNOWN THINGS-----')).sort();
   return all(ok, expect(!fs.existsSync(d), 'written'), expect(ctl.status === 0, `control exit ${ctl.status} ${ctl.stderr}`), expect(eq(got, want), `control KNOWN lines ${JSON.stringify(got)}`));
 });
-witness('W-CS3-Δ17 (the catalogue\'s order: 1,291, 130 and 265 lines)', () => {
+witness('W-CS3-Δ17 (the catalogue\'s order; v1.1: 1,282, 154 and 177 lines)', () => {
   const L = read(W('minimal/prompt.txt')).toString('utf8').split('\n');
   const b = L.indexOf('-----BEGIN CATALOGUE-----'), e = L.indexOf('-----END CATALOGUE-----');
   const body = L.slice(b + 1, e), heads = body.map((l, i) => [l, i]).filter(([l]) => l.startsWith('# '));
   const counts = heads.map(([, i], j) => (j + 1 < heads.length ? heads[j + 1][1] : body.length) - i - 1);
   return all(expect(eq(heads.map(([l]) => l), ['# Things in the world (class of a thing, referentClass)', '# Information Content Entity classes (recordClass, iceClass)', '# Object properties (relation)']), JSON.stringify(heads)),
-    expect(eq(counts, [1291, 130, 265]), `counts ${counts}`));
+    expect(eq(counts, [1282, 154, 177]), `counts ${counts}`));
 });
 witness('W-CS3-Δ18 (hostile text in a known thing -> hostile/prompt-known.txt)', () => {
   const { r, d } = promptDir(W('hostile/skeleton.jsonld'), W('hostile/inventory.jsonld'), '--previous', W('hostile/sdd-things.jsonld'));
@@ -1226,9 +1230,9 @@ witness('W-CS3-Δ18 (C-S4 and C-S6 behind it: hostile/check-report-things.jsonld
   const r = accept(W('hostile/skeleton.jsonld'), W('hostile/inventory.jsonld'), DEC(ACCEPT_ALL(W('hostile/skeleton.jsonld'))), [[W('hostile/check-report-things.jsonld'), W('hostile/proposal-things.txt')]]);
   return sddMatches(r, r.stdout, 'hostile/sdd-things.jsonld');
 });
-witness('E-S3 (v1.0: the default-budget full prompt is 75,832 bytes, one batch)', () => {
+witness('E-S3 (v1.1: the default-budget full prompt is 73,993 bytes, 75,832 + Δ_C, one batch)', () => {
   const { r, d } = promptDir(FSK, FINV);
-  return all(expect(r.status === 0, `exit ${r.status}`), expect(read(path.join(d, 'prompt-1-of-1.txt')).length === 75832, `size ${read(path.join(d, 'prompt-1-of-1.txt')).length}`),
+  return all(expect(r.status === 0, `exit ${r.status}`), expect(read(path.join(d, 'prompt-1-of-1.txt')).length === 75832 + DC && 75832 + DC === 73993, `size ${read(path.join(d, 'prompt-1-of-1.txt')).length}`),
     expect(same(read(path.join(d, 'prompt-1-of-1.txt')), read(FPR)), 'bytes differ from full/prompt.txt'));
 });
 
@@ -1241,10 +1245,21 @@ witness('W-CS4-Δ22 (evidence outside the batch)', () => { const p = TP(); p.thi
 witness('W-CS4-Δ23 (about names nothing)', () => { const p = TP(); byKey(p, 'at:Organization/Cost Center').about = 't9'; return one(p, ['E-CHK-ABOUT', 'at:Organization/Cost Center', 'about', 't9', 'R-S37']); });
 witness('W-CS4-Δ24 (referent and referentClass disagree)', () => { const p = TP(); p.things[0].class = 'cco:ont00001262'; return one(p, ['E-CHK-REFERENT-CLASS', 'ot:Organization', 'referentClass', 'cco:ont00001180', 'R-S36']); });
 witness('W-CS4-Δ25 (an unknown referent)', () => { const p = TP(); byKey(p, 'ot:Organization').referent = 't7'; return one(p, ['E-CHK-REFERENT', 'ot:Organization', 'referent', 't7', 'R-S36']); });
+const AGENT_MSG = (rel, label, unstated) => `relation ${rel} (${label}) is admitted with an Agent warning: the term list does not state that ${unstated}. Membership of Agent is not shown by class; decide whether the relation holds for these things.`;
+// W-CS4-Δ15 (v1.1): the full fixture's two W-CHK-RANGE-AGENT, on the CCO 2.2 term list, as [code, key, field, value, rule] and message.
+const PERSON_AGENT = 'cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent)', ORG_AGENT = 'cco:ont00001180 (Organization) is a subclass of cco:ont00001017 (Agent)';
+const DEPT_AGENT = [['W-CHK-RANGE-AGENT', 'at:Person/Department', 'relation', 'cco:ont00001939', 'R-S8'], AGENT_MSG('cco:ont00001939', 'is affiliated with', `${PERSON_AGENT}, nor that ${ORG_AGENT}`)];
+const OWNER_AGENT = [['W-CHK-RANGE-AGENT', 'at:Hardware/Owner', 'relation', 'cco:ont00001925', 'R-S8'], AGENT_MSG('cco:ont00001925', 'is used by', PERSON_AGENT)];
+/** The warnings at index i, exactly the expected [entry, message] pairs. */
+const agentWarnings = (v, i, ...want) => all(...want.map(([entry, message], j) => all(
+  expect(eq(entryOf(v, i + j, 'warnings'), entry), JSON.stringify(v.warnings[i + j])),
+  expect((v.warnings[i + j] || {}).message === message, JSON.stringify(v.warnings[i + j])))));
 witness('W-CS4-Δ26 (one thing, two referents)', () => {
   const { r, v } = check(FSK, FPR, W('full/proposal-shared-referent.txt'));
   return all(expect(r.status === 1, `exit ${r.status}`), expect(eq(v.errors.map((e) => [e.code, e.key, e.field, e.value]), [['E-CHK-REFERENT', 'ot:Laptop', 'referent', 't4']]), JSON.stringify(codes(v.errors))),
-    expect(eq(codes(v.warnings), [['W-CHK-THING-ICE', 't9']]), JSON.stringify(codes(v.warnings))));
+    // v1.1: warnings as W-CS4-Δ15's three, its two W-CHK-RANGE-AGENT included.
+    expect(eq(codes(v.warnings), [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Person/Department'], ['W-CHK-RANGE-AGENT', 'at:Hardware/Owner']]), JSON.stringify(codes(v.warnings))),
+    agentWarnings(v, 1, DEPT_AGENT, OWNER_AGENT));
 });
 witness('W-CS4-Δ27 (the model gives an attribute relation)', () => { const p = TP(); byKey(p, 'at:Organization/Cost Center').relation = 'bfo:BFO_0000178'; return one(p, ['E-CHK-HUMAN-FIELD', 'at:Organization/Cost Center', 'relation', null, 'R-S10']); });
 witness('W-CS4-Δ28 (a role without a thing)', () => { const p = TP(); byKey(p, 'at:Organization/Name').about = 'record'; return one(p, ['E-CHK-ROLE', 'at:Organization/Name', 'role', 'designates', 'R-S37']); });
@@ -1258,25 +1273,28 @@ witness('W-CS4-Δ31 (a thing\'s class of the wrong kind)', () => {
   const { v } = check(MSK, MPR, p);
   return all(one(p, ['E-CHK-KIND', 't2', 'class', 'cco:ont00001808', 'R-S7']), expect(v.errors[0].message === 'class cco:ont00001808 is not a permitted class term.', v.errors[0].message));
 });
-const AGENT_MSG = (rel, label, unstated) => `relation ${rel} (${label}) is admitted with an Agent warning: the term list does not state that ${unstated}. Membership of Agent is not shown by class; decide whether the relation holds for these things.`;
 witness('W-CS4-Δ32 (Agent, the reverse case) -> full/check-report-agent.jsonld', () => {
   const ok = issued(FSK, 'full/prompt.txt', 'full/proposal-agent.txt', 'full/check-report-agent.jsonld');
   const v = json(read(W('full/check-report-agent.jsonld')));
-  return all(ok, expect(eq(codes(v.warnings), [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager']]), JSON.stringify(codes(v.warnings))),
-    expect(v.warnings[1].message === AGENT_MSG('cco:ont00001798', 'is supervised by', 'cco:ont00001017 (Agent) is a subclass of cco:ont00001262 (Person)'), v.warnings[1].message));
+  // v1.1: W-CHK-RANGE-AGENT on Department (is affiliated with: its range side fails for Organization), then Manager's, unchanged.
+  return all(ok, expect(eq(codes(v.warnings), [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Person/Department'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager']]), JSON.stringify(codes(v.warnings))),
+    agentWarnings(v, 1, [DEPT_AGENT[0], AGENT_MSG('cco:ont00001939', 'is affiliated with', ORG_AGENT)],
+      [['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'relation', 'cco:ont00001798', 'R-S8'], AGENT_MSG('cco:ont00001798', 'is supervised by', 'cco:ont00001017 (Agent) is a subclass of cco:ont00001262 (Person)')]));
 });
 const FV = () => fenced('full/proposal-valid.txt');
-witness('W-CS4-Δ33 (Agent, the forward case)', () => {
-  const p = FV(); byKey(p, 'at:Person/Department').relation = 'cco:ont00001978';
+// v1.1, restated on the registrar's answer to Q-CCO-1 (option B, 2026-12-30): made with cco:ont00001813 (uses), since
+// CCO 2.2 gives receives (cco:ont00001978) a range that Organization fails by an error.
+witness('W-CS4-Δ33 (Agent, the forward case; v1.1: with uses)', () => {
+  const p = FV(); byKey(p, 'at:Person/Department').relation = 'cco:ont00001813';
   const { r, v } = check(FSK, FPR, p);
-  return all(exact(r, v, 0, [], [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Person/Department']]),
-    expect(eq(entryOf(v, 1, 'warnings'), ['W-CHK-RANGE-AGENT', 'at:Person/Department', 'relation', 'cco:ont00001978', 'R-S8']), JSON.stringify(v.warnings[1])),
-    expect(v.warnings[1].message === AGENT_MSG('cco:ont00001978', 'receives', 'cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent)'), v.warnings[1].message));
+  return all(exact(r, v, 0, [], [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Person/Department'], ['W-CHK-RANGE-AGENT', 'at:Hardware/Owner']]),
+    agentWarnings(v, 1, [['W-CHK-RANGE-AGENT', 'at:Person/Department', 'relation', 'cco:ont00001813', 'R-S8'], AGENT_MSG('cco:ont00001813', 'uses', PERSON_AGENT)], OWNER_AGENT));
 });
 witness('W-CS4-Δ34 (Agent and another failure: E-CHK-RANGE)', () => {
   const p = FV(); byKey(p, 'at:Person/Department').relation = 'cco:ont00001984';
   const { r, v } = check(FSK, FPR, p);
-  return exact(r, v, 1, [['E-CHK-RANGE', 'at:Person/Department']], [['W-CHK-THING-ICE', 't9']]);
+  // v1.1: the same error; then W-CHK-RANGE-AGENT on Owner with W-CS4-Δ15's message.
+  return all(exact(r, v, 1, [['E-CHK-RANGE', 'at:Person/Department']], [['W-CHK-THING-ICE', 't9'], ['W-CHK-RANGE-AGENT', 'at:Hardware/Owner']]), agentWarnings(v, 1, OWNER_AGENT));
 });
 witness('W-CS4-Δ35 (a type\'s known referent) -> full/prompt-server.txt, full/check-report-server-known.jsonld', () => {
   const { r, d } = promptDir(FSK, FINV, '--keys', put('keys.json', JSON.stringify(['ot:Server'])), '--previous', W('full/sdd.jsonld'));
@@ -1774,13 +1792,33 @@ witness('W-CS6-Δ69 (a) (both sides fail by an error: the domain is named): full
   const c = json(read(PERSON_SIDES[0]));
   const ws = c.warnings.map((w) => [w.code, w.key, w.value]);
   return all(expect(c.status === 'validated' && c.errors.length === 0 && c.previousSddSha256 === sha(FPREV), 'report status or binding'),
-    expect(eq(ws, [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'bfo:BFO_0000063'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'cco:ont00001993'], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001984']]), JSON.stringify(ws)),
-    expect(c.warnings[1].message === 'relation cco:ont00001993 (sends) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.', c.warnings[1].message),
+    // v1.1 (Q-CCO-2, option B): the paste gives Manager cco:ont00001813 (uses), since CCO 2.2 gives sends a range.
+    expect(eq(ws, [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'bfo:BFO_0000063'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'cco:ont00001813'], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001984']]), JSON.stringify(ws)),
+    expect(c.warnings[1].message === 'relation cco:ont00001813 (uses) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.', c.warnings[1].message),
     rangeRefusal(sidesAct(PERSON_SIDES, 'at:Person/Department'), 'at:Person/Department', sideMsg('domain', 'bfo:BFO_0000063', 'precedes', 'ot:Person', 'cco:ont00001262', 'Person')),
     rejectControl(PERSON_SIDES, 'at:Person/Department'));
 });
-witness('W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person a process -> E-ACC-RANGE on the carried at:Person/Manager, the domain named; control', () => {
+// v1.1 (Q-CCO-3, option B): replies a and b read ot:Person as cco:ont00001180 (Organization) and Manager as
+// cco:ont00001794 (has subsidiary), each with the rationales the spec states.
+const PERSON_REPLY = (x) => ({
+  person: `Reply ${x} (a test of a wrong reading): the Person type classified as an organization.`,
+  manager: `Reply ${x} (a test of a wrong reading): Manager mapped as has subsidiary.` });
+const personReplyAsStated = (pr, x) => {
+  const t = pr[1].slice(W('').length + 1).split(path.sep).join('/');
+  const p = fenced(t), c = json(read(pr[0])), want = PERSON_REPLY(x);
+  const t1 = p.things.find((th) => th.id === p.mappings.find((m) => m.key === 'ot:Person').referent);
+  const pm = p.mappings.find((m) => m.key === 'ot:Person'), mm = p.mappings.find((m) => m.key === 'at:Person/Manager');
+  return all(expect(t1 && t1.class === 'cco:ont00001180' && t1.rationale === want.person, `${t}: t1 ${JSON.stringify(t1)}`),
+    expect(pm.referentClass === 'cco:ont00001180' && pm.rationale === want.person, `${t}: ot:Person ${JSON.stringify(pm)}`),
+    expect(mm.relation === 'cco:ont00001794' && mm.rationale === want.manager, `${t}: Manager ${JSON.stringify(mm)}`),
+    // v1.0's W-CHK-GENERIC on t1 is gone, Organization being no top-level class (R-S5).
+    expect(c.status === 'validated' && c.errors.length === 0 && eq(c.warnings.map((w) => [w.code, w.key, w.value]),
+      [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'cco:ont00001939'], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001925']]), `${pr[0]}: ${c.status} ${JSON.stringify(c.warnings.map((w) => [w.code, w.key, w.value]))}`));
+};
+witness('W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person an organization (v1.1) -> E-ACC-RANGE on the carried at:Person/Manager, the domain named; control', () => {
   const B = pair('full', 'person-b');
+  const stated = all(personReplyAsStated(pair('full', 'person-a'), 'a'), personReplyAsStated(B, 'b'));
+  if (stated !== true) return stated;
   const out = tmp('never.jsonld');
   const r = accept(FSK, FINV, DEC([{ key: 'ot:Person', decision: 'accept' }]), [B], '--previous', FPREV, '--out', out);
   const ctl = accept(FSK, FINV, DEC([{ key: 'ot:Person', decision: 'accept' }, { key: 'at:Person/Manager', decision: 'accept' }]), [B], '--previous', FPREV);
@@ -1790,10 +1828,10 @@ witness('W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person 
   const person = vm.get('ot:Person'), manager = vm.get('at:Person/Manager'), thing = v.things.find((x) => x.key === 'ot:Person');
   const fresh = (x) => x.acceptance.by === 'Aaron Damiano' && x.acceptance.at !== WITNESS_AT && eq(x.provenance, pv);
   return all(refusedKey(r, 'E-ACC-RANGE', 'at:Person/Manager', out),
-    messageIs(r, sideMsg('domain', 'cco:ont00001798', 'is supervised by', 'ot:Person', 'bfo:BFO_0000015', 'process')),
-    expect(person.referentClass === 'bfo:BFO_0000015' && fresh(person), `control: ot:Person ${JSON.stringify(person)}`),
-    expect(manager.relation === 'bfo:BFO_0000063' && fresh(manager), `control: Manager ${JSON.stringify(manager)}`),
-    expect(thing && thing.class === 'bfo:BFO_0000015' && eq(thing.provenance, pv) && fresh(thing), `control: the thing ot:Person ${JSON.stringify(thing)}`),
+    messageIs(r, sideMsg('domain', 'cco:ont00001798', 'is supervised by', 'ot:Person', 'cco:ont00001180', 'Organization')),
+    expect(person.referentClass === 'cco:ont00001180' && person.rationale === PERSON_REPLY('b').person && fresh(person), `control: ot:Person ${JSON.stringify(person)}`),
+    expect(manager.relation === 'cco:ont00001794' && manager.rationale === PERSON_REPLY('b').manager && fresh(manager), `control: Manager ${JSON.stringify(manager)}`),
+    expect(thing && thing.class === 'cco:ont00001180' && thing.rationale === PERSON_REPLY('b').person && eq(thing.provenance, pv) && fresh(thing), `control: the thing ot:Person ${JSON.stringify(thing)}`),
     expect(prev.mappings.filter((m) => !['ot:Person', 'at:Person/Manager'].includes(m.key)).every((m) => eq(vm.get(m.key), m)) && v.mappings.length === prev.mappings.length, 'control: another mapping changed'),
     expect(eq(v.things.filter((x) => x.key !== 'ot:Person'), prev.things.filter((x) => x.key !== 'ot:Person')), 'control: another thing changed'),
     expect(eq(v.open, []), `control: open ${JSON.stringify(v.open)}`));
@@ -1823,12 +1861,12 @@ witness('W-CS6-Δ72 (Agent cases on the domain side, an error on the range side:
 witness('W-CS6-Δ73 (an error on the domain side, Agent cases on the range side: the domain is named): Blade Server -> E-ACC-RANGE; reject control', () => all(
   rangeRefusal(sidesAct(SERVER_SIDES, 'ct:ot:Blade Server'), 'ct:ot:Blade Server', sideMsg('domain', 'cco:ont00001866', 'is interest of', 'ot:Blade Server', 'cco:ont00000420', 'Computer')),
   rejectControl(SERVER_SIDES, 'ct:ot:Blade Server')));
-witness('W-CS6-Δ74 (Agent cases only: no refusal): Manager accepted with cco:ont00001993; everything else byte-identical', () => {
+witness('W-CS6-Δ74 (Agent cases only: no refusal): Manager accepted with cco:ont00001813 (v1.1); everything else byte-identical', () => {
   const r = accept(FSK, FINV, DEC([{ key: 'at:Person/Manager', decision: 'accept' }]), [PERSON_SIDES], '--previous', FPREV);
   if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
   const v = json(r.stdout), prev = json(read(FPREV));
   const m = byKeyOf(v).get('at:Person/Manager'), pm = byKeyOf(prev).get('at:Person/Manager');
-  const want = { ...pm, relation: 'cco:ont00001993', rationale: m.rationale, provenance: provenanceOf(PERSON_SIDES), acceptance: { decision: 'accepted', by: 'Aaron Damiano', at: m.acceptance.at } };
+  const want = { ...pm, relation: 'cco:ont00001813', rationale: m.rationale, provenance: provenanceOf(PERSON_SIDES), acceptance: { decision: 'accepted', by: 'Aaron Damiano', at: m.acceptance.at } };
   return all(expect(eq(m, want) && m.acceptance.at !== WITNESS_AT, `Manager ${JSON.stringify(m)}`),
     expect(eq(v.mappings.filter((x) => x.key !== 'at:Person/Manager'), prev.mappings.filter((x) => x.key !== 'at:Person/Manager')), 'another mapping changed'),
     expect(eq(v.things, prev.things) && eq(v.open, prev.open) && eq(v.retired, prev.retired) && eq(v.retiredThings, prev.retiredThings), 'things, open or retired changed'));
@@ -2314,7 +2352,7 @@ witness('W-CS6-Δ101 (the tie between covering reports of one round: the first s
       pendingOr(file, () => sddExact(r, file)));
   };
   const ra = reply(PA).things.find((t) => t.id === reply(PA).mappings.find((x) => x.key === PERSON).referent);
-  return all(expect(ra.rationale === 'Reply a: Person read as a process.', `reply a's referent ${JSON.stringify(ra)}`),
+  return all(expect(ra.rationale === PERSON_REPLY('a').person, `reply a's referent ${JSON.stringify(ra)}`),
     shape(a, PA, 'full/sdd-person-tie-a.jsonld'), shape(b, PB, 'full/sdd-person-tie-b.jsonld'), sddExact(c, 'full/sdd-person-two-replies.jsonld'));
 });
 witness('W-CS6-Δ102 (a malformed nullEquivalents: E-USAGE before the binding and coverage, the first faulty member in key order; controls)', () => {
