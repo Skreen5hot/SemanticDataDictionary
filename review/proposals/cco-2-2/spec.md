@@ -230,8 +230,8 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
 
 ## 7. Open questions for the architect
 
-**Q-CCO-1 to Q-CCO-4 were answered by the registrar on 2026-12-30** and are written into the specification; Q-CCO-5
-to Q-CCO-8 are open, and no answer to them is assumed.
+**Q-CCO-1 to Q-CCO-4 and Q-CCO-7 were answered by the registrar on 2026-12-30** and are written into the
+specification; Q-CCO-5, Q-CCO-6 and Q-CCO-8 are open, and no answer to them is assumed.
 
 - **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *Answered 2026-12-30 by the registrar: option B
   (restate with *uses*).* *receives* now names a range that Organization
@@ -272,7 +272,8 @@ to Q-CCO-8 are open, and no answer to them is assumed.
   Its header says the build derives its lists from the term list. Who regenerates it (the builder, as at M1), whether
   it is regenerated in place (as ADR-009 did for `sdd-v2.shacl.ttl`) and whether its v1.0 bytes are kept (ADR-009
   kept none) are open.
-- **Q-CCO-7. W-CS7-Δ28.** Keep the new witness? Add its C-S6 counterpart (`--previous` on a v1.0 SDD carries no
+- **Q-CCO-7. W-CS7-Δ28.** *Answered 2026-12-30 by the registrar: keep W-CS7-Δ28, and add no C-S6 counterpart.* Keep the
+  new witness? Add its C-S6 counterpart (`--previous` on a v1.0 SDD carries no
   mapping and no thing, R-S17, R-S40)? It was not specified here, because its expected SDD needs choices about the
   decisions that the specification does not make.
 - **Q-CCO-8. The later re-pin.** When Ontology-Template releases its CCO 2.2 registers and they equal these byte for
