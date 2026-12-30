@@ -260,6 +260,13 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
   `Every mapping is carried. …` stays the text when the term list is the same, and a version-3 SDD keeps its own
   text. SDD-operator CV-O4 and RV-O1 state it, §15 item (7) names it, and W-PRJ-Δ22 gains the step: **New SDD from
   this** on the v3.0 SDD → a draft with exactly this text, its three items open and none carried.
+  *The judge's Q-J22-1, answered (a clarification of the wording, 2026-12-30, at the orchestrator's direction):* CV-O4
+  said the v3.0 view shows no "item with who decided it", and the judge could not tell whether that barred the SDD's
+  own acceptance records. It does not. It follows from ARCH-2026-12-30-011's "this shows what it records": an SDD
+  records each mapping's acceptance (`by`, `at`), so the view shows the SDD's mappings with their acceptance, as
+  every record-only view does. What it bars are the review's details: prompts, replies as pasted, check reports,
+  and the review's items as the work file would rebuild them, with their acts. CV-O4 and W-PRJ-Δ22 now say so; no
+  rule changes.
 - *Also on REV-2026-12-30-005:* SDD's status entry and §11 item 3 now say that no R-S8 finding disappears, and name
   the one finding that does: W-CHK-GENERIC on `t1` in `full/check-report-person-a.jsonld` and `-b.jsonld`.
 
