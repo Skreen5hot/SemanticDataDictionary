@@ -181,7 +181,10 @@ Beyond rule C's translation of `skeletonSha256`, the generator writes these inpu
 
 The outputs that follow from them, all already in the 230: `full/check-report-person-sides.jsonld`,
 `full/check-report-person-a.jsonld`, `full/check-report-person-b.jsonld`, `full/sdd-person-two-replies.jsonld`,
-`full/sdd-person-tie-a.jsonld` and `full/sdd-person-tie-b.jsonld`. No other file embeds their digests.
+`full/sdd-person-tie-a.jsonld` and `full/sdd-person-tie-b.jsonld`. No other file embeds their digests, but one is built
+from reply b's bytes: reply K, `full/proposal-person-known.txt` (SDD-operator W-PRO8-Δ21). Its construction in SDD §11
+named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and so made its bytes are v1.0's but for
+`skeletonSha256`, as the generator issued it.
 
 ## 6. What changed in the specification, and why
 
@@ -216,6 +219,14 @@ The outputs that follow from them, all already in the 230: `full/check-report-pe
   gains W-CS6-Δ69 on `full/check-report-person-a.jsonld` and `full/proposal-person-a.txt`, SDD §11 on
   `full/proposal-person-sides.txt`, and SDD-operator §15 on `full/sdd-person-two-replies.jsonld`. R-S42, V-S10,
   W-PRO8-Δ4 and the CATALOGUE do not change with the answers: they depend on the term list, not on the witnesses.
+
+- *Third commit, on the registrar's ruling and the generator's findings (2026-12-30):* SDD-operator E-O3 is ≤ 4 MB
+  (the ruling: the page carries CCO 2.0's term list for the pinned v2.0.0 and v2.0.0-rc.2 engines beside CCO 2.2's;
+  `dist/index.html` 2,652,296 bytes on `main`, 3,421,734 with the move, against 3,145,728); W-PRO6-Δ1's budget is
+  71,966, as SDD W-CS3-Δ2's (v1.1); W-PRJ-Δ7 notes that the `full/` replies are now v1.1 re-issues; reply K's
+  construction is stated by member; SDD-operator's status entry follows. No other SDD-operator witness cites an SDD
+  budget, size or digest that v1.1 restated: W-PRO6-N, W-PRO6-Δ2 and W-PRO6-Δ3 cite files only, by bytes or lines,
+  and every 8-hex prefix in SDD-operator names a current file.
 
 ## 7. Open questions for the architect
 
