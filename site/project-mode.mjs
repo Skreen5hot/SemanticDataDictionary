@@ -43,7 +43,7 @@ import { createSession as createSessionV200 } from '../vendor/sdd-v2.0.0/site/se
 import { actsFromWork, RELAY_MATERIAL_FORMAT, NAME_FIRST_TEXT } from './session.mjs';
 
 export const TOOL = 'sdd';
-export const TOOL_VERSION = '3.0.0'; // SDD-operator W-PRJ-N (v1.0; 2.0.0 from N-4, 1.2.0 before)
+export const TOOL_VERSION = '3.1.0'; // SDD-operator W-PRJ-N (v1.1, the CCO 2.2 move; 3.0.0 at v1.0, 2.0.0 from N-4, 1.2.0 before)
 /** The source/ kind of each input format SDD reads (R-S25; EPS's answer to SDD OS-10). */
 export const SOURCE_KINDS = { schema: 'schema', nsc: 'nsc' };
 export const WORK_FORMAT = 'sdd-work/4'; // prop-008 (v1.0): SDD version 4, things and the acts on them

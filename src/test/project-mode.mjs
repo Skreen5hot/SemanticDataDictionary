@@ -100,8 +100,8 @@ await test('M3-2: the first SDD from a schema in source/ is committed with the �
   return all(
     expect(eq(c.map((x) => x.path), [added.path]), `candidates ${JSON.stringify(c)}`),
     expect(sameBytes(bytes, SDD_WITNESS), 'the SDD is not minimal/sdd.jsonld byte for byte (format unchanged, §2)'),
-    // SDD-operator W-PRJ-N (v1.0): tool `sdd` 3.0.0 (2.0.0 from N-4, 1.2.0 before).
-    expect(TOOL_VERSION === '3.0.0' && rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.0.0' }), `record ${JSON.stringify(rec)}`),
+    // SDD-operator W-PRJ-N (v1.1): tool `sdd` 3.1.0 (3.0.0 at v1.0, 2.0.0 from N-4, 1.2.0 before).
+    expect(TOOL_VERSION === '3.1.0' && rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.1.0' }), `record ${JSON.stringify(rec)}`),
     expect(eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: added.path, sha256: added.sha256 }]), `inputs ${JSON.stringify(rec.inputs)}`),
     expect(JSON.parse(Buffer.from(bytes).toString()).source.sha256 === rec.inputs[0].sha256, 'SDD source.sha256 ≠ the structure input (§2 cross-check)'),
     expect(r.stages.sdd.status === 'ok' && r.stages.sdd.heads.length === 1, `sdd stage ${JSON.stringify(r.stages.sdd)}`),
@@ -813,7 +813,7 @@ await test('W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (
   return all(
     expect(bulk.ok && bulk.keys.length === 5, `bulk ${JSON.stringify(bulk)}`),
     expect(sameBytes(bytes, NSC_SDD), 'the SDD is not nsc/sdd.jsonld byte for byte'),
-    expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.0.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
+    expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '3.1.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
     expect(e1.name === CONTRACT_ID && target1 === e1.schema.path, `before v2: name ${e1.name}, target ${target1}`),
     expect(e2.schema?.path === v1.path && e2.schema?.newest === v2.path && p.rerunTarget(e2) === v2.path, `after v2 ${JSON.stringify(e2.schema)}`),
     expect(d.doc.basis.structure.path === v2.path && d.doc.basis.previous.path === out.sdd.path, `draft basis ${JSON.stringify(d.doc.basis)}`),
@@ -899,8 +899,8 @@ await test('W-PRJ-Δ7 (AC5): the frozen rc.2 project: every committed review reb
     expect(problems.length === 0, problems.join('; ')),
     expect(eq(Object.keys(counts).sort(), Object.keys(RC2.draftCounts).sort()) && Object.entries(RC2.draftCounts).every(([k, v]) => eq(counts[k], v)), `drafts ${JSON.stringify(counts)}`),
     // v1.0 (CV-O4): a sdd-work/2 draft is listed with its counts but is not continued; it was started by tool 2.0.0, which
-    // D5 reports now that the tool is 3.0.0 (until rc.3 both were 2.0.0 and the drafts were resumable).
-    expect(drafts.every((d) => d.error === null && d.resumable === false && d.findings.some((f) => f.code === 'D5-TOOL-CHANGED' && f.was.version === '2.0.0' && f.now.version === '3.0.0')), `draft findings ${JSON.stringify(drafts.map((d) => [d.error, d.resumable, d.findings]))}`),
+    // D5 reports now that the tool is 3.1.0 (3.0.0 at v1.0; until rc.3 both were 2.0.0 and the drafts were resumable).
+    expect(drafts.every((d) => d.error === null && d.resumable === false && d.findings.some((f) => f.code === 'D5-TOOL-CHANGED' && f.was.version === '2.0.0' && f.now.version === '3.1.0')), `draft findings ${JSON.stringify(drafts.map((d) => [d.error, d.resumable, d.findings]))}`),
     expect(sdds.length === 3, `sdds ${sdds.length}`),
     expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'),
   );
