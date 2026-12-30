@@ -1563,12 +1563,9 @@ const FROZEN_V300 = join(ROOT, 'src/test/fixtures/v300-build-project.json');
 const V30_NOTICE = 'This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0\'s page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.';
 const MISMATCH_TEXT = 'Review details were found, but they don\'t rebuild this SDD.';
 const OTHER_TERMS = 'This SDD was made with an earlier release of SDD on another term list, so no mapping is carried: every mapping is open and is decided again. Build prompt makes the prompt for them.';
-// Q-J22-1 (the judge's question for the spec delegate, 2026-12-30): CV-O4 v1.1 says the view "shows what the SDD records
-// (the cards and index below)" and "shows no prompt, reply as pasted, check report or item with who decided it", while the
-// view of what an SDD records lists its mappings as items (UI-CONTRACT "No review"), each with the acceptance the SDD
-// records. Whether that sentence excludes those record items, or only the review's own items, is not decided here: when
-// the page shows any item reading `Accepted by …`/`Rejected by …` in this view, the point is recorded as pending, apart.
-let d22Decided = null;
+// Q-J22-1 (the judge's question, answered by the spec delegate at 2ea654a): the v3.0 view shows the SDD's own records as
+// every view of what an SDD records does (W-PRJ-Δ20), its mappings as items, each with the SDD's own acceptance
+// (`Accepted by {by}` and its `acceptance.at`); it bars the review's items as the work file would rebuild them, with acts.
 if (!existsSync(FROZEN_V300)) skipRec('W-PRJ-Δ22 (v1.1): a review committed with v3.0.0', 'src/test/fixtures/v300-build-project.json is not in this tree');
 else await scene('W-PRJ-Δ22 (v1.1, ARCH-2026-12-30-011; CV-O4, RV-O1, SDD R-S17): the frozen v3.0.0 project: its committed review is not rebuilt; the SDD shows what it records with the v3.0 notice, no review details, no Export or Remove review details, New SDD from this enabled; opening writes nothing; New SDD from this → a draft with the other-term-list text, all three items open and undecided, none carried; the SDD and the work file unchanged; requests []', async () => {
   const frozen = JSON.parse(readFileSync(FROZEN_V300, 'utf8'));
@@ -1592,11 +1589,14 @@ else await scene('W-PRJ-Δ22 (v1.1, ARCH-2026-12-30-011; CV-O4, RV-O1, SDD R-S17
         prompts: document.querySelectorAll('[data-testid="review-prompts"] details, [data-testid="review-prompts"]').length,
         replies: document.querySelectorAll('[data-testid="review-replies"] details, [data-testid="review-replies"]').length,
         reportRows: [...document.querySelectorAll('main [data-testid="problem-row"]')].filter(vis).length,
-        decided: [...document.querySelectorAll('main [data-testid="item"]')].filter(vis).map((e) => norm(e.querySelector('[data-testid="decision"]')?.textContent)).filter((d) => /\b(Accepted|Rejected) by\b/.test(d)),
+        items: [...document.querySelectorAll('main [data-testid="item"]')].filter(vis).map((e) => ({ key: e.dataset.key, dec: norm(e.querySelector('[data-testid="decision"]')?.textContent), buttons: e.querySelectorAll('button').length })),
         saved: document.querySelectorAll('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length,
         body: document.body.innerText };
     });
-    d22Decided = v.decided;
+    const recs = new Map((JSON.parse(b64text(frozen.files[sddPath])).mappings || []).map((m) => [m.key, m.acceptance]));
+    const recItems = allF(eq(v.items.map((x) => x.key).sort(), [...KEYS].sort(), 'the SDD\'s own records: its three mappings as items'),
+      ...v.items.map((x) => { const a = recs.get(x.key); return a && x.dec.startsWith(`Accepted by ${a.by}`) && x.dec.includes(a.at) && a.by === BY ? true : `${x.key}: reads ${JSON.stringify(x.dec)}, want the SDD's own acceptance, Accepted by ${BY} and ${a?.at}`; }),
+      eq(v.items.filter((x) => x.buttons).map((x) => x.key), [], 'items with acts (buttons): the review\'s items as the work file would rebuild them'));
     const more = s.p.getByRole('main').getByRole('button', { name: 'More actions' }); let menu = [];
     if (await more.count()) { await more.click(); await s.settle(); menu = await s.p.getByRole('menuitem').allInnerTexts(); await s.p.keyboard.press('Escape'); await s.settle(); }
     const nf = s.p.getByRole('main').getByTestId('new-from'); const nfState = (await nf.count()) ? [true, await nf.isEnabled()] : [false, false];
@@ -1604,7 +1604,7 @@ else await scene('W-PRJ-Δ22 (v1.1, ARCH-2026-12-30-011; CV-O4, RV-O1, SDD R-S17
     const view = allF(eq(/^SDD · /.test(v.title), true, `the SDD opens (${v.title})`), eq(v.only, [V30_NOTICE], 'where the mismatch text would stand (sdd-only): the v3.0 notice'),
       v.body.includes(MISMATCH_TEXT) ? 'the page shows "Review details were found, but they don\'t rebuild this SDD."' : true,
       eq([v.review, v.prompts, v.replies, v.reportRows], [0, 0, 0, 0], 'review, review-prompts, review-replies and check-report rows shown'),
-      v.saved ? true : 'the view shows no saved-cards (what the SDD records, in cards)',
+      v.saved ? true : 'the view shows no saved-cards (what the SDD records, in cards)', recItems,
       eq(menu.filter((x) => /Export review details|Remove review details/.test(x)), [], `the SDD's ⋯ menu (${JSON.stringify(menu)})`),
       eq(nfState, [true, true], 'New SDD from this: present and enabled'),
       eq(after, before, 'opening the project and the SDD changed a file (sha256, size or time)'), eq(req0, [], 'requests after load'));
@@ -1642,8 +1642,6 @@ else await scene('W-PRJ-Δ22 (v1.1, ARCH-2026-12-30-011; CV-O4, RV-O1, SDD R-S17
     return allF(view, draft);
   } finally { await c.close(); }
 });
-
-if (d22Decided?.length) skipRec('W-PRJ-Δ22: the v3.0 view shows no item with who decided it (Q-J22-1, pending the spec delegate)', `the view lists ${d22Decided.length} item(s) with the acceptance the SDD records: ${JSON.stringify(d22Decided)}`);
 
 await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close(); if (oldBase) oldBase.srv.close();
 const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
