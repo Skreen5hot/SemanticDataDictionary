@@ -169,10 +169,13 @@ Beyond rule C's translation of `skeletonSha256`, the generator writes these inpu
 - `full/proposal-person-sides.txt` (Q-CCO-2): `at:Person/Manager`'s `relation` `cco:ont00001813`; every other member
   as in v1.0 (W-CS6-Δ69 (a), v1.1).
 - `full/proposal-person-a.txt` and `full/proposal-person-b.txt` (Q-CCO-3): t1's `class` and `ot:Person`'s
-  `referentClass` `cco:ont00001180`; both rationales `Reply a: Person read as an organization.` (`Reply b: …`);
+  `referentClass` `cco:ont00001180`; both rationales
+  `Reply a (a test of a wrong reading): the Person type classified as an organization.`
+  (in reply b, `Reply b (a test of a wrong reading): the Person type classified as an organization.`);
   `at:Person/Manager`'s `relation` `cco:ont00001794` with rationale
-  `Reply a: an organization has its manager as a subsidiary.` (`Reply b: …`); every other member and the layout as in
-  v1.0 (W-CS6-Δ69 (b), v1.1).
+  `Reply a (a test of a wrong reading): Manager mapped as has subsidiary.`
+  (in reply b, `Reply b (a test of a wrong reading): Manager mapped as has subsidiary.`); every other member and the layout as in v1.0 (W-CS6-Δ69 (b), v1.1). The registrar set
+  this wording on 2026-12-30.
 - W-CS4-Δ33 (Q-CCO-1) has no file: its input is `full/proposal-valid.txt` with `at:Person/Department`'s `relation`
   `cco:ont00001813`, made in the test.
 
@@ -247,6 +250,8 @@ to Q-CCO-8 are open, and no answer to them is assumed.
   class; W-PRO1-Δ14's premise holds (Person's carried class fails *has subsidiary*, an organization passes it).
   (C) Keep the replies and have the acts also reject Department and Owner (as W-CS6-Δ18 does), which changes what
   those SDDs hold.
+  *Wording set by the registrar on 2026-12-30:* the replies' rationales say that each is a test of a wrong reading
+  (§5a gives the exact strings); the option stays B.
 - **Q-CCO-4. The folder for v1.0's bytes.** *Answered 2026-12-30 by the registrar: `fixtures/witnesses/superseded/v10/`.* Proposed `fixtures/witnesses/superseded/v10/` (spec v1.0; `v1/` already
   holds v0.1's). Alternatives: `v1.0/`, `v1-0/`. Only paths change.
 - **Q-CCO-5. Versions.** The specification is marked v1.1 (formats unchanged; an environment change, as v0.6 was for
