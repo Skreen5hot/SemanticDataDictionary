@@ -105,7 +105,8 @@ The two new messages used most are, exactly (with a third, on *uses*, below the 
 The third message, on *uses* (W-CS4-Δ33, and `at:Person/Manager` in `full/check-report-person-sides.jsonld`):
 `relation cco:ont00001813 (uses) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.`
 
-**No finding disappears.** No current witness names one of the seven relations that lose a named side; every
+**No R-S8 finding disappears.** *(Corrected 2026-12-30 on Codex's REV-2026-12-30-005:* one other finding does: W-CHK-GENERIC
+on `t1` in `full/check-report-person-a.jsonld` and `-b.jsonld`, by Q-CCO-3's restated replies.*)* No current witness names one of the seven relations that lose a named side; every
 changed result is a new warning or a new error.
 
 **Checked and unchanged** (outcome; bytes change by rule C): every other C-S4 report (42 of 52; replies a and b, restated under Q-CCO-3, change as well, losing W-CHK-GENERIC); every other SDD
@@ -237,6 +238,24 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
   with no name from an earlier page can never reach a save (the judge confirmed it on page 96c1b02e with v1.0's
   paste). The scene's text is kept, marked retired, in SDD-operator; W-PRO1-Δ28 and W-PRO1-Δ29 cover the no-name rule
   on the current page. Its "Cited by" entries stay, since the citation rule still reads its kept text.
+- *On the registrar's ruling ARCH-2026-12-30-011 (2026-12-30), on Codex's REV-2026-12-30-005:* a review committed under v3.0 is
+  not rebuilt. SDD-operator CV-O4 states the rule, its detection, the notice, what a rebuild is and that nothing is
+  written; W-PRJ-Δ7's property names the exception; RV-O1 lists the notice; new scene W-PRJ-Δ22 (H-O3, gate 7); the
+  status entry and §15 item (7) follow. **Detection** keys on the tool version: format `sdd-work/4` with
+  `basis.version` a 3.0 release (3.0.0). A term-list key (`basis.termsSha256` `a9e01756…`) would name the same files
+  today, but the ruling names the release, and after the Q-CCO-8 re-pin `terms_sha256` stays `be994b77…`, so the term
+  list cannot be what separates releases. **The notice** (exact):
+  `This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.`
+  **The rebuild** is **New SDD from this**: nothing carries (SDD R-S17 R2, R-S40), every mapping and thing is decided
+  again. **The fixture** for W-PRJ-Δ22, for the builder to make from v3.0.0 at `main`:
+  `src/test/fixtures/v300-build-project.json`, holding `minimal-organization.json`, the SDD committed from it (equal
+  to `superseded/v10/minimal/sdd.jsonld` except each `acceptance.at`, made with the paste
+  `superseded/v10/minimal/proposal-pasted.txt`) and its `sdd-work/4` work file (`basis.version` `3.0.0`).
+  *Not decided here, for the builder to report:* what the draft started by **New SDD from this** on a v1.0 SDD says.
+  CV-O4's same-version text `Every mapping is carried. …` would be untrue for it, since nothing carries; the
+  specification states the outcome (every item open) and no text for it.
+- *Also on REV-2026-12-30-005:* SDD's status entry and §11 item 3 now say that no R-S8 finding disappears, and name
+  the one finding that does: W-CHK-GENERIC on `t1` in `full/check-report-person-a.jsonld` and `-b.jsonld`.
 
 ## 7. Open questions for the architect
 
