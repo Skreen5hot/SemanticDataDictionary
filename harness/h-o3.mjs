@@ -1551,6 +1551,100 @@ await scene('W-PRJ-Δ21 (UAT-2; CV-O4, SDD R-S35): Reject thing on t1, then the 
   } finally { await c.close(); }
 });
 
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v1.1 (the registrar's ruling ARCH-2026-12-30-011, 2026-12-30; CV-O4, RV-O1, SDD R-S17): W-PRJ-Δ22, a
+// review committed with v3.0.0 is shown with a notice, not rebuilt. Written by the judge (Claude, an agent) from the spec
+// text alone, at the registrar's direction relayed by the orchestrator. The frozen project
+// src/test/fixtures/v300-build-project.json is test data written by v3.0.0 (read as data only, like the v2.0.0 and rc.2
+// fixtures): its `files` {path: base64} are loaded byte for byte; the SDD and the work file are found by their paths.
+// The notice stands where the mismatch text would (UI-CONTRACT "No review": `data-testid="sdd-only"`); the draft's text
+// is judged as a visible element whose whole text is exactly the registrar's text (no test id is contracted for it).
+const FROZEN_V300 = join(ROOT, 'src/test/fixtures/v300-build-project.json');
+const V30_NOTICE = 'This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0\'s page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.';
+const MISMATCH_TEXT = 'Review details were found, but they don\'t rebuild this SDD.';
+const OTHER_TERMS = 'This SDD was made with an earlier release of SDD on another term list, so no mapping is carried: every mapping is open and is decided again. Build prompt makes the prompt for them.';
+// Q-J22-1 (the judge's question for the spec delegate, 2026-12-30): CV-O4 v1.1 says the view "shows what the SDD records
+// (the cards and index below)" and "shows no prompt, reply as pasted, check report or item with who decided it", while the
+// view of what an SDD records lists its mappings as items (UI-CONTRACT "No review"), each with the acceptance the SDD
+// records. Whether that sentence excludes those record items, or only the review's own items, is not decided here: when
+// the page shows any item reading `Accepted by …`/`Rejected by …` in this view, the point is recorded as pending, apart.
+let d22Decided = null;
+if (!existsSync(FROZEN_V300)) skipRec('W-PRJ-Δ22 (v1.1): a review committed with v3.0.0', 'src/test/fixtures/v300-build-project.json is not in this tree');
+else await scene('W-PRJ-Δ22 (v1.1, ARCH-2026-12-30-011; CV-O4, RV-O1, SDD R-S17): the frozen v3.0.0 project: its committed review is not rebuilt; the SDD shows what it records with the v3.0 notice, no review details, no Export or Remove review details, New SDD from this enabled; opening writes nothing; New SDD from this → a draft with the other-term-list text, all three items open and undecided, none carried; the SDD and the work file unchanged; requests []', async () => {
+  const frozen = JSON.parse(readFileSync(FROZEN_V300, 'utf8'));
+  const sdds = committedSdds(frozen); const works = Object.keys(frozen.files).filter((p) => /^sdd\/work\/[^/]+$/.test(p));
+  const sddPath = sdds[0]; let basis = null; try { basis = JSON.parse(b64text(frozen.files[works[0]])).basis; } catch {}
+  const fx = allF(eq(sdds.length, 1, 'harness: committed SDDs in the frozen project'), eq(works.length, 1, 'harness: work files in the frozen project'),
+    eq([basis?.version, basis?.termsSha256?.slice(0, 8)], ['3.0.0', 'a9e01756'], 'harness: the work file\'s basis.version and basis.termsSha256'),
+    sdds.length ? sddBytesMatch(b64text(frozen.files[sddPath]), 'superseded/v10/minimal/sdd.jsonld') : true,
+    Object.keys(frozen.files).some((p) => /^source\/schema-[^/]+\.json$/.test(p) && b64text(frozen.files[p]) === rd(F('minimal-organization.json'))) ? true : 'harness: no source/ file holds minimal-organization.json');
+  if (fx !== true) return fx;
+  const c = await computer(); const s = await page(c);
+  try {
+    await loadProject(s, frozen.files); const before = await s.snapshot(); await s.openFolder();
+    await openSdd(s, sddPath);
+    const v = await s.p.evaluate(() => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+      const only = [...document.querySelectorAll('[data-testid="sdd-only"]')].filter(vis);
+      return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), only: only.map((e) => norm(e.textContent)),
+        review: document.querySelectorAll('[data-testid="review"]').length,
+        prompts: document.querySelectorAll('[data-testid="review-prompts"] details, [data-testid="review-prompts"]').length,
+        replies: document.querySelectorAll('[data-testid="review-replies"] details, [data-testid="review-replies"]').length,
+        reportRows: [...document.querySelectorAll('main [data-testid="problem-row"]')].filter(vis).length,
+        decided: [...document.querySelectorAll('main [data-testid="item"]')].filter(vis).map((e) => norm(e.querySelector('[data-testid="decision"]')?.textContent)).filter((d) => /\b(Accepted|Rejected) by\b/.test(d)),
+        saved: document.querySelectorAll('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length,
+        body: document.body.innerText };
+    });
+    d22Decided = v.decided;
+    const more = s.p.getByRole('main').getByRole('button', { name: 'More actions' }); let menu = [];
+    if (await more.count()) { await more.click(); await s.settle(); menu = await s.p.getByRole('menuitem').allInnerTexts(); await s.p.keyboard.press('Escape'); await s.settle(); }
+    const nf = s.p.getByRole('main').getByTestId('new-from'); const nfState = (await nf.count()) ? [true, await nf.isEnabled()] : [false, false];
+    const after = await s.snapshot(); const req0 = [...s.requests];
+    const view = allF(eq(/^SDD · /.test(v.title), true, `the SDD opens (${v.title})`), eq(v.only, [V30_NOTICE], 'where the mismatch text would stand (sdd-only): the v3.0 notice'),
+      v.body.includes(MISMATCH_TEXT) ? 'the page shows "Review details were found, but they don\'t rebuild this SDD."' : true,
+      eq([v.review, v.prompts, v.replies, v.reportRows], [0, 0, 0, 0], 'review, review-prompts, review-replies and check-report rows shown'),
+      v.saved ? true : 'the view shows no saved-cards (what the SDD records, in cards)',
+      eq(menu.filter((x) => /Export review details|Remove review details/.test(x)), [], `the SDD's ⋯ menu (${JSON.stringify(menu)})`),
+      eq(nfState, [true, true], 'New SDD from this: present and enabled'),
+      eq(after, before, 'opening the project and the SDD changed a file (sha256, size or time)'), eq(req0, [], 'requests after load'));
+    let draft = 'New SDD from this is not enabled';
+    if (nfState[1]) {
+      await nf.click(); await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+      const look = (T) => s.p.evaluate((T) => {
+        const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+        const main = document.querySelector('main') || document.body;
+        return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent),
+          says: [...document.querySelectorAll('body *')].filter((e) => vis(e) && norm(e.textContent) === T).length,
+          carried: document.body.innerText.includes('Every mapping is carried'),
+          items: [...main.querySelectorAll('#items [data-testid="item"]')].filter(vis).map((e) => ({ key: e.dataset.key, dec: norm(e.querySelector('[data-testid="decision"]')?.textContent), mark: norm(e.querySelector('.mark')?.textContent),
+            undecided: norm(e.querySelector('[data-testid="undecided"]')?.textContent), attr: e.hasAttribute('data-undecided') })) };
+      }, T);
+      const d = await look(OTHER_TERMS);
+      // Reading (recorded at W-PRJ-Δ10, earlierDraft): before any reply a v1.0 draft shows no item for an open key, so
+      // "all three items are open, each reading ○ undecided" is judged after the correct reply to the draft's own prompt
+      // (the judge's G4) validates; "none is carried" and the draft's text are judged both before and after it.
+      await s.build(); const prompt = await s.copy();
+      await s.paste(toPaste(g4Proposal(prompt, new Assignment('earlier/W-PRJ-Δ22', { iceReferentRate: 0 }), { iceThingRate: 0 })));
+      const st = (await s.p.locator('[data-testid="status"]').innerText()).trim(); const d2 = await look(OTHER_TERMS);
+      const end = await s.snapshot(); const keep = (o) => Object.fromEntries([sddPath, works[0]].map((p) => [p, o[p]]));
+      draft = allF(eq(/^Draft · /.test(d.title), true, `New SDD from this: a draft opens (${d.title})`), eq(d.says >= 1, true, `the draft says the other-term-list text exactly (${d.says} element(s))`),
+        d.carried || d2.carried ? 'the draft shows "Every mapping is carried. …"' : true,
+        eq([...d.items, ...d2.items].filter((x) => x.dec.includes(`Accepted by ${BY}`)).map((x) => x.key), [], `items reading Accepted by ${BY}`),
+        eq(st, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'status of the correct reply to the draft\'s prompt'),
+        eq(d2.items.map((x) => x.key).sort(), [...KEYS].sort(), 'the draft\'s items after the reply'),
+        eq(d2.items.filter((x) => !(x.dec === '' && x.mark === '○' && x.undecided === 'undecided' && x.attr)).map((x) => [x.key, x.dec, x.mark, x.undecided, x.attr]), [], 'items not open (○ undecided, decision empty)'),
+        eq(keep(end), keep(before), 'after New SDD from this: the SDD and v3.0\'s work file (sha256, size, time)'), eq(s.requests, [], 'requests after New SDD from this'));
+      // "with this SDD as the previous one": the page gives no contracted element for it; the other-term-list text, which
+      // CV-O4 shows only for a previous SDD on another term list, is where it is judged
+    }
+    return allF(view, draft);
+  } finally { await c.close(); }
+});
+
+if (d22Decided?.length) skipRec('W-PRJ-Δ22: the v3.0 view shows no item with who decided it (Q-J22-1, pending the spec delegate)', `the view lists ${d22Decided.length} item(s) with the acceptance the SDD records: ${JSON.stringify(d22Decided)}`);
+
 await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close(); if (oldBase) oldBase.srv.close();
 const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
 console.log((failed ? `\n${failed} of ${results.length - skipped} H-O3 checks failed` : `\nok: all ${results.length - skipped} H-O3 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));
