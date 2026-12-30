@@ -2,10 +2,11 @@
 // with its Agent rule, R-S17 R6, R-S35 as restated on the registrar's review of `758f7cb`, R-S42) and the bundled term
 // list; the CLI is run as a black box.
 //
-// The domain is every permitted object property × every pair of permitted classes (265 × 1,421² ≈ 535 million triples).
+// The domain is every permitted object property × every pair of permitted classes (v1.0: 265 × 1,421² ≈ 535 million
+// triples; v1.1, the CCO 2.2 term list: 177 × 1,436² ≈ 365 million).
 // R-S8 judges a relation side by side, so a triple's judgment is a function of its two side statuses (pass, Agent case
 // only, error): pass when both pass, E-CHK-RANGE when either has an error, else W-CHK-RANGE-AGENT. The oracle is therefore
-// exhaustive over the full domain by computing every (property, class, side) status (265 × 1,421 × 2), twice, by two
+// exhaustive over the full domain by computing every (property, class, side) status (properties × classes × 2), twice, by two
 // implementations that share no code (tools/lib/things-spec.mjs rs8, and `side` below over IRIs), which must agree on
 // every one. The CLI is judged on a seeded sample of ≥ 100,000 triples (C-S4), which includes every property naming Agent
 // in its domain or range with every class under material entity on its Agent side; R-S35 (C-S6) and R-S17's R6 (C-S7)
@@ -21,7 +22,10 @@ import * as AM from '../../tools/lib/accept-model.mjs';
 const TL = JSON.parse(readFileSync(join(ROOT, 'ontology/term-list.json'), 'utf8'));
 const CLASSES = TL.terms.filter((t) => t.permitted && t.kind === 'class').map((t) => t.curie).sort();
 const PROPS = TL.terms.filter((t) => t.permitted && t.kind === 'object_property').sort((a, b) => (a.curie < b.curie ? -1 : 1));
-const AGENT_PROPS = ['cco:ont00001844', 'cco:ont00001866', 'cco:ont00001889', 'cco:ont00001922', 'cco:ont00001954', 'cco:ont00001978', 'cco:ont00001984', 'cco:ont00001993'];
+// V-S10's list of the properties naming Agent in their domain or range (v1.1, on the CCO 2.2 term list: 18; v1.0: 8),
+// and R-S42's group (c) (v1.1: 5; v1.0: 104), as the spec states them; the oracle checks both against the term list.
+const AGENT_PROPS = ['cco:ont00001787', 'cco:ont00001813', 'cco:ont00001830', 'cco:ont00001833', 'cco:ont00001844', 'cco:ont00001852', 'cco:ont00001866', 'cco:ont00001889', 'cco:ont00001895', 'cco:ont00001922', 'cco:ont00001925', 'cco:ont00001939', 'cco:ont00001949', 'cco:ont00001954', 'cco:ont00001977', 'cco:ont00001978', 'cco:ont00001984', 'cco:ont00001993'];
+const GROUP_C = ['bfo:BFO_0000066', 'bfo:BFO_0000124', 'bfo:BFO_0000171', 'bfo:BFO_0000183', 'cco:ont00001857'];
 
 // ---- oracle 2: over IRIs, ancestors by breadth-first search (no code shared with things-spec.mjs)
 const IRI = new Map(TL.terms.map((t) => [t.curie, t.iri ?? null]));
@@ -67,11 +71,13 @@ export async function VS10(results, ctx) {
       const a = side(p, cls, w), b = side1(p.curie, cls, w); n++; tally[w][a]++;
       if (a !== b && disagree.length < 20) disagree.push(`${p.curie} ${w} ${cls}: ${a} vs ${b}`);
     }
-    P.check(c, 'two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples)', disagree.length ? disagree.join(' | ') : true);
+    P.check(c, 'two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (every property × every pair of classes)', disagree.length ? disagree.join(' | ') : true);
     // R-S42's groups, for every pair (a, b): (a) admitted, naming a domain or range, with no Agent case; (b) admitted only
     // by Agent cases; (c) neither domain nor range. Their union is the admitted set and they are disjoint.
     const noDR = PROPS.filter((p) => !(p.domain || []).length && !(p.range || []).length);
-    P.check(c, 'group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list', noDR.length === 104 ? true : `${noDR.length}`);
+    P.check(c, 'group (c), the properties with neither domain nor range, holds exactly the 5 R-S42 names on the bundled term list (v1.1)', JSON.stringify(noDR.map((p) => p.curie)) === JSON.stringify(GROUP_C) ? true : `${noDR.length}: ${noDR.map((p) => p.curie).join(' ')}`);
+    const namingAgent = PROPS.filter((p) => [...(p.domain || []), ...(p.range || [])].some((i) => under(i, AGENT_IRI))).map((p) => p.curie);
+    P.check(c, 'the properties naming Agent in their domain or range are exactly the 18 V-S10 lists (v1.1)', JSON.stringify(namingAgent) === JSON.stringify(AGENT_PROPS) ? true : `${namingAgent.length}: ${namingAgent.join(' ')}`);
     // Partition over every pair: a property with neither domain nor range passes both sides for every class (so it is in
     // (c) and never in (a) or (b)); every other admitted property is in exactly one of (a) and (b) by its verdict.
     const cBad = []; for (const p of noDR) for (const cls of CLASSES) for (const w of ['domain', 'range']) if (side(p, cls, w) !== 'pass') cBad.push(`${p.curie} ${w} ${cls}`);

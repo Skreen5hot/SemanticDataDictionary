@@ -209,7 +209,13 @@ function ownTermsPass(m) {
   if (m.relation === 'sdd:NoRelation') return m.kind === 'containment';
   return termOk(m.relation, 'object_property');
 }
-const relationAdmits = (rel, owner, target) => { const t = TERM.get(rel); return (t.domain || []).every((i) => isOrDescends(owner, curieOf(i))) && (t.range || []).every((i) => isOrDescends(target, curieOf(i))); };
+// R-S8's Agent rule (v1.0) holds wherever R-S8 is applied, R-S17's R6 and R-S35 included: a failure (a named side r
+// that the given class g neither equals nor descends from) is an Agent case when r is or descends from Agent and g is or
+// descends from material entity, or the reverse; a relation whose every failure is an Agent case passes. (v1.1, the
+// CCO 2.2 move: until then no relation this file judged named Agent on a side it failed, so the rule was latent here.)
+const AGENT = 'cco:ont00001017', MATERIAL = 'bfo:BFO_0000040';
+const agentCase = (r, g) => (isOrDescends(r, AGENT) && isOrDescends(g, MATERIAL)) || (isOrDescends(g, AGENT) && isOrDescends(r, MATERIAL));
+const relationAdmits = (rel, owner, target) => { const t = TERM.get(rel); return (t.domain || []).map(curieOf).every((r) => isOrDescends(owner, r) || agentCase(r, owner)) && (t.range || []).map(curieOf).every((r) => isOrDescends(target, r) || agentCase(r, target)); };
 
 // R-S33: the identity snapshot an SDD built from `contract` carries: one {key, identity, display} per entity, sorted by
 // key, copied from the inventory (identity and display as parsed, null when absent).
@@ -320,7 +326,9 @@ export function rs35Failures(mappings, ends = (m) => (m.kind === 'reference' ? [
     for (const [side, type, cls, named] of [['domain', a, A?.referentClass, t.domain || []], ['range', b, B?.referentClass, t.range || []]]) {
       if (cls === undefined) continue;
       const bad = named.map(curieOf).filter((d) => !isOrDescends(cls, d));
-      if (bad.length) out.push({ key: m.key, relation: m.relation, side, type, referentClass: cls, needs: bad, strict });
+      // R-S35 (v1.0): a side fails by an error when at least one of its failures is not an Agent case; a side whose
+      // failures are all Agent cases does not fail and is never named.
+      if (bad.some((d) => !agentCase(d, cls))) out.push({ key: m.key, relation: m.relation, side, type, referentClass: cls, needs: bad, strict });
     }
   }
   return out;

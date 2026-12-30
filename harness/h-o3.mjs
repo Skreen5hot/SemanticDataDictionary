@@ -1434,10 +1434,10 @@ function scene17Texts(v, j) {
   res.push(eq(v.cards.find((x) => x.key === 'ot:Software')?.details?.lines?.slice(-2), [`Saved thing confirmation.by: ${BY}`, `Saved thing confirmation.at: ${sw?.confirmation?.at}`], "(5) Software's card's details, its last two lines"));
   res.push(eq(v.index.find((r) => r.key === B)?.details?.lines, [`Key: ${B}`, 'Child: ot:Blade Server', 'Container: ot:Server', 'Selector: servers.blades', 'Saved relation: bfo:BFO_0000176 (continuant part of)', 'Saved provenance.round: 1', 'Saved provenance.batch: 1/1',
     `Saved provenance.promptSha256: ${P.promptSha256}`, `Saved provenance.proposalSha256: ${P.proposalSha256}`, `Saved provenance.checkReportSha256: ${P.checkReportSha256}`, 'Saved acceptance.decision: accepted', `Saved acceptance.by: ${BY}`, `Saved acceptance.at: ${at(B)}`], '(5) the Blade Server containment row\'s details lines'));
-  res.push(eq([/^763cad07/.test(P.promptSha256 || ''), /^faae1fb5/.test(P.proposalSha256 || ''), /^6060198e/.test(P.checkReportSha256 || '')], [true, true, true], '(5) harness: the hashes the scene names (763cad07, faae1fb5, 6060198e)'));
+  res.push(eq([/^33191cb2/.test(P.promptSha256 || ''), /^1808e102/.test(P.proposalSha256 || ''), /^e723099b/.test(P.checkReportSha256 || '')], [true, true, true], '(5) harness: the hashes the scene names (33191cb2, 1808e102, e723099b)'));
   res.push(/Information classification|Descriptive Information Content Entity/.test(v.riText || '') ? '(5) the index holds a classification' : true);
   res.push(v.cards.some((c) => [...(c.conn?.out?.rows || []), ...(c.conn?.inc?.rows || [])].some((r) => /Information classification|Descriptive Information Content Entity/.test(r.rel?.text || ''))) ? '(5) a relationship list holds a classification' : true);
-  res.push(v.reviewText.includes('Reply 6060198e · batch 1/1 · round 1') ? true : '(6) the review does not show Reply 6060198e · batch 1/1 · round 1',
+  res.push(v.reviewText.includes('Reply e723099b · batch 1/1 · round 1') ? true : '(6) the review does not show Reply e723099b · batch 1/1 · round 1',
     eq(v.items.filter((x) => x.dec !== `Accepted by ${BY}`).map((x) => [x.key, x.dec]), [], '(6) review items not reading Accepted by Aaron Damiano'), eq(v.items.length, 52, '(6) review items'));
   return allF(...res);
 }
