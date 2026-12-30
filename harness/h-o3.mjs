@@ -196,7 +196,7 @@ BASE = `http://127.0.0.1:${server.address().port}/`;
 browser = await chromium.launch({ headless: !process.argv.includes('--headed') });
 console.log(`H-O3 against ${BASE} (Chromium ${browser.version()})`);
 
-await scene('W-PRJ-N (M3-1/M3-2; tool sdd 3.0.0 from v1.0): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
+await scene('W-PRJ-N (M3-1/M3-2; tool sdd 3.1.0 from v1.1; 3.0.0 at v1.0): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder();
   const notProject = await s.p.locator('[data-testid="not-a-project"]').count();
@@ -226,7 +226,7 @@ await scene('W-PRJ-N (M3-1/M3-2; tool sdd 3.0.0 from v1.0): make a project, add 
     eq(schemaTitle, 'Schema · Minimal Organization', 'schema pane title'),
     eq(prompt, rd(W('minimal/prompt.txt')), 'the prompt is the governed prompt'),
     sddMatchesWitness(sdd),
-    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '3.0.0', [['structure', 'dependency', schemaTip]]], 'record (tool sdd 3.0.0 from v1.0)'),
+    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '3.1.0', [['structure', 'dependency', schemaTip]]], 'record (tool sdd 3.1.0 from v1.1; 3.0.0 at v1.0)'),
     eq(revisions.length, 1, 'one revision'), eq(stage, 'sdd ok · 1 head(s)', 'stage line after the save'),
     eq(await s.title(), 'SDD · Minimal Organization', 'the saved SDD opens'),
     eq(await s.p.getByTestId('read-only').count(), 1, 'read-only'),
@@ -428,7 +428,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract i
     eq(prompt, rd(W('nsc/prompt.txt')), 'Build prompt copies nsc/prompt.txt'),
     eq(status, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'nsc/proposal-pasted.txt is validated'),
     sddBytesMatch(sddText, 'nsc/sdd.jsonld'),
-    eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '3.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency (tool sdd 3.0.0 from v1.0)'),
+    eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '3.1.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency (tool sdd 3.1.0 from v1.1; 3.0.0 at v1.0)'),
     eq(before, [true, null], 'New SDD from this on the SDD\'s own version: enabled, with no title (restated at the rc.3 UX review)'),
     eq(after.every(([l]) => l === CID), true, `every schema row reads the contractId: ${JSON.stringify(after)}`),
     v2Row ? true : `no schema row reading ${CID} shows version 2: ${JSON.stringify(after)}`,
@@ -1095,7 +1095,10 @@ const draftState = (s) => s.p.evaluate(() => {
     refusal = { text: norm(c.textContent), link: link ? norm(link.textContent) : null, beside: !!save && !!a && a.querySelectorAll('[data-testid="item"]').length === 0 }; }
   return { notes, items, refusal, name: document.querySelector('input[aria-label="Your name"]')?.value ?? null, message: norm(document.querySelector('[data-testid="message"]')?.textContent) };
 });
-await scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is never saved under the saver\'s name: the save refused with the act named, Go to the merge; made again by name, each acceptance its own act\'s time (CV-O3, CV-O4; Q-D3 option A)', async () => {
+// W-PRJ-Δ16 is retired at SDD-operator v1.1 (the registrar's ruling, 2026-12-30): under v3.1.0 every draft from an earlier
+// page has another tool version and another term list, so D5 applies and the draft is not continued; the scene's premise
+// cannot occur. Its text is kept here and not run (the spec: "Its text is kept but not run").
+const retiredWPRJD16 = () => scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is never saved under the saver\'s name: the save refused with the act named, Go to the merge; made again by name, each acceptance its own act\'s time (CV-O3, CV-O4; Q-D3 option A)', async () => {
   const old = await oldPage();
   // page 96c1b02e: the draft, its merge made with Your name empty
   const c0 = await computer(); const o = await page(c0, old.url);
@@ -1143,6 +1146,7 @@ await scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is 
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });
+void retiredWPRJD16; // not run
 await scene('W-PRO1-Δ30 (c): in a project, an entry typed and not left records no act in the work file; left (Tab), exactly one, with that entry (CV-O2, CV-O3, V-O1; J-M6-2)', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder(); await s.makeProject('P30 null-equivalents'); await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s);

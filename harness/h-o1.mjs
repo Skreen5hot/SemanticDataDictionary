@@ -1382,8 +1382,8 @@ async function scenes() {
     const errLines = rep.split('\n').filter((l) => l.startsWith('{"code":'));
     return all(eq(await s.status(), REJECTED(6), 'status'), eq(rows.map((r) => r.split(' · ')[0]), ['E-CHK-MISSING', 'E-CHK-MISSING', 'E-CHK-MISSING', 'E-CHK-UNKNOWN-KEY', 'E-CHK-UNKNOWN-KEY', 'E-CHK-UNKNOWN-KEY'], 'row codes'), eq(errLines.length, 6, 'repair ERRORS lines'));
   });
-  await scene('W-PRO6-Δ1: batches (full fixture, budget 73,805; v1.0)', async (s) => {
-    await s.openSchema(F('synthetic-it-assets.json')); await s.build(73805); const labels = await s.batches().allInnerTexts();
+  await scene('W-PRO6-Δ1: batches (full fixture, budget 71,966: 69,000 + Δ_T + Δ_C; v1.1)', async (s) => {
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(71966); const labels = await s.batches().allInnerTexts();
     const c1 = await s.copy(0), c2 = await s.copy(1);
     return all(eq(labels.length, 2, 'controls'), labels[0].includes('Batch 1 of 2') && labels[1].includes('Batch 2 of 2') ? true : `labels ${JSON.stringify(labels)}`,
       bytesEq(c1, rdb(W('full/prompt-1-of-2.txt')), 'batch 1'), bytesEq(c2, rdb(W('full/prompt-2-of-2.txt')), 'batch 2'));
@@ -3442,10 +3442,10 @@ async function scenes() {
     const mgr = allF(rowInDetails(r.hooks.manager.rows, (t) => t.startsWith(`E-ACC-RANGE · ${MGR} · `), 'after Dana\'s Accept: E-ACC-RANGE on at:Person/Manager'),
       eq(i?.title, 'Manager, a reference to Person', 'the item\'s title'), o ? true : 'no outcome on at:Person/Manager',
       !o ? true : allF(eq(o.head, 'Save blocked by this reference.', 'outcome-head'),
-        eqW(o.cause, '"precedes" relates occurrent to occurrent. Person\'s selected class, Person, is not occurrent, so "Person — precedes → Person" cannot be saved.', 'blocked-cause'),
+        eqW(o.cause, '"has subsidiary" relates Organization to Organization. Person\'s selected class, Person, is not Organization, so "Person — has subsidiary → Person" cannot be saved.', 'blocked-cause (v1.1, reply a as restated, SDD Q-CCO-3)'),
         eq(o.recoveryHeading, 'What to review, in this order:', 'the recovery heading'),
         eqW(o.review, '1. First, review Person\'s classification: it is Person, carried from the previous SDD. If Person is not what you meant, decide Person\'s type mapping again.', 'step 1'), eq(o.reviewLink, 'Go to ot:Person', 'step 1\'s link'),
-        eqW(o.decide, '2. If Person\'s class stays Person, this reference must be decided again, because "precedes" cannot hold:', 'step 2'),
+        eqW(o.decide, '2. If Person\'s class stays Person, this reference must be decided again, because "has subsidiary" cannot hold:', 'step 2 (v1.1)'),
         eq(o.options.map((x) => x.option), ['reject'], 'step 2\'s options (no Or Accept, no Reconsider line)'), eqW(o.options[0]?.text, OPT_REJECT(), 'the Reject option'),
         eq(o.relatedHead, null, 'Also blocked by the same cause:'), eq(o.note, NOTE, 'preview-note'),
         /Or Accept/.test(o.text) ? 'the outcome has an "Or Accept …" line' : true),
