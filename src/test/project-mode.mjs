@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT, DRAFT_NOT_CONTINUED_TEXT, V30_REVIEW_TEXT, MISMATCH_TEXT, savedReviewView, isV30Review } from '../../site/project-mode.mjs';
+import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT, DRAFT_NOT_CONTINUED_TEXT, V30_REVIEW_TEXT, MISMATCH_TEXT, savedReviewView, isV30Review, draftStartText, OTHER_TERM_LIST_TEXT, REOPENED_TEXT, RERUN_TEXT } from '../../site/project-mode.mjs';
 import { createSession, EARLIER_SDD_TEXT, DRAFT_V3_TEXT, CONFIRMATION_TEXT, replyToken, thingsHeading } from '../../site/session.mjs';
 import { relationRangeFailure } from '../core/accept.mjs';
 import { buildSlots } from '../core/skeleton.mjs';
@@ -1303,6 +1303,9 @@ await test('UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card mo
 // ---------- v1.1: a review committed with v3.0.0 (sdd-work/4, basis.version 3.0.0) is shown with a notice, not rebuilt ----------
 const V300 = JSON.parse(text('src/test/fixtures/v300-build-project.json'));
 const v300Backend = () => memoryBackend({ tree: treeFrom(V300.files) });
+// The frozen project's files are dated 2026-12-21; what this release adds is dated after them.
+let clock300 = Date.parse('2026-12-31T10:00:00Z');
+const after300 = { now: () => new Date((clock300 += 1000)) };
 // SDD-operator CV-O4 and RV-O1 (v1.1, the registrar's ruling ARCH-2026-12-30-011), word for word.
 const V30_SPEC_TEXT = "This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.";
 
@@ -1351,6 +1354,84 @@ await test('W-PRJ-Δ22: a v3.0 review is a sdd-work/4 file whose basis.version i
     expect(isV30Review(doc('sdd-work/4', '3.0.0')), '3.0.0'),
     expect(!isV30Review(doc('sdd-work/4', '3.1.0')) && !isV30Review(doc('sdd-work/4', '3.10.0')) && !isV30Review(doc('sdd-work/4', '30.0.0')), 'another release'),
     expect(!isV30Review(doc('sdd-work/3', '3.0.0')) && !isV30Review(doc('sdd-work/4', undefined)), 'another format, or no version'));
+});
+
+// SDD-operator CV-O4 and RV-O1 (v1.1, the registrar's text, 2026-12-30), word for word.
+const OTHER_TERM_LIST_SPEC_TEXT = 'This SDD was made with an earlier release of SDD on another term list, so no mapping is carried: every mapping is open and is decided again. Build prompt makes the prompt for them.';
+const REOPENED_SPEC_TEXT = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
+// As the view works out `same` for New SDD from this (site/project-view.mjs, onNewFrom).
+const sameVersion = (p, entry) => p.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
+
+await test('W-PRJ-Δ22: New SDD from this on the v3.0 SDD (sddVersion 4, another term list) starts with the other-term-list text, never the carried text; every item is open and undecided, nothing is carried; the SDD and v3.0\'s work file are still byte-identical', async () => {
+  const backend = v300Backend();
+  const kept = [V300.sdd.path, V300.sdd.review].map((x) => [x, Buffer.from(V300.files[x], 'base64')]);
+  const p = await pm(backend);
+  const entry = (await p.listSdds(await p.evaluate())).sdds.find((x) => x.path === V300.sdd.path);
+  const s = await p.newSddFrom(entry);
+  const said = draftStartText(s, { earlier: entry.sddVersion === 3, same: sameVersion(p, entry) });
+  const slots = s.op.state.skeleton.slots.map((x) => x.key);
+  const untouched = [];
+  for (const [x, b] of kept) untouched.push(sameBytes(await backend.read(x), b));
+  return all(
+    expect(OTHER_TERM_LIST_TEXT === OTHER_TERM_LIST_SPEC_TEXT && text('spec/sdd-operator.md').includes(OTHER_TERM_LIST_SPEC_TEXT), 'the text is not the registrar\'s, or not in spec/sdd-operator.md'),
+    expect(entry.sddVersion === 4 && s.op.state.previous.sddVersion === 4, `sddVersion ${entry.sddVersion}`),
+    expect(untouched.every(Boolean), 'the SDD or v3.0\'s work file changed'),
+    expect(sameVersion(p, entry) && s.doc.basis.previous?.path === V300.sdd.path && s.op.state.previous.environment.termListSha256.startsWith('a9e01756') && s.doc.basis.termsSha256.startsWith('be994b77'), `basis ${JSON.stringify(s.doc.basis)}`),
+    expect(said === OTHER_TERM_LIST_SPEC_TEXT && said !== REOPENED_SPEC_TEXT, `said ${JSON.stringify(said)}`),
+    expect(slots.length === 3 && s.op.items().length === 0 && eq(s.op.openKeys(), slots) && s.op.carried().size === 0, `items ${JSON.stringify(s.op.items().map((it) => it.key))} open ${JSON.stringify(s.op.openKeys())}`));
+});
+
+await test('W-PRJ-Δ22: a rerun over the v3.0 SDD on a newer version of its schema also starts with the other-term-list text, and carries nothing', async () => {
+  const backend = v300Backend();
+  const p = await pm(backend, after300);
+  const added = await p.addSchema(SCHEMA_V2);
+  const entry = (await p.listSdds(await p.evaluate())).sdds.find((x) => x.path === V300.sdd.path);
+  const s = await p.newSddFrom(entry);
+  const said = draftStartText(s, { earlier: false, same: sameVersion(p, entry) });
+  return all(
+    expect(!sameVersion(p, entry) && s.doc.basis.structure.path === added.path, `not a rerun on the newer version ${JSON.stringify(entry.schema)}`),
+    expect(said === OTHER_TERM_LIST_SPEC_TEXT, `said ${JSON.stringify(said)}`),
+    expect(s.op.carried().size === 0, `carried ${s.op.carried().size}`));
+});
+
+await test('W-PRJ-Δ22: Rerun from current SDD (the schema\'s route) over the v3.0 SDD gives the same text; a version-3 SDD keeps its own', async () => {
+  const backend = v300Backend();
+  const p = await pm(backend);
+  const entry = (await p.listSdds(await p.evaluate())).sdds.find((x) => x.path === V300.sdd.path);
+  // As the schema's Rerun from current SDD calls it (site/project-view.mjs, onStart): the schema, and the current SDD.
+  const s = await p.startSession({ input: { path: entry.schema.path }, previous: { path: V300.sdd.path } });
+  const said = draftStartText(s, { earlier: Boolean(s.doc.basis.earlierSdd), same: true });
+  const b2 = v200Backend();
+  const p2 = await pm(b2, after200);
+  await p2.addSchema(SCHEMA_V2);
+  const entry2 = (await p2.listSdds(await p2.evaluate())).sdds.find((x) => x.path === V200.current);
+  const d2 = await p2.newSddFrom(entry2);
+  const said2 = draftStartText(d2, { earlier: entry2.sddVersion === 3, same: sameVersion(p2, entry2) });
+  return all(
+    expect(s.doc.basis.previous?.path === V300.sdd.path && s.op.carried().size === 0 && s.op.openKeys().length === 3, `basis ${JSON.stringify(s.doc.basis)}`),
+    expect(said === OTHER_TERM_LIST_SPEC_TEXT, `said ${JSON.stringify(said)}`),
+    expect(entry2.sddVersion === 3 && said2 === 'New SDD started.', `version 3 said ${JSON.stringify(said2)}`));
+});
+
+await test('W-PRJ-Δ22 (control): New SDD from this on an SDD of the bundled term list keeps "Every mapping is carried. …", every mapping carried; a rerun on a newer version keeps the rerun text', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s);
+  const out = await (await pm(backend)).commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
+  const p2 = await pm(backend);
+  const entry = (await p2.listSdds(await p2.evaluate())).sdds.find((x) => x.path === out.sdd.path);
+  const d = await p2.newSddFrom(entry);
+  const said = draftStartText(d, { earlier: false, same: sameVersion(p2, entry) });
+  await p2.addSchema(SCHEMA_V2);
+  const entry2 = (await p2.listSdds(await p2.evaluate())).sdds.find((x) => x.path === out.sdd.path);
+  const d2 = await p2.newSddFrom(entry2);
+  const said2 = draftStartText(d2, { earlier: false, same: sameVersion(p2, entry2) });
+  return all(
+    expect(REOPENED_TEXT === REOPENED_SPEC_TEXT && said === REOPENED_SPEC_TEXT, `said ${JSON.stringify(said)}`),
+    expect(d.op.carried().size === 3 && d.op.openKeys().length === 0, `carried ${d.op.carried().size}, open ${JSON.stringify(d.op.openKeys())}`),
+    expect(!sameVersion(p2, entry2) && said2 === RERUN_TEXT && said2 === 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.', `rerun said ${JSON.stringify(said2)}`));
 });
 
 let fails = 0;

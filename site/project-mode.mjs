@@ -103,6 +103,27 @@ export const isV30Review = (doc) => {
 export const savedReviewView = (o) => (o.review ? { notice: null, exportReview: true, removeReview: true }
   : o.v30 ? { notice: V30_REVIEW_TEXT, exportReview: false, removeReview: false }
     : { notice: o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT, exportReview: false, removeReview: o.found > 0 });
+/** CV-O4 (rc.3 UX review): a draft started from an SDD on the same version of its schema, by either route. */
+export const REOPENED_TEXT = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
+/** CV-O4: a rerun on a newer version of the SDD's schema. */
+export const RERUN_TEXT = 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.';
+/**
+ * CV-O4, RV-O1 (v1.1, the registrar's text, 2026-12-30): a draft from New SDD from this, or from Rerun from current
+ * SDD, whose previous SDD is sddVersion 4 and whose environment.termListSha256 is not the bundled term list's: nothing
+ * is carried (SDD R-S17 R2).
+ */
+export const OTHER_TERM_LIST_TEXT = 'This SDD was made with an earlier release of SDD on another term list, so no mapping is carried: every mapping is open and is decided again. Build prompt makes the prompt for them.';
+/**
+ * CV-O4: the message a draft starts with, for New SDD from this and Rerun from current SDD alike. `earlier`: its
+ * previous SDD is a version-3 SDD, which keeps its own text (EARLIER_SDD_TEXT is the draft's own); `same`: the draft is
+ * on that SDD's own schema version. A draft over a version-4 SDD on another term list says so (OTHER_TERM_LIST_TEXT).
+ */
+export function draftStartText(work, { earlier = false, same = false } = {}) {
+  const previous = work?.op?.state?.previous;
+  if (earlier || !work?.doc?.basis?.previous) return 'New SDD started.';
+  if (previous && previous.sddVersion === 4 && previous.environment?.termListSha256 !== work.doc.basis.termsSha256) return OTHER_TERM_LIST_TEXT;
+  return same ? REOPENED_TEXT : RERUN_TEXT;
+}
 const WORK_DIR = 'sdd/work';
 const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
 const enc = new TextEncoder();

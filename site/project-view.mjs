@@ -14,7 +14,7 @@ import { folderAccess, explainFolderError } from '../vendor/edge-project-store/b
 import { saveFolder, loadFolder } from '../vendor/edge-project-store/browser/handle-store.mjs';
 import { browserBackend } from '../vendor/edge-project-store/src/browser-backend.mjs';
 import { STAGES } from '../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT, savedReviewView } from './project-mode.mjs';
+import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT, savedReviewView, draftStartText, REOPENED_TEXT } from './project-mode.mjs';
 import { EARLIER_SDD_TEXT } from './session.mjs';
 
 const HANDLE_KEY = 'sdd-project-folder';
@@ -23,8 +23,8 @@ export const REMOVE_TEXT = 'This removes the review details of this SDD: its pro
 export const DISCARD_TEXT = 'This discards the draft and every decision in it. Nothing from it has been saved to the project.';
 /** CV-O4 (rc.3 UX review): New SDD from this, disabled only when no version of the SDD's schema is in the project. */
 export const NO_RERUN_TEXT = 'The schema this SDD was made from is not in this project. Add it to start a new SDD from this one.';
-/** CV-O4 (rc.3 UX review): a draft started from an SDD on the same version of its schema, by either route. */
-export const REOPENED_TEXT = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
+// CV-O4: REOPENED_TEXT is kept with the other start texts in project-mode.mjs (draftStartText), and exported here as before.
+export { REOPENED_TEXT };
 const CONFLICT_TEXT = 'This project has two current SDDs, saved on two PCs. Choose the one to keep.';
 const DEEP_HINT = 'The project folder is probably too deep: browsers on Windows cannot write long paths, so keep the folder\'s own path under about 140 characters.';
 const FINDING_TEXT = {
@@ -183,7 +183,7 @@ export function createProjectView(ui) {
       // CV-O4 (v1.0): over a version-3 SDD the rerun carries nothing, as New SDD from this does: the draft says so
       // (EARLIER_SDD_TEXT) and the message is New SDD from this's, never the carried text (J-M4-1).
       const earlier = Boolean(work.doc.basis.earlierSdd);
-      await begin(work, earlier || !previous ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.');
+      await begin(work, draftStartText(work, { earlier: earlier || !previous, same }));
     } catch (e) {
       ui.say(`The draft could not start (${fail(e)}: ${e?.message ?? ''}).`); ui.render();
     }
@@ -194,7 +194,7 @@ export function createProjectView(ui) {
     const same = st.pm.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
     // CV-O4 (v1.0): from a version-3 SDD nothing is carried; the draft says so (EARLIER_SDD_TEXT).
     const earlier = entry.sddVersion === 3;
-    try { await begin(await st.pm.newSddFrom(entry), earlier ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
+    try { const work = await st.pm.newSddFrom(entry); await begin(work, draftStartText(work, { earlier, same })); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}).`); ui.render();
     }
   }
