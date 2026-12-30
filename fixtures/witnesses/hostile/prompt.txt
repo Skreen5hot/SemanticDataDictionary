@@ -1,6 +1,6 @@
 SDD MAPPING REQUEST
-skeleton: 4a99f26f3980d4e89091f48e357c2fa9ef2626457e77ff2644ea3cc9766d664d
-terms: a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39
+skeleton: 2cb910d14ee949832a5dce1db385d04ef1c00e2b6ee80b6a363dfc1984b59030
+terms: be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a
 batch: 1/1
 round: 1
 previous: none
@@ -51,7 +51,7 @@ Reply with exactly one JSON object and nothing else. It has the fields "skeleton
 - reference: {"key": ..., "relation": CURIE, "rationale": ...}
 - containment: {"key": ..., "relation": CURIE or "sdd:NoRelation", "rationale": ...}
 Example (illustrative keys and terms):
-{"skeletonSha256": "4a99f26f3980d4e89091f48e357c2fa9ef2626457e77ff2644ea3cc9766d664d", "batch": "1/1", "things": [
+{"skeletonSha256": "2cb910d14ee949832a5dce1db385d04ef1c00e2b6ee80b6a363dfc1984b59030", "batch": "1/1", "things": [
 {"id": "t1", "class": "cco:ont00000569", "label": "a sensor", "evidence": ["ot:Example"], "rationale": "Each record is about one installed sensor."},
 {"id": "t2", "class": "cco:ont00000192", "label": "the building a sensor is installed in", "evidence": ["at:Example/Installed In"], "rationale": "The column names a building; nothing says what kind, so it is classed as a facility."}],
 "mappings": [
@@ -119,7 +119,6 @@ cco:ont00000010	Incorporated Organization
 cco:ont00000011	Nominal Stasis
 cco:ont00000012	Propulsion Control System
 cco:ont00000013	Gain of Generically Dependent Continuant
-cco:ont00000014	Aztec Code
 cco:ont00000015	Shotgun
 cco:ont00000016	Triangular Waveform
 cco:ont00000017	Minor Axis
@@ -167,11 +166,11 @@ cco:ont00000059	Telephone Line
 cco:ont00000060	Open Pit Mine
 cco:ont00000062	Frequency Measurement Artifact Function
 cco:ont00000063	Multi-Hour Temporal Interval
-cco:ont00000064	Book
+cco:ont00000064	Material Copy of a Book
 cco:ont00000065	Act of Location Change
 cco:ont00000066	Military Artifact Function
 cco:ont00000068	Three-Dimensional Path
-cco:ont00000069	Transcript
+cco:ont00000069	Material Copy of a Transcript
 cco:ont00000070	Ground Track Point
 cco:ont00000071	Town
 cco:ont00000072	Low Density Residential Area
@@ -249,7 +248,7 @@ cco:ont00000155	Near Infrared Light Frequency
 cco:ont00000156	Hand Gun
 cco:ont00000157	Facial Hair
 cco:ont00000158	Lithium-ion Electric Battery
-cco:ont00000159	Timekeeping Instrument
+cco:ont00000159	Material Copy of a Timekeeping Instrument
 cco:ont00000160	Manual Tool
 cco:ont00000161	Coordinate System Axis
 cco:ont00000162	Electrical Connector Artifact Function
@@ -277,7 +276,7 @@ cco:ont00000184	Axial Rotation Period
 cco:ont00000185	Blunt
 cco:ont00000187	Authority Role
 cco:ont00000188	Ground Track
-cco:ont00000189	Certificate
+cco:ont00000189	Material Copy of a Certificate
 cco:ont00000190	Minimum Speed Artifact Function
 cco:ont00000191	Act of Homicide
 cco:ont00000192	Facility
@@ -324,8 +323,6 @@ cco:ont00000236	Lighting System
 cco:ont00000237	Act of Terrorist Training Acquisition
 cco:ont00000238	Propeller
 cco:ont00000240	Act of Oath Taking
-cco:ont00000241	Two-Dimensional Barcode
-cco:ont00000242	Data Matrix Code
 cco:ont00000243	Heat Sink
 cco:ont00000244	Fragmentation Artifact Function
 cco:ont00000245	Petroleum Manufacturing Facility
@@ -341,7 +338,6 @@ cco:ont00000254	Transportation Artifact
 cco:ont00000255	Portion of Cryogenic Material
 cco:ont00000256	Fluid Control Artifact
 cco:ont00000257	Radiopaque
-cco:ont00000258	One-Dimensional Barcode
 cco:ont00000259	Calendar Month
 cco:ont00000260	Muzzle Blast
 cco:ont00000261	Gamma Ray Frequency
@@ -403,7 +399,6 @@ cco:ont00000322	Act of Funding
 cco:ont00000323	Artifact Function
 cco:ont00000324	Width
 cco:ont00000325	Radio Transponder
-cco:ont00000326	UPC Barcode
 cco:ont00000327	Texture
 cco:ont00000328	Transportation Infrastructure
 cco:ont00000329	Multi-Month Temporal Interval
@@ -457,7 +452,7 @@ cco:ont00000378	Color
 cco:ont00000379	Act of Representative Communication
 cco:ont00000380	Pressure
 cco:ont00000381	Weapon Manufacturing Facility
-cco:ont00000382	Spreadsheet
+cco:ont00000382	Material Copy of a Spreadsheet
 cco:ont00000383	Nuclear Family
 cco:ont00000384	Rectilinear Motion
 cco:ont00000385	Wide
@@ -499,7 +494,6 @@ cco:ont00000425	Gregorian Year
 cco:ont00000426	Military Personnel Force
 cco:ont00000427	Armored Fighting Vehicle
 cco:ont00000428	Railway Junction
-cco:ont00000429	Codabar Barcode
 cco:ont00000430	Stable Orientation
 cco:ont00000431	External Combustion Engine
 cco:ont00000432	Missile Launch Site
@@ -530,7 +524,6 @@ cco:ont00000457	Portion of Material
 cco:ont00000458	Coupling
 cco:ont00000459	Fluorescence
 cco:ont00000460	Local Administrative Region
-cco:ont00000461	ISSN Barcode
 cco:ont00000462	Gain of Function
 cco:ont00000463	Act of Educational Training Instruction
 cco:ont00000464	Oblong
@@ -538,8 +531,8 @@ cco:ont00000465	Modified Julian Date
 cco:ont00000466	Orientation Control Artifact Function
 cco:ont00000467	Armored Personnel Carrier
 cco:ont00000468	Office Building
-cco:ont00000470	Academic Degree
-cco:ont00000471	Warning Message
+cco:ont00000470	Material Copy of a Academic Degree
+cco:ont00000471	Material Copy of a Warning Message
 cco:ont00000472	Geospatial Region
 cco:ont00000473	Fourth-Order Administrative Region
 cco:ont00000474	Curved
@@ -560,7 +553,7 @@ cco:ont00000489	High Density Residential Area
 cco:ont00000490	X-ray Frequency
 cco:ont00000491	Detonating Artifact Function
 cco:ont00000492	Email Messaging
-cco:ont00000493	Code List
+cco:ont00000493	Material Copy of a Code List
 cco:ont00000494	Serrated
 cco:ont00000495	Radio Communication Interference Artifact Function
 cco:ont00000498	Julian Day
@@ -569,7 +562,6 @@ cco:ont00000500	Eye
 cco:ont00000501	Act of Financial Withdrawal
 cco:ont00000503	Power
 cco:ont00000504	Optical Processing Artifact Function
-cco:ont00000505	Center of Mass
 cco:ont00000506	Contractor Role
 cco:ont00000507	Ethnic Group
 cco:ont00000508	Near Ultraviolet Light Frequency
@@ -581,7 +573,7 @@ cco:ont00000513	Act of Tool Use
 cco:ont00000514	Transverse Wave Profile
 cco:ont00000515	Act of Vehicle Use
 cco:ont00000516	Pneumatic Power Source
-cco:ont00000517	Act of Communication by Media
+cco:ont00000517	Act of Communication by Movement of Information Bearing Artifact
 cco:ont00000519	Extremely High Frequency
 cco:ont00000520	Act of Departure
 cco:ont00000521	Act of Assassination
@@ -617,7 +609,6 @@ cco:ont00000555	Enhanced Stasis
 cco:ont00000556	Payload
 cco:ont00000557	Stasis of Non-Mission Capable
 cco:ont00000558	Visible Light Reflection Process
-cco:ont00000559	QR Code
 cco:ont00000560	Cone Shape
 cco:ont00000561	Dam
 cco:ont00000562	Animal
@@ -639,7 +630,6 @@ cco:ont00000578	Sloped
 cco:ont00000579	Thin
 cco:ont00000580	Sine Waveform
 cco:ont00000581	Tool
-cco:ont00000582	Code 93 Barcode
 cco:ont00000583	Motel
 cco:ont00000584	Act of Position Change
 cco:ont00000585	Sawtooth Waveform
@@ -651,13 +641,11 @@ cco:ont00000591	Artifact Location
 cco:ont00000593	Portion of Propellant
 cco:ont00000594	Ignition Process
 cco:ont00000595	Act of Cargo Transportation
-cco:ont00000596	JAN-13 Barcode
-cco:ont00000597	Instrument Display Panel
+cco:ont00000597	Material Copy of a Instrument Display Panel
 cco:ont00000598	Valve
 cco:ont00000599	Interpersonal Relationship Role
 cco:ont00000600	Legal Artifact Function
 cco:ont00000601	Imaging Artifact Function
-cco:ont00000602	ITF Barcode
 cco:ont00000603	Navigation Artifact Function
 cco:ont00000606	Truck
 cco:ont00000607	Thickness
@@ -676,10 +664,10 @@ cco:ont00000620	Radiopacity
 cco:ont00000621	Inverse Sawtooth Waveform
 cco:ont00000622	Stasis of Fully Mission Capable
 cco:ont00000623	Impact Shielding Artifact Function
-cco:ont00000624	Report
+cco:ont00000624	Material Copy of a Report
 cco:ont00000625	Nozzle Throat
 cco:ont00000627	Infrastructure Element
-cco:ont00000628	Electromagnetic Radiation Property
+cco:ont00000628	Disposition to Interact with Electromagnetic Radiation
 cco:ont00000629	Deception Artifact Function
 cco:ont00000631	Material Territory of a Country
 cco:ont00000632	Magnetism
@@ -690,7 +678,7 @@ cco:ont00000636	Act of Appraisal
 cco:ont00000637	Portion of Gaseous Propellant
 cco:ont00000638	Heat Engine
 cco:ont00000639	Mine
-cco:ont00000640	Email Message
+cco:ont00000640	Material Copy of a Email Message
 cco:ont00000641	Entertainment Facility
 cco:ont00000642	Gain of Realizable Entity
 cco:ont00000643	Low Frequency
@@ -743,9 +731,9 @@ cco:ont00000698	Convergent-Divergent Nozzle
 cco:ont00000699	Afternoon
 cco:ont00000700	Computer Network
 cco:ont00000701	Wire Receiver
-cco:ont00000702	Image
-cco:ont00000703	System Clock
-cco:ont00000704	Tunnel
+cco:ont00000702	Material Copy of an Image
+cco:ont00000703	Material Copy of a System Clock
+cco:ont00000704	Constructed Tunnel
 cco:ont00000705	Power Transmission Line
 cco:ont00000706	Terminal Board
 cco:ont00000708	Water Tower
@@ -772,7 +760,7 @@ cco:ont00000728	Submillimeter Wavelength Radio Telescope
 cco:ont00000730	Hydraulic Power Transfer Unit
 cco:ont00000732	Microwave Frequency
 cco:ont00000733	Spherical
-cco:ont00000734	Land Mine
+cco:ont00000734	Explosive Land Mine
 cco:ont00000736	Transducer
 cco:ont00000737	Forward Operations Base
 cco:ont00000738	Length
@@ -780,7 +768,7 @@ cco:ont00000739	Act of Sojourn
 cco:ont00000740	Resource
 cco:ont00000741	Act of Targeting
 cco:ont00000742	Ignition System
-cco:ont00000743	Chart
+cco:ont00000743	Material Copy of a Chart
 cco:ont00000744	Act of Social Group Membership
 cco:ont00000746	Combustion Engine
 cco:ont00000747	Canal
@@ -790,7 +778,7 @@ cco:ont00000752	Wave Process Profile
 cco:ont00000753	Ultra Low Frequency
 cco:ont00000754	Electromagnetic Radiation Frequency
 cco:ont00000755	Zenith
-cco:ont00000756	Database
+cco:ont00000756	Material Copy of a Database
 cco:ont00000757	Synagogue
 cco:ont00000758	Component Role
 cco:ont00000759	Color Saturation
@@ -832,7 +820,7 @@ cco:ont00000795	Electrical Conduction Artifact Function
 cco:ont00000796	Rail Transport Vehicle
 cco:ont00000797	Hazel
 cco:ont00000798	Information Bearing Artifact
-cco:ont00000799	List
+cco:ont00000799	Material Copy of a List
 cco:ont00000800	Day
 cco:ont00000801	y-Axis
 cco:ont00000802	Stage
@@ -900,7 +888,7 @@ cco:ont00000870	Infrastructure System
 cco:ont00000871	Plant
 cco:ont00000872	Brown
 cco:ont00000873	Physiographic Feature
-cco:ont00000874	Video
+cco:ont00000874	Material Copy of a Video
 cco:ont00000875	Act of Personal Communication
 cco:ont00000876	Loss of Dependent Continuant
 cco:ont00000877	Brake Control System
@@ -922,7 +910,6 @@ cco:ont00000893	Information Medium Artifact
 cco:ont00000895	Married
 cco:ont00000897	Portion of Oxidizer
 cco:ont00000898	Geopolitical Power Role
-cco:ont00000899	MSI Plessey Barcode
 cco:ont00000900	Radio Communication Relay Artifact Function
 cco:ont00000901	Decontamination Facility
 cco:ont00000902	Act of Facility Use
@@ -931,7 +918,7 @@ cco:ont00000904	Vehicle Track
 cco:ont00000905	Post Office
 cco:ont00000906	Email Box
 cco:ont00000907	Telephone
-cco:ont00000908	Act of Artifact Processing
+cco:ont00000908	Act of Material Artifact Processing
 cco:ont00000909	Emergency AC/DC Power Source
 cco:ont00000910	Amplitude
 cco:ont00000911	Semi-Major Axis
@@ -950,7 +937,6 @@ cco:ont00000927	Bass Frequency
 cco:ont00000928	Train Car
 cco:ont00000929	Part Role
 cco:ont00000930	Nickel-metal Hydride Electric Battery
-cco:ont00000931	UPC-A Barcode
 cco:ont00000932	Computing Artifact Function
 cco:ont00000933	Landline Telephone
 cco:ont00000934	Constituent State
@@ -981,12 +967,10 @@ cco:ont00000961	Current Conversion Artifact Function
 cco:ont00000962	Portion of Liquid Propellant
 cco:ont00000963	Fuel Transfer System
 cco:ont00000964	Medium Frequency
-cco:ont00000966	EAN Barcode
 cco:ont00000967	Height
 cco:ont00000968	Assault Rifle
 cco:ont00000970	Act of Artifact Modification
 cco:ont00000971	Act of Deceptive Communication
-cco:ont00000972	EAN-13 Barcode
 cco:ont00000975	Cyan
 cco:ont00000977	Act of Publishing Mass Media Documentary
 cco:ont00000978	Cause
@@ -1012,7 +996,7 @@ cco:ont00000998	Telecommunication Network
 cco:ont00000999	Defunct Stasis
 cco:ont00001000	Spray Nozzle
 cco:ont00001001	Drooping
-cco:ont00001002	Message
+cco:ont00001002	Material Copy of a Message
 cco:ont00001003	Cartridge
 cco:ont00001005	Turbojet Air-Breathing Jet Engine
 cco:ont00001006	Operator Role
@@ -1020,7 +1004,6 @@ cco:ont00001007	Passenger Train Car
 cco:ont00001008	Biological Weapon
 cco:ont00001009	Optical Telescope
 cco:ont00001011	Automobile
-cco:ont00001012	GS1 DataBar Barcode
 cco:ont00001013	Heating Artifact Function
 cco:ont00001015	Controlled-Access Highway
 cco:ont00001016	Portion of Lithosphere
@@ -1050,7 +1033,7 @@ cco:ont00001040	Nadir
 cco:ont00001042	Equipment Mount
 cco:ont00001043	Aircraft
 cco:ont00001044	Nuclear Radiation Detection Artifact Function
-cco:ont00001046	Notification Message
+cco:ont00001046	Material Copy of a Notification Message
 cco:ont00001047	Frequency
 cco:ont00001048	Increase of Dependent Continuant
 cco:ont00001049	Electrical Power Source
@@ -1068,7 +1051,7 @@ cco:ont00001060	Fuel System
 cco:ont00001061	Motorcycle
 cco:ont00001062	International Community
 cco:ont00001063	Straight
-cco:ont00001064	Barcode
+cco:ont00001064	Material Copy of a Barcode
 cco:ont00001065	Two Dimensional Extent
 cco:ont00001066	Loss of Disposition
 cco:ont00001067	Laser
@@ -1119,7 +1102,7 @@ cco:ont00001115	Private Network Telephone Call
 cco:ont00001116	Reference Time
 cco:ont00001117	Propelling Nozzle
 cco:ont00001118	Surface Tension
-cco:ont00001119	Document Form
+cco:ont00001119	Material Copy of a Form Document
 cco:ont00001120	Act of Religious Training Instruction
 cco:ont00001121	Scramjet Engine
 cco:ont00001122	Radio Interference
@@ -1131,7 +1114,6 @@ cco:ont00001127	Loss of Quality
 cco:ont00001128	Act of Residing
 cco:ont00001129	Pressurization Control Artifact Function
 cco:ont00001130	Geospatial Polygon
-cco:ont00001131	EAN-8 Barcode
 cco:ont00001132	Stasis of Mission Capability
 cco:ont00001133	Motion
 cco:ont00001134	Vehicle Frame
@@ -1154,7 +1136,7 @@ cco:ont00001152	Government Domain
 cco:ont00001153	Damaging Artifact Function
 cco:ont00001154	Multi-Second Temporal Interval
 cco:ont00001155	Full Motion Video Imaging Artifact Function
-cco:ont00001156	Information Line
+cco:ont00001156	Material Copy of a Information Line
 cco:ont00001157	Hydraulic Power Source
 cco:ont00001158	Act of Data Transformation
 cco:ont00001159	Bond
@@ -1203,7 +1185,6 @@ cco:ont00001204	Night
 cco:ont00001206	Multi-Year Temporal Interval
 cco:ont00001207	Optical Lens
 cco:ont00001208	High Frequency
-cco:ont00001209	UPC-E Barcode
 cco:ont00001210	Retail Artifact Function
 cco:ont00001211	Lifting Artifact Function
 cco:ont00001212	Female Sex
@@ -1219,9 +1200,9 @@ cco:ont00001221	Physically Powered Engine
 cco:ont00001222	Solar Panel System
 cco:ont00001223	Dish Receiver
 cco:ont00001225	Yellow
-cco:ont00001226	Act of Employment
+cco:ont00001226	Act of Employment by an Organization
 cco:ont00001227	Longitudinal Wave Profile
-cco:ont00001228	Journal Article
+cco:ont00001228	Material Copy of a Journal Article
 cco:ont00001229	Alkaline Electric Battery
 cco:ont00001230	Rhombic Antenna
 cco:ont00001231	Brilliance Frequency
@@ -1232,11 +1213,10 @@ cco:ont00001236	Act of Suicide
 cco:ont00001237	Birth
 cco:ont00001239	Group of Organizations
 cco:ont00001240	Radio Communication Artifact Function
-cco:ont00001241	Sensor Artifact Function
+cco:ont00001241	Sensor Function
 cco:ont00001242	Actuator
-cco:ont00001243	Document Field
+cco:ont00001243	Material Copy of a Document Field
 cco:ont00001244	Act of Issuing Mass Media Article
-cco:ont00001245	PDF417 Code
 cco:ont00001246	Under Active Control
 cco:ont00001247	Telecommunication Endpoint
 cco:ont00001248	Artificial Eye
@@ -1250,20 +1230,16 @@ cco:ont00001255	Insecticide Artifact Function
 cco:ont00001257	Nuclear Storage Depot
 cco:ont00001258	Port
 cco:ont00001259	Portion of Atmosphere
-cco:ont00001260	Code 39 Barcode
 cco:ont00001261	Act of Identifying
 cco:ont00001262	Person
 cco:ont00001263	Act of Issuing Mass Media Documentary
-cco:ont00001264	Code 128 Barcode
 cco:ont00001265	Public Address System
 cco:ont00001266	Act of Vocational Training Instruction
 cco:ont00001267	Act of Propaganda
-cco:ont00001268	ISBN Barcode
 cco:ont00001269	Act of Warning
 cco:ont00001270	Howitzer
 cco:ont00001271	Wired Communication Relay Artifact Function
 cco:ont00001272	Act of Murder
-cco:ont00001273	Sensor Modality Function
 cco:ont00001274	Infrasonic Frequency
 cco:ont00001275	Nominal Speed Artifact Function
 cco:ont00001276	Carrier Air Wing
@@ -1287,7 +1263,7 @@ cco:ont00001294	Three Dimensional Extent
 cco:ont00001295	Financial Facility
 cco:ont00001296	Pitch Orientation
 cco:ont00001297	Military Headquarters Facility
-cco:ont00001298	Document
+cco:ont00001298	Material Copy of a Document
 cco:ont00001299	Wetting Agent Artifact Function
 cco:ont00001300	Patch Antenna
 cco:ont00001301	Service Artifact Function
@@ -1362,6 +1338,21 @@ cco:ont00001382	Electronic Cash
 cco:ont00001383	Fire Station
 cco:ont00001384	Opacity
 cco:ont00001999	Filter Function
+cco:ont00002000	Center of Mass
+cco:ont00002066	Explosive Mine
+cco:ont00002067	Explosive Naval Mine
+cco:ont00002068	Display Instrument
+cco:ont00002069	Image Display Artifact Function
+cco:ont00002071	Act of Employment
+cco:ont00002073	Sensor Role
+cco:ont00002074	Sensor Platform Role
+cco:ont00002075	Sensing Process
+cco:ont00002076	Act of Communication Mediated by Artifact
+cco:ont00002077	Act of Publishing
+cco:ont00002078	Act of Issuing
+cco:ont00002079	Communication Transmission Artifact Function
+cco:ont00002082	Act of Refrain
+cco:ont00002083	Act of Censuring
 # Information Content Entity classes (recordClass, iceClass)
 cco:ont00000003	Designative Name
 cco:ont00000029	Median Point Estimate Information Content Entity
@@ -1453,7 +1444,7 @@ cco:ont00000923	Arbitrary Identifier
 cco:ont00000940	Measurement Unit of Momentum
 cco:ont00000958	Information Content Entity
 cco:ont00000959	Measurement Unit of Frequency
-cco:ont00000965	Directive Information Content Entity
+cco:ont00000965	Prescriptive Information Content Entity
 cco:ont00000969	Measurement Unit of Speed
 cco:ont00000973	Decimal Time of Day Identifier
 cco:ont00000974	Plan
@@ -1493,6 +1484,30 @@ cco:ont00001351	Cartesian Coordinate System
 cco:ont00001352	Greenwich Mean Time Zone Identifier
 cco:ont00001357	Measurement Unit of Time
 cco:ont00001364	Interval Measurement Information Content Entity
+cco:ont00002001	Media Content Entity
+cco:ont00002002	Certificate
+cco:ont00002003	Academic Degree
+cco:ont00002004	Image
+cco:ont00002005	Chart
+cco:ont00002006	Database
+cco:ont00002007	List
+cco:ont00002008	Code List
+cco:ont00002009	Video
+cco:ont00002010	Message
+cco:ont00002011	Warning Message
+cco:ont00002012	Email Message
+cco:ont00002013	Notification Message
+cco:ont00002014	Barcode
+cco:ont00002037	Information Line
+cco:ont00002038	Document Field Content
+cco:ont00002039	Document Content Entity
+cco:ont00002040	Book
+cco:ont00002041	Transcript
+cco:ont00002042	Spreadsheet
+cco:ont00002043	Report
+cco:ont00002044	Form Document
+cco:ont00002045	Journal Article
+cco:ont00002070	Email Address
 # Object properties (relation)
 bfo:BFO_0000054	has realization
 bfo:BFO_0000055	realizes
@@ -1534,26 +1549,13 @@ bfo:BFO_0000221	first instant of
 bfo:BFO_0000222	has first instant
 bfo:BFO_0000223	last instant of
 bfo:BFO_0000224	has last instant
-cco:ont00001774	has brother
 cco:ont00001775	is successor of
-cco:ont00001776	has grandfather
 cco:ont00001777	has process part
 cco:ont00001778	has object
 cco:ont00001779	has inside instant
-cco:ont00001780	has mother
-cco:ont00001781	has step sister
 cco:ont00001782	has all members located in
-cco:ont00001783	is granddaughter of
-cco:ont00001784	has son in law
-cco:ont00001785	has uncle
-cco:ont00001786	is mother of
 cco:ont00001787	agent in
-cco:ont00001788	has paternal aunt
-cco:ont00001789	has aunt
-cco:ont00001790	has maternal uncle
 cco:ont00001791	coincides with
-cco:ont00001792	has sister
-cco:ont00001793	has half sister
 cco:ont00001794	has subsidiary
 cco:ont00001795	has inside interval
 cco:ont00001796	tangential part of
@@ -1562,116 +1564,73 @@ cco:ont00001798	is supervised by
 cco:ont00001799	role of aggregate
 cco:ont00001800	prohibits
 cco:ont00001801	is subject of
-cco:ont00001802	has husband
 cco:ont00001803	is cause of
-cco:ont00001804	is spouse of
 cco:ont00001805	is disrupted by
-cco:ont00001806	is first cousin of
 cco:ont00001807	is required by
 cco:ont00001808	is about
 cco:ont00001809	inheres in aggregate
 cco:ont00001810	connected with
-cco:ont00001811	is a ordinal measurement of
-cco:ont00001812	is grandson of
+cco:ont00001811	is an ordinal measurement of
 cco:ont00001813	uses
 cco:ont00001814	interval finishes
 cco:ont00001815	is subsidiary of
 cco:ont00001816	is output of
 cco:ont00001817	is prohibited by
-cco:ont00001818	is in-law of
 cco:ont00001819	caused by
-cco:ont00001820	has granddaughter
 cco:ont00001821	interval finished by
 cco:ont00001822	interval equals
-cco:ont00001823	has paternal uncle
 cco:ont00001824	is excerpted from
 cco:ont00001825	interval overlaps
-cco:ont00001826	is sister-in-law of
 cco:ont00001827	nontangential part of
-cco:ont00001828	has sister in law
 cco:ont00001829	disposition of aggregate
 cco:ont00001830	has accomplice
 cco:ont00001831	is subordinate role to
 cco:ont00001832	has some member located in
 cco:ont00001833	has agent
 cco:ont00001834	affects
-cco:ont00001835	is son of
 cco:ont00001836	aggregate bearer of
 cco:ont00001837	time zone identifier used by
 cco:ont00001838	disconnected with
-cco:ont00001839	has son
-cco:ont00001840	has grandmother
 cco:ont00001841	is input of
-cco:ont00001842	is child of
-cco:ont00001843	is paternal first cousin of
 cco:ont00001844	has sender
 cco:ont00001845	is site of
 cco:ont00001846	is organizational context of
 cco:ont00001847	interval is after
 cco:ont00001848	is inside instant of
-cco:ont00001849	is father in-law of
-cco:ont00001850	is grandparent of
-cco:ont00001851	is sister of
 cco:ont00001852	accessory in
-cco:ont00001853	is mother in-law of
-cco:ont00001854	has daughter in law
 cco:ont00001855	has spatial part
-cco:ont00001856	has niece
 cco:ont00001857	is part of process
-cco:ont00001858	is daughter of
 cco:ont00001859	is delimited by
-cco:ont00001860	is ancestor of
-cco:ont00001861	is material of
 cco:ont00001862	interval disjoint
 cco:ont00001863	uses measurement unit
 cco:ont00001864	delimits
-cco:ont00001865	has familial relationship to
 cco:ont00001866	is interest of
-cco:ont00001867	is daughter in-law of
 cco:ont00001868	is a nominal measurement of
 cco:ont00001869	interval during
 cco:ont00001870	interval overlapped by
-cco:ont00001871	has wife
-cco:ont00001872	is step-brother of
 cco:ont00001873	represented by
 cco:ont00001874	is temporal region of
 cco:ont00001875	interval started by
-cco:ont00001876	is grandfather of
-cco:ont00001877	is a interval measurement of
+cco:ont00001877	is an interval measurement of
 cco:ont00001878	is mention of
 cco:ont00001879	designated by
 cco:ont00001880	capability of aggregate
-cco:ont00001881	is son in-law of
-cco:ont00001882	is grandmother of
-cco:ont00001883	is brother of
 cco:ont00001884	condition described by
-cco:ont00001885	has mother in law
 cco:ont00001886	is affected by
-cco:ont00001887	is wife of
 cco:ont00001888	disrupts
 cco:ont00001889	capability of
-cco:ont00001890	has step brother
-cco:ont00001891	has brother in law
-cco:ont00001892	is paternal grandfather of
 cco:ont00001893	instant is after
-cco:ont00001894	has paternal first cousin
 cco:ont00001895	accomplice in
 cco:ont00001896	interval meets
-cco:ont00001897	is maternal grandmother of
 cco:ont00001898	aggregate has capability
 cco:ont00001899	language used in
 cco:ont00001900	is geospatial coordinate reference system of
 cco:ont00001901	aggregate has role
-cco:ont00001902	is sibling of
-cco:ont00001903	is maternal grandfather of
 cco:ont00001904	is measured by
-cco:ont00001905	is half-brother of
-cco:ont00001906	is maternal first cousin of
 cco:ont00001907	aggregate has quality
 cco:ont00001908	uses time zone identifier
 cco:ont00001909	has tangential part
 cco:ont00001910	permits
-cco:ont00001911	is paternal grandmother of
 cco:ont00001912	uses reference system
 cco:ont00001913	uses geospatial coordinate reference system
 cco:ont00001914	is measured by nominal
@@ -1686,77 +1645,45 @@ cco:ont00001922	has recipient
 cco:ont00001923	interval starts
 cco:ont00001924	interval contains
 cco:ont00001925	is used by
-cco:ont00001926	is paternal uncle of
-cco:ont00001927	has half brother
 cco:ont00001928	is predecessor of
-cco:ont00001929	is maternal uncle of
-cco:ont00001930	is second cousin of
 cco:ont00001931	externally connects with
-cco:ont00001932	is niece of
 cco:ont00001933	process starts
-cco:ont00001934	has maternal first cousin
-cco:ont00001935	has father in law
 cco:ont00001936	is object of
-cco:ont00001937	has paternal grandmother
 cco:ont00001938	represents
 cco:ont00001939	is affiliated with
 cco:ont00001940	interval is before
-cco:ont00001941	is maternal aunt of
 cco:ont00001942	prescribes
 cco:ont00001943	supervises
 cco:ont00001944	spatial part of
-cco:ont00001945	is grandchild of
-cco:ont00001946	has father
 cco:ont00001947	quality of aggregate
-cco:ont00001948	is half sister of
 cco:ont00001949	has accessory
-cco:ont00001950	is third cousin of
 cco:ont00001951	has subordinate role
-cco:ont00001952	is brother-in-law of
-cco:ont00001953	has parent
 cco:ont00001954	has capability
-cco:ont00001955	is aunt of
 cco:ont00001956	aggregate has disposition
-cco:ont00001957	is husband of
-cco:ont00001958	has maternal aunt
 cco:ont00001959	inhibits
-cco:ont00001960	has maternal grandmother
 cco:ont00001961	is measurement unit of
 cco:ont00001962	process started by
 cco:ont00001963	is measured by ordinal
 cco:ont00001964	is measured by interval
 cco:ont00001965	is measured by ratio
 cco:ont00001966	is a measurement of
-cco:ont00001967	is nephew of
-cco:ont00001968	is descendent of
-cco:ont00001969	has nephew
 cco:ont00001970	inhibited by
 cco:ont00001971	interval contained by
-cco:ont00001972	has paternal grandfather
-cco:ont00001973	has maternal grandfather
 cco:ont00001974	requires
-cco:ont00001975	is half-sibling of
 cco:ont00001976	uses language
 cco:ont00001977	has affiliate
 cco:ont00001978	receives
-cco:ont00001979	is step-sister of
 cco:ont00001980	describes condition
-cco:ont00001981	has grandson
 cco:ont00001982	describes
 cco:ont00001983	is a ratio measurement of
 cco:ont00001984	has interest in
-cco:ont00001985	is father of
 cco:ont00001986	has output
-cco:ont00001987	has daughter
-cco:ont00001988	is uncle of
 cco:ont00001989	has nontangential part
 cco:ont00001990	instant is before
-cco:ont00001991	is made of
 cco:ont00001992	has organizational context
 cco:ont00001993	sends
-cco:ont00001994	is paternal aunt of
-cco:ont00001995	is parent of
-cco:ont00001996	is step-sibling of
 cco:ont00001997	is reference system of
 cco:ont00001998	is permitted by
+cco:ont00002080	process has first instant
+cco:ont00002081	process has last instant
 -----END CATALOGUE-----

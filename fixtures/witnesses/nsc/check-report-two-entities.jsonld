@@ -1,14 +1,23 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "CheckReport",
-  "skeletonSha256": "60693188f19c6ccdba002f064be3f876f1626dfc00078478be27a1d6bc51cf73",
+  "skeletonSha256": "4e58c511394c20027876263e164ff6695bf52dd97d3534d982abcca8ac503db5",
   "previousSddSha256": null,
   "batch": "1/1",
   "round": 1,
-  "promptSha256": "5836f96645737d449a122e7cf0fe047938c1e914232359dc684ac6b245a5b756",
-  "proposalSha256": "3dff0a6d5722fa3cb63cef0ef47b6790156d993291c87645a1eea3d41a968606",
-  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "promptSha256": "58f2b2822932620bcc592c03b0e6c17569d73af7348890938a1e0e248f57643a",
+  "proposalSha256": "d8f0283afddc65730fe221130c0681c0c3f6af267be22e53226c8d86b28fd513",
+  "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
   "status": "validated",
   "errors": [],
-  "warnings": []
+  "warnings": [
+    {
+      "code": "W-CHK-RANGE-AGENT",
+      "key": "att:team/lead",
+      "field": "relation",
+      "value": "cco:ont00001977",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001977 (has affiliate) is admitted with an Agent warning: the term list does not state that cco:ont00001180 (Organization) is a subclass of cco:ont00001017 (Agent), nor that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things."
+    }
+  ]
 }

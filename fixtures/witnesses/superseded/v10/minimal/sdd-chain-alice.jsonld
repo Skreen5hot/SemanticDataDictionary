@@ -1,0 +1,138 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869",
+    "schemaName": "Minimal Organization",
+    "identification": "name",
+    "inventorySha256": "49ec1c8785d06a1b968435de2b484f22f75ccc8dbe6ea1a3392f36b2b8ac15f6"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:Organization",
+      "class": "cco:ont00001180",
+      "label": "Organization",
+      "evidence": [
+        "ot:Organization"
+      ],
+      "rationale": "The Assets object is a descriptive record about an organization.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Alice",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Organization",
+      "kind": "type",
+      "source": {
+        "name": "Organization",
+        "externalId": null,
+        "itemSha256": "379cf42a71e7fe1d351b13ee2e722faf0cdd38bb3eb1c1029b0dd9c22fb58bf1"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001180",
+      "rationale": "The Assets object is a descriptive record about an organization.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "be67bc33e3d3e00caac2909f121c8b6e65d35d18ec115d0a3920fc241b15a764",
+        "proposalSha256": "3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf",
+        "checkReportSha256": "a919a5e8dc5dd4bf740dcfb78766345b706752a4c8a4f744b59617a3dd8fce01"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Alice",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "at:Organization/Name",
+      "kind": "attribute",
+      "source": {
+        "name": "Name",
+        "externalId": null,
+        "owner": "ot:Organization",
+        "jiraType": "text",
+        "itemSha256": "e56b7ed82ef5798d26f070fdb75ffe6bb35d76ea4982b0aa526ac79a7380a897"
+      },
+      "about": "ot:Organization",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The label is the organization's proper name.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "be67bc33e3d3e00caac2909f121c8b6e65d35d18ec115d0a3920fc241b15a764",
+        "proposalSha256": "3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf",
+        "checkReportSha256": "a919a5e8dc5dd4bf740dcfb78766345b706752a4c8a4f744b59617a3dd8fce01"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Alice",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "at:Organization/Cost Center",
+      "kind": "attribute",
+      "source": {
+        "name": "Cost Center",
+        "externalId": null,
+        "owner": "ot:Organization",
+        "jiraType": "text",
+        "itemSha256": "656c724cebc0e8a483b552b8c23f5bd7aea959e7a3d3a6675ffe06931abf57b7"
+      },
+      "about": "ot:Organization",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000077",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "A cost center is a code identifier assigned by finance.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6",
+        "proposalSha256": "20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd",
+        "checkReportSha256": "627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": []
+}

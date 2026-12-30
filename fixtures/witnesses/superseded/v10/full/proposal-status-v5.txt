@@ -1,0 +1,14 @@
+{
+  "skeletonSha256": "9c9a1739aadffc0531b2e33760577585672ca2138b129924b780c06b73fc61e6",
+  "batch": "1/1",
+  "things": [],
+  "mappings": [
+    {
+      "key": "at:Hardware/Status",
+      "about": "ot:Hardware",
+      "role": "describes",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Witness mapping."
+    }
+  ]
+}

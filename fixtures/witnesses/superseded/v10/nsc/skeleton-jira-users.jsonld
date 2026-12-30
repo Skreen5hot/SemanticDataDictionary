@@ -1,0 +1,71 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "nsc/1.0",
+    "contractId": "nsc:gen:2b22a7edca2c6535"
+  },
+  "inventorySha256": "c21612cb09d250e15d8c8133dd611f268e549ff594621b940a84760a0a615e6e",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ent:#/issues/[]",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:#/issues/[]/key",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/issues/[]/fields/summary",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/issues/[]/fields/assignee",
+      "kind": "reference",
+      "target": "ent:user",
+      "relation": null
+    },
+    {
+      "key": "att:#/issues/[]/fields/reporter",
+      "kind": "reference",
+      "target": "ent:user",
+      "relation": null
+    },
+    {
+      "key": "ent:user",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:user/accountId",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:user/displayName",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:user/active",
+      "kind": "attribute",
+      "valueKind": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    }
+  ]
+}

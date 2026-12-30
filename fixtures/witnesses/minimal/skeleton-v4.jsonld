@@ -5,7 +5,7 @@
     "format": "jira-assets-import/2021_09_15"
   },
   "inventorySha256": "77ec352e550fd7aff36ce65ef7bcd19957340f781b7e445c05ccf0468f33d3cd",
-  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
   "slots": [
     {
       "key": "ot:Organization",

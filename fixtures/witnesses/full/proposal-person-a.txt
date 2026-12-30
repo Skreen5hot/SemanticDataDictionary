@@ -1,15 +1,15 @@
 {
-  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "skeletonSha256": "3fe844303f3ebb26900778eb8502cf294d4a4e9d31e87e82d48e34166cfbf865",
   "batch": "1/1",
   "things": [
     {
       "id": "t1",
-      "class": "bfo:BFO_0000015",
+      "class": "cco:ont00001180",
       "label": "Person",
       "evidence": [
         "ot:Person"
       ],
-      "rationale": "Reply a: Person read as a process."
+      "rationale": "Reply a (a test of a wrong reading): the Person type classified as an organization."
     }
   ],
   "mappings": [
@@ -17,8 +17,8 @@
       "key": "ot:Person",
       "referent": "t1",
       "recordClass": "cco:ont00000853",
-      "referentClass": "bfo:BFO_0000015",
-      "rationale": "Reply a: Person read as a process."
+      "referentClass": "cco:ont00001180",
+      "rationale": "Reply a (a test of a wrong reading): the Person type classified as an organization."
     },
     {
       "key": "at:Person/Department",
@@ -27,8 +27,8 @@
     },
     {
       "key": "at:Person/Manager",
-      "relation": "bfo:BFO_0000063",
-      "rationale": "Reply a: a person precedes their manager."
+      "relation": "cco:ont00001794",
+      "rationale": "Reply a (a test of a wrong reading): Manager mapped as has subsidiary."
     },
     {
       "key": "at:Hardware/Owner",

@@ -1,0 +1,14 @@
+{
+  "skeletonSha256": "907d111d84db42737efc2027e9b7143f963908eae1e649b6bf54647fc2b429af",
+  "batch": "1/1",
+  "things": [],
+  "mappings": [
+    {
+      "key": "att:#/Maintainer",
+      "about": "th:att:#/Maintainer",
+      "role": "designates",
+      "iceClass": "cco:ont00000003",
+      "rationale": "The value names the maintainer."
+    }
+  ]
+}

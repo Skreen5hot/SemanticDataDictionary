@@ -1,0 +1,353 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "jira-assets-import/2021_09_15"
+  },
+  "inventorySha256": "ab179b286a0ac391696fcafd2b2ea3e45dc18053273f8ab1ade1361125b7d129",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ot:Organization",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Organization/Name",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Organization/Cost Center",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "ot:Person",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Person/Full Name",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person/Employee Number",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person/Email",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person/Start Date",
+      "kind": "attribute",
+      "jiraType": "date",
+      "datatype": "xsd:date",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person/Active",
+      "kind": "attribute",
+      "jiraType": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person/Department",
+      "kind": "reference",
+      "target": "ot:Organization",
+      "relation": null
+    },
+    {
+      "key": "at:Person/Manager",
+      "kind": "reference",
+      "target": "ot:Person",
+      "relation": null
+    },
+    {
+      "key": "ot:Location",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Location/Name",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location/Site Code",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location/Country",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location/Address",
+      "kind": "attribute",
+      "jiraType": "textarea",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location/Latitude",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location/Longitude",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "ot:Hardware",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Hardware/Asset Tag",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Hardware/Serial Number",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Hardware/Purchase Date",
+      "kind": "attribute",
+      "jiraType": "date",
+      "datatype": "xsd:date",
+      "iceClass": null
+    },
+    {
+      "key": "at:Hardware/Status",
+      "kind": "attribute",
+      "jiraType": "select",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Hardware/Warranty URL",
+      "kind": "attribute",
+      "jiraType": "url",
+      "datatype": "xsd:anyURI",
+      "iceClass": null
+    },
+    {
+      "key": "at:Hardware/Owner",
+      "kind": "reference",
+      "target": "ot:Person",
+      "relation": null
+    },
+    {
+      "key": "at:Hardware/Location",
+      "kind": "reference",
+      "target": "ot:Location",
+      "relation": null
+    },
+    {
+      "key": "ot:Laptop",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Laptop/Encrypted",
+      "kind": "attribute",
+      "jiraType": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop/RAM GB",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "ot:Server",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Server/Hostname",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Server/IP Address",
+      "kind": "attribute",
+      "jiraType": "ipaddress",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Server/Maintenance Window Start",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Server/Rack Position",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "at:Server/Ports~1Protocols",
+      "kind": "attribute",
+      "jiraType": "textarea",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "ot:Blade Server",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Blade Server/Chassis Slot",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "ct:ot:Blade Server",
+      "kind": "containment",
+      "child": "ot:Blade Server",
+      "container": "ot:Server",
+      "relation": null
+    },
+    {
+      "key": "ot:Hard Drive",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Hard Drive/Capacity GB",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "ct:ot:Hard Drive",
+      "kind": "containment",
+      "child": "ot:Hard Drive",
+      "container": "ot:Server",
+      "relation": null
+    },
+    {
+      "key": "ot:Software",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Software/Name",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Software/Version",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Software/Last Scanned",
+      "kind": "attribute",
+      "jiraType": "date_time",
+      "datatype": "xsd:dateTime",
+      "iceClass": null
+    },
+    {
+      "key": "at:Software/Vendor Site",
+      "kind": "attribute",
+      "jiraType": "url",
+      "datatype": "xsd:anyURI",
+      "iceClass": null
+    },
+    {
+      "key": "at:Software/Installed On",
+      "kind": "reference",
+      "target": "ot:Hardware",
+      "relation": null
+    },
+    {
+      "key": "at:Software/Notes",
+      "kind": "attribute",
+      "jiraType": "textarea",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "ot:Scan Event",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Scan Event/Started",
+      "kind": "attribute",
+      "jiraType": "date_time",
+      "datatype": "xsd:dateTime",
+      "iceClass": null
+    },
+    {
+      "key": "at:Scan Event/Items Found",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    }
+  ]
+}

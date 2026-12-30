@@ -10,8 +10,8 @@
     "inventorySha256": "fdf754d29005ffbf22b9ef21d6e851f94fd464a0b8ee2004bc907e91a6259530"
   },
   "environment": {
-    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
-    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
+    "ontologyTemplateCommit": "cb4d874a0c6bb022b076ec7f714b4ae04d01db62",
     "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
   },
   "absenceKinds": [
@@ -34,9 +34,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560",
-        "proposalSha256": "a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6",
-        "checkReportSha256": "d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb"
+        "promptSha256": "f2d9445439099b3fbc28856e503d30b1fa3cdf82e76c0ec84f16860c6ed69285",
+        "proposalSha256": "d1989d498cf0b2d568dd6d690b14910852d8ee9f542ba0919e2652bf06d470ab",
+        "checkReportSha256": "e0240f235aaf5b996cf02c878c1c217b52bf494ef55c2b55b9e89e69c3f6f1df"
       },
       "acceptance": {
         "decision": "accepted",
@@ -57,9 +57,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560",
-        "proposalSha256": "a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6",
-        "checkReportSha256": "d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb"
+        "promptSha256": "f2d9445439099b3fbc28856e503d30b1fa3cdf82e76c0ec84f16860c6ed69285",
+        "proposalSha256": "d1989d498cf0b2d568dd6d690b14910852d8ee9f542ba0919e2652bf06d470ab",
+        "checkReportSha256": "e0240f235aaf5b996cf02c878c1c217b52bf494ef55c2b55b9e89e69c3f6f1df"
       },
       "acceptance": {
         "decision": "accepted",
@@ -84,9 +84,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560",
-        "proposalSha256": "a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6",
-        "checkReportSha256": "d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb"
+        "promptSha256": "f2d9445439099b3fbc28856e503d30b1fa3cdf82e76c0ec84f16860c6ed69285",
+        "proposalSha256": "d1989d498cf0b2d568dd6d690b14910852d8ee9f542ba0919e2652bf06d470ab",
+        "checkReportSha256": "e0240f235aaf5b996cf02c878c1c217b52bf494ef55c2b55b9e89e69c3f6f1df"
       },
       "acceptance": {
         "decision": "accepted",
@@ -114,9 +114,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560",
-        "proposalSha256": "a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6",
-        "checkReportSha256": "d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb"
+        "promptSha256": "f2d9445439099b3fbc28856e503d30b1fa3cdf82e76c0ec84f16860c6ed69285",
+        "proposalSha256": "d1989d498cf0b2d568dd6d690b14910852d8ee9f542ba0919e2652bf06d470ab",
+        "checkReportSha256": "e0240f235aaf5b996cf02c878c1c217b52bf494ef55c2b55b9e89e69c3f6f1df"
       },
       "acceptance": {
         "decision": "accepted",
@@ -144,9 +144,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560",
-        "proposalSha256": "a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6",
-        "checkReportSha256": "d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb"
+        "promptSha256": "f2d9445439099b3fbc28856e503d30b1fa3cdf82e76c0ec84f16860c6ed69285",
+        "proposalSha256": "d1989d498cf0b2d568dd6d690b14910852d8ee9f542ba0919e2652bf06d470ab",
+        "checkReportSha256": "e0240f235aaf5b996cf02c878c1c217b52bf494ef55c2b55b9e89e69c3f6f1df"
       },
       "acceptance": {
         "decision": "accepted",

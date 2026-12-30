@@ -1,13 +1,13 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "CheckReport",
-  "skeletonSha256": "f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77",
-  "previousSddSha256": "6c80a4276acea200a20ac5f4ee5470be99a588c5b6fb0b9739395b01729aee0c",
+  "skeletonSha256": "91001c3ed55b51b95cb4159ce66b8a8252656acdc92cb6274070662dad7e2549",
+  "previousSddSha256": "679af38325e9ccb2a71cbd600c8bdb7e89f3952e530f31e5140c6994898103c6",
   "batch": "1/1",
   "round": 1,
-  "promptSha256": "be67bc33e3d3e00caac2909f121c8b6e65d35d18ec115d0a3920fc241b15a764",
-  "proposalSha256": "3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf",
-  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "promptSha256": "e7d4ddbb37de340918312f95e2096fed5ae34bd8c3e4c4fc65487c05db488bd8",
+  "proposalSha256": "0f165780c009fb5e5099a7116dcf4c7c793b7ce66143703899656466ad22471e",
+  "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
   "status": "validated",
   "errors": [],
   "warnings": [
@@ -17,7 +17,7 @@
       "field": "class",
       "value": "cco:ont00000965",
       "rule": "R-S38",
-      "message": "class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+      "message": "class cco:ont00000965 (Prescriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
     }
   ]
 }
