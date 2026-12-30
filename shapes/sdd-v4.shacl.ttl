@@ -21,13 +21,16 @@
 # JSON arrays without @list are unordered sets, and JSON nulls and empty arrays produce no triple.
 #
 # Term closure (R-S5, R-S7, V-S6) is stated against the bundled term list pinned in sddsh:EnvironmentShape
-# (terms_sha256 a9e01756, Ontology-Template 7cfdfbfe):
-#   sddsh:InformationContentEntityClass = cco:ont00000958 and its permitted named descendants (130),
-#   sddsh:PermittedClass = every permitted class (1421),
-#   sddsh:PermittedObjectProperty = every permitted object property (265).
-# These are the term sets of the R-S11 CATALOGUE sections. The generated lists are version 3's, unchanged;
-# src/test/schemas.mjs re-derives version 3's from ontology/term-list.json, and the build extends it to this file. An SDD
-# that records another term list does not conform: these lists cannot check it (R-S17, SDD-F72).
+# (terms_sha256 be994b77, Ontology-Template cb4d874a):
+#   sddsh:InformationContentEntityClass = cco:ont00000958 and its permitted named descendants (154),
+#   sddsh:PermittedClass = every permitted class (1436),
+#   sddsh:PermittedObjectProperty = every permitted object property (177).
+# These are the term sets of the R-S11 CATALOGUE sections. src/test/schemas.mjs re-derives them from
+# ontology/term-list.json and checks the generated lists and the pins against it. An SDD that records another term list
+# does not conform: these lists cannot check it (R-S17, SDD-F72). *v1.1 (SDD §11, The CCO 2.2 move; ADR-013):* the
+# lists and pins are regenerated in place from the CCO 2.2 term list (until v1.0: terms_sha256 a9e01756, Ontology-Template
+# 7cfdfbfe, 130, 1421 and 265 terms; version 3's lists, unchanged); the earlier bytes are in git history, as ADR-009 did
+# for version 2. tools/build-shapes.mjs writes the generated lists and the pins (--check verifies them).
 #
 # Not expressible in SHACL Core on this graph alone (left to C-S4, C-S6 and to the JSON Schema schemas/sdd-v4.schema.json):
 # domain and range (R-S8, R-S35, R-S42; they join a relation to type mappings and things by key string); uniqueness of
@@ -128,8 +131,8 @@ sddsh:DictionarySourceShape
 sddsh:EnvironmentShape
   a sh:NodeShape ;
   sh:closed true ;
-  sh:property [ sh:path sdd:termListSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39" ] ;
-  sh:property [ sh:path sdd:ontologyTemplateCommit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb" ] ;
+  sh:property [ sh:path sdd:termListSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a" ] ;
+  sh:property [ sh:path sdd:ontologyTemplateCommit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "cb4d874a0c6bb022b076ec7f714b4ae04d01db62" ] ;
   sh:property [ sh:path sdd:contextIri ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld> ] ;
 .
 
@@ -502,7 +505,7 @@ sddsh:ConfirmationShape
 .
 
 # R-S5: cco:ont00000958 and its permitted named descendants (a CATALOGUE section).
-# BEGIN GENERATED InformationContentEntityClass (130)
+# BEGIN GENERATED InformationContentEntityClass (154)
 sddsh:InformationContentEntityClass
   a sh:NodeShape ;
   sh:nodeKind sh:IRI ;
@@ -637,11 +640,35 @@ sddsh:InformationContentEntityClass
     cco:ont00001352
     cco:ont00001357
     cco:ont00001364
+    cco:ont00002001
+    cco:ont00002002
+    cco:ont00002003
+    cco:ont00002004
+    cco:ont00002005
+    cco:ont00002006
+    cco:ont00002007
+    cco:ont00002008
+    cco:ont00002009
+    cco:ont00002010
+    cco:ont00002011
+    cco:ont00002012
+    cco:ont00002013
+    cco:ont00002014
+    cco:ont00002037
+    cco:ont00002038
+    cco:ont00002039
+    cco:ont00002040
+    cco:ont00002041
+    cco:ont00002042
+    cco:ont00002043
+    cco:ont00002044
+    cco:ont00002045
+    cco:ont00002070
   ) .
 # END GENERATED InformationContentEntityClass
 
 # R-S7: every permitted class (CATALOGUE sections 1 and 2).
-# BEGIN GENERATED PermittedClass (1421)
+# BEGIN GENERATED PermittedClass (1436)
 sddsh:PermittedClass
   a sh:NodeShape ;
   sh:nodeKind sh:IRI ;
@@ -695,7 +722,6 @@ sddsh:PermittedClass
     cco:ont00000011
     cco:ont00000012
     cco:ont00000013
-    cco:ont00000014
     cco:ont00000015
     cco:ont00000016
     cco:ont00000017
@@ -922,8 +948,6 @@ sddsh:PermittedClass
     cco:ont00000238
     cco:ont00000239
     cco:ont00000240
-    cco:ont00000241
-    cco:ont00000242
     cco:ont00000243
     cco:ont00000244
     cco:ont00000245
@@ -939,7 +963,6 @@ sddsh:PermittedClass
     cco:ont00000255
     cco:ont00000256
     cco:ont00000257
-    cco:ont00000258
     cco:ont00000259
     cco:ont00000260
     cco:ont00000261
@@ -1007,7 +1030,6 @@ sddsh:PermittedClass
     cco:ont00000323
     cco:ont00000324
     cco:ont00000325
-    cco:ont00000326
     cco:ont00000327
     cco:ont00000328
     cco:ont00000329
@@ -1110,7 +1132,6 @@ sddsh:PermittedClass
     cco:ont00000426
     cco:ont00000427
     cco:ont00000428
-    cco:ont00000429
     cco:ont00000430
     cco:ont00000431
     cco:ont00000432
@@ -1142,7 +1163,6 @@ sddsh:PermittedClass
     cco:ont00000458
     cco:ont00000459
     cco:ont00000460
-    cco:ont00000461
     cco:ont00000462
     cco:ont00000463
     cco:ont00000464
@@ -1186,7 +1206,6 @@ sddsh:PermittedClass
     cco:ont00000502
     cco:ont00000503
     cco:ont00000504
-    cco:ont00000505
     cco:ont00000506
     cco:ont00000507
     cco:ont00000508
@@ -1240,7 +1259,6 @@ sddsh:PermittedClass
     cco:ont00000556
     cco:ont00000557
     cco:ont00000558
-    cco:ont00000559
     cco:ont00000560
     cco:ont00000561
     cco:ont00000562
@@ -1263,7 +1281,6 @@ sddsh:PermittedClass
     cco:ont00000579
     cco:ont00000580
     cco:ont00000581
-    cco:ont00000582
     cco:ont00000583
     cco:ont00000584
     cco:ont00000585
@@ -1277,13 +1294,11 @@ sddsh:PermittedClass
     cco:ont00000593
     cco:ont00000594
     cco:ont00000595
-    cco:ont00000596
     cco:ont00000597
     cco:ont00000598
     cco:ont00000599
     cco:ont00000600
     cco:ont00000601
-    cco:ont00000602
     cco:ont00000603
     cco:ont00000604
     cco:ont00000605
@@ -1580,7 +1595,6 @@ sddsh:PermittedClass
     cco:ont00000896
     cco:ont00000897
     cco:ont00000898
-    cco:ont00000899
     cco:ont00000900
     cco:ont00000901
     cco:ont00000902
@@ -1612,7 +1626,6 @@ sddsh:PermittedClass
     cco:ont00000928
     cco:ont00000929
     cco:ont00000930
-    cco:ont00000931
     cco:ont00000932
     cco:ont00000933
     cco:ont00000934
@@ -1647,13 +1660,11 @@ sddsh:PermittedClass
     cco:ont00000963
     cco:ont00000964
     cco:ont00000965
-    cco:ont00000966
     cco:ont00000967
     cco:ont00000968
     cco:ont00000969
     cco:ont00000970
     cco:ont00000971
-    cco:ont00000972
     cco:ont00000973
     cco:ont00000974
     cco:ont00000975
@@ -1693,7 +1704,6 @@ sddsh:PermittedClass
     cco:ont00001009
     cco:ont00001010
     cco:ont00001011
-    cco:ont00001012
     cco:ont00001013
     cco:ont00001014
     cco:ont00001015
@@ -1812,7 +1822,6 @@ sddsh:PermittedClass
     cco:ont00001128
     cco:ont00001129
     cco:ont00001130
-    cco:ont00001131
     cco:ont00001132
     cco:ont00001133
     cco:ont00001134
@@ -1890,7 +1899,6 @@ sddsh:PermittedClass
     cco:ont00001206
     cco:ont00001207
     cco:ont00001208
-    cco:ont00001209
     cco:ont00001210
     cco:ont00001211
     cco:ont00001212
@@ -1926,7 +1934,6 @@ sddsh:PermittedClass
     cco:ont00001242
     cco:ont00001243
     cco:ont00001244
-    cco:ont00001245
     cco:ont00001246
     cco:ont00001247
     cco:ont00001248
@@ -1941,20 +1948,16 @@ sddsh:PermittedClass
     cco:ont00001257
     cco:ont00001258
     cco:ont00001259
-    cco:ont00001260
     cco:ont00001261
     cco:ont00001262
     cco:ont00001263
-    cco:ont00001264
     cco:ont00001265
     cco:ont00001266
     cco:ont00001267
-    cco:ont00001268
     cco:ont00001269
     cco:ont00001270
     cco:ont00001271
     cco:ont00001272
-    cco:ont00001273
     cco:ont00001274
     cco:ont00001275
     cco:ont00001276
@@ -2067,11 +2070,50 @@ sddsh:PermittedClass
     cco:ont00001383
     cco:ont00001384
     cco:ont00001999
+    cco:ont00002000
+    cco:ont00002001
+    cco:ont00002002
+    cco:ont00002003
+    cco:ont00002004
+    cco:ont00002005
+    cco:ont00002006
+    cco:ont00002007
+    cco:ont00002008
+    cco:ont00002009
+    cco:ont00002010
+    cco:ont00002011
+    cco:ont00002012
+    cco:ont00002013
+    cco:ont00002014
+    cco:ont00002037
+    cco:ont00002038
+    cco:ont00002039
+    cco:ont00002040
+    cco:ont00002041
+    cco:ont00002042
+    cco:ont00002043
+    cco:ont00002044
+    cco:ont00002045
+    cco:ont00002066
+    cco:ont00002067
+    cco:ont00002068
+    cco:ont00002069
+    cco:ont00002070
+    cco:ont00002071
+    cco:ont00002073
+    cco:ont00002074
+    cco:ont00002075
+    cco:ont00002076
+    cco:ont00002077
+    cco:ont00002078
+    cco:ont00002079
+    cco:ont00002082
+    cco:ont00002083
   ) .
 # END GENERATED PermittedClass
 
 # R-S7: every permitted object property (CATALOGUE section 3).
-# BEGIN GENERATED PermittedObjectProperty (265)
+# BEGIN GENERATED PermittedObjectProperty (177)
 sddsh:PermittedObjectProperty
   a sh:NodeShape ;
   sh:nodeKind sh:IRI ;
@@ -2116,26 +2158,13 @@ sddsh:PermittedObjectProperty
     bfo:BFO_0000222
     bfo:BFO_0000223
     bfo:BFO_0000224
-    cco:ont00001774
     cco:ont00001775
-    cco:ont00001776
     cco:ont00001777
     cco:ont00001778
     cco:ont00001779
-    cco:ont00001780
-    cco:ont00001781
     cco:ont00001782
-    cco:ont00001783
-    cco:ont00001784
-    cco:ont00001785
-    cco:ont00001786
     cco:ont00001787
-    cco:ont00001788
-    cco:ont00001789
-    cco:ont00001790
     cco:ont00001791
-    cco:ont00001792
-    cco:ont00001793
     cco:ont00001794
     cco:ont00001795
     cco:ont00001796
@@ -2144,116 +2173,73 @@ sddsh:PermittedObjectProperty
     cco:ont00001799
     cco:ont00001800
     cco:ont00001801
-    cco:ont00001802
     cco:ont00001803
-    cco:ont00001804
     cco:ont00001805
-    cco:ont00001806
     cco:ont00001807
     cco:ont00001808
     cco:ont00001809
     cco:ont00001810
     cco:ont00001811
-    cco:ont00001812
     cco:ont00001813
     cco:ont00001814
     cco:ont00001815
     cco:ont00001816
     cco:ont00001817
-    cco:ont00001818
     cco:ont00001819
-    cco:ont00001820
     cco:ont00001821
     cco:ont00001822
-    cco:ont00001823
     cco:ont00001824
     cco:ont00001825
-    cco:ont00001826
     cco:ont00001827
-    cco:ont00001828
     cco:ont00001829
     cco:ont00001830
     cco:ont00001831
     cco:ont00001832
     cco:ont00001833
     cco:ont00001834
-    cco:ont00001835
     cco:ont00001836
     cco:ont00001837
     cco:ont00001838
-    cco:ont00001839
-    cco:ont00001840
     cco:ont00001841
-    cco:ont00001842
-    cco:ont00001843
     cco:ont00001844
     cco:ont00001845
     cco:ont00001846
     cco:ont00001847
     cco:ont00001848
-    cco:ont00001849
-    cco:ont00001850
-    cco:ont00001851
     cco:ont00001852
-    cco:ont00001853
-    cco:ont00001854
     cco:ont00001855
-    cco:ont00001856
     cco:ont00001857
-    cco:ont00001858
     cco:ont00001859
-    cco:ont00001860
-    cco:ont00001861
     cco:ont00001862
     cco:ont00001863
     cco:ont00001864
-    cco:ont00001865
     cco:ont00001866
-    cco:ont00001867
     cco:ont00001868
     cco:ont00001869
     cco:ont00001870
-    cco:ont00001871
-    cco:ont00001872
     cco:ont00001873
     cco:ont00001874
     cco:ont00001875
-    cco:ont00001876
     cco:ont00001877
     cco:ont00001878
     cco:ont00001879
     cco:ont00001880
-    cco:ont00001881
-    cco:ont00001882
-    cco:ont00001883
     cco:ont00001884
-    cco:ont00001885
     cco:ont00001886
-    cco:ont00001887
     cco:ont00001888
     cco:ont00001889
-    cco:ont00001890
-    cco:ont00001891
-    cco:ont00001892
     cco:ont00001893
-    cco:ont00001894
     cco:ont00001895
     cco:ont00001896
-    cco:ont00001897
     cco:ont00001898
     cco:ont00001899
     cco:ont00001900
     cco:ont00001901
-    cco:ont00001902
-    cco:ont00001903
     cco:ont00001904
-    cco:ont00001905
-    cco:ont00001906
     cco:ont00001907
     cco:ont00001908
     cco:ont00001909
     cco:ont00001910
-    cco:ont00001911
     cco:ont00001912
     cco:ont00001913
     cco:ont00001914
@@ -2268,78 +2254,46 @@ sddsh:PermittedObjectProperty
     cco:ont00001923
     cco:ont00001924
     cco:ont00001925
-    cco:ont00001926
-    cco:ont00001927
     cco:ont00001928
-    cco:ont00001929
-    cco:ont00001930
     cco:ont00001931
-    cco:ont00001932
     cco:ont00001933
-    cco:ont00001934
-    cco:ont00001935
     cco:ont00001936
-    cco:ont00001937
     cco:ont00001938
     cco:ont00001939
     cco:ont00001940
-    cco:ont00001941
     cco:ont00001942
     cco:ont00001943
     cco:ont00001944
-    cco:ont00001945
-    cco:ont00001946
     cco:ont00001947
-    cco:ont00001948
     cco:ont00001949
-    cco:ont00001950
     cco:ont00001951
-    cco:ont00001952
-    cco:ont00001953
     cco:ont00001954
-    cco:ont00001955
     cco:ont00001956
-    cco:ont00001957
-    cco:ont00001958
     cco:ont00001959
-    cco:ont00001960
     cco:ont00001961
     cco:ont00001962
     cco:ont00001963
     cco:ont00001964
     cco:ont00001965
     cco:ont00001966
-    cco:ont00001967
-    cco:ont00001968
-    cco:ont00001969
     cco:ont00001970
     cco:ont00001971
-    cco:ont00001972
-    cco:ont00001973
     cco:ont00001974
-    cco:ont00001975
     cco:ont00001976
     cco:ont00001977
     cco:ont00001978
-    cco:ont00001979
     cco:ont00001980
-    cco:ont00001981
     cco:ont00001982
     cco:ont00001983
     cco:ont00001984
-    cco:ont00001985
     cco:ont00001986
-    cco:ont00001987
-    cco:ont00001988
     cco:ont00001989
     cco:ont00001990
-    cco:ont00001991
     cco:ont00001992
     cco:ont00001993
-    cco:ont00001994
-    cco:ont00001995
-    cco:ont00001996
     cco:ont00001997
     cco:ont00001998
+    cco:ont00002080
+    cco:ont00002081
   ) .
 # END GENERATED PermittedObjectProperty

@@ -50,9 +50,9 @@ const htmlText = text(html);
 test('build exits 0 (twice)', () => all(expect(b1.status === 0, b1.stderr), expect(b2.status === 0, b2.stderr)));
 // R-S16 (v0.8): sdd-v2 is the bundled context; sdd-v1 stays published for the historical artifacts.
 const CONTEXTS = ['sdd-v1.jsonld', 'sdd-v2.jsonld'];
-test('E-O3: dist/index.html + contexts <= 3 MB', () => {
+test('E-O3: dist/index.html + contexts <= 4 MB', () => {
   const total = html.length + CONTEXTS.reduce((n, f) => n + fs.statSync(path.join(DIST, 'context', f)).size, 0);
-  return expect(total <= 3 * 1024 * 1024, `${total} bytes`);
+  return expect(total <= 4 * 1024 * 1024, `${total} bytes`);
 });
 test('determinism: two builds give identical bytes', () => all(
   expect(same(html, fs.readFileSync(path.join(TMP, 'dist2', 'index.html'))), 'index.html differs'),
@@ -203,7 +203,7 @@ function jo1(s) {
 const heldCount = (s) => [...s.state.decisions.values()].reduce((n, m) => n + m.size, 0);
 const decideAll = (s, d = 'accept') => s.items().forEach((it, i) => s.decide(it.key, d, T(i)));
 
-test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch e6a50e31, same bytes, validated, 3 clicks -> minimal/sdd.jsonld (at masked)', () => {
+test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch 5eff7de2 (v1.1), same bytes, validated, 3 clicks -> minimal/sdd.jsonld (at masked)', () => {
   const s = fresh();
   s.openSchema(minimal());
   const summary = s.summary();
@@ -217,7 +217,7 @@ test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch e6a50e31, same bytes, valida
   const out = s.buildSdd();
   return all(expect(summary === '1 object type · 2 attributes · 0 references · 0 flags', summary),
     expect(prompts.length === 1 && prompts[0].index === 1 && prompts[0].count === 1, 'one batch'),
-    expect(prompts[0].sha256.slice(0, 8) === 'e6a50e31', prompts[0].sha256), expect(same(prompts[0].bytes, W('minimal/prompt.txt')), 'prompt bytes'),
+    expect(prompts[0].sha256.slice(0, 8) === '5eff7de2', prompts[0].sha256), expect(same(prompts[0].bytes, W('minimal/prompt.txt')), 'prompt bytes'),
     expect(prompts[0].text === text(W('minimal/prompt.txt')), 'copied text'),
     expect(o.status === M.VALIDATED_TEXT && o.status === 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', o.status),
     expect(undecided === 3, `undecided ${undecided}`),
@@ -467,10 +467,11 @@ test('W-PRO4-Δ3 / W-PRO5-Δ1: unknown key "approved"; every key suffixed X -> 6
 });
 // v1.0 (M4 reading): W-PRO6-Δ1 still says budget 69,000; it cites SDD W-CS3-Δ2, restated in v1.0 as 69,000 + Δ_T
 // (R-S12, Δ_T = 4,805 bytes: 68,376 - 63,571, W-CS3-N) for the re-issued template-v4 files. The page is given 73,805.
-test('W-PRO6-Δ1: full fixture, budget 69000 + Δ_T = 73805 -> Batch 1 of 2, Batch 2 of 2, bytes = full/prompt-*-of-2.txt', () => {
+// v1.1 (SDD-operator W-PRO6-Δ1; SDD W-CS3-Δ2, v1.1): 69,000 + Δ_T + Δ_C, Δ_C = -1,839 on the CCO 2.2 term list, so 71,966.
+test('W-PRO6-Δ1: full fixture, budget 69000 + Δ_T + Δ_C = 71966 -> Batch 1 of 2, Batch 2 of 2, bytes = full/prompt-*-of-2.txt', () => {
   const s = fresh();
   s.openSchema(F('synthetic-it-assets.json'));
-  const { prompts } = s.buildPromptSet(String(69000 + 4805));
+  const { prompts } = s.buildPromptSet(String(69000 + 4805 - 1839));
   return all(expect(prompts.length === 2 && prompts.every((p, i) => p.index === i + 1 && p.count === 2), 'labels'),
     expect(same(prompts[0].bytes, W('full/prompt-1-of-2.txt')) && same(prompts[1].bytes, W('full/prompt-2-of-2.txt')), 'bytes'));
 });
@@ -843,8 +844,10 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
   /**
    * The registrar's rc.3 review (2026-12-12): previous full/sdd.jsonld; Reconsider ot:Person (its Department, Manager and
    * Hardware/Owner come with it); two validated replies, each with Person a process and Manager `precedes` (an
-   * occurrent relation, which Person's old class fails). `order` gives which reply each of Manager and Person is
-   * accepted on and when. The saved SDD must record exactly those decisions (CV-O3 v0.10, revised).
+   * occurrent relation, which Person's old class fails); v1.1 (SDD Q-CCO-3, option B): each with Person an
+   * organization (cco:ont00001180) and Manager `has subsidiary` (cco:ont00001794), SDD W-CS6-Δ69 (v1.1). `order`
+   * gives which reply each of Manager and Person is accepted on and when. The saved SDD must record exactly those
+   * decisions (CV-O3 v0.10, revised).
    */
   const PRECEDES = 'bfo:BFO_0000063';
   function personTwoReplies(order) {
@@ -921,8 +924,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const s = fresh();
     s.openSchema(F('synthetic-it-assets.json'));
     // v1.0: budget 69,000 + Δ_T (SDD W-CS3-Δ2 restated) and the issued replies of SDD W-CS6-Δ16; until rc.3 the first
-    // reply was composed from proposal-valid.txt.
-    const { prompts } = s.buildPromptSet(String(69000 + 4805));
+    // reply was composed from proposal-valid.txt. v1.1: 69,000 + Δ_T + Δ_C = 71,966 (SDD W-CS3-Δ2, v1.1).
+    const { prompts } = s.buildPromptSet(String(69000 + 4805 - 1839));
     s.activate(prompts[0].id);
     const c1 = s.checkPaste(text(W('full/proposal-batch1-process.txt')));
     s.activate(prompts[1].id);
@@ -1022,7 +1025,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const v = JSON.parse(text(out.bytes || '{}'));
     const th = (v.things || []).find((x) => x.key === CC.replace(/^/, 'th:'));
     return all(expect(o.status === M.VALIDATED_TEXT && o.rows.length === 0, o.status),
-      expect(eq(rows, [[t2, "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."]]), JSON.stringify(rows)),
+      expect(eq(rows, [[t2, "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Prescriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."]]), JSON.stringify(rows)),
       expect(b2.ice && b2.rows.length === 1 && M.ICE_NOTE_TEXT === 'Information content: assess its evidence and rationale, then confirm.' && b2.confirmation === null && b2.confirmToken === t2, 'the ICE note and Confirm assessed'),
       expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-UNCONFIRMED' && refused.rows[0].key === 'th:at:Organization/Cost Center', JSON.stringify(refused)),
       expect(view.rows.length === 0 && (view.thingRows.get(t2) || [])[0] === refused.rows[0], 'the refusal is not on t2\'s block'),
@@ -1080,11 +1083,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-split.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from full/sdd-split.jsonld'));
   });
 
-  test('W-PRO8-Δ4: the Relation chooser: No relation selected; groups (12), (4), (104) in order; 178 in (a), 1798 in none; nothing chosen -> relation null; 171 -> the unchecked note; 178 -> none', () => {
+  test('W-PRO8-Δ4: the Relation chooser: No relation selected; groups (12), (4), (5) in order (v1.1); 178 in (a), 1798 in none; nothing chosen -> relation null; 171 -> the unchecked note; 178 -> none', () => {
     const s = fresh();
     pasteMinimal(s, 'minimal/proposal-things.txt');
     const g = itemIn(s, CC).relation.groups;
-    const four = ['cco:ont00001844', 'cco:ont00001922', 'cco:ont00001978', 'cco:ont00001993'];
+    // v1.1, the CCO 2.2 term list (SDD-operator W-PRO8-Δ4; SDD R-S42): the four Agent candidates, and group (c)'s five.
+    const four = ['cco:ont00001813', 'cco:ont00001925', 'cco:ont00001939', 'cco:ont00001977'];
+    const five = ['bfo:BFO_0000066', 'bfo:BFO_0000124', 'bfo:BFO_0000171', 'bfo:BFO_0000183', 'cco:ont00001857'];
     s.setName(NAME);
     accept3(s);
     const v0 = JSON.parse(text(s.buildSdd().bytes));
@@ -1094,8 +1099,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const r178 = itemIn(s, CC).relation;
     const sorted = (xs) => eq(xs, [...xs].sort());
     return all(expect(M.NO_RELATION_TEXT === 'No relation' && itemIn(s, NAMEK).relation === null, 'No relation / Name'),
-      expect(g.a.length === 12 && g.b.length === 4 && g.c.length === 104 && eq([...g.b].sort(), four) && sorted(g.a) && sorted(g.b) && sorted(g.c), `groups ${g.a.length} ${g.b.length} ${g.c.length}`),
-      expect(eq(M.relationGroupHeadings(g.a.length, g.b.length, g.c.length), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (104)']), 'headings'),
+      expect(g.a.length === 12 && g.b.length === 4 && g.c.length === 5 && eq([...g.b].sort(), four) && eq(g.c, five) && sorted(g.a) && sorted(g.b) && sorted(g.c), `groups ${g.a.length} ${g.b.length} ${g.c.length}`),
+      expect(eq(M.relationGroupHeadings(g.a.length, g.b.length, g.c.length), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (5)']), 'headings'),
       expect(g.a.includes('bfo:BFO_0000178') && !g.all.has('cco:ont00001798') && g.c.includes('bfo:BFO_0000171'), 'membership'),
       expect(v0.mappings.find((m) => m.key === CC).relation === null, 'nothing chosen does not save null'),
       expect(r171.effective === 'bfo:BFO_0000171' && r171.unchecked && fill(M.RELATION_NOTE_TEXT, 'bfo:BFO_0000171', s.terms.label('bfo:BFO_0000171')) === 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.', 'the 171 note'),
@@ -1311,6 +1316,12 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const accept = (...keys) => keys.map((key) => ({ key, decision: 'accept' }));
     const replyText = (sk, things, mappings) => JSON.stringify({ skeletonSha256: sk, batch: '1/1', things, mappings }, null, 2);
     const skOf = (prompt) => /skeleton: ([0-9a-f]{64})/.exec(text(prompt.bytes))[1];
+    /**
+     * v1.1 (SDD §11, The CCO 2.2 move): the judges' pastes under review/proposals/ answer Skeletons made on v1.0's term list,
+     * and rule C re-issues only witness files. Each is translated here as rule C (2) translates a witness paste: its bytes
+     * kept except the value of skeletonSha256, which becomes the sha256 of the Skeleton that `prompt` names.
+     */
+    const onSkeletonOf = (prompt, paste) => String(paste).replace(/("skeletonSha256"\s*:\s*")[0-9a-f]{64}"/, (m, head) => `${head}${skOf(prompt)}"`);
     const CCT = 'th:at:Organization/Cost Center';
     const ORG_M = { key: ORG, referent: ORG, referentClass: 'cco:ont00001180', recordClass: 'cco:ont00000853', rationale: 'The Assets object is a descriptive record about an organization.' };
     const CC_M = { key: CC, about: CCT, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' };
@@ -1383,7 +1394,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(!out.bytes && out.rows && out.rows.length === 1 && cli.refusal && eq(out.rows[0], cli.refusal) && cli.refusal.code === 'E-ACC-RANGE' && cli.refusal.key === CC, `${JSON.stringify(out.rows || out.message)} / ${JSON.stringify(cli.refusal)}`));
     });
 
-    test('M6 limit 2 on two replies: Reconsider ot:Person; Dana accepts Department on reply a, Aaron Damiano ot:Person (a process) on reply b; Manager carried -> the CLI\'s one act with each entry\'s report (its row, or its SDD)', () => {
+    test('M6 limit 2 on two replies: Reconsider ot:Person; Dana accepts Department on reply a, Aaron Damiano ot:Person (an organization, v1.1) on reply b; Manager carried -> the CLI\'s one act with each entry\'s report (its row, or its SDD)', () => {
       const { s } = rerun('full/sdd.jsonld', 'synthetic-it-assets.json', ['ot:Person']);
       const a = s.checkPaste(text(W('full/proposal-person-a.txt')));
       s.setName('Dana');
@@ -2003,6 +2014,19 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const J71 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-1');
     const j71 = (n) => fs.readFileSync(path.join(J71, `paste-${n}.txt`), 'utf8');
     const J71_NAME = 'Ж. Тестер 😀';
+    /**
+     * v1.1: reply A's CheckReport, which v1.0 pinned by its prefix 0d46676a, cites the CCO 2.2 term list and the re-issued
+     * Skeleton, and no spec states its digest; it must be the report `sdd check` (src/cli) writes on the same Skeleton,
+     * prompt and paste.
+     */
+    const cliCheckSha = (s, promptBytes, paste) => {
+      const dir = path.join(TMP, `cli-check-${++cliRun}`);
+      fs.mkdirSync(dir, { recursive: true });
+      const f = (name, bytes) => { const p = path.join(dir, name); fs.writeFileSync(p, bytes); return p; };
+      const r = spawnSync(process.execPath, [path.join(ROOT, 'src', 'cli', 'sdd.mjs'), 'check', f('skeleton.jsonld', s.state.skeletonBytes), f('prompt.txt', promptBytes), f('paste.txt', paste)]);
+      return r.stdout && r.stdout.length ? createHash256('sha256').update(r.stdout).digest('hex') : `exit ${r.status} ${r.stderr}`;
+    };
+    const { createHash: createHash256 } = await import('node:crypto');
     const CN = (a) => `at:Contract 0/${a}`;
     /**
      * The judge's steps 1 to 16. Controls: `acceptType` 'A' also accepts ot:Contract 0 after step 13, on A (its latest
@@ -2013,13 +2037,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.openSchema(new Uint8Array(fs.readFileSync(path.join(J71, 'schema.json'))));
       const { prompts } = s.buildPromptSet('');
       s.activate(prompts[0].id);
-      const c1 = s.checkPaste(j71(1));
-      const c2 = s.checkPaste(j71(2));
-      const A = s.checkPaste(j71(3));
+      const c1 = s.checkPaste(onSkeletonOf(prompts[0], j71(1)));
+      const c2 = s.checkPaste(onSkeletonOf(prompts[0], j71(2)));
+      const A = s.checkPaste(onSkeletonOf(prompts[0], j71(3)));
       s.setName(J71_NAME);
       const merged = s.mergeThings(M.replyToken(A.reportId, 't1'), M.replyToken(A.reportId, 't2'), T(1), A.reportId);
       s.setNullEquivalents(CN('Cost~0Center'), 'unknown , ? ,  —', T(2));
-      const c4 = s.checkPaste(j71(4));
+      const c4 = s.checkPaste(onSkeletonOf(prompts[0], j71(4)));
       s.decide(CN('Serial Number'), 'accept', T(3));
       s.decide(CN('Email'), 'accept', T(4));
       s.setName('');
@@ -2027,14 +2051,14 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.setName(J71_NAME);
       s.decide(CN('IP Address'), 'accept', T(6));
       if (acceptType === 'A') s.decide('ot:Contract 0', 'accept', T(7));
-      const c5 = s.checkPaste(j71(5));
-      const c6 = s.checkPaste(j71(6));
+      const c5 = s.checkPaste(onSkeletonOf(prompts[0], j71(5)));
+      const c6 = s.checkPaste(onSkeletonOf(prompts[0], j71(6)));
       if (acceptType === 'C') s.decide('ot:Contract 0', 'accept', T(7));
       const rv = s.review();
       const sections = rv.groups.map((g) => [g.reportSha.slice(0, 8), g.blocks.flatMap((b) => b.items.map((it) => it.key)).sort()]);
       const notes = rv.groups.flatMap((g) => g.blocks.flatMap((b) => b.mergeNotes.map((n) => [g.reportSha.slice(0, 8), b.name, `${n.a} and ${n.b} will be saved as ${n.survivor}.`])));
       const out = s.buildSdd();
-      return { s, A, c1, c2, c4, c5, c6, merged, gated, sections, notes, out, acts: actsOf(s) };
+      return { s, A, c1, c2, c4, c5, c6, merged, gated, sections, notes, out, acts: actsOf(s), prompt: prompts[0], pasteA: onSkeletonOf(prompts[0], j71(3)) };
     };
     test('J-M7-1 (V-O1 session 175) the judge\'s workflow: reply A, Merge t1 with t2 on A, a null-equivalents entry, A pasted again twice (the same reply), three Accepts on A, a Reject refused for want of a name, reply C (the same JSON without prose: another reply) -> Save SDD records the decisions as made: one thing th:at:Contract 0/Größe (R-S39 rule (4): t1 is no referent while ot:Contract 0 is not accepted on A), as the CLI writes the one act; controls: ot:Contract 0 accepted on A too -> t1 survives as ot:Contract 0; accepted on C -> t2 still survives, and reply C\'s t1 is ot:Contract 0', () => {
       const x = runJ71(), y = runJ71('A'), z = runJ71('C');
@@ -2051,7 +2075,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const shown = new Map(x.sections);
       const allKeys = s.items().map((it) => it.key);
       return all(
-        expect(x.c1.report.status === 'rejected' && x.c2.report.status === 'rejected' && A.report.status === 'validated' && hA === '0d46676a', `the checks: ${x.c1.report.status} ${x.c2.report.status} ${hA}`),
+        expect(x.c1.report.status === 'rejected' && x.c2.report.status === 'rejected' && A.report.status === 'validated' && RA === cliCheckSha(s, x.prompt.bytes, x.pasteA), `the checks: ${x.c1.report.status} ${x.c2.report.status} ${hA}`),
         // CV-O2: a reply checked again is the same reply (byte-identical CheckReport); paste-6 is another reply.
         expect(H(s, x.c4.reportId) === RA && H(s, x.c5.reportId) === RA && x.c6.report.status === 'validated' && hC !== hA, 'paste-4, paste-5 are not A, or paste-6 is'),
         expect(x.merged.ok && x.gated.message === M.NAME_FIRST_TEXT, `merge ${JSON.stringify(x.merged)}; Reject with no name ${JSON.stringify(x.gated)}`),
@@ -2090,7 +2114,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         s.openSchema(new Uint8Array(fs.readFileSync(path.join(J71, 'schema.json'))));
         const { prompts } = s.buildPromptSet('');
         s.activate(prompts[0].id);
-        const A = s.checkPaste(j71Rule4());
+        const A = s.checkPaste(onSkeletonOf(prompts[0], j71Rule4()));
         s.setName(J71_NAME);
         s.mergeThings(M.replyToken(A.reportId, 't1'), M.replyToken(A.reportId, 't2'), T(1), A.reportId);
         s.decide(CN('Email'), 'accept', T(2));
@@ -2143,7 +2167,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       for (const k of J72_REC) s.reconsider(k, T(0));
       let { prompts } = s.buildPromptSet('');
       s.activate(prompts[0].id);
-      const r1 = s.checkPaste(text(j72('paste-1.txt')));
+      const r1 = s.checkPaste(onSkeletonOf(prompts[0], text(j72('paste-1.txt'))));
       s.setName('Bob');
       s.keepCarried('ct:ot:object-type~1ticket-1-1', T(1));
       s.decide(PD1, 'accept', T(2));
@@ -2151,7 +2175,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.decide(T1G, 'accept', T(4));
       ({ prompts } = s.buildPromptSet(''));
       s.activate(prompts[0].id);
-      const r2 = s.checkPaste(text(j72('paste-2.txt')));
+      const r2 = s.checkPaste(onSkeletonOf(prompts[0], text(j72('paste-2.txt'))));
       s.setName('Dana Reviewer');
       return { s, r1, r2 };
     };
@@ -2652,7 +2676,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.openSchema(new Uint8Array(fs.readFileSync(path.join(J, 'schema.json'))));
       const { prompts } = s.buildPromptSet('', '6');
       s.activate(prompts[0].id);
-      const R = s.checkPaste(fs.readFileSync(path.join(J, 'paste-1.txt'), 'utf8'));
+      const R = s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J, 'paste-1.txt'), 'utf8')));
       s.setName('Bob');
       s.decide('ot:Ticket 0', 'accept', T(0));
       s.decide('at:Ticket 0/IP Address', 'accept', T(1));
@@ -2720,10 +2744,10 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       for (const x of ['version-8', 'name-11', 'start-4']) s.reconsider(P83 + x, T(0));
       const { prompts } = s.buildPromptSet('');
       s.activate(prompts[0].id);
-      const R1 = s.checkPaste(fs.readFileSync(path.join(J83, 'paste-1.txt'), 'utf8'));
+      const R1 = s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J83, 'paste-1.txt'), 'utf8')));
       ['code-7', 'label-9', 'email-5', 'start-4', 'ip-address-1', 'a-b-c-3'].forEach((x, i) => s.decide(P83 + x, 'accept', T(1 + i)));
       s.clearDecision(P83 + 'label-9', T(7));
-      const R2 = s.checkPaste(fs.readFileSync(path.join(J83, 'paste-2.txt'), 'utf8'));
+      const R2 = s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J83, 'paste-2.txt'), 'utf8')));
       const m = merge ? s.mergeThings(M.knownToken(V8T), M.knownToken(CAPT), T(8), R2.reportId) : { ok: true };
       const notes = notesOf(s).map((n) => n.slice(1));
       const out = s.buildSdd();
@@ -2834,9 +2858,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       KEYS85.forEach((k) => s.reconsider(k, T(0)));
       const { prompts } = s.buildPromptSet('', '3');
       s.activate(prompts[0].id);
-      const X = s.checkPaste(fs.readFileSync(path.join(J85, 'reply-x.txt'), 'utf8'));
+      const X = s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J85, 'reply-x.txt'), 'utf8')));
       s.activate(prompts[1].id);
-      const Y = s.checkPaste(fs.readFileSync(path.join(J85, 'reply-y.txt'), 'utf8'));
+      const Y = s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J85, 'reply-y.txt'), 'utf8')));
       const k = M.knownToken;
       const acts = confirm ? [s.confirmThing(k(SV85), T(1), Y.reportId)] : [];
       acts.push(s.mergeThings(k(N285), k(DC85), T(2), X.reportId));
@@ -2873,7 +2897,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.setName('Name "quoted" \\ back');
       RECONSIDER86.forEach((k) => s.reconsider(k, T(0)));
       const { prompts } = s.buildPromptSet('', '2');
-      const paste = (n) => s.checkPaste(fs.readFileSync(path.join(J86, `reply-${n}.txt`), 'utf8'));
+      const paste = (n) => s.checkPaste(onSkeletonOf(prompts[0], fs.readFileSync(path.join(J86, `reply-${n}.txt`), 'utf8')));
       const early = [1, 2, 3, 4].map(paste);
       const acts = ACCEPT86.map((k) => s.decide(k, 'accept', T(1)));
       const A = paste(5);
@@ -3464,21 +3488,21 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(t7 && t7.name === 't7' && eq(t7.cards.find((c) => c.type === BSK).members, [{ key: BSK, view: false }, { key: CBS, view: false }]) && !g.references.includes(CBS) && g.contained.length === 0,
         JSON.stringify(g, (k, v) => (k === 'items' ? undefined : v))),
       expect(tx(card.title) === 'Blade Server' && tx(card.contained) === 'Its records are listed inside Server records.', JSON.stringify([tx(card.title), tx(card.contained)])),
-      expect(tx(ans.classification.recommended) === 'Recommended in Reply 6060198e: Descriptive Information Content Entity' && tx(ans.classification.nothing) === 'Nothing selected.' &&
-        tx(ans.describes.recommended) === 'Recommended in Reply 6060198e: Blade Server (Computer)' &&
-        tx(ans.relationship.label) === 'Relationship to Server' && tx(ans.relationship.recommended) === 'Recommended in Reply 6060198e: Blade Server — continuant part of → Server' &&
+      expect(tx(ans.classification.recommended) === 'Recommended in Reply e723099b: Descriptive Information Content Entity' && tx(ans.classification.nothing) === 'Nothing selected.' &&
+        tx(ans.describes.recommended) === 'Recommended in Reply e723099b: Blade Server (Computer)' &&
+        tx(ans.relationship.label) === 'Relationship to Server' && tx(ans.relationship.recommended) === 'Recommended in Reply e723099b: Blade Server — continuant part of → Server' &&
         tx(ans.decision.text) === 'Type mapping: undecided. Containment: undecided.' &&
         tx(ans.outcome.text) === 'If saved now, the type mapping is listed as open. If saved now, the containment is listed as open.' && tx(ans.outcome.note) === NOTE,
         JSON.stringify(card.answers.map((a) => [a.answer, tx(a.recommended), tx(a.selected), tx(a.nothing), tx(a.text)]))),
       expect(tx(ty.title) === 'What a Blade Server record is' && eq(cells(ty), [
-        ['recordClass', 'Information classification', ['Descriptive Information Content Entity', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']],
-        ['referent', 'Describes', ['Blade Server (Computer)', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]), JSON.stringify(cells(ty))),
-      expect(tx(ty.effects.accept) === 'Selects for saving the classification and referent recommended in Reply 6060198e, as your acceptance. Nothing is written until Save SDD, which then also records the thing it describes.' &&
+        ['recordClass', 'Information classification', ['Descriptive Information Content Entity', 'Reply e723099b'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']],
+        ['referent', 'Describes', ['Blade Server (Computer)', 'Reply e723099b'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]), JSON.stringify(cells(ty))),
+      expect(tx(ty.effects.accept) === 'Selects for saving the classification and referent recommended in Reply e723099b, as your acceptance. Nothing is written until Save SDD, which then also records the thing it describes.' &&
         tx(ty.effects.reject) === 'Selects nothing for this type mapping: Save SDD lists it as open. Attributes about the thing it describes must then be decided as well.' && !ty.effects.clear && !ty.effects.keep && !ty.effects.reconsider, JSON.stringify(ty.effects)),
       expect(tx(ct.title) === 'Relationship to Server' && tx(ct.line.text) === 'Blade Server (Computer, recommended) — continuant part of (recommended, not selected) → Server (Computer, recommended)' &&
-        eq(ct.line.ends.map((x) => [x.key, tx(x.text)]), [[SRV, "Server's class: Computer, recommended in Reply 6060198e, not selected."]]) &&
-        eq(cells(ct), [['relation', 'Relation', ['continuant part of', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]) &&
-        tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply 6060198e, continuant part of, as your acceptance. Nothing is written until Save SDD.', JSON.stringify([tx(ct.line && ct.line.text), cells(ct), tx(ct.effects.accept)])),
+        eq(ct.line.ends.map((x) => [x.key, tx(x.text)]), [[SRV, "Server's class: Computer, recommended in Reply e723099b, not selected."]]) &&
+        eq(cells(ct), [['relation', 'Relation', ['continuant part of', 'Reply e723099b'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]) &&
+        tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply e723099b, continuant part of, as your acceptance. Nothing is written until Save SDD.', JSON.stringify([tx(ct.line && ct.line.text), cells(ct), tx(ct.effects.accept)])),
       expect([...cm.items.values()].every((it) => it.outcome === null) && cm.placement.rows.length === 0 && cm.placement.itemRows.size === 0, 'an outcome or a save-check row in state 1'));
   });
 
@@ -3505,23 +3529,23 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(eq(cardsIn(cm.sections.carried).filter(([k]) => k === BSK || k === HDK), [[BSK, [[BSK, false], [CBS, true]]], [HDK, [[HDK, false], [CHD, true]]]]), JSON.stringify(cardsIn(cm.sections.carried))),
       expect(tx(ans.classification.selected) === 'Selected: Descriptive Information Content Entity' && tx(ans.classification.source) === CARRIED && ans.classification.recommended === null &&
         tx(ans.describes.selected) === 'Selected: Blade Server (Computer)' &&
-        tx(ans.relationship.recommended) === 'Recommended in Reply 8d7ad880: No relation' && tx(ans.relationship.selected) === 'Selected: Blade Server — continuant part of → Server' && tx(ans.relationship.source) === CARRIED &&
+        tx(ans.relationship.recommended) === 'Recommended in Reply c410cf81: No relation' && tx(ans.relationship.selected) === 'Selected: Blade Server — continuant part of → Server' && tx(ans.relationship.source) === CARRIED &&
         tx(ans.decision.text) === 'Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.' &&
         tx(ans.outcome.text) === `Save blocked by this card's containment. "continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.`,
         JSON.stringify(card.answers.map((a) => [a.answer, tx(a.recommended), tx(a.selected), tx(a.source), tx(a.text)]))),
       expect(tx(ct.line.text) === 'Blade Server (Computer) — continuant part of → Server (process)' &&
-        eq(ct.line.ends.map((x) => tx(x.text)), ["Server's class: process, selected in this session from Reply 8d7ad880. The previous SDD has Computer."]) &&
-        eq(ct.rows.map((r) => ['llm', 'previous', 'selected'].map((c) => [tx(r[c].value), tx(r[c].source)])), [[['No relation', 'Reply 8d7ad880'], ['continuant part of', 'The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.'], ['continuant part of', "The previous SDD's value, carried. This is not a new acceptance."]]]),
+        eq(ct.line.ends.map((x) => tx(x.text)), ["Server's class: process, selected in this session from Reply c410cf81. The previous SDD has Computer."]) &&
+        eq(ct.rows.map((r) => ['llm', 'previous', 'selected'].map((c) => [tx(r[c].value), tx(r[c].source)])), [[['No relation', 'Reply c410cf81'], ['continuant part of', 'The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.'], ['continuant part of', "The previous SDD's value, carried. This is not a new acceptance."]]]),
         JSON.stringify([tx(ct.line.text), ct.line.ends.map((x) => tx(x.text))])),
-      expect(tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply 8d7ad880, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD.' &&
+      expect(tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply c410cf81, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD.' &&
         tx(ct.effects.reject) === 'Selects nothing for this containment: Save SDD lists it as open. It does not record the carried value.' &&
         tx(ct.effects.keep) === 'Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.' && !ct.effects.clear && !ct.effects.reconsider, JSON.stringify(ct.effects)),
       expect(o && tx(o.head) === 'Save blocked by this containment.' &&
         tx(o.cause) === `"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.` &&
-        tx(o.recovery.review) === "1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that." &&
+        tx(o.recovery.review) === "1. First, review Server's classification: it is process, selected in this session from Reply c410cf81. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that." &&
         o.recovery.link === SRV && tx(o.recovery.decide) === "2. If Server's class stays process, this containment must be decided again, because \"continuant part of\" cannot hold:" &&
         eq(o.recovery.options.map((x) => [x.option, tx(x.text)]), [['reject', 'Reject it: nothing is recorded for it, and Save SDD lists it as open for a later decision.'],
-          ['accept', "Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check."]]) &&
+          ['accept', "Or Accept Reply c410cf81's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check."]]) &&
         eq(o.related.blocks.map((x) => [x.key, tx(x.text)]), [[CHD, "Hard Drive's relationship to Server"]]) && tx(o.related.note) === 'Deciding only this containment does not unblock them.' && tx(o.note) === NOTE,
         JSON.stringify(o, (k, v) => (Array.isArray(v) && v.every((x) => typeof x === 'string' || (x && typeof x.q === 'string')) ? tx(v) : v))),
       expect(tx(sOut.text) === `Save blocked: ${CBS} cannot be saved with this type's selected class, process.` && sOut.link && sOut.link.key === CBS &&

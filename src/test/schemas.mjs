@@ -180,15 +180,16 @@ const fullSk = W('full/skeleton.jsonld'), fullInv = W('full/inventory.jsonld');
 const minSk = W('minimal/skeleton.jsonld'), minInv = W('minimal/inventory.jsonld');
 const ps = (o) => buildPrompts({ template, terms, ...o }).promptSet;
 const DT = 4805; // Δ_T (v1.0, R-S12)
-const oversize = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT });
-if (oversize.warnings.length !== 5) fail('budget 63700 + Δ_T should give 5 W-PROMPT-OVERSIZE warnings');
-mustPass('PromptSet budget 63700 + Δ_T', oversize, 'derived');
-mustPass('PromptSet budget 69000 + Δ_T', ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 69000 + DT }), 'derived');
+const DC = -1839; // Δ_C (v1.1, the CCO 2.2 CATALOGUE; SDD §11, The CCO 2.2 move): W-CS3-Δ2's and W-CS3-Δ4's budgets move by it
+const oversize = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT + DC });
+if (oversize.warnings.length !== 5) fail('budget 63700 + Δ_T + Δ_C should give 5 W-PROMPT-OVERSIZE warnings');
+mustPass('PromptSet budget 63700 + Δ_T + Δ_C', oversize, 'derived');
+mustPass('PromptSet budget 69000 + Δ_T + Δ_C', ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 69000 + DT + DC }), 'derived');
 mustPass('PromptSet --keys', ps({ skeletonBytes: minSk, inventoryBytes: minInv, keys: ['at:Organization/Cost Center'] }), 'derived');
 const lines8 = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, maxLines: 8 });
 if (lines8.warnings.length !== 1 || lines8.warnings[0].code !== 'W-PROMPT-LINES') fail('--max-lines 8 should give one W-PROMPT-LINES');
 mustPass('PromptSet --max-lines 8 (W-PROMPT-LINES)', lines8, 'derived');
-const both = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT, maxLines: 8 });
+const both = ps({ skeletonBytes: fullSk, inventoryBytes: fullInv, budget: 63700 + DT + DC, maxLines: 8 });
 if (!both.warnings.some((w) => w.code === 'W-PROMPT-LINES') || !both.warnings.some((w) => w.code === 'W-PROMPT-OVERSIZE')) fail('both limits: both warnings');
 mustPass('PromptSet both limits (W-PROMPT-OVERSIZE and W-PROMPT-LINES)', both, 'derived');
 mustPass('PromptSet --previous', ps({ skeletonBytes: minSk, inventoryBytes: minInv, previousBytes: W('minimal/sdd-things.jsonld') }), 'derived');
@@ -246,7 +247,8 @@ for (const [label, paste] of reportCases) {
     if (!label.split('+').every((c) => codes.includes(c))) fail(`full ${label}: report codes ${codes.join(',')}`);
     mustPass(`CheckReport (full) ${label}`, r, 'derived');
   };
-  fcase('W-CHK-RANGE-AGENT+W-CHK-THING-ICE', (a) => { m(a, 'at:Person/Department').relation = 'cco:ont00001978'; });
+  // W-CS4-Δ33 (v1.1, Q-CCO-1 option B): uses, not receives, which CCO 2.2 gives a range that Organization fails.
+  fcase('W-CHK-RANGE-AGENT+W-CHK-THING-ICE', (a) => { m(a, 'at:Person/Department').relation = 'cco:ont00001813'; });
   fcase('E-CHK-RANGE', (a) => { m(a, 'at:Person/Department').relation = 'cco:ont00001984'; });
   fcase('E-CHK-CATEGORY', (a) => { m(a, 'ot:Organization').recordClass = 'cco:ont00001180'; });
   fcase('E-CHK-KIND', (a) => { m(a, 'ct:ot:Hard Drive').relation = 'bfo:BFO_0000001'; });

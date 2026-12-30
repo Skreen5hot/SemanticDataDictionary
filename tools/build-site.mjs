@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAX_BYTES = 3 * 1024 * 1024; // E-O3
+const MAX_BYTES = 4 * 1024 * 1024; // E-O3 (4 MB since v1.1: the page carries the CCO 2.2 term list and the pinned engines' CCO 2.0 one)
 const CONTEXT_FILES = ['sdd-v1.jsonld', 'sdd-v2.jsonld', 'sdd-v3.jsonld'];
 
 const args = process.argv.slice(2);
