@@ -227,6 +227,11 @@ named v1.0 reply b's values; it is now stated by member (§11, *v1.1* note), and
   construction is stated by member; SDD-operator's status entry follows. No other SDD-operator witness cites an SDD
   budget, size or digest that v1.1 restated: W-PRO6-N, W-PRO6-Δ2 and W-PRO6-Δ3 cite files only, by bytes or lines,
   and every 8-hex prefix in SDD-operator names a current file.
+- *On the judge's report (2026-12-30):* the Ontology-Template commit and the superseded term-list digest are written
+  `cb4d874a…` and `a9e01756…` wherever a bare 8-hex form stood (service status, S-S3, OS-1; operator status and
+  W-PRJ-N), since `tools/registry-check.mjs` reads a bare backticked 8-hex string as a file-hash prefix;
+  SDD-operator W-PRO1-Δ37 (b) gains the v1.1 cause sentence and step 2 for reply a as restated, derived from
+  SDD-operator §5's recovery template (they agree with the page's texts the judge quotes).
 
 ## 7. Open questions for the architect
 
