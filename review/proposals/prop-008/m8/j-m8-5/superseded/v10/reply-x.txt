@@ -1,0 +1,122 @@
+{
+    "skeletonSha256": "bf54147e394465b4c62cb39cd9b4835f712799c46206b9adeadf7a503c6be1c1",
+    "batch": "1/2",
+    "things": [
+        {
+            "id": "t1",
+            "class": "cco:ont00001305",
+            "label": "a team",
+            "evidence": [
+                "ot:Data \"Center\" 0",
+                "at:Data \"Center\" 0/Active"
+            ],
+            "rationale": "The records of ot:Data \"Center\" 0 are about this."
+        }
+    ],
+    "mappings": [
+        {
+            "key": "ot:Data \"Center\" 0",
+            "referent": "t1",
+            "referentClass": "cco:ont00001305",
+            "recordClass": "cco:ont00001175",
+            "rationale": "Records of ot:Data \"Center\" 0."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Notes",
+            "about": "t1",
+            "role": "describes",
+            "iceClass": "cco:ont00000958",
+            "rationale": "Column at:Data \"Center\" 0/Notes."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Purchase Date",
+            "about": null,
+            "role": null,
+            "iceClass": "cco:ont00000649",
+            "rationale": "Column at:Data \"Center\" 0/Purchase Date."
+        },
+        {
+            "key": "at:Data \"Center\" 0/a~1b~0c",
+            "about": "t1",
+            "role": "describes",
+            "iceClass": null,
+            "rationale": "Column at:Data \"Center\" 0/a~1b~0c."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Active",
+            "about": "t1",
+            "role": "designates",
+            "iceClass": "cco:ont00000589",
+            "rationale": "Column at:Data \"Center\" 0/Active."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Owner",
+            "about": "th:at:Server 1/Notes 2",
+            "role": "prescribes",
+            "iceClass": "cco:ont00000976",
+            "rationale": "Column at:Data \"Center\" 0/Owner."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Capacity GB",
+            "about": "t1",
+            "role": "prescribes",
+            "iceClass": "cco:ont00000146",
+            "rationale": "Column at:Data \"Center\" 0/Capacity GB."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Label 🏷",
+            "about": "record",
+            "role": null,
+            "iceClass": "cco:ont00000029",
+            "rationale": "Column at:Data \"Center\" 0/Label 🏷."
+        },
+        {
+            "key": "at:Data \"Center\" 0/a~1b~0c 2",
+            "about": "th:at:Server 1/Notes 2",
+            "role": "prescribes",
+            "iceClass": "cco:ont00001090",
+            "rationale": "Column at:Data \"Center\" 0/a~1b~0c 2."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Version",
+            "about": "th:at:Server 1/Capacity GB 3",
+            "role": "describes",
+            "iceClass": null,
+            "rationale": "Column at:Data \"Center\" 0/Version."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Status",
+            "about": "t1",
+            "role": "describes",
+            "iceClass": "cco:ont00000616",
+            "rationale": "Column at:Data \"Center\" 0/Status."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Cost~0Center",
+            "about": "t1",
+            "role": "designates",
+            "iceClass": "cco:ont00000829",
+            "rationale": "Column at:Data \"Center\" 0/Cost~0Center."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Cost~0Center 2",
+            "relation": "bfo:BFO_0000139",
+            "rationale": "Reference at:Data \"Center\" 0/Cost~0Center 2."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Code",
+            "relation": "bfo:BFO_0000132",
+            "rationale": "Reference at:Data \"Center\" 0/Code."
+        },
+        {
+            "key": "at:Data \"Center\" 0/Größe",
+            "relation": "cco:ont00001774",
+            "rationale": "Reference at:Data \"Center\" 0/Größe."
+        },
+        {
+            "key": "ct:ot:Data \"Center\" 0",
+            "relation": "cco:ont00001834",
+            "rationale": "Containment ct:ot:Data \"Center\" 0."
+        }
+    ]
+}

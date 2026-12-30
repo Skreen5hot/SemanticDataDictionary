@@ -1,0 +1,54 @@
+Here is the mapping:
+
+```json
+{
+  "skeletonSha256": "26f5964e8431a4fca1c137e2068764ad9b378a020ec6fddcf7aed76f0eddb008",
+  "batch": "1/4",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000647",
+      "label": "a software product",
+      "evidence": [
+        "ot:object-type~1licence-0-0",
+        "at:object-type-attribute~1licence-0~1code-0",
+        "at:object-type-attribute~1licence-0~1status-1"
+      ],
+      "rationale": "The records of ot:object-type~1licence-0-0 are about this."
+    },
+    {
+      "id": "t2",
+      "evidence": [
+        "at:object-type-attribute~1licence-0~1status-1",
+        "at:object-type-attribute~1licence-0~1code-0"
+      ],
+      "class": "cco:ont00000374",
+      "label": "Windows line\r\nnext line\rlone CR",
+      "rationale": "Evidence 1 for ot:object-type~1licence-0-0."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:object-type~1licence-0-0",
+      "referent": "t1",
+      "referentClass": "cco:ont00000647",
+      "recordClass": "cco:ont00000029",
+      "rationale": "Records of ot:object-type~1licence-0-0."
+    },
+    {
+      "key": "at:object-type-attribute~1licence-0~1code-0",
+      "about": "t2",
+      "role": "designates",
+      "iceClass": "cco:ont00000616",
+      "rationale": "Column at:object-type-attribute~1licence-0~1code-0."
+    },
+    {
+      "key": "at:object-type-attribute~1licence-0~1status-1",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000539",
+      "rationale": "Column at:object-type-attribute~1licence-0~1status-1."
+    }
+  ]
+}
+```

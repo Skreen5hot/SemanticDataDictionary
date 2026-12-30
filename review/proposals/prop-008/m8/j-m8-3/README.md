@@ -95,3 +95,28 @@ In the recording, the two known things' acceptances are at the same second. The 
 acceptance times then picks `capacity-gb-2`, and that a run where they fall in different seconds keeps `version-8`.
 That would be the survivor whose `about` the carried Version names. The judge did not check this, and does not
 judge the survivor's choice.
+
+## Re-issued on CCO 2.2 (SDD v1.1, 2026-12-30)
+
+The judge (Claude, an agent) re-issued this folder's inputs on the CCO 2.2 term list (`terms_sha256` `be994b77…`,
+Ontology-Template commit `cb4d874a…`) at the registrar's direction, relayed by the builder and orchestrator, so that
+the scene still occurs after the move. The method is SDD §11 rule C's. The v1.0 bytes of every changed file are kept,
+byte for byte, in `superseded/v10/` here. The page, hashes and recordings named above are v1.0's and are kept as the
+record of what was found. In particular, `Reply …` prefixes in the steps are v1.0 report hashes, and the page shows
+the new ones.
+
+- Every reply's `skeletonSha256` is the sha256 of the Skeleton C-S2 makes from this schema on the CCO 2.2 term list
+  (`8355f8a7…`). Rule C (1): that Skeleton differs from v1.0's only in `termListSha256`, and with that member set back to
+  `a9e01756…` it hashes to the v1.0 value the replies carried.
+- `paste-1.txt`, `paste-2.txt`:
+  - `at:…owner-10`'s `relation` `cco:ont00001933` (*process starts*) becomes `bfo:BFO_0000183` (*environs*). On CCO
+    2.2 *process starts* has domain and range process, which the type's Information Bearing Entity fails by an error
+    (E-CHK-RANGE). At v1.0 it named neither, and *environs* names neither.
+  - `at:…name-11`'s `cco:ont00001861` (*is material of*, removed: E-CHK-TERM) becomes `bfo:BFO_0000176` (*continuant
+    part of*). Like it, that names a domain and range that an Information Bearing Entity passes.
+- `previous.jsonld`: re-pinned to `be994b77…` and `cb4d874a…` (on `a9e01756…` nothing carries, so Version would not be
+  carried or reconsidered). `at:…name-11`'s `cco:ont00001861` also becomes `bfo:BFO_0000176`, as in the replies:
+  R-S17 R6 refuses a carried removed term. No other byte changes. Times and acceptances are as recorded, so the
+  same-second acceptances of the two known things stand.
+- `session-243.json`, `out/` and `control/` are the v1.0 recording and saves, kept as found. Replaying the recording
+  needs the v1.0 page.

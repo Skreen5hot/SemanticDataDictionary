@@ -468,7 +468,7 @@ const ICE_NOTE = 'Information content: assess its evidence and rationale, then c
 const CONFIRMED = (n) => `Evidence and rationale assessed by ${n}. This records a review of them; it identifies no individual.`;
 const UNSAVED = 'No item of this reply is about this thing, so it will not be saved.';
 const ABOUT_HINT = 'A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.';
-const THING_ICE_ROW = (id) => `W-CHK-THING-ICE · ${id} · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.`;
+const THING_ICE_ROW = (id) => `W-CHK-THING-ICE · ${id} · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Prescriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.`;
 /** The things section: its heading, whether the heading precedes every item, the blocks' data-thing in document order,
  *  and the visible merge notes and split blocks. */
 const thingsView = (s) => s.page.evaluate(() => {
@@ -775,11 +775,11 @@ const NO_REPLY = 'No checked reply covers it.';
 const DETAILS_SUMMARY = 'Details: keys, terms and provenance';
 const AT27 = '2026-10-27T18:00:00Z'; // full/sdd.jsonld's acceptance.at, shown verbatim (CV-O2: "exactly as the SDD holds them")
 const VALUE_HEAD = [['llm', 'LLM recommends'], ['previous', 'Previous SDD'], ['selected', 'Selected for saving']];
-const H6 = '6060198e', H8 = '8d7ad880', HPA = '6e0b7016'; // full/check-report-valid, -server-ct, -person-a (sha256 prefixes)
+const H6 = 'e723099b', H8 = 'c410cf81', HPA = '7e8515f5'; // full/check-report-valid, -server-ct, -person-a (sha256 prefixes)
 const R6 = repSha('full/check-report-valid.jsonld'), R8 = repSha('full/check-report-server-ct.jsonld'), RPA = repSha('full/check-report-person-a.jsonld');
 const BLADE_ROW = (key) => (r) => r.startsWith(`E-ACC-RANGE · ${key} · `) && r.endsWith(` — ${BLADE_MSG}`);
 const CAUSE_CT = (child) => `"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "${child} — continuant part of → Server" cannot be saved.`;
-const REVIEW_SERVER = "1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that.";
+const REVIEW_SERVER = "1. First, review Server's classification: it is process, selected in this session from Reply c410cf81. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that.";
 const DECIDE_CT = '2. If Server\'s class stays process, this containment must be decided again, because "continuant part of" cannot hold:';
 const OPT_REJECT = (save = 'Save SDD') => `Reject it: nothing is recorded for it, and ${save} lists it as open for a later decision.`;
 const OPT_NOREL = (h, from, to) => `Or Accept Reply ${h}'s No relation, but only if you judge that no relation holds between ${from} and the ${to} that lists it. That is a statement of meaning, not a way to pass the check.`;
@@ -913,7 +913,7 @@ const reportRowsOf = (s, code) => s.page.evaluate((code) => {
       inDetails: !!r.closest('details'), inItem: !!r.closest('[data-testid="item"]'), text: norm(r.textContent) }));
 }, code);
 /** Δ16 (a) and (b2): the reason outside the closed details, then the row once they are opened, the only one on the page;
- *  the W-CHK-GENERIC row of Reply 8d7ad880 on t1's block, outside any details, as before the save (`before`). */
+ *  the W-CHK-GENERIC row of Reply c410cf81 on t1's block, outside any details, as before the save (`before`). */
 const why16 = (w, o, before, key, what) => allF(
   eq(w.open, false, `${what}: ${key}'s details are closed when the reason is read`),
   w.outcome ? true : `${what}: ${key} shows no outcome (item-outcome) outside its details`,
@@ -923,7 +923,7 @@ const why16 = (w, o, before, key, what) => allF(
   eq(o.open, true, `${what}: ${key}'s details, once opened`),
   o.rows.some((r) => r.check && BLADE_ROW(key)(r.text)) ? true : `${what}: once opened, ${key}'s details hold no row of the save check, E-ACC-RANGE with the notice's message, as rendered: ${JSON.stringify(o.rows).slice(0, 400)}`,
   eq(o.pageChecks.length, 1, `${what}: the rows of the save check on the page (the only one): ${JSON.stringify(o.pageChecks).slice(0, 400)}`),
-  eq(o.reportRows.map(({ thing, sec, inDetails, inItem }) => ({ thing, sec, inDetails, inItem })), [{ thing: 't1', sec: H8, inDetails: false, inItem: false }], `${what}: Reply 8d7ad880's check-report row W-CHK-GENERIC, on t1's block, outside any details`),
+  eq(o.reportRows.map(({ thing, sec, inDetails, inItem }) => ({ thing, sec, inDetails, inItem })), [{ thing: 't1', sec: H8, inDetails: false, inItem: false }], `${what}: Reply c410cf81's check-report row W-CHK-GENERIC, on t1's block, outside any details`),
   eq(o.reportRows, before, `${what}: the W-CHK-GENERIC row as before the save`));
 /** A save-check row with `prefix` inside the item's details (restated scenes, 2026-12-18: "holds, inside its details, a problem row"). */
 const rowInDetails = (x, pred, what) => (x.rows.some((r) => pred(r.text) && r.inDetails && r.check) ? true
@@ -960,7 +960,7 @@ async function state2(s) {
 const state2Acts = (acts, w, what) => { if (!Array.isArray(acts)) return `${what}: the export has no acts`;
   return allF(eq(acts.length, 4, `${what}: the number of acts (${JSON.stringify(acts.map((a) => [a.act, a.key, a.decision])).slice(0, 400)})`),
     actIs(acts[0], /^reconsider$/i, ['ot:Server'], BY, w.wRecon, `${what}: act 1 (Reconsider ot:Server)`),
-    actIs(acts[1], /^decide$/, ['ot:Server', 'accept', R8], BY, w.wAcc, `${what}: act 2 (Accept ot:Server on Reply 8d7ad880)`),
+    actIs(acts[1], /^decide$/, ['ot:Server', 'accept', R8], BY, w.wAcc, `${what}: act 2 (Accept ot:Server on Reply c410cf81)`),
     actIs(acts[2], /^decide$/, ['ct:ot:Blade Server', 'reject'], BY, w.wRej, `${what}: act 3 (Reject ct:ot:Blade Server)`),
     actIs(acts[3], /^clear ?decision$/i, ['ct:ot:Blade Server'], BY, w.wClr, `${what}: act 4 (Clear decision of that Reject)`)); };
 /** Click a link (scrolled to the top first) and judge the focused element: the item `key`, in view. */
@@ -1184,7 +1184,7 @@ async function scenes() {
     await s.name(BY); for (const k of KEYS) await s.accept(k);
     const dec = await s.decisions(); const saved = await s.save();
     return all(eq(summary, '1 object type · 2 attributes · 0 references · 0 flags', 'summary (S-O5)'), eq(labels.length, 1, 'batch controls'),
-      labels[0].includes('Batch 1 of 1') ? true : 'no "Batch 1 of 1"', labels[0].includes(sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)) ? true : `sha256 prefix ${sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)} (of minimal/prompt.txt; W-PRO6-N: e6a50e31) not shown`,
+      labels[0].includes('Batch 1 of 1') ? true : 'no "Batch 1 of 1"', labels[0].includes(sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)) ? true : `sha256 prefix ${sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)} (of minimal/prompt.txt; W-PRO6-N: 5eff7de2) not shown`,
       bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq(st, VALIDATED, 'status'), eq(undecided, ['', '', ''], 'undecided before acts'),
       eq(dec, KEYS.map(() => `Accepted by ${BY}`), 'decision texts'), sddEquals(saved, W('minimal/sdd.jsonld'), s), eq(s.requests, [], 'request log'));
   });
@@ -1896,7 +1896,9 @@ async function scenes() {
   await scene('W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S10)', async (s) => {
     await things8(s);
     const c = await chooser(s, KEYS[2]); const nm = await chooser(s, KEYS[1]);
-    const AGENT4 = ['cco:ont00001844', 'cco:ont00001922', 'cco:ont00001978', 'cco:ont00001993'];
+    // v1.1 (SDD-operator §15, The CCO 2.2 move (3); SDD R-S42): on the CCO 2.2 term list the Agent-warning four are these,
+    // and the third group holds 5 properties, not 104.
+    const AGENT4 = ['cco:ont00001813', 'cco:ont00001925', 'cco:ont00001939', 'cco:ont00001977'];
     const g = c?.groups || [];
     const texts = g.flatMap((x) => x.options); const where = (curie) => g.findIndex((x) => x.options.some((o) => o.value === curie));
     const labelsOk = texts.every((o) => o.text === `${o.value} (${termLabel(o.value)})`) ? true : `an option's text is not {curie} ({label}): ${JSON.stringify(texts.find((o) => o.text !== `${o.value} (${termLabel(o.value)})`))}`;
@@ -1909,8 +1911,8 @@ async function scenes() {
     // Task J (restated 2026-12-14, §5): Cost Center's chooser present and enabled throughout, Your name empty or not
     const enabledThroughout = eq([c, c171, c178, c0, cNamed].map((x) => (x ? (x.disabled ? 'disabled' : 'enabled') : 'absent')), ['enabled', 'enabled', 'enabled', 'enabled', 'enabled'], 'Cost Center\'s chooser before, during and after the choices with Your name empty, then named (present and enabled throughout)');
     return all(c ? true : 'Cost Center has no chooser', enabledThroughout, eq(c?.count, 1, 'one chooser'), eq(c?.selected, 'No relation', 'selected option'), eq(c?.first, { text: 'No relation', value: '', direct: true }, 'the first option'),
-      eq(g.map((x) => x.label), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (104)'], 'option groups'),
-      eq(g.map((x) => x.options.length), [12, 4, 104], 'options per group'), eq(g[1]?.options.map((o) => o.value), AGENT4, 'the Agent-warning group'),
+      eq(g.map((x) => x.label), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (5)'], 'option groups'),
+      eq(g.map((x) => x.options.length), [12, 4, 5], 'options per group'), eq(g[1]?.options.map((o) => o.value), AGENT4, 'the Agent-warning group'),
       eq(where('bfo:BFO_0000178'), 0, 'bfo:BFO_0000178\'s group'), eq(texts.find((o) => o.value === 'bfo:BFO_0000178')?.text, 'bfo:BFO_0000178 (has continuant part)', 'its text'),
       eq(where('cco:ont00001798'), -1, 'cco:ont00001798 (is supervised by) is in no group'), eq(where('bfo:BFO_0000171'), 2, 'bfo:BFO_0000171\'s group'), labelsOk, orderOk, eq(nm, null, 'Name\'s chooser'),
       eq(c?.note, null, 'relation-note with nothing chosen'),
@@ -3257,7 +3259,7 @@ async function scenes() {
       const keys = await s.itemKeys();
       sv = allF(savedName(saved), eq(ms.map((x) => x.key).sort(), ['ct:ot:Blade Server', 'ot:Blade Server'], '(5) the saved mappings'),
         eq([m('ot:Blade Server')?.recordClass, m('ot:Blade Server')?.referentClass, m('ct:ot:Blade Server')?.relation], ['cco:ont00000853', 'cco:ont00000420', 'bfo:BFO_0000176'], '(5) the reply\'s classes and relation'),
-        eq([m('ot:Blade Server')?.provenance, m('ct:ot:Blade Server')?.provenance], [prov, prov], '(5) the provenance of Reply 6060198e\'s report'),
+        eq([m('ot:Blade Server')?.provenance, m('ct:ot:Blade Server')?.provenance], [prov, prov], '(5) the provenance of Reply e723099b\'s report'),
         eq([m('ot:Blade Server')?.acceptance?.by, m('ct:ot:Blade Server')?.acceptance?.by], [BY, BY], '(5) acceptance.by'),
         inWin(m('ot:Blade Server')?.acceptance?.at, wT) ? true : `(5) ot:Blade Server's acceptance.at ${m('ot:Blade Server')?.acceptance?.at} not within its click`,
         inWin(m('ct:ot:Blade Server')?.acceptance?.at, wC) ? true : `(5) ct:ot:Blade Server's acceptance.at ${m('ct:ot:Blade Server')?.acceptance?.at} not within its click`,
@@ -3271,9 +3273,9 @@ async function scenes() {
     const crd = (k, sec) => cardsOf(P, k, sec)[0];
     const cs8 = crd('ot:Server', SEC8); const bR = crd('ot:Blade Server', SEC8), bC = crd('ot:Blade Server', 'carried'), hR = crd('ot:Hard Drive', SEC8), hC = crd('ot:Hard Drive', 'carried');
     const place = allF(eq([cs8?.thing, (cs8?.kids || []).some((k) => k[0] === 'item' && k[1] === 'ot:Server')], ['t1', true], '(1) ot:Server\'s card in t1\'s block, with its item'),
-      eq(P.contained.filter((x) => x.sec === SEC8).map((x) => [x.heading, x.cards]), [['Contained types', ['ot:Blade Server', 'ot:Hard Drive']]], '(1) Contained types in Reply 8d7ad880\'s section'),
-      eq(sorted(bR?.kids || []), sorted([['item', 'ct:ot:Blade Server'], ['mapping-view', 'ot:Blade Server']]), '(1) Reply 8d7ad880\'s card of ot:Blade Server'),
-      eq(sorted(hR?.kids || []), sorted([['item', 'ct:ot:Hard Drive'], ['mapping-view', 'ot:Hard Drive']]), '(1) Reply 8d7ad880\'s card of ot:Hard Drive'),
+      eq(P.contained.filter((x) => x.sec === SEC8).map((x) => [x.heading, x.cards]), [['Contained types', ['ot:Blade Server', 'ot:Hard Drive']]], '(1) Contained types in Reply c410cf81\'s section'),
+      eq(sorted(bR?.kids || []), sorted([['item', 'ct:ot:Blade Server'], ['mapping-view', 'ot:Blade Server']]), '(1) Reply c410cf81\'s card of ot:Blade Server'),
+      eq(sorted(hR?.kids || []), sorted([['item', 'ct:ot:Hard Drive'], ['mapping-view', 'ot:Hard Drive']]), '(1) Reply c410cf81\'s card of ot:Hard Drive'),
       eq(bC?.kids, [['item', 'ot:Blade Server'], ['mapping-view', 'ct:ot:Blade Server']], '(1) the carried card of ot:Blade Server, in order (UI-CONTRACT "Carried order", clarified 2026-12-18: the type before its containment)'),
       eq(hC?.kids, [['item', 'ot:Hard Drive'], ['mapping-view', 'ct:ot:Hard Drive']], '(1) the carried card of ot:Hard Drive, in order (UI-CONTRACT "Carried order", clarified 2026-12-18: the type before its containment)'));
     const CAR = CARRIED_ANS(BY, AT27);
@@ -3284,7 +3286,7 @@ async function scenes() {
       ansIs(c, 'decision', { body: 'Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.' }, w),
       ansIs(c, 'outcome', { outcome: `Save blocked by this card's containment. ${CAUSE_CT('Blade Server')}`, note: NOTE }, w),
       (c?.text || '').includes('Selected in this session') ? `${w}: a text reads "Selected in this session …"` : true);
-    const answers = allF(five(bR, '(2) Reply 8d7ad880\'s card'), five(bC, '(2) the carried card'));
+    const answers = allF(five(bR, '(2) Reply c410cf81\'s card'), five(bC, '(2) the carried card'));
     const ci = itemsOf(P, 'ct:ot:Blade Server')[0]; const o = ci?.outcome;
     const ctItem = allF(eq(ci?.sec, SEC8, '(3) the item\'s section'),
       eq(ci?.rel?.text, 'Blade Server (Computer) — continuant part of → Server (process)', '(3) the relation line'),
@@ -3305,14 +3307,14 @@ async function scenes() {
         eq(o.relatedNote, 'Deciding only this containment does not unblock them.', '(3) related-note'), eq(o.note, NOTE, '(3) preview-note')),
       eq(ci?.details?.open, false, '(3) its details closed'), saveCheckOn(ci, BLADE_ROW('ct:ot:Blade Server')) ? true : '(3) its details do not hold the row');
     const v = viewsOf(P, 'ot:Blade Server').find((x) => x.sec === SEC8);
-    const view = allF(v ? true : '(4) no view of ot:Blade Server in Reply 8d7ad880\'s section', eq(v?.title, 'What a Blade Server record is', '(4) the view\'s title'),
+    const view = allF(v ? true : '(4) no view of ot:Blade Server in Reply c410cf81\'s section', eq(v?.title, 'What a Blade Server record is', '(4) the view\'s title'),
       rowIs(v, 'recordClass', 'Information classification', [NO_REPLY, null], ['Descriptive Information Content Entity', PREV_SRC(BY, AT27)], ['Descriptive Information Content Entity', CARRIED_SRC], '(4)'),
       eq(v?.pointer, 'This type mapping\'s controls are under Carried from the previous SDD.', '(4) view-pointer'), eq(v?.go, 'Go to ot:Blade Server', '(4) go-to-controls'),
       eq([v?.buttons, v?.decision, v?.details], [[], false, false], '(4) the view\'s buttons, decision, details'));
     const hdI = itemsOf(P, 'ct:ot:Hard Drive')[0]; const bI = itemsOf(P, 'ot:Blade Server')[0]; const vC = viewsOf(P, 'ct:ot:Blade Server').find((x) => x.sec === 'carried');
     const HDBLK = 'Save blocked: this card\'s containment is blocked by the same cause as ct:ot:Blade Server.';
     const others = allF(ansIs(cs8, 'outcome', { outcome: 'Save blocked: ct:ot:Blade Server cannot be saved with this type\'s selected class, process.', link: 'Go to ct:ot:Blade Server', note: NOTE }, '(5) ot:Server\'s card'),
-      ansIs(hR, 'outcome', { outcome: HDBLK, link: 'Go to ct:ot:Blade Server' }, '(5) Reply 8d7ad880\'s card of ot:Hard Drive'),
+      ansIs(hR, 'outcome', { outcome: HDBLK, link: 'Go to ct:ot:Blade Server' }, '(5) Reply c410cf81\'s card of ot:Hard Drive'),
       ansIs(hC, 'outcome', { outcome: HDBLK, link: 'Go to ct:ot:Blade Server' }, '(5) the carried card of ot:Hard Drive'),
       eq([hdI?.outcome?.head, hdI?.outcome?.headLink, hdI?.outcome?.note], ['Save is also blocked by this containment, by the same cause as ct:ot:Blade Server.', 'Go to ct:ot:Blade Server', NOTE], '(5) ct:ot:Hard Drive\'s outcome'),
       eq([...(hdI?.details?.rows || []), ...(hdI?.rowsOutside || [])], [], '(5) rows on ct:ot:Hard Drive'),
@@ -3365,7 +3367,7 @@ async function scenes() {
     const goes = allF(eq([g1.clicked, g1.focused, g1.inView], [true, true, true], `Go to ot:Blade Server under Contained types: clicked, focused, in view (${g1.active})`),
       eq(itemsOf(P, 'ot:Blade Server')[0]?.sec, 'carried', 'the item ot:Blade Server is under Carried from the previous SDD'),
       eq([g2.clicked, g2.focused, g2.inView], [true, true, true], `Go to ct:ot:Blade Server in the carried card: clicked, focused, in view (${g2.active})`),
-      eq(itemsOf(P, 'ct:ot:Blade Server')[0]?.sec, SEC8, 'the item ct:ot:Blade Server is in Reply 8d7ad880\'s section'),
+      eq(itemsOf(P, 'ct:ot:Blade Server')[0]?.sec, SEC8, 'the item ct:ot:Blade Server is in Reply c410cf81\'s section'),
       eq([g3.clicked, g3.focused, g3.inView], [true, true, true], `Go to ot:Server in ct:ot:Blade Server: clicked, focused, in view (${g3.active})`),
       eq([itemsOf(P, 'ot:Server')[0]?.sec, itemsOf(P, 'ot:Server')[0]?.thing], [SEC8, 't1'], 'the item ot:Server in t1\'s block of that section'),
       state2Acts(x.acts, r, 'the export after the clicks (W-PRO1-Δ34 (a)\'s acts)'));
@@ -3398,7 +3400,7 @@ async function scenes() {
       eq(P2.saveRows, [], 'rows of the save check after Reject on ct:ot:Hard Drive'),
       saved.error ? `Save SDD: no download (${saved.error})` : sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s), eq(s.requests, [], 'request log'));
   });
-  await v010('W-PRO1-Δ36 (b): Accept Reply 8d7ad880\'s No relation on ct:ot:Blade Server: the preview moves to ct:ot:Hard Drive and Save is refused there; Accept it too, and the save records No relation (CV-O3; UAT-1 D4)', FX33, async (s) => {
+  await v010('W-PRO1-Δ36 (b): Accept Reply c410cf81\'s No relation on ct:ot:Blade Server: the preview moves to ct:ot:Hard Drive and Save is refused there; Accept it too, and the save records No relation (CV-O3; UAT-1 D4)', FX33, async (s) => {
     const r = await state2(s);
     const w1 = await timed(() => s.accept('ct:ot:Blade Server')); const P = await cardPage(s);
     const none = await s.saveNone(); const notice = await refusalState(s);
@@ -3468,16 +3470,17 @@ async function scenes() {
   await scene('Parity: browser full-fixture prompt = CLI witness (default budget)', async (s) => {
     await s.openSchema(F('synthetic-it-assets.json')); await s.build(); return bytesEq(await s.copy(0), rdb(W('full/prompt.txt')), 'full prompt');
   });
-  // E-O2: paste-to-rows for the full-fixture proposal (1 warning row expected).
+  // E-O2: paste-to-rows for the full-fixture proposal (its report's rows: v1.0 one warning; v1.1, the CCO 2.2 term list,
+  // three, W-CS4-Δ15's W-CHK-THING-ICE and two W-CHK-RANGE-AGENT).
   await scene('E-O2: paste-to-rows ≤ 1 s (full fixture)', async (s) => {
     await s.openSchema(F('synthetic-it-assets.json')); await s.build();
     // 5 measurements in one session (bench/config.json); the envelope binds the worst one.
-    const runs = [];
+    const runs = []; const VR = JSON.parse(rd(W('full/check-report-valid.jsonld'))), NROWS = VR.errors.length + VR.warnings.length;
     for (let i = 0; i < 5; i++) {
       if (i) { await s.paste('reset'); }
       await s.page.getByLabel('Paste reply').fill(rd(W('full/proposal-valid.txt')));
       const t = performance.now(); await s.page.getByRole('button', { name: 'Check reply', exact: true }).click();
-      await s.page.waitForFunction((v) => document.querySelector('[data-testid="status"]')?.innerText.trim() === v && document.querySelectorAll('[data-testid="problem-row"]').length === 1, VALIDATED);
+      await s.page.waitForFunction((a) => document.querySelector('[data-testid="status"]')?.innerText.trim() === a.v && document.querySelectorAll('[data-testid="problem-row"]').length === a.n, { v: VALIDATED, n: NROWS });
       runs.push(Math.round(performance.now() - t));
     }
     timings['E-O2 paste-to-rows ms (5 runs)'] = runs; const worst = Math.max(...runs);
@@ -4426,7 +4429,9 @@ else {
   if (!existsSync(join(DIST, 'index.html'))) { console.error('dist/index.html missing: run node tools/build-site.mjs'); process.exit(2); }
   server = await serve(); BASE = `http://127.0.0.1:${server.address().port}/`; env.mode = 'dist/ served on 127.0.0.1';
   const size = readdirSync(DIST, { recursive: true }).map((f) => join(DIST, String(f))).filter((f) => statSync(f).isFile()).reduce((a, f) => a + statSync(f).size, 0);
-  timings['E-O3 bytes served'] = size; rec('E-O3: payload ≤ 3 MB', size <= 3 * 1024 * 1024, `${size} bytes`);
+  // E-O3 raised to 4 MB by the registrar's ruling (2026-12-30): after the CCO 2.2 move the page carries CCO 2.2's term
+  // list and the pinned v2.0.0 engines' CCO 2.0 one (v1.0's limit: 3 MB).
+  timings['E-O3 bytes served'] = size; rec('E-O3: payload ≤ 4 MB', size <= 4 * 1024 * 1024, `${size} bytes`);
 }
 console.log(`H-O1 against ${BASE} (Chromium ${env.chromium})`);
 await scenes();

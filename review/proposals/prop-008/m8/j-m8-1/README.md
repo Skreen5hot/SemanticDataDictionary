@@ -70,3 +70,19 @@ Session 223 of `m4-v1.0-vo` reached this state twice:
 - In its second phase, with a previous SDD, `ot:Ticket 0 and th:at:Ticket 0/Cost~0Center will be saved as
   ot:Ticket 0.` stood while a later merge of `ot:Ticket 0` with a reply's `t2`, which no accepted item names, was
   undetermined.
+
+## Re-issued on CCO 2.2 (SDD v1.1, 2026-12-30)
+
+The judge (Claude, an agent) re-issued this folder's inputs on the CCO 2.2 term list (`terms_sha256` `be994b77…`,
+Ontology-Template commit `cb4d874a…`) at the registrar's direction, relayed by the builder and orchestrator, so that
+the scene still occurs after the move. The method is SDD §11 rule C's. The v1.0 bytes of every changed file are kept,
+byte for byte, in `superseded/v10/` here. The page, hashes and recordings named above are v1.0's and are kept as the
+record of what was found. In particular, `Reply …` prefixes in the steps are v1.0 report hashes, and the page shows
+the new ones.
+
+- Every reply's `skeletonSha256` is the sha256 of the Skeleton C-S2 makes from this schema on the CCO 2.2 term list
+  (`1529aefc…`). Rule C (1): that Skeleton differs from v1.0's only in `termListSha256`, and with that member set back to
+  `a9e01756…` it hashes to the v1.0 value the replies carried.
+- `paste-1.txt`: `at:Ticket 0/Ports~1Protocols 3`'s `relation` `cco:ont00001994` (*is paternal aunt of*, which CCO
+  2.2 removes: E-CHK-TERM) becomes `bfo:BFO_0000183` (*environs*). Both name no domain or range, so R-S8 checks
+  nothing for the pair, as at v1.0. The relation is not part of the scene (the merges are), and no other byte changes.

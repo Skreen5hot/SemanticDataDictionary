@@ -10,8 +10,8 @@
     "inventorySha256": "f50cfcaf2d481c022998eb7fdf1393b547c60795c7172472b8b57bd15bf14b74"
   },
   "environment": {
-    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
-    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "termListSha256": "be994b7714b3aee0c4bf5725d5a2d0afb27639f7f6d6e5f87b7de12a4b6f613a",
+    "ontologyTemplateCommit": "cb4d874a0c6bb022b076ec7f714b4ae04d01db62",
     "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
   },
   "absenceKinds": [
@@ -540,7 +540,7 @@
         "target": "ot:Server 1",
         "itemSha256": "1524a3f383af2d8c468a811aaebd1bfe5d66bbe58dc5a2b7e90d9965c518839c"
       },
-      "relation": "cco:ont00001774",
+      "relation": "bfo:BFO_0000183",
       "rationale": "Reference at:Data \"Center\" 0/Größe.",
       "provenance": {
         "round": 1,
@@ -649,7 +649,7 @@
       },
       "about": "th:at:Server 1/Capacity GB 3",
       "role": "prescribes",
-      "relation": "cco:ont00001823",
+      "relation": "bfo:BFO_0000066",
       "iceClass": null,
       "datatype": "xsd:dateTime",
       "nullEquivalents": [],
@@ -738,7 +738,7 @@
         "target": "ot:Server 1",
         "itemSha256": "b941ea7fcf3943729553fee47d5d2d1aeb0dabf4b183737976fab3f6dfcb6ed6"
       },
-      "relation": "cco:ont00001925",
+      "relation": "bfo:BFO_0000124",
       "rationale": "Reference at:Server 1/Ports~1Protocols.",
       "provenance": {
         "round": 1,
