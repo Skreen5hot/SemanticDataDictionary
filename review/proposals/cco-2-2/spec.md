@@ -2,6 +2,9 @@
 
 2026-12-30. Written by the spec author's delegate (Claude, an agent), at the direction of the orchestrator (Claude, an
 agent), who acts for Aaron Damiano, SDD's registrar, architect and product owner. **Pending the registrar's review.**
+*Revised the same day* on the registrar's answers to Q-CCO-1 to Q-CCO-4 (§7): option B for Q-CCO-1, Q-CCO-2 and
+Q-CCO-3, and `fixtures/witnesses/superseded/v10/` for Q-CCO-4. The specification now states each witness on those
+answers; §4, §5 and §8 are updated to match, and §5a names the inputs the answers change.
 
 Branch `cco22-spec`, from `cco-2-2-interim` at `ebdc869`. This record is for the registrar, the independent reference
 generator and the independent judge. The specification text is in `spec/sdd-service.md` (v1.1, §11 *The CCO 2.2
@@ -37,9 +40,10 @@ for this task outside the repository (not committed, so that the generator and t
 2. **R-S8 recomputed** for every current CheckReport (52), from its prompt's DATA lines and its paste, under both
    term lists, with R-S8's Agent rule. **Check:** on the v1.0 term list it reproduces every R-S8 finding of all 52
    reports exactly (code, key, value), and the two existing W-CHK-RANGE-AGENT messages byte for byte. On the CCO 2.2
-   term list, 8 reports change (§4).
+   term list, 8 reports change on unchanged inputs (§4); with the registrar's answers, 10 (replies a and b too).
 3. **R-S35 recomputed** for every current SDD witness (60) under both lists: 19 change judgment, 16 from pass to
-   Agent cases only (no refusal), 3 from pass to an error (the person-tie files, §4).
+   Agent cases only (no refusal), 3 from pass to an error (the person-tie files, §4). On the replies as restated
+   under Q-CCO-3 (Organization, *has subsidiary*), those 3 also fail only by Agent cases: none is refused.
 4. **The CATALOGUE rebuilt** from each list by R-S11. **Check:** the v1.0 rebuild equals `full/prompt.txt`'s CATALOGUE
    byte for byte. The CCO 2.2 CATALOGUE is 58,667 bytes (sha256 `af556dac17fcba0e712b690b430c4ac3cbd3e15b3bedff74367ae7b7320b2aa2`),
    1,839 fewer than v1.0's 60,506.
@@ -64,7 +68,7 @@ for this task outside the repository (not committed, so that the generator and t
 ## 4. Witnesses whose expected outcome changes
 
 All follow from rules that do not change, applied to the CCO 2.2 term list. "Agent warning" is W-CHK-RANGE-AGENT.
-The two new messages used most are, exactly:
+The two new messages used most are, exactly (with a third, on *uses*, below the table):
 
 - Department, *is affiliated with*: `relation cco:ont00001939 (is affiliated with) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent), nor that cco:ont00001180 (Organization) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.`
 - Owner, *is used by*: `relation cco:ont00001925 (is used by) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.`
@@ -75,19 +79,21 @@ The two new messages used most are, exactly:
 | W-CS4-Δ5 (`full/check-report-range.jsonld`) | rejected; E-CHK-RANGE Manager; `t9` | same error; W-CS4-Δ15's three warnings | as Δ15 |
 | W-CS4-Δ26 (no file) | E-CHK-REFERENT; Δ15's warning | same error; Δ15's three warnings | as Δ15 |
 | W-CS4-Δ32 (`full/check-report-agent.jsonld`) | `t9`, Agent Manager | `t9`, Agent Department (range: Organization), Agent Manager | Person given as Agent passes the domain; Owner passes |
-| W-CS4-Δ33 (no file) | validated; `t9`, Agent Department | **rejected**; E-CHK-RANGE Department (`cco:ont00001978`); `t9`, Agent Owner | *receives* gains range Act of Communication; Organization fails, no Agent case (Q-CCO-1) |
+| W-CS4-Δ33 (no file; input restated, Q-CCO-1 B) | validated; `t9`, Agent Department (*receives*) | validated; `t9`, Agent Department (*uses*, `cco:ont00001813`), Agent Owner | on unchanged input *receives* gains range Act of Communication and Organization fails it; restated with *uses* (domain Agent, range material entity), Person fails the domain by an Agent case only |
 | W-CS4-Δ34 (no file) | E-CHK-RANGE Department; `t9` | same error; `t9`, Agent Owner | as Δ15, for Owner |
 | W-CS4-Δ38 (`full/check-report-things.jsonld`) | `t9` | Δ15's three | as Δ15 |
 | W-CS4-Δ30 and two other reports on `cco:ont00000965` | message `(Directive Information Content Entity)` | `(Prescriptive Information Content Entity)` | label |
 | `full/check-report-batch1-process.jsonld` (W-CS6-Δ16's input) | W-CHK-GENERIC `t6` | `t6`, Agent Department, Agent Owner; W-CS6-Δ16 unchanged | as Δ15 |
 | `nsc/check-report-jira-users.jsonld` (W-CS7-Δ17's input) | no warning | Agent warning on `att:#/issues/[]/fields/assignee` (`cco:ont00001833`) | *has agent* gains process/Agent; Person fails the range by an Agent case |
 | `nsc/check-report-two-entities.jsonld` (W-CS7-Δ10's input) | no warning | Agent warning on `att:team/lead` (`cco:ont00001977`) | *has affiliate* gains Agent/Agent |
-| W-CS6-Δ69 (a) check (`full/check-report-person-sides.jsonld`) | validated; unresolved, Agent Manager, unresolved | **rejected**; E-CHK-RANGE Manager (`cco:ont00001993`); the two unresolved | *sends* gains range Act of Communication (Q-CCO-2) |
-| W-CS6-Δ69 (a) act, W-CS6-Δ72, W-CS6-Δ74 | E-ACC-RANGE Department; E-ACC-RANGE Owner; exit 0 | E-ACC-UNVALIDATED, nothing written | their report is rejected (Q-CCO-2) |
-| W-CS6-Δ69 (b) | E-ACC-RANGE `at:Person/Manager`, domain message | E-ACC-RANGE `at:Hardware/Owner`, range message; the control refused alike | the carried Owner and Department fail for a process, and Owner is first in key order (Q-CCO-3) |
-| W-CS6-Δ82 | exit 0, `full/sdd-person-two-replies.jsonld` | E-ACC-RANGE `at:Hardware/Owner`; no file | as Δ69 (b) (Q-CCO-3) |
-| W-CS6-Δ101 (a) to (c) | exit 0, `sdd-person-tie-a`, `-tie-b`, `-two-replies` | E-ACC-RANGE `at:Hardware/Owner`; no files | as Δ69 (b) (Q-CCO-3) |
-| SDD-operator W-PRO1-Δ14, W-PRO1-Δ15 | saved | refused at **Save SDD** (E-ACC-RANGE on `at:Hardware/Owner`) | W-CS6-Δ82 (Q-CCO-3) |
+| W-CS6-Δ69 (a) check (`full/check-report-person-sides.jsonld`; paste restated, Q-CCO-2 B) | validated; unresolved, Agent Manager (*sends*), unresolved | validated; unresolved, Agent Manager (*uses*, same claim), unresolved | Manager's relation becomes `cco:ont00001813`; on unchanged input *sends* would gain a range and reject the report |
+| W-CS6-Δ69 (a) act, W-CS6-Δ72 | E-ACC-RANGE Department (domain); E-ACC-RANGE Owner (range) | unchanged: same keys and messages | the carried *is used by* and *is affiliated with* fail for Person only by Agent cases |
+| W-CS6-Δ74 | exit 0, Manager `cco:ont00001993` | exit 0, Manager `cco:ont00001813` | the restated paste; Agent case only |
+| `full/check-report-person-a.jsonld`, `-b.jsonld` (replies restated, Q-CCO-3 B) | validated; W-CHK-GENERIC `t1`, two unresolved | validated; the two unresolved only | t1 and `ot:Person` read as `cco:ont00001180` Organization, no top-level class; Manager `cco:ont00001794` *has subsidiary* |
+| W-CS6-Δ69 (b) | E-ACC-RANGE `at:Person/Manager`, domain, `… referentClass is bfo:BFO_0000015 (process) …` | E-ACC-RANGE `at:Person/Manager`, domain, `… referentClass is cco:ont00001180 (Organization) …` | *is supervised by* (Person, Person) fails an organization by errors; the carried Department and Owner fail only by Agent cases |
+| W-CS6-Δ69 (b) control | exit 0, Person `bfo:BFO_0000015`, Manager `bfo:BFO_0000063` | exit 0, Person `cco:ont00001180`, Manager `cco:ont00001794` | the restated reply b |
+| W-CS6-Δ82, W-CS6-Δ101 (a) to (c) | exit 0, `sdd-person-two-replies`, `-tie-a`, `-tie-b` | exit 0, the same three files re-issued with the new class, relation and rationales | the restated replies; *has subsidiary* admits an organization on both sides |
+| SDD-operator W-PRO1-Δ14, W-PRO1-Δ15 | saved | saved, with the new class and relation | as W-CS6-Δ82 |
 | W-CS3-N, W-CS4-Δ15, E-S3 | 68,376; 75,832; 75,832 bytes | 66,537; 73,993; 73,993 | Δ_C = −1,839 |
 | W-CS3-Δ2 | `--budget` 73,805; files 73,780 and 69,956 | `--budget` 71,966; same batches; 71,941 and 68,117; range 70,103 to 73,992 | Δ_C; at 73,805 the split would change |
 | W-CS3-Δ4 | `--budget` 68,505; 10 batches, 5 warnings | `--budget` 66,666; same; warnings 1,839 smaller | Δ_C; at 68,505 there would be 4 batches and no warning |
@@ -96,20 +102,25 @@ The two new messages used most are, exactly:
 | SDD-operator W-PRO8-Δ1 | `(Directive …)` | `(Prescriptive …)` | label |
 | W-CS7-Δ28 | (new) | FL-TERMS-CHANGED, every key `changed` | R-S17 R2 |
 
+The third message, on *uses* (W-CS4-Δ33, and `at:Person/Manager` in `full/check-report-person-sides.jsonld`):
+`relation cco:ont00001813 (uses) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.`
+
 **No finding disappears.** No current witness names one of the seven relations that lose a named side; every
 changed result is a new warning or a new error.
 
-**Checked and unchanged** (outcome; bytes change by rule C): every other C-S4 report (44 of 52); every other SDD
-witness's acceptance, the 16 SDDs whose relations now fail only by Agent cases included (R-S35 passes them):
+**Checked and unchanged** (outcome; bytes change by rule C): every other C-S4 report (42 of 52; replies a and b, restated under Q-CCO-3, change as well, losing W-CHK-GENERIC); every other SDD
+witness's acceptance, the SDDs whose relations now fail only by Agent cases included (R-S35 passes them; 16 on unchanged inputs, and the three person SDDs as restated under Q-CCO-3):
 W-CS6-Δ16, Δ17, Δ18, Δ27, Δ28, Δ37, Δ38, Δ68, Δ70, Δ71, Δ73, Δ85, Δ86, Δ96, Δ99 and the rest; W-CS6-Δ83 (f) and
 Δ94 (E-ACC-UNCOVERED comes first); every rerun plan (the SDDs the 19 plans are made over still carry: their relations fail, if at all, only by Agent cases, which R6 passes);
 W-CS4-Δ10 (its relations fail by E-CHK-KIND first); W-CS4-Δ20 (R-S13 first); W-CS3-Δ5 (the empty-DATA prompt,
 66,065 bytes, still exceeds 50,000); W-CS3-Δ11 and Δ12 (line limits only); Δ_T (4,805).
 
-**A caution for the judge on SDD-operator.** CV-O3's live save preview shows a row whenever the state would be
-refused. In W-PRO1-Δ14 and W-PRO1-Δ15, once `ot:Person` is accepted on a process reply, the preview now shows
-E-ACC-RANGE on `at:Hardware/Owner` before any save; v1.0 showed none there. No scene states the absence of a row in
-those states, so no scene's words were changed for it.
+**The live save preview in W-PRO1-Δ14 and W-PRO1-Δ15 (CV-O3), checked again under option B.** Between Dana's Accept
+of `at:Person/Manager` (*has subsidiary*, on reply a) and the Accept of `ot:Person`, the state holds Person's carried
+class, `cco:ont00001262`, which *has subsidiary* does not admit: the preview shows E-ACC-RANGE on `at:Person/Manager`,
+as it did at v1.0 with *precedes*. Once `ot:Person` is accepted on reply b (Organization), it shows none: the carried
+Department and Owner fail only by Agent cases. The earlier caution (a row on `at:Hardware/Owner` before any save) no
+longer holds; W-PRO1-Δ14's v1.1 note says what the preview shows.
 
 ## 5. The re-issue list
 
@@ -126,9 +137,9 @@ those states, so no scene's words were changed for it.
 | Rerun plans | 5 | 0 | 3 | 11 | 19 |
 | **All** | 73 | 8 | 115 | 34 | **230** |
 
-Of these, three are written by no act under unchanged inputs (`full/sdd-person-two-replies.jsonld`,
-`full/sdd-person-tie-a.jsonld`, `full/sdd-person-tie-b.jsonld`): their v1.0 bytes go to `superseded/v10/` and their
-rows are removed, unless Q-CCO-3 restates the replies. 222 of the 230 carry registry Ver `1.0` today and 8 Ver `8`.
+**None is retired** (Q-CCO-3, option B): `full/sdd-person-two-replies.jsonld`, `full/sdd-person-tie-a.jsonld` and
+`full/sdd-person-tie-b.jsonld` are written again, with the new class and relation. 222 of the 230 carry registry Ver
+`1.0` today and 8 Ver `8`. The answers change no count: every file they touch was already among the 230.
 
 The files, by folder:
 
@@ -149,6 +160,25 @@ builder's and outside this list.
 **At issue:** the registry rows take the new hashes and Ver `1.1`; *Superseded files* gains 230 rows (current in
 v1.0); every 8-hex prefix in prose for a re-issued file (the journeys of §2, W-CS6-Δ85's, W-CS7-Δ27's and others) is
 updated from the registry; `node tools/witness-check.mjs` must pass (SDD-F50).
+
+## 5a. Inputs whose bytes the registrar's answers change
+
+Beyond rule C's translation of `skeletonSha256`, the generator writes these inputs as their witnesses state (all in
+`fixtures/witnesses/full/`; no Skeleton, inventory or prompt changes because of the answers):
+
+- `full/proposal-person-sides.txt` (Q-CCO-2): `at:Person/Manager`'s `relation` `cco:ont00001813`; every other member
+  as in v1.0 (W-CS6-Δ69 (a), v1.1).
+- `full/proposal-person-a.txt` and `full/proposal-person-b.txt` (Q-CCO-3): t1's `class` and `ot:Person`'s
+  `referentClass` `cco:ont00001180`; both rationales `Reply a: Person read as an organization.` (`Reply b: …`);
+  `at:Person/Manager`'s `relation` `cco:ont00001794` with rationale
+  `Reply a: an organization has its manager as a subsidiary.` (`Reply b: …`); every other member and the layout as in
+  v1.0 (W-CS6-Δ69 (b), v1.1).
+- W-CS4-Δ33 (Q-CCO-1) has no file: its input is `full/proposal-valid.txt` with `at:Person/Department`'s `relation`
+  `cco:ont00001813`, made in the test.
+
+The outputs that follow from them, all already in the 230: `full/check-report-person-sides.jsonld`,
+`full/check-report-person-a.jsonld`, `full/check-report-person-b.jsonld`, `full/sdd-person-two-replies.jsonld`,
+`full/sdd-person-tie-a.jsonld` and `full/sdd-person-tie-b.jsonld`. No other file embeds their digests.
 
 ## 6. What changed in the specification, and why
 
@@ -175,26 +205,37 @@ updated from the registry; `node tools/witness-check.mjs` must pass (SDD-F50).
   and SDD-operator §15 (`full/proposal-batch1-process.txt`, `proposal-person-a.txt`, `proposal-things.txt`,
   `proposal-valid.txt`). The service status entry names no witness file, so the status row (attributed to R-S43)
   cites nothing new. **Both tools should be run on this branch before the registrar reviews it.**
+- *On the registrar's answers (second commit):* the v1.1 notes of W-CS4-Δ33, W-CS6-Δ69, Δ72, Δ74, Δ82, Δ83, Δ94 and
+  Δ101 and of SDD-operator W-PRO1-Δ14 and W-PRO1-Δ15 state the restated inputs and their outcomes; the status entries,
+  §11 items 3 to 6 (*uses* and *has subsidiary* added to item 3; item 4's two refusal items replaced by the restated
+  inputs; rule C's (3) covers them; no output is retired), OS-15 and SDD-operator §15 item (4) follow. Citation
+  indexes: the reciprocal tables gain the row W-CS6-Δ69 with SDD-operator §15, W-PRO1-Δ14 and W-PRO1-Δ15; "Cited by"
+  gains W-CS6-Δ69 on `full/check-report-person-a.jsonld` and `full/proposal-person-a.txt`, SDD §11 on
+  `full/proposal-person-sides.txt`, and SDD-operator §15 on `full/sdd-person-two-replies.jsonld`. R-S42, V-S10,
+  W-PRO8-Δ4 and the CATALOGUE do not change with the answers: they depend on the term list, not on the witnesses.
 
 ## 7. Open questions for the architect
 
-No answer is assumed in the specification. Where a question names options, the specification states option A, the
-outcome of the unchanged inputs, which the rules decide.
+**Q-CCO-1 to Q-CCO-4 were answered by the registrar on 2026-12-30** and are written into the specification; Q-CCO-5
+to Q-CCO-8 are open, and no answer to them is assumed.
 
-- **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *receives* now names a range that Organization
+- **Q-CCO-1. W-CS4-Δ33 (the Agent forward case) loses its factor.** *Answered 2026-12-30 by the registrar: option B
+  (restate with *uses*).* *receives* now names a range that Organization
   fails. (A) Keep the input: the witness becomes a range error beside an Agent case, close to W-CS4-Δ34. (B) Restate
   it with `cco:ont00001813` *uses* (domain Agent, range material entity), the only CCO 2.2 property on which Person to
   Organization fails only on the domain by an Agent case. On (B), the author's computation: validated; `warnings`
   exactly W-CHK-THING-ICE on `t9`, then the Agent warning on `at:Person/Department` with `message`
   `relation cco:ont00001813 (uses) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.`, then the Agent warning on `at:Hardware/Owner`. No CCO 2.2 property names Agent as its
   domain and no range. V-S10 pins this witness.
-- **Q-CCO-2. `full/proposal-person-sides.txt` (*sends* on Manager) is now rejected**, so W-CS6-Δ69 (a), W-CS6-Δ72 and
+- **Q-CCO-2. `full/proposal-person-sides.txt` (*sends* on Manager) is now rejected**, *answered 2026-12-30 by the
+  registrar: option B (Manager's relation becomes *uses*)*, so W-CS6-Δ69 (a), W-CS6-Δ72 and
   W-CS6-Δ74 stop at E-ACC-UNVALIDATED and no longer show which side R-S35 names. (A) Keep. (B) Change Manager's
   relation in that paste to `cco:ont00001813` *uses*. On (B), the author's computation: the report is validated, its
   warnings exactly W-CHK-RANGE-UNRESOLVED on Department, the Agent warning on Manager (the *uses* message above), and
   W-CHK-RANGE-UNRESOLVED on Owner; Δ69 (a) and Δ72 refuse as in v1.0, with the same keys and messages; Δ74 exits 0
   with Manager's `relation` `cco:ont00001813`.
-- **Q-CCO-3. Replies a and b read Person as a process**, which the carried *is affiliated with* and *is used by* no
+- **Q-CCO-3. Replies a and b read Person as a process**, *answered 2026-12-30 by the registrar: option B (restate both
+  replies: Organization and *has subsidiary*; the three SDDs are rewritten, not retired)*, which the carried *is affiliated with* and *is used by* no
   longer admit. W-CS6-Δ69 (b) and its control, W-CS6-Δ82, W-CS6-Δ101 and SDD-operator W-PRO1-Δ14 and W-PRO1-Δ15 are
   refused, and the three files they wrote are retired. (A) Keep, and mint other witnesses for a decision's own report
   and for the tie later. (B) Restate both replies: Person read as `cco:ont00001180` *Organization* and Manager as
@@ -206,7 +247,7 @@ outcome of the unchanged inputs, which the rules decide.
   class; W-PRO1-Δ14's premise holds (Person's carried class fails *has subsidiary*, an organization passes it).
   (C) Keep the replies and have the acts also reject Department and Owner (as W-CS6-Δ18 does), which changes what
   those SDDs hold.
-- **Q-CCO-4. The folder for v1.0's bytes.** Proposed `fixtures/witnesses/superseded/v10/` (spec v1.0; `v1/` already
+- **Q-CCO-4. The folder for v1.0's bytes.** *Answered 2026-12-30 by the registrar: `fixtures/witnesses/superseded/v10/`.* Proposed `fixtures/witnesses/superseded/v10/` (spec v1.0; `v1/` already
   holds v0.1's). Alternatives: `v1.0/`, `v1-0/`. Only paths change.
 - **Q-CCO-5. Versions.** The specification is marked v1.1 (formats unchanged; an environment change, as v0.6 was for
   ADR-009). The application's version for the release (v3.0.0 now; for example v3.1.0), and whether to release
@@ -230,4 +271,6 @@ outcome of the unchanged inputs, which the rules decide.
   copied. Where a computation of yours differs, report it; the delegate will correct the specification.
 - The order of warnings is R-S20's: things first, then mappings in skeleton order, so `at:Person/Department`'s
   warning precedes `at:Hardware/Owner`'s in the full fixture.
-- Until the registrar answers Q-CCO-1 to Q-CCO-3, the witnesses they name are specified on their unchanged inputs.
+- The witnesses Q-CCO-1 to Q-CCO-3 name are specified on the registrar's answers (option B each); §5a lists the inputs
+  to write. Recomputed with the author's evaluator after the answers: every outcome in §4 is as the record computed
+  for option B before the answers.
