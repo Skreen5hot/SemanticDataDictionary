@@ -1,7 +1,7 @@
 # prop-010 Draft 2: the spec author's record
 
 **Written by Claude (Claude Opus 5.5), an agent, the spec author's delegate, at the orchestrator's direction, for
-Aaron Damiano, registrar and product owner.** 2026-12-30; revised 2026-12-31.
+Aaron Damiano, registrar and product owner.** 2026-12-30; revised twice on 2026-12-31.
 
 This record covers rebasing package B onto SDD v3.1.0 (`703122e`) on the registrar's rulings of 2026-12-30:
 - on Q1 to Q11;
@@ -126,7 +126,7 @@ The scripts are in my private scratch folder and are not part of the record.
 Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
 
 **`spec/sdd-service.md`, v1.2 *proposed*:**
-- The status, which names the release in one place, pending Q8's confirmation.
+- The status, which names the release in one place (Q8, ARCH-2026-12-31-012).
 - R-S8, R-S20, R-S21, R-S23, R-S25, R-S30 and R-S42 amended.
 - R-S44, R-S45 and R-S46 new.
 - V-S11 and NG-S16 new.
@@ -161,6 +161,8 @@ Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
 - *Cited by* for `minimal/inventory.jsonld`, `minimal/skeleton.jsonld` and `minimal/sdd-org-process-located.jsonld` (W-CS6-Δ108).
 - The reciprocal table gains one pair in both documents, R-S43 and CV-O4: the service spec's status, which this table credits to R-S43, now cites CV-O4.
 
+**Second revision of 2026-12-31** (on `712604e`, on REV-2026-12-30-008 and ARCH-2026-12-31-013): the Q15 guard stated as ruled (R-S44, the proposal's §3.1, this record); the v3.1 notice's text in CV-O4, RV-O1, W-PRJ-Δ23 and the proposal's §7.2; W-CS6-Δ108's expected SDD, in which `ot:Organization` is named again and re-accepted by this act; the estimate's total; and the Q8 marker replaced by the ruling.
+
 **Format checks:**
 - Every file is LF.
 - The short digests I added (`be994b77…`, `cb4d874a…`, `a9e01756…`) are prefixes of the term lists' recorded values.
@@ -171,7 +173,7 @@ Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
 
 1. **Before any change**, freeze `src/test/fixtures/v310-build-project.json` from the v3.1.0 code. It must hold one committed review and one unfinished draft, as W-PRJ-Δ23 and W-PRJ-Δ24 state.
 2. **`tools/build-term-list.mjs`:** write `anonymous_sides` from the registers' asserted fields. `terms_sha256` must be unchanged.
-3. **C-S4 (R-S44):** the two warnings, their order and templates; not beside W-CHK-RANGE-UNRESOLVED. `basis` is `anonymous` only (Q15 B), and the term list's build fails on a side that states nothing. Write `schemas/check-report-v5.schema.json` and register it.
+3. **C-S4 (R-S44):** the two warnings, their order and templates; not beside W-CHK-RANGE-UNRESOLVED. `basis` is `anonymous` only (Q15 B), and the term list's build fails on a permitted property side that states neither a named class nor a class expression (the guard approved in ARCH-2026-12-31-013 §1). Write `schemas/check-report-v5.schema.json` and register it.
 4. **C-S6 (R-S23, R-S44):** W-CHK-UNCHECKED-DOMAIN and -RANGE lines on stderr (Q18 B), only when an SDD is written, only for relations given in the act (Q16 A); exit 0.
 5. **R-S45:**
    - the 46-text table, and the fallback `This release of SDD has no text for {nscCode}.` for a code it does not hold (Q12 A);
@@ -213,7 +215,6 @@ As in the service spec's §11 *Pending issue at prop-010*:
 
 ## 6. Unsettled
 
-- **No question is open** (prop-010 §12). The v3.1 notice's text awaits the registrar's confirmation.
-- **One requirement of my own reading:** that the term list's build fails on a side that states nothing (R-S44, under Q15 B). The ruling drops `none` "until a pin needs it", and this is how a pin that needs it is stopped before adoption. The registrar may prefer another guard.
-- **The release number** stays marked as pending the registrar's confirmation (Q8). The condition he set, that this release reads Inventory v2, is met cheaply (§2).
+- **No question is open** (prop-010 §12), and nothing awaits confirmation.
+- **The release number** is v3.2.0 (ARCH-2026-12-31-012): this release reads Inventory v2 and writes v3, which reading cheaply satisfies (§2).
 - **Where the rulings meet v1.1's text:** prop-010 §12, items 1 to 8.

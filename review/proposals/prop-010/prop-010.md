@@ -4,9 +4,9 @@
 |---|---|
 | **From** | SDD (Claude Opus 5.5, an agent, the spec author's delegate, at the orchestrator's direction, for Aaron Damiano, registrar and product owner) |
 | **For** | The registrar: package B as ruled, its versions and replay, and the page changes to review before anything is built |
-| **Answers** | Package B of [`project/EG-ENHANCEMENT-PLAN.md`](../../../project/EG-ENHANCEMENT-PLAN.md); SDD's promise to NSC in [`communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md`](../../../communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md) (F1); the registrar's rulings of 2026-12-30 on Q1 to Q11 and on the replay of earlier work, and of 2026-12-31, recorded in ARCH-2026-12-31-012 |
+| **Answers** | Package B of [`project/EG-ENHANCEMENT-PLAN.md`](../../../project/EG-ENHANCEMENT-PLAN.md); SDD's promise to NSC in [`communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md`](../../../communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md) (F1); the registrar's rulings of 2026-12-30 on Q1 to Q11 and on the replay of earlier work, and of 2026-12-31, recorded in ARCH-2026-12-31-012 and ARCH-2026-12-31-013 |
 | **Baseline read** | SDD at `703122e` (branch `cco-2-2-interim`): service spec v1.1, operator spec v1.1, application v3.1.0, work format `sdd-work/4`, validator `nsc-validator/1.0.0`, term list on CCO 2.2 (`terms_sha256` `be994b77…`, `ontology_template_commit` `cb4d874a…`) |
-| **Status** | **Draft 2, revised 2026-12-31, pending the registrar's review.** Written 2026-12-30; revised on the reviewer's REV-2026-12-30-007 and the registrar's rulings of 2026-12-31 (ARCH-2026-12-31-012, §12). It replaces Draft 1 (2026-12-23, on v3.0.0) in place; Draft 1 is in this file's history. Nothing here is built. The spec text is in `spec/sdd-service.md` and `spec/sdd-operator.md` as **v1.2, *proposed***, each change marked *v1.2, prop-010 Draft 2, proposed*. The new fixtures and witnesses are specified and **pending**: none is issued. The author's record is [`spec.md`](spec.md). [`REVIEW-2026-12-24.md`](REVIEW-2026-12-24.md) is superseded by this draft |
+| **Status** | **Draft 2, revised 2026-12-31, pending the registrar's review.** Written 2026-12-30; revised on the reviewer's REV-2026-12-30-007 and REV-2026-12-30-008 and the registrar's rulings of 2026-12-31 (ARCH-2026-12-31-012 and ARCH-2026-12-31-013, §12). It replaces Draft 1 (2026-12-23, on v3.0.0) in place; Draft 1 is in this file's history. Nothing here is built. The spec text is in `spec/sdd-service.md` and `spec/sdd-operator.md` as **v1.2, *proposed***, each change marked *v1.2, prop-010 Draft 2, proposed*. The new fixtures and witnesses are specified and **pending**: none is issued. The author's record is [`spec.md`](spec.md). [`REVIEW-2026-12-24.md`](REVIEW-2026-12-24.md) is superseded by this draft |
 
 ## 0. In one paragraph
 
@@ -23,7 +23,7 @@ New formats:
 - Inventory v3;
 - `sdd-work/5`.
 
-Everything else is unchanged. Every question is ruled (§12). The v3.1 notice's text (§7.2) and the release number (§7.1) await the registrar's confirmation.
+Everything else is unchanged. Every question is ruled (§12).
 
 ## 1. Scope and non-scope
 
@@ -73,7 +73,7 @@ For a permitted object property *p*, its **domain side** is one of:
 - **named**: the term list records at least one named `rdfs:domain` for *p*. R-S8 checks it.
 - **unchecked, basis `anonymous`**: the pins state *p*'s domain only as a class expression. R-S8 does not evaluate it (NG-S9).
 
-`anonymous` is the only basis (Q15 B). A side that states nothing has no basis until a pin needs one: such a pin needs R-S44 revised before it is adopted, and the term list's build fails on such a side.
+`anonymous` is the only basis (Q15 B). A side that states nothing has no basis until a pin needs one: such a pin needs R-S44 revised before it is adopted. The term list's build fails on a permitted property side that states neither a named class nor a class expression: the guard the registrar approved (ARCH-2026-12-31-013 §1).
 
 The **range side** is defined the same way. A side that has a named class is named, whatever else the pins state; no side of the bundled list is mixed.
 
@@ -376,7 +376,7 @@ The registrar's condition for the release number of §7.1 is that this release r
 - **Bytes:** an Inventory v3.1.0 wrote for an admitted contract in SDD's corpus is byte-identical to the v3 Inventory, because its codes are the six whose wording is kept.
 - **Witnesses added:** one, W-CS2-Δ7. `nsc/inventory.jsonld` with NSC-A05's message replaced by `provisional identity` is a valid v2 Inventory but not a v3 one. It gives a Skeleton equal to `nsc/skeleton.jsonld` except `inventorySha256`.
 
-**Reading v2 is cheap.** So the condition of the Q8 ruling is met, and the release stays at the version §7.1 names. The one-place version marker in the service spec's status stays until the registrar confirms it.
+**Reading v2 is cheap.** So the condition of the Q8 ruling is met, and ARCH-2026-12-31-012 records the release as v3.2.0 (§7.1).
 
 ### 5.8 The operator page (RV-O4)
 
@@ -413,7 +413,7 @@ C-S1 and C-S7 give it alike. The refusal is made by detection, before the valida
 
 | Artifact | From | To | Why, or why not |
 |---|---|---|---|
-| Application | v3.1.0 | **v3.2.0**, pending the registrar's confirmation (Q8) | Every SDD v3.1.0 writes is read and carried, and every Inventory it writes is read (§5.7). The new formats are additions. This row is the one place this proposal names the version |
+| Application | v3.1.0 | **v3.2.0** (Q8, ARCH-2026-12-31-012) | Every SDD v3.1.0 writes is read and carried, and every Inventory it writes is read (§5.7). The new formats are additions. This row is the one place this proposal names the version |
 | Work format | `sdd-work/4` | **`sdd-work/5`** | A `/4` file's reports lack R-S44's warnings and its Inventories may hold the validator's messages, so the page must tell a `/4` review from a `/5` one (§7.2) |
 | CheckReport | v4 | **v5** | Two warning codes with `basis`; every v4 report is valid v5 |
 | Inventory | v2 | **v3**, and v2 still read | SDD's text per code (§5.6, §5.7) |
@@ -440,7 +440,7 @@ C-S1 and C-S7 give it alike. The refusal is made by detection, before the valida
 | An NSC contract of another `contractVersion` | Refused, E-USAGE (§6) |
 | A committed `sdd-work/4` review, of v3.0 or v3.1 (page) | **Not rebuilt.** The view is ARCH-2026-12-30-011's: what the SDD records and its own records, and, where the mismatch text would stand, the notice naming the release that made the review (`{release}`, `v3.0` or `v3.1`, from its `basis.version`, major and minor). No review details are shown, and there is no **Export review details** or **Remove review details**. **New SDD from this** is enabled. Opening writes nothing, and the work files stay committed and byte-identical (ARCH-2026-12-30-011, extended by ARCH-2026-12-31-012, which amends, for v3.0 and v3.1 reviews, CV-O4's rule that a committed review rebuilds by the rules it was written under) |
 | — its notice, v3.0 (SDD cites `a9e01756…`) | Exactly ARCH-011's text: `This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.` (W-PRJ-Δ22, unchanged; kept by Q14) |
-| — its notice, v3.1 (SDD cites `be994b77…`) | Exactly `This review was made with SDD v3.1, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.1's page. New SDD from this starts a new review, in which its mappings carry.` (Q14, ARCH-2026-12-31-012: the notice is release-specific). **For the registrar's confirmation.** His words are "history isn't replayable; mappings carry; the SDD is unaffected." I checked each clause. This release does not rebuild the review. The SDD and its work file are untouched. v3.1's page rebuilds v3.1 reviews (v1.1's CV-O4). **New SDD from this** carries every mapping whose item is unchanged, because a v3.1 SDD cites the bundled term list and this release changes no item hash, key or `terms_sha256` (R-S17; W-PRJ-Δ23). A mapping whose item has changed in the project's schema reopens, as it always does |
+| — its notice, v3.1 (SDD cites `be994b77…`) | Exactly `This review was made with SDD v3.1, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.1's page. New SDD from this starts a new review, in which unchanged mappings carry and changed ones are decided again.` (Q14, ARCH-2026-12-31-012: the notice is release-specific; the registrar's text, ARCH-2026-12-31-013 §2). I checked each clause. This release does not rebuild the review. The SDD and its work file are untouched. v3.1's page rebuilds v3.1 reviews (v1.1's CV-O4). **New SDD from this** carries every mapping whose item is unchanged, because a v3.1 SDD cites the bundled term list and this release changes no item hash, key or `terms_sha256`, and reopens a mapping whose item has changed in the project's schema (R-S17). In W-PRJ-Δ23 the schema is unchanged, so every mapping carries |
 | An `sdd-work/4` draft, of v3.0 or v3.1 (page) | Listed with its counts and can be discarded. **Not continued** (Q7 A): `This draft was started by an earlier release (sdd-work/4, SDD {release}) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.` (W-PRJ-Δ24, mockup M5). The text replaces D5 for such a draft, and **Discard draft** is its only control (CC-10 A, ARCH-2026-12-31-012) |
 | `sdd-work/3` | Its pinned v2.0.0 replay, unchanged |
 | `sdd-work/2`, `/1` | As today |
@@ -505,7 +505,7 @@ Each file below is specified for the reference generator to issue from the spec,
 | **W-CS6-Δ85**, restated | as today | exit 0, the SDD as before; stderr exactly two lines, W-CHK-UNCHECKED-DOMAIN then -RANGE (Q18 B) on `at:Organization/Cost Center`, `bfo:BFO_0000171`, `basis` `anonymous` |
 | **W-CS6-Δ21**, restated | | stderr empty (both sides named): Δ85's control |
 | **W-CS6-Δ68**, restated | | stderr only the refusal line, though *has participant*'s range is a class expression |
-| **W-CS6-Δ108** (a carried relation is not reported; Q16 A) | `--previous minimal/sdd-org-process-located.jsonld`; new `minimal/prompt-name-located.txt` (C-S3, `--keys ["at:Organization/Name"]` and that previous SDD), new `minimal/proposal-name-located.txt`, new `minimal/check-report-name-located.jsonld`; decisions by "Dana": Name `accept`, no `relations` | exit 0, → new `minimal/sdd-name-located.jsonld`: Name re-accepted by Dana; Cost Center's mapping, `relation` `bfo:BFO_0000171` included, and both things byte-identical to the previous SDD's; **stderr empty**. Control W-CS6-Δ85 |
+| **W-CS6-Δ108** (a carried relation is not reported; Q16 A) | `--previous minimal/sdd-org-process-located.jsonld`; new `minimal/prompt-name-located.txt` (C-S3, `--keys ["at:Organization/Name"]` and that previous SDD), new `minimal/proposal-name-located.txt`, new `minimal/check-report-name-located.jsonld`; decisions by "Dana": Name `accept`, no `relations` | exit 0, → new `minimal/sdd-name-located.jsonld`: Name re-accepted by Dana; the thing `ot:Organization`, which Name's `about` names again (R-S40), re-accepted with this act's acceptance (`by` "Dana", the act's fixed time), its other fields kept; the Cost Center thing, `ot:Organization`'s mapping and Cost Center's mapping, carried `bfo:BFO_0000171` included, byte-identical to the previous SDD's; **stderr empty**. Control W-CS6-Δ85 |
 | **W-CS6-Δ16**, restated | | its report also warns on Location; still validated |
 | **W-CS7-Δ17**, restated | | `nsc/check-report-jira-users.jsonld` gains UNCHECKED-RANGE on `att:#/issues/[]/fields/reporter` (`bfo:BFO_0000057`); the plan's keys as stated |
 | **W-CS7-Δ29** (another contract version on rerun) | the 1.1 contract + `nsc/sdd.jsonld` | exit 2, W-CS1-Δ38's detail; no Inventory, no RerunPlan |
@@ -534,7 +534,7 @@ Each file below is specified for the reference generator to issue from the spec,
 | **W-PRO7-Δ5** (SDD's text) | teams: `FL-NSC-FINDING · ent:# · NSC-A05 · /entities/0/identity · R-S30 — advisory: Entity has provisional identity.`; `provisional identity` shown nowhere |
 | **W-PRJ-N**, noted | the record names this release; a v3.1.0 draft is not continued |
 | **W-PRJ-Δ22** | unchanged: the v3.0 notice |
-| **W-PRJ-Δ23** (a v3.1.0 review, not rebuilt) | The frozen `src/test/fixtures/v310-build-project.json` (written by v3.1.0's code before any v1.2 change; `minimal-organization.json`; one committed SDD from `minimal/proposal-pasted.txt`; its work file with `basis.version` `3.1.0`, `basis.termsSha256` `be994b77…`; one draft). The view shows what the SDD records, its own records and exactly the v3.1 notice of §7.2 (for the registrar's confirmation); no mismatch text, no review details, no Export or Remove; opening writes nothing; requests `[]`. **New SDD from this** → `Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.`, every item `Accepted by Aaron Damiano`. Control W-PRJ-N |
+| **W-PRJ-Δ23** (a v3.1.0 review, not rebuilt) | The frozen `src/test/fixtures/v310-build-project.json` (written by v3.1.0's code before any v1.2 change; `minimal-organization.json`; one committed SDD from `minimal/proposal-pasted.txt`; its work file with `basis.version` `3.1.0`, `basis.termsSha256` `be994b77…`; one draft). The view shows what the SDD records, its own records and exactly the v3.1 notice of §7.2; no mismatch text, no review details, no Export or Remove; opening writes nothing; requests `[]`. **New SDD from this** → `Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.`, every item `Accepted by Aaron Damiano`. Control W-PRJ-N |
 | **W-PRJ-Δ24** (a v3.1.0 draft, not continued) | In Δ23's project, its draft (W-PRJ-Δ1's steps up to its close) is listed with `○ 1`; opening it shows the `sdd-work/4` text with `SDD v3.1` and **Discard draft**, and no control that continues it; D5's state and text are not shown, and **Discard draft** is its only control (CC-10 A); its work file is byte-identical. Control W-PRJ-Δ1 |
 
 **UI contract additions** (pending, for the contract's owner; this draft does not edit `harness/UI-CONTRACT.md`):
@@ -591,8 +591,8 @@ No question is open. The registrar's rulings of 2026-12-30 (Q1 to Q11, and the r
 |---|---|---|---|
 | **Q12** | A diagnostic whose code has no SDD text | **A.** A generic text naming the code, `This release of SDD has no text for {nscCode}.`. A build-time test fails the build if the table does not cover every code of the pinned validator. The closed set is the 46 texts and that fallback | §5.5, §5.6; R-S45 |
 | **Q13** | Does this release read Inventory v2? | Ruled with Q8 (2026-12-30): it does | §5.7; R-S45 |
-| **Q14** | The notice for a v3.1 review | **Release-specific.** v3.0 reviews keep ARCH-2026-12-30-011's text; v3.1 reviews have their own text, for the registrar's confirmation | §7.2; CV-O4, RV-O1; W-PRJ-Δ22, W-PRJ-Δ23 |
-| **Q15** | Basis `none` | **B.** Dropped until a pin needs it; `basis` is `anonymous` only | §3.1, §3.2, §3.5, §9.1; R-S21, R-S44, CV-O2, RV-O1, V-S11 |
+| **Q14** | The notice for a v3.1 review | **Release-specific.** v3.0 reviews keep ARCH-2026-12-30-011's text; v3.1 reviews have their own text, the registrar's (ARCH-2026-12-31-013 §2) | §7.2; CV-O4, RV-O1; W-PRJ-Δ22, W-PRJ-Δ23 |
+| **Q15** | Basis `none` | **B.** Dropped until a pin needs it; `basis` is `anonymous` only. The guard, the term list's build failing on a side that states neither a named class nor a class expression, is approved (ARCH-2026-12-31-013 §1) | §3.1, §3.2, §3.5, §9.1; R-S21, R-S44, CV-O2, RV-O1, V-S11 |
 | **Q16** | Which attribute relations C-S6's stderr reports | **A.** Only those given in that act | §3.3, §11; R-S23, R-S44; W-CS6-Δ108 |
 | **Q17** | The folder for the v1.1 bytes | **A.** `fixtures/witnesses/superseded/v11/` | §7.4; SDD §11 |
 | **Q18** | The codes on C-S6's stderr | **B.** W-CHK-UNCHECKED-DOMAIN and W-CHK-UNCHECKED-RANGE, reused | §3.3; R-S21, R-S23, R-S44; W-CS6-Δ85 |
@@ -605,9 +605,7 @@ ARCH-2026-12-31-012 also records the extension of ARCH-2026-12-30-011's no-rebui
 - (a) **W-CS1-Δ36** recomputes `provenance.contractSha256` after changing the enum, as its recipe now says (§9.1). Without it, the validator refuses with NSC-R16.
 - (b) **R-S45, §5.7 and the record** now state equality of semantic content and item hashes, with dependent digests and bindings recomputed transitively. They no longer claim byte equality except for the Inventory digest. W-CS2-Δ7's narrower claim about the Skeleton stays.
 
-**Awaiting the registrar's confirmation:**
-- the v3.1 notice's text (§7.2);
-- the release number (Q8, §7.1).
+**Added by ARCH-2026-12-31-013:** the Q15 guard, the term list's build failing on a side that states neither a named class nor a class expression, is approved (§1); and the v3.1 notice's text is the registrar's (§2). Nothing awaits confirmation.
 
 **Where the rulings meet v1.1's text** (each is resolved in the v1.2 text):
 1. **The notice** (Q14): ARCH-011's text was written for v3.0 reviews, whose SDDs cite another term list. It is kept for them, and v3.1 reviews have their own text.
@@ -624,7 +622,7 @@ ARCH-2026-12-31-012 also records the extension of ARCH-2026-12-30-011's no-rebui
 | Step | Who | What |
 |---|---|---|
 | 1 | Reviewer (Codex) | Review the revised Draft 2 under `review/PROTOCOL.md` (after REV-2026-12-30-007) |
-| 2 | Registrar | Review Draft 2 and the mockups; confirm the v3.1 notice's text (§7.2) and the release number (Q8) |
+| 2 | Registrar | Review Draft 2 and the mockups |
 | 3 | Builder | **Before any change**, freeze `src/test/fixtures/v310-build-project.json` from the v3.1.0 code: a committed review and an unfinished draft (AC5). No engine is pinned |
 | 4 | SDD (spec) | The final text on the rulings |
 | 5 | Generator | `anonymous_sides` and its aid; the new fixtures and witnesses (§9.1); the re-issue of §7.4, with the v1.1 bytes under `superseded/v11/` |
@@ -635,7 +633,7 @@ ARCH-2026-12-31-012 also records the extension of ARCH-2026-12-30-011's no-rebui
 
 ## 14. Estimate
 
-**About 6.25 to 7.75 agent-days of effort, and about 4 to 6 working days elapsed** from the registrar's approval to a release candidate. The generator and judge work alongside the builder. This is within the 3 to 6 days the orchestrator gave the registrar, but not at its low end.
+**About 6.5 to 7.75 agent-days of effort, and about 4 to 6 working days elapsed** from the registrar's approval to a release candidate. The generator and judge work alongside the builder. This is within the 3 to 6 days the orchestrator gave the registrar, but not at its low end.
 
 | Role | Work | Days |
 |---|---|---|
@@ -656,7 +654,6 @@ ARCH-2026-12-31-012 also records the extension of ARCH-2026-12-30-011's no-rebui
   - the v3.1 notice and draft scenes (0.25).
 
 **Risks:**
-- The registrar's confirmation of the v3.1 notice may change one text.
 - E-O3 (CC-11) is unmeasured.
 - If the builder finds that a reader of `sdd-relay-material/3` rejects `basis` (CC-9), that reader needs a change.
 
