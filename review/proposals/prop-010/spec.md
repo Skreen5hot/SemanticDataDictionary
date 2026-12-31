@@ -1,12 +1,14 @@
 # prop-010 Draft 2: the spec author's record
 
 **Written by Claude (Claude Opus 5.5), an agent, the spec author's delegate, at the orchestrator's direction, for
-Aaron Damiano, registrar and product owner.** 2026-12-30.
+Aaron Damiano, registrar and product owner.** 2026-12-30; revised 2026-12-31.
 
 This record covers rebasing package B onto SDD v3.1.0 (`703122e`) on the registrar's rulings of 2026-12-30:
 - on Q1 to Q11;
 - on the replay of earlier work;
 - on Q8's condition.
+
+The revision of 2026-12-31 applies the reviewer's REV-2026-12-30-007 and the registrar's rulings recorded in ARCH-2026-12-31-012: Q12 A, Q14 (release-specific notices), Q15 B, Q16 A, Q17 A, Q18 B, Q19 A, CC-10 A, and the no-rebuild rule extended to v3.1 reviews and `sdd-work/4` drafts.
 
 It replaces Draft 1's record (2026-12-23), which is in this file's history. Nothing was built, and no fixture was
 created or edited.
@@ -107,7 +109,17 @@ The scripts are in my private scratch folder and are not part of the record.
   - No witness other than an Inventory holds an NSC message: I searched each current non-Inventory witness for the eight corpus messages of both builds.
   - Skeletons and SDDs name an Inventory only by `inventorySha256` and `source.inventorySha256`.
   - R-S17 compares item hashes.
-- *Result:* no reader branch, no artifact difference beyond the digest, and no carry effect. One witness is added (W-CS2-Δ7). Reading v2 is cheap.
+- *Result:*
+  - no reader branch;
+  - artifacts with the same semantic content and the same item hashes. The Inventory's digest differs, so every digest and binding that depends on it is recomputed, transitively: the Skeleton's `inventorySha256` and bytes, and the prompt, proposals, CheckReports and SDD provenance that embed the Skeleton's digest;
+  - no carry effect;
+  - one witness added (W-CS2-Δ7).
+
+  Reading v2 is cheap. *(Corrected 2026-12-31 on REV-2026-12-30-007: until then this said "no artifact difference beyond the digest".)*
+
+**The build-time test's enumeration (Q12 A; prop-010 §5.5).**
+- *Method:* from NSC's archive of `d1452d4`, I imported `CLASS_OF` from `src/types.mjs` and kept each of the 500 candidates `NSC-` + one of `S`, `R`, `X`, `A`, `E` + two digits for which it gives a class. Separately, I collected every string `NSC-` + capital letter + two digits in `src/` and `vendor/`.
+- *Result:* both give exactly the 46 codes of the table, none with `E`.
 
 ## 3. What I changed
 
@@ -141,6 +153,14 @@ Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
 - I added the cross-document pairs new in the edits to the reciprocal table, in both documents alike: 31 pairs, three new rows for R-S44 to R-S46, two for W-CS1-Δ35 and Δ38, one for W-CS4-Δ45, and one for OS-9.
 - No pair was removed.
 
+**Revision of 2026-12-31** (on the committed Draft 2, `584c2fd`):
+- The service spec's status, R-S21, R-S23, R-S44, R-S45, R-S46, V-S11 and W-CS1-Δ36. W-CS6-Δ68 and W-CS6-Δ85 restated; W-CS6-Δ108 new; §11.
+- The operator spec's status, CV-O2, CV-O4, RV-O1, W-PRJ-N, W-PRJ-Δ22, W-PRJ-Δ23, W-PRJ-Δ24 and §15.
+- `prop-010.md`: §0, §3, §5, §7 to §14 and the appendix.
+- This record.
+- *Cited by* for `minimal/inventory.jsonld`, `minimal/skeleton.jsonld` and `minimal/sdd-org-process-located.jsonld` (W-CS6-Δ108).
+- The reciprocal table gains one pair in both documents, R-S43 and CV-O4: the service spec's status, which this table credits to R-S43, now cites CV-O4.
+
 **Format checks:**
 - Every file is LF.
 - The short digests I added (`be994b77…`, `cb4d874a…`, `a9e01756…`) are prefixes of the term lists' recorded values.
@@ -151,10 +171,11 @@ Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
 
 1. **Before any change**, freeze `src/test/fixtures/v310-build-project.json` from the v3.1.0 code. It must hold one committed review and one unfinished draft, as W-PRJ-Δ23 and W-PRJ-Δ24 state.
 2. **`tools/build-term-list.mjs`:** write `anonymous_sides` from the registers' asserted fields. `terms_sha256` must be unchanged.
-3. **C-S4 (R-S44):** the two warnings, their order and templates; not beside W-CHK-RANGE-UNRESOLVED. Write `schemas/check-report-v5.schema.json` and register it.
-4. **C-S6 (R-S23, R-S44):** the W-ACC-UNCHECKED-* stderr lines, only when an SDD is written; exit 0.
+3. **C-S4 (R-S44):** the two warnings, their order and templates; not beside W-CHK-RANGE-UNRESOLVED. `basis` is `anonymous` only (Q15 B), and the term list's build fails on a side that states nothing. Write `schemas/check-report-v5.schema.json` and register it.
+4. **C-S6 (R-S23, R-S44):** W-CHK-UNCHECKED-DOMAIN and -RANGE lines on stderr (Q18 B), only when an SDD is written, only for relations given in the act (Q16 A); exit 0.
 5. **R-S45:**
-   - the 46-text table;
+   - the 46-text table, and the fallback `This release of SDD has no text for {nscCode}.` for a code it does not hold (Q12 A);
+   - the build-time test `tools/nsc-text-check.mjs` (prop-010 §5.5);
    - FL-NSC-FINDING and E-SRC-NSC-INVALID take `message` from it;
    - write `schemas/inventory-v3.schema.json`;
    - C-S1 and C-S7 write v3, and C-S2, C-S3, C-S5 and C-S6 read v2.
@@ -165,8 +186,8 @@ Uncommitted, in the worktree `sdd-wt/p10d2` (branch `prop-010-d2`):
    - CV-O2's heading, suffixes and notes;
    - RV-O4's message as SDD's own text;
    - `sdd-work/5`;
-   - no `/4` review rebuilt, with the notice naming `{release}`, whose v3.1 text waits on Q14;
-   - the `/4` draft text.
+   - no `/4` review rebuilt, with the release-specific notice of v3.0 or v3.1 (Q14);
+   - the `/4` draft text, in place of D5, with **Discard draft** its only control (CC-10 A).
 8. **Measurements and checks:** measure E-O3 (CC-11); confirm CC-4, CC-5, CC-9 and CC-10.
 
 ## 5. Pending files (none exists; none is issued before approval)
@@ -175,14 +196,16 @@ As in the service spec's §11 *Pending issue at prop-010*:
 - **New inputs:**
   - five contracts under `fixtures/nsc/` (W-CS1-Δ35 to Δ39);
   - `nsc/inventory-v2-message.jsonld`;
-  - `full/proposal-location-norelation.txt` and `full/proposal-agent-aggregate.txt`.
+  - `full/proposal-location-norelation.txt`, `full/proposal-agent-aggregate.txt` and `minimal/proposal-name-located.txt`.
 - **New outputs:**
   - `nsc/inventory-datetime-enum.jsonld`, `nsc/inventory-datetime-enum-jira.jsonld`, `nsc/inventory-supertypes.jsonld`;
   - `nsc/skeleton-v2-message.jsonld`;
-  - `full/check-report-location-norelation.jsonld`, `full/check-report-agent-aggregate.jsonld`.
+  - `full/check-report-location-norelation.jsonld`, `full/check-report-agent-aggregate.jsonld`;
+  - `minimal/prompt-name-located.txt`, `minimal/check-report-name-located.jsonld`, `minimal/sdd-name-located.jsonld` (W-CS6-Δ108).
 - **The 52 re-issued files**, with their v1.1 bytes under `fixtures/witnesses/superseded/v11/`.
 - **Written at the build:**
   - the two schemas;
+  - `tools/nsc-text-check.mjs`;
   - the term list's new member;
   - `vendor/nsc/` at `d1452d4`;
   - the aid `review/proposals/prop-010/aids/anonymous-sides.py`;
@@ -190,6 +213,7 @@ As in the service spec's §11 *Pending issue at prop-010*:
 
 ## 6. Unsettled
 
-- **Open questions** (prop-010 §12): Q12 and Q14 to Q19.
+- **No question is open** (prop-010 §12). The v3.1 notice's text awaits the registrar's confirmation.
+- **One requirement of my own reading:** that the term list's build fails on a side that states nothing (R-S44, under Q15 B). The ruling drops `none` "until a pin needs it", and this is how a pin that needs it is stopped before adoption. The registrar may prefer another guard.
 - **The release number** stays marked as pending the registrar's confirmation (Q8). The condition he set, that this release reads Inventory v2, is met cheaply (§2).
-- **Where the rulings meet v1.1's text:** prop-010 §12, items 1 to 7.
+- **Where the rulings meet v1.1's text:** prop-010 §12, items 1 to 8.

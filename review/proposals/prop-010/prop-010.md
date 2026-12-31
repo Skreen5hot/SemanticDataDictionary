@@ -4,26 +4,26 @@
 |---|---|
 | **From** | SDD (Claude Opus 5.5, an agent, the spec author's delegate, at the orchestrator's direction, for Aaron Damiano, registrar and product owner) |
 | **For** | The registrar: package B as ruled, its versions and replay, and the page changes to review before anything is built |
-| **Answers** | Package B of [`project/EG-ENHANCEMENT-PLAN.md`](../../../project/EG-ENHANCEMENT-PLAN.md); SDD's promise to NSC in [`communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md`](../../../communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md) (F1); the registrar's rulings of 2026-12-30 on Q1 to Q11 and on the replay of earlier work |
+| **Answers** | Package B of [`project/EG-ENHANCEMENT-PLAN.md`](../../../project/EG-ENHANCEMENT-PLAN.md); SDD's promise to NSC in [`communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md`](../../../communications/nsc/outgoing/2026-12-23-draft4-consumer-review.md) (F1); the registrar's rulings of 2026-12-30 on Q1 to Q11 and on the replay of earlier work, and of 2026-12-31, recorded in ARCH-2026-12-31-012 |
 | **Baseline read** | SDD at `703122e` (branch `cco-2-2-interim`): service spec v1.1, operator spec v1.1, application v3.1.0, work format `sdd-work/4`, validator `nsc-validator/1.0.0`, term list on CCO 2.2 (`terms_sha256` `be994b77…`, `ontology_template_commit` `cb4d874a…`) |
-| **Status** | **Draft 2, pending the registrar's review**, 2026-12-30. It replaces Draft 1 (2026-12-23, on v3.0.0) in place; Draft 1 is in this file's history. Nothing here is built. The spec text is in `spec/sdd-service.md` and `spec/sdd-operator.md` as **v1.2, *proposed***, each change marked *v1.2, prop-010 Draft 2, proposed*. The new fixtures and witnesses are specified and **pending**: none is issued. The author's record is [`spec.md`](spec.md). [`REVIEW-2026-12-24.md`](REVIEW-2026-12-24.md) is superseded by this draft |
+| **Status** | **Draft 2, revised 2026-12-31, pending the registrar's review.** Written 2026-12-30; revised on the reviewer's REV-2026-12-30-007 and the registrar's rulings of 2026-12-31 (ARCH-2026-12-31-012, §12). It replaces Draft 1 (2026-12-23, on v3.0.0) in place; Draft 1 is in this file's history. Nothing here is built. The spec text is in `spec/sdd-service.md` and `spec/sdd-operator.md` as **v1.2, *proposed***, each change marked *v1.2, prop-010 Draft 2, proposed*. The new fixtures and witnesses are specified and **pending**: none is issued. The author's record is [`spec.md`](spec.md). [`REVIEW-2026-12-24.md`](REVIEW-2026-12-24.md) is superseded by this draft |
 
 ## 0. In one paragraph
 
 Package B, as ruled, makes four changes, shipped together as one format revision for the release named in §7.1 (Q8):
-1. A relation's unchecked domain or range side is reported: in C-S4's report as two new warnings, in the page's Relation chooser, and, for an attribute relation, on C-S6's stderr (R-S44; Q4 A, Q5 A and C, Q6 B, Q10 A).
+1. A relation's unchecked domain or range side is reported: in C-S4's report as two new warnings, in the page's Relation chooser, and, for an attribute relation, on C-S6's stderr (R-S44; Q4 A, Q5 A and C, Q6 B, Q10 A, Q15 B, Q16 A, Q18 B).
 2. The validator is re-pinned from `nsc-validator/1.0.0` to `nsc-validator/1.2.0` at `d1452d4` (R-S25; Q11 B).
-3. SDD writes its own text for every NSC diagnostic it passes on. The code, class and path stay NSC's (R-S45; Q1 B). Inventory v3 records it, and every command still reads Inventory v2 (Q8).
+3. SDD writes its own text for every NSC diagnostic it passes on, or a fallback naming a code it has no text for. The code, class and path stay NSC's. A build-time test fails the build if the table does not cover the pinned build's catalogue (R-S45; Q1 B, Q12 A, Q19 A). Inventory v3 records it, and every command still reads Inventory v2 (Q8).
 4. A contract of another `contractVersion` is refused with a detail that names its version (R-S25).
 
-NSC's temporal datatypes are deferred to the D/E revision (Q2 D). SDD version 4 and Skeleton v3 are therefore unchanged, and Q3 and Q9 are moot. Committed `sdd-work/4` reviews, of v3.0 or v3.1, are not rebuilt. They show a notice and what the SDD records, under the replay rule the registrar ruled for v3.1 (ARCH-2026-12-30-011). No earlier engine is pinned.
+NSC's temporal datatypes are deferred to the D/E revision (Q2 D). SDD version 4 and Skeleton v3 are therefore unchanged, and Q3 and Q9 are moot. Committed `sdd-work/4` reviews, of v3.0 or v3.1, are not rebuilt. They show their release's notice and what the SDD records, under the replay rule ARCH-2026-12-30-011 set for v3.0 and ARCH-2026-12-31-012 extends to v3.1 reviews and `sdd-work/4` drafts. No earlier engine is pinned.
 
 New formats:
 - CheckReport v5;
 - Inventory v3;
 - `sdd-work/5`.
 
-Everything else is unchanged. Eight questions are open (§12); none is decided here.
+Everything else is unchanged. Every question is ruled (§12). The v3.1 notice's text (§7.2) and the release number (§7.1) await the registrar's confirmation.
 
 ## 1. Scope and non-scope
 
@@ -72,13 +72,14 @@ Methods are in [`spec.md`](spec.md) §2.
 For a permitted object property *p*, its **domain side** is one of:
 - **named**: the term list records at least one named `rdfs:domain` for *p*. R-S8 checks it.
 - **unchecked, basis `anonymous`**: the pins state *p*'s domain only as a class expression. R-S8 does not evaluate it (NG-S9).
-- **unchecked, basis `none`**: the pins state no domain for *p*.
+
+`anonymous` is the only basis (Q15 B). A side that states nothing has no basis until a pin needs one: such a pin needs R-S44 revised before it is adopted, and the term list's build fails on such a side.
 
 The **range side** is defined the same way. A side that has a named class is named, whatever else the pins state; no side of the bundled list is mixed.
 
 On the CCO 2.2 term list (177 permitted object properties):
 
-| | named | unchecked, `anonymous` | unchecked, `none` |
+| | named | unchecked, `anonymous` | nothing stated |
 |---|---|---|---|
 | domain | 159 | 18 | 0 |
 | range | 159 | 18 | 0 |
@@ -90,7 +91,7 @@ On the CCO 2.2 term list (177 permitted object properties):
 | `anonymous` / named | 8 | 5 | 13 |
 | `anonymous` / `anonymous` | 4 | 1 | 5 |
 
-**Basis `none` never occurs on the bundled list.** Under CCO 2.0, 110 domains and 109 ranges stated nothing. Under CCO 2.2 every property states both sides. So the `none` texts are specified but cannot be witnessed on this term list (Q15).
+**No side states nothing on the bundled list.** Under CCO 2.0, 110 domains and 109 ranges stated nothing. Under CCO 2.2 every property states both sides, so `anonymous` covers every unchecked side, and the registrar dropped basis `none` until a pin needs it (Q15 B, ARCH-2026-12-31-012).
 
 R-S42's group (c) is the five `anonymous`/`anonymous` properties:
 - `bfo:BFO_0000066` *occurs in*;
@@ -132,17 +133,16 @@ C-S4 raises **W-CHK-UNCHECKED-DOMAIN** and **W-CHK-UNCHECKED-RANGE** under these
 
 | | |
 |---|---|
-| Entry | `{code, key, field: "relation", value, rule: "R-S8", message, basis}`, `basis` ∈ {`none`, `anonymous`}, after `message` |
+| Entry | `{code, key, field: "relation", value, rule: "R-S8", message, basis}`, `basis` `anonymous` (its only value, Q15 B), after `message` |
 | Order within a field | W-CHK-RANGE-AGENT or W-CHK-RANGE-UNRESOLVED (never both), then W-CHK-UNCHECKED-DOMAIN, then W-CHK-UNCHECKED-RANGE (R-S20) |
 | Message, `anonymous` | `relation {value} ({label}) states its domain only as a class expression, which this tool does not evaluate, so nothing was checked on its domain side; validation does not show that it has the right meaning.` (the range warning reads `range` for `domain` throughout) (R-S21) |
-| Message, `none` | `relation {value} ({label}) names no domain, so nothing was checked on its domain side; validation does not show that it has the right meaning.` (likewise) |
 | Effect | Advisory: a report with them is `validated` if it has no error (R-S14); no act at C-S6; not in a repair prompt (R-S22) |
 
 R-S8 applied elsewhere (R-S17's R6, R-S35) raises no warning, and its outcome is unchanged.
 
 **CheckReport v5** (`schemas/check-report-v5.schema.json`, written at the build) is v4 with:
 - the two codes;
-- `basis`;
+- `basis`, whose only value is `anonymous`;
 - their keys of either format.
 
 It has no version member, as no CheckReport has. Every v4 report is a valid v5 report. C-S6 accepts a report written by an earlier release and binds it by its hashes (R-S18) without checking it again. Such a report simply lacks the new warnings.
@@ -155,13 +155,13 @@ Attribute relations are chosen at C-S6 (R-S42), so no CheckReport holds them. Th
 |---|---|
 | Channel | stderr of `sdd accept` (C-S6), only when it writes an SDD |
 | Lines | One per unchecked side of each attribute relation given in this act's `relations`, in the order of the SDD's mappings, domain side before range side; no other line |
-| Form | One JSON object per line: `{code, key, field: "relation", value, rule: "R-S42", message, basis}`, `code` **W-ACC-UNCHECKED-DOMAIN** or **W-ACC-UNCHECKED-RANGE**, `message` R-S21's template as at C-S4 |
+| Form | One JSON object per line: `{code, key, field: "relation", value, rule: "R-S42", message, basis}`, `code` **W-CHK-UNCHECKED-DOMAIN** or **W-CHK-UNCHECKED-RANGE**, the codes C-S4 uses (Q18 B), `message` R-S21's template as at C-S4 |
 | Exit code | 0, as without them. stdout and every file written are unchanged |
 | Other commands | None writes such a line. C-S6, when it refuses, writes only its refusal line |
 
-**This changes R-S23's contract.** Until now, stderr on success was empty. A script that treats any stderr output as failure would misread a successful accept. The registrar ruled this channel (Q5 C). The release notes must say it.
+**This changes R-S23's contract.** Until now, stderr on success was empty. A script that treats any stderr output as failure would misread a successful accept. The registrar ruled this channel (Q5 C), and the release notes say: `accept may write warnings to stderr; check the exit code, not stderr, for failure.`
 
-**Carried relations are not reported.** A relation carried from the previous SDD is not "given in this act", so it is not reported again (Q16).
+**Carried relations are not reported.** A relation carried from the previous SDD is not "given in this act", so it is not reported again (Q16 A, ARCH-2026-12-31-012). W-CS6-Δ108 shows it: Cost Center's carried *located in*, both of whose sides are class expressions, writes no line.
 
 ### 3.4 Witness impact
 
@@ -201,13 +201,10 @@ W-CHK-UNCHECKED-DOMAIN · at:Hardware/Location · relation · bfo:BFO_0000171 ·
 
 | The chosen property | Text |
 |---|---|
-| group (c), nothing stated for either side | `{curie} ({label}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.` (today's text, kept) |
 | group (c), both sides only class expressions | `{curie} ({label}) states its domain and range only as class expressions, which this tool does not evaluate, so it checked nothing about the things it connects; that it is offered does not mean it has the right meaning.` |
-| group (c), one side of each basis | `{curie} ({label}) names no {none side} and states its {other side} only as a class expression, which this tool does not evaluate, so it checked nothing about the things it connects; that it is offered does not mean it has the right meaning.` |
-| group (a) or (b), one side unchecked, `none` | `{curie} ({label}) names no {side}, so the tool checked only its {other side}; that it is offered does not mean it has the right meaning.` |
 | group (a) or (b), one side unchecked, `anonymous` | `{curie} ({label}) states its {side} only as a class expression, which this tool does not evaluate, so the tool checked only its {other side}; that it is offered does not mean it has the right meaning.` |
 
-On the bundled list only the class-expression texts can be shown (§3.1). v1.1's W-PRO8-Δ4 note for `bfo:BFO_0000171`, `names no domain or range`, is restated to the class-expression text. Mockups M1 and M2 (§10).
+Under Q15 B only the class-expression texts exist; v1.0's group (c) text, `names no domain or range`, is not shown on this term list (§3.1). v1.1's W-PRO8-Δ4 note for `bfo:BFO_0000171`, `names no domain or range`, is restated to the class-expression text. Mockups M1 and M2 (§10).
 
 ## 4. Item 2 of Draft 1: temporal datatypes (deferred)
 
@@ -286,7 +283,7 @@ Under Q1 B none of these reaches an Inventory: SDD writes its own text (§5.4).
 An Inventory's bytes therefore no longer depend on the build's wording.
 
 The table covers every code of the pinned build's catalogue: NSC-VAL v0.4 §5, 46 codes. That is S00, S01 and S99; the 26 R codes, R22 to R31 included; X01 to X09; and A01 to A08. NSC-E01 never appears in a report.
-- **Six codes keep 1.0.0's wording.** NSC-A01, A03, A05, A06, A07 and X04 each had one fixed sentence in every contract SDD has. So no Inventory that holds only those changes, and 52 witness files are re-issued rather than 99 (§7.4; Q19).
+- **Six codes keep 1.0.0's wording.** NSC-A01, A03, A05, A06, A07 and X04 each had one fixed sentence in every contract SDD has. So no Inventory that holds only those changes, and 52 witness files are re-issued rather than 99 (§7.4). The registrar approved the 46 texts as drafted (Q19 A, ARCH-2026-12-31-012).
 - **Four codes are listed only so that the table is the whole catalogue.** NSC-R30, R31, X08 and X09 are checked only in a contract of version 1.1, which detection refuses.
 
 | Code | SDD's text | Note |
@@ -338,13 +335,28 @@ The table covers every code of the pinned build's catalogue: NSC-VAL v0.4 §5, 4
 | `NSC-A07` | `Observation identity should declare a collisionPolicy.` | 1.0.0's wording; on SDD's corpus |
 | `NSC-A08` | `Two attributes of different entities read the same place in the source.` |  |
 
-### 5.5 A code with no text (Q12)
+### 5.5 A code with no text (Q12 A), and the build-time test
 
-A re-pin MUST give a text for every code of the new build's catalogue, so under the pin a code with no text cannot occur. A later build could still emit one before the table is updated. What SDD does then is Q12 (open, §12). Until it is ruled, the spec states nothing for that case.
+**The fallback.** A diagnostic whose `nscCode` has no text in SDD's table has as `message`:
+
+```
+This release of SDD has no text for {nscCode}.
+```
+
+`{nscCode}` is its own code, for example `This release of SDD has no text for NSC-R32.`. Its `nscCode`, `class` and `path` are still the validator's, and on the page it is a row like any other (RV-O4).
+
+**The build-time test** is `tools/nsc-text-check.mjs`. It is written at the build and run among the build's checks, beside `node tools/vendor-check.mjs`; a nonzero exit fails the build. It finds the pinned build's codes from the vendored build itself:
+1. It imports `CLASS_OF` from `vendor/nsc/src/types.mjs`, the build's own lookup of a code's class. It keeps each candidate code, `NSC-` followed by one of `S`, `R`, `X` and `A` and two digits (400 candidates), for which `CLASS_OF` gives a class. On `d1452d4` that is exactly the 46 codes of §5.4: I checked this by running the same enumeration against NSC's archive of that commit.
+2. It fails if a code so found has no text in SDD's table.
+3. It fails if the table holds a code not so found, so that the table stays the catalogue.
+4. It fails if a string `NSC-` followed by a capital letter and two digits, in a file of `vendor/nsc/src/`, is not among the codes found. This catches a code the build emits without giving it a class. On `d1452d4` those strings are the same 46 codes.
+5. It fails if the closed set of `schemas/inventory-v3.schema.json` is not the table's 46 texts and the fallback.
+
+Under the pin, then, no diagnostic carries the fallback, and no CLI witness can show it: the test is its check.
 
 ### 5.6 Inventory v3, and its schema
 
-**Inventory v3** (`schemas/inventory-v3.schema.json`, written at the build) is Inventory v2 with one narrowing. Each FL-NSC-FINDING's and E-SRC-NSC-INVALID's (`nscCode`, `message`) pair is one of the 46 pairs of §5.4: for each `nscCode`, `message` is that code's text, by `const`. Nothing else changes: members, order, flags and the `source` block are the same. An Inventory has no version member. So an Inventory whose messages are the table's is a valid v3 Inventory, and every v3 Inventory is a valid v2 Inventory.
+**Inventory v3** (`schemas/inventory-v3.schema.json`, written at the build) is Inventory v2 with one narrowing. Each FL-NSC-FINDING's and E-SRC-NSC-INVALID's (`nscCode`, `message`) pair is one of the 46 pairs of §5.4, by one `const` per code, or, for an `nscCode` the table does not hold, `message` is the fallback for that code (§5.5), by the pattern `^This release of SDD has no text for NSC-[A-Z][0-9]{2}\.$`. The closed set is the 46 texts and the fallback (Q12 A). That the code the fallback names is the entry's own `nscCode` is R-S45's, which the schema cannot state. Nothing else changes: members, order, flags and the `source` block are the same. An Inventory has no version member. So an Inventory whose messages are the table's is a valid v3 Inventory, and every v3 Inventory is a valid v2 Inventory.
 
 ### 5.7 Reading Inventory v2 (Q8)
 
@@ -358,7 +370,7 @@ The registrar's condition for the release number of §7.1 is that this release r
   - a Skeleton, PromptSet, CheckReport and SDD bind an Inventory only by its digest (`inventorySha256`, `source.inventorySha256`) and by its item hashes (R-S31);
   - prompts carry no findings.
 
-  So a v2 Inventory gives the same artifacts as the v3 Inventory of the same contract, except for that digest.
+  So a v2 Inventory gives artifacts with the same semantic content and the same item hashes as the v3 Inventory of the same contract. Its digest differs, so every digest and binding that depends on it is recomputed, transitively. The Skeleton's `inventorySha256` changes the Skeleton's bytes and digest, and with them the prompt, the proposals, the CheckReports and the SDD's provenance that embed it. *(Corrected on REV-2026-12-30-007: Draft 2 first said the artifacts were equal except for that digest.)*
 - **Carry:** no effect. R-S17 compares item hashes, never an Inventory's digest, so it carries alike over both.
 - **Errored Inventories:** C-S2 refuses an Inventory with errors whatever its version, so a v2 E-SRC-NSC-INVALID message reaches nothing.
 - **Bytes:** an Inventory v3.1.0 wrote for an admitted contract in SDD's corpus is byte-identical to the v3 Inventory, because its codes are the six whose wording is kept.
@@ -426,10 +438,10 @@ C-S1 and C-S7 give it alike. The refusal is made by detection, before the valida
 | A Skeleton, PromptSet or proposal written by v3.1.0 | Read as today |
 | A CheckReport written by v3.1.0 or earlier (C-S5, C-S6) | Accepted, bound by its hashes (R-S18) |
 | An NSC contract of another `contractVersion` | Refused, E-USAGE (§6) |
-| A committed `sdd-work/4` review, of v3.0 or v3.1 (page) | **Not rebuilt.** The view is ARCH-2026-12-30-011's: what the SDD records and its own records, and, where the mismatch text would stand, the notice naming the release that made the review (`{release}`, `v3.0` or `v3.1`, from its `basis.version`, major and minor). No review details are shown, and there is no **Export review details** or **Remove review details**. **New SDD from this** is enabled. Opening writes nothing, and the work files stay committed and byte-identical (the registrar's replay ruling) |
-| — its notice, v3.0 (SDD cites `a9e01756…`) | Exactly ARCH-011's text: `This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.` (W-PRJ-Δ22, unchanged) |
-| — its notice, v3.1 (SDD cites `be994b77…`) | **Q14 (open).** The registrar's text ends `in which every mapping is decided again`, which is untrue here: the SDD cites the bundled list, so New SDD from this carries every mapping (W-PRJ-Δ23) |
-| An `sdd-work/4` draft, of v3.0 or v3.1 (page) | Listed with its counts and can be discarded. **Not continued** (Q7 A): `This draft was started by an earlier release (sdd-work/4, SDD {release}) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.` (W-PRJ-Δ24, mockup M5) |
+| A committed `sdd-work/4` review, of v3.0 or v3.1 (page) | **Not rebuilt.** The view is ARCH-2026-12-30-011's: what the SDD records and its own records, and, where the mismatch text would stand, the notice naming the release that made the review (`{release}`, `v3.0` or `v3.1`, from its `basis.version`, major and minor). No review details are shown, and there is no **Export review details** or **Remove review details**. **New SDD from this** is enabled. Opening writes nothing, and the work files stay committed and byte-identical (ARCH-2026-12-30-011, extended by ARCH-2026-12-31-012, which amends, for v3.0 and v3.1 reviews, CV-O4's rule that a committed review rebuilds by the rules it was written under) |
+| — its notice, v3.0 (SDD cites `a9e01756…`) | Exactly ARCH-011's text: `This review was made with SDD v3.0, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.0's page, or after a rebuild here: New SDD from this starts a new review, in which every mapping is decided again.` (W-PRJ-Δ22, unchanged; kept by Q14) |
+| — its notice, v3.1 (SDD cites `be994b77…`) | Exactly `This review was made with SDD v3.1, and this release does not rebuild it. The SDD is intact: this shows what it records. Its details open with SDD v3.1's page. New SDD from this starts a new review, in which its mappings carry.` (Q14, ARCH-2026-12-31-012: the notice is release-specific). **For the registrar's confirmation.** His words are "history isn't replayable; mappings carry; the SDD is unaffected." I checked each clause. This release does not rebuild the review. The SDD and its work file are untouched. v3.1's page rebuilds v3.1 reviews (v1.1's CV-O4). **New SDD from this** carries every mapping whose item is unchanged, because a v3.1 SDD cites the bundled term list and this release changes no item hash, key or `terms_sha256` (R-S17; W-PRJ-Δ23). A mapping whose item has changed in the project's schema reopens, as it always does |
+| An `sdd-work/4` draft, of v3.0 or v3.1 (page) | Listed with its counts and can be discarded. **Not continued** (Q7 A): `This draft was started by an earlier release (sdd-work/4, SDD {release}) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.` (W-PRJ-Δ24, mockup M5). The text replaces D5 for such a draft, and **Discard draft** is its only control (CC-10 A, ARCH-2026-12-31-012) |
 | `sdd-work/3` | Its pinned v2.0.0 replay, unchanged |
 | `sdd-work/2`, `/1` | As today |
 
@@ -453,7 +465,7 @@ C-S1 and C-S7 give it alike. The refusal is made by detection, before the valida
   - `nsc/sdd-jira-users.jsonld` and its four rerun plans.
 - **From R-S45 (2):** `nsc/inventory-repeated-id.jsonld` and `nsc/inventory-duplicate-member.jsonld`.
 
-The full list is in [`spec.md`](spec.md) §2. Their v1.1 bytes are kept under `fixtures/witnesses/superseded/v11/` with their hashes, as v1.0's are under `superseded/v10/` (Q17). No input fixture changes. Had SDD's texts differed from 1.0.0's for every corpus code, 21 Inventories would change and 99 files in all.
+The full list is in [`spec.md`](spec.md) §2. Their v1.1 bytes are kept under `fixtures/witnesses/superseded/v11/` with their hashes, as v1.0's are under `superseded/v10/` (Q17 A, ARCH-2026-12-31-012). No input fixture changes. The rulings of 2026-12-31 change no count: no current file holds a `none` basis or a C-S6 stderr line (Q15 B, Q16 A, Q18 B). W-CS6-Δ108 adds four new files (§9.1). Had SDD's texts differed from 1.0.0's for every corpus code, 21 Inventories would change and 99 files in all.
 
 ## 8. Compatibility checks
 
@@ -467,7 +479,7 @@ The full list is in [`spec.md`](spec.md) §2. Their v1.1 bytes are kept under `f
 | CC-7 | EG and the RML consumer accept a new `sddVersion` and temporal datatypes | | **moot** (Q2 D: SDD version 4 unchanged) |
 | CC-8 | `anonymous_sides` equals an independent rdflib computation, and `terms_sha256` is unchanged | Spec, then generator | **done by the spec** (31 entries, `spec.md` §2); the aid script is pending |
 | CC-9 | Each reader of `sdd-relay-material/3` accepts CheckReport v5 entries with `basis` | Builder | pending |
-| CC-10 | On an `sdd-work/4` draft of v3.1, the page shows the `sdd-work/4` text. Whether D5 (the tool-changed state of the project standard) also shows is not stated; the builder confirms which, and the spec is clarified if both would | Builder | pending |
+| CC-10 | On an `sdd-work/4` draft, of v3.0 or v3.1, the page shows only the `sdd-work/4` text, not D5, and **Discard draft** is the only control (the registrar's ruling, CC-10 A, ARCH-2026-12-31-012) | Builder | pending |
 | CC-11 | E-O3 (≤ 4,194,304 bytes) after the re-pin. The current engine's validator grows from 248,382 to 301,939 bytes of source. If the bundle holds identical modules once, today it holds one copy shared with the pinned engines, and afterwards two. The page would then grow by up to about 302 KB, from 3,421,734 to at most about 3.72 MB. Not measured | Builder | pending |
 
 ## 9. Witnesses, fixtures and scenes (all pending)
@@ -478,9 +490,9 @@ Each file below is specified for the reference generator to issue from the spec,
 
 | Witness | Inputs | Expected |
 |---|---|---|
-| **W-CS1-Δ35** (a datetime `enum` value not in NSC's form) | new `fixtures/nsc/invalid/datetime-enum-jira.contract.json`: teams with `att:#/Updated` (kind `datetime`, `enum` `["2024-01-15T10:30:00.000+0000"]`) | exit 1, → `nsc/inventory-datetime-enum-jira.jsonld`; `errors` exactly one E-SRC-NSC-INVALID, NSC-R14, `validity`, `/entities/0/attributes/4/constraints/enum`, R14's text |
-| **W-CS1-Δ36** (control: in form) | new `fixtures/nsc/datetime-enum.contract.json` (`["2024-01-15T10:30:00Z"]`) | exit 0, → `nsc/inventory-datetime-enum.jsonld`; admitted; FL-DATATYPE-PENDING on Updated |
-| **W-CS1-Δ37** (a 1.1 member in a 1.0 contract) | new `fixtures/nsc/invalid/supertypes.contract.json` | exit 1, → `nsc/inventory-supertypes.jsonld`; NSC-R22 at `/entities/0/supertypes`, R22's text |
+| **W-CS1-Δ35** (a datetime `enum` value not in NSC's form) | new `fixtures/nsc/invalid/datetime-enum-jira.contract.json`: teams with `att:#/Updated` (kind `datetime`, `enum` `["2024-01-15T10:30:00.000+0000"]`), `provenance.contractSha256` recomputed by the pinned validator | exit 1, → `nsc/inventory-datetime-enum-jira.jsonld`; `errors` exactly one E-SRC-NSC-INVALID, NSC-R14, `validity`, `/entities/0/attributes/4/constraints/enum`, R14's text |
+| **W-CS1-Δ36** (control: in form) | new `fixtures/nsc/datetime-enum.contract.json`: Δ35's contract with `["2024-01-15T10:30:00Z"]`, and `provenance.contractSha256` recomputed for those bytes (without it the validator refuses with NSC-R16) | exit 0, → `nsc/inventory-datetime-enum.jsonld`; admitted; FL-DATATYPE-PENDING on Updated |
+| **W-CS1-Δ37** (a 1.1 member in a 1.0 contract) | new `fixtures/nsc/invalid/supertypes.contract.json`: teams with `"supertypes": ["ent:#"]`, `provenance.contractSha256` recomputed | exit 1, → `nsc/inventory-supertypes.jsonld`; NSC-R22 at `/entities/0/supertypes`, R22's text |
 | **W-CS1-Δ38** (`contractVersion` `"1.1"`) | new `fixtures/nsc/invalid/contract-version-1.1.contract.json` | exit 2, §6's detail, nothing written |
 | **W-CS1-Δ39** (no `contractVersion`) | new `fixtures/nsc/invalid/contract-version-absent.contract.json` | exit 2, the "with no contractVersion" detail |
 | **W-CS1-Δ15**, **Δ22**, restated | as today | R01's and S00's texts; `nscCode`, `class`, `path` the validator's; Δ22 still fails an implementation that parses before validating |
@@ -490,9 +502,10 @@ Each file below is specified for the reference generator to issue from the spec,
 | **W-CS4-Δ16** | | unchanged (Q6 B), stated |
 | **W-CS4-Δ44** (`sdd:NoRelation` where the relation would be unchecked) | new `full/proposal-location-norelation.txt` | → `full/check-report-location-norelation.jsonld`: Δ15's six without Location's two. Control W-CS4-Δ15 |
 | **W-CS4-Δ45** (an unchecked side beside an Agent warning) | new `full/proposal-agent-aggregate.txt`: `proposal-agent` with Department's relation `cco:ont00001782` | → `full/check-report-agent-aggregate.jsonld`: on Department W-CHK-RANGE-AGENT (*Agent is a subclass of object aggregate* not stated), then UNCHECKED-RANGE `anonymous`. Control W-CS4-Δ32 |
-| **W-CS6-Δ85**, restated | as today | exit 0, the SDD as before; stderr exactly two lines, W-ACC-UNCHECKED-DOMAIN then -RANGE on `at:Organization/Cost Center`, `bfo:BFO_0000171`, `basis` `anonymous` |
+| **W-CS6-Δ85**, restated | as today | exit 0, the SDD as before; stderr exactly two lines, W-CHK-UNCHECKED-DOMAIN then -RANGE (Q18 B) on `at:Organization/Cost Center`, `bfo:BFO_0000171`, `basis` `anonymous` |
 | **W-CS6-Δ21**, restated | | stderr empty (both sides named): Δ85's control |
 | **W-CS6-Δ68**, restated | | stderr only the refusal line, though *has participant*'s range is a class expression |
+| **W-CS6-Δ108** (a carried relation is not reported; Q16 A) | `--previous minimal/sdd-org-process-located.jsonld`; new `minimal/prompt-name-located.txt` (C-S3, `--keys ["at:Organization/Name"]` and that previous SDD), new `minimal/proposal-name-located.txt`, new `minimal/check-report-name-located.jsonld`; decisions by "Dana": Name `accept`, no `relations` | exit 0, → new `minimal/sdd-name-located.jsonld`: Name re-accepted by Dana; Cost Center's mapping, `relation` `bfo:BFO_0000171` included, and both things byte-identical to the previous SDD's; **stderr empty**. Control W-CS6-Δ85 |
 | **W-CS6-Δ16**, restated | | its report also warns on Location; still validated |
 | **W-CS7-Δ17**, restated | | `nsc/check-report-jira-users.jsonld` gains UNCHECKED-RANGE on `att:#/issues/[]/fields/reporter` (`bfo:BFO_0000057`); the plan's keys as stated |
 | **W-CS7-Δ29** (another contract version on rerun) | the 1.1 contract + `nsc/sdd.jsonld` | exit 2, W-CS1-Δ38's detail; no Inventory, no RerunPlan |
@@ -504,7 +517,7 @@ Each file below is specified for the reference generator to issue from the spec,
   - the 2 of `full/proposal-batch2.txt` give 356 cases;
   - in all 1,602 cases, exhaustively.
 - *Property:* a field with no error, no W-CHK-RANGE-UNRESOLVED and a value other than `sdd:NoRelation` has exactly one W-CHK-UNCHECKED-DOMAIN iff the term list names no domain for its value, and exactly one -RANGE likewise.
-  - Each has `basis` `anonymous` iff `anonymous_sides` lists that side.
+  - Each has `basis` `anonymous`, and `anonymous_sides` lists that side. V-S11 has no `none` branch (Q15 B).
   - No other field has either (none of batch 2's, which are unresolved).
   - The order is R-S20's.
 
@@ -521,8 +534,8 @@ Each file below is specified for the reference generator to issue from the spec,
 | **W-PRO7-Δ5** (SDD's text) | teams: `FL-NSC-FINDING · ent:# · NSC-A05 · /entities/0/identity · R-S30 — advisory: Entity has provisional identity.`; `provisional identity` shown nowhere |
 | **W-PRJ-N**, noted | the record names this release; a v3.1.0 draft is not continued |
 | **W-PRJ-Δ22** | unchanged: the v3.0 notice |
-| **W-PRJ-Δ23** (a v3.1.0 review, not rebuilt) | The frozen `src/test/fixtures/v310-build-project.json` (written by v3.1.0's code before any v1.2 change; `minimal-organization.json`; one committed SDD from `minimal/proposal-pasted.txt`; its work file with `basis.version` `3.1.0`, `basis.termsSha256` `be994b77…`; one draft). The view shows what the SDD records, its own records and the v3.1 notice (text per Q14); no mismatch text, no review details, no Export or Remove; opening writes nothing; requests `[]`. **New SDD from this** → `Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.`, every item `Accepted by Aaron Damiano`. Control W-PRJ-N |
-| **W-PRJ-Δ24** (a v3.1.0 draft, not continued) | In Δ23's project, its draft (W-PRJ-Δ1's steps up to its close) is listed with `○ 1`; opening it shows the `sdd-work/4` text with `SDD v3.1` and **Discard draft**, and no control that continues it; its work file is byte-identical. Control W-PRJ-Δ1 |
+| **W-PRJ-Δ23** (a v3.1.0 review, not rebuilt) | The frozen `src/test/fixtures/v310-build-project.json` (written by v3.1.0's code before any v1.2 change; `minimal-organization.json`; one committed SDD from `minimal/proposal-pasted.txt`; its work file with `basis.version` `3.1.0`, `basis.termsSha256` `be994b77…`; one draft). The view shows what the SDD records, its own records and exactly the v3.1 notice of §7.2 (for the registrar's confirmation); no mismatch text, no review details, no Export or Remove; opening writes nothing; requests `[]`. **New SDD from this** → `Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.`, every item `Accepted by Aaron Damiano`. Control W-PRJ-N |
+| **W-PRJ-Δ24** (a v3.1.0 draft, not continued) | In Δ23's project, its draft (W-PRJ-Δ1's steps up to its close) is listed with `○ 1`; opening it shows the `sdd-work/4` text with `SDD v3.1` and **Discard draft**, and no control that continues it; D5's state and text are not shown, and **Discard draft** is its only control (CC-10 A); its work file is byte-identical. Control W-PRJ-Δ1 |
 
 **UI contract additions** (pending, for the contract's owner; this draft does not edit `harness/UI-CONTRACT.md`):
 - the third `<optgroup>` label and the suffixed option texts;
@@ -552,9 +565,9 @@ Each mockup describes one state of the page. The texts are §3.5's, §6's and §
   - `at:Hardware/Location`, in a validated reply, lists two warning rows in RV-O4's format, under the status `validated` (RV-O1), with no new control: the W-CHK-UNCHECKED-DOMAIN row, then the W-CHK-UNCHECKED-RANGE row.
   - `at:Person/Department`, in the Agent case of W-PRO4-Δ5, lists the W-CHK-RANGE-AGENT row, then the W-CHK-UNCHECKED-RANGE row.
 - **M3, a 1.1 contract opened.** No inventory summary, no items and no **Build prompt**. One problem row: `E-USAGE · — · — · — · — — the input is a Normalized Source Contract of contractVersion "1.1"; this release reads only contractVersion "1.0"`.
-- **M5, an `sdd-work/4` draft.** Its entry in the project list shows its counts. Opening it shows the `sdd-work/4` text naming `SDD v3.0` or `SDD v3.1`, and **Discard draft**, with no other control.
+- **M5, an `sdd-work/4` draft.** Its entry in the project list shows its counts. Opening it shows the `sdd-work/4` text naming `SDD v3.0` or `SDD v3.1`, and **Discard draft**, with no other control. D5's tool-changed state is not shown (CC-10 A).
 - **M6, contract findings in SDD's text.** Under `Contract findings (n)`, a finding's message is SDD's text, for example `Entity has provisional identity.`. It is shown as the tool's own text, not quoted as the validator's. The code, class and path are quoted as today. The layout is unchanged.
-- **M7, a v3.1 review opened.** The saved-SDD view of W-PRJ-Δ23: the notice where the mismatch text would stand, with its text per Q14. Below it, what the SDD records. The SDD's **⋯** has no **Export review details** and no **Remove review details**, and **New SDD from this** is enabled.
+- **M7, a v3.1 review opened.** The saved-SDD view of W-PRJ-Δ23: the notice where the mismatch text would stand, exactly §7.2's v3.1 text. Below it, what the SDD records. The SDD's **⋯** has no **Export review details** and no **Remove review details**, and **New SDD from this** is enabled.
 
 (Draft 1's M4, the temporal contract, is withdrawn.)
 
@@ -564,59 +577,71 @@ Each mockup describes one state of the page. The texts are §3.5's, §6's and §
 |---|---|---|
 | **AC1** | Every unchecked side of a relation in a validated reply, other than one beside W-CHK-RANGE-UNRESOLVED, is named in its report and shown on its item | W-CS4-Δ15, Δ16, Δ44, Δ45; V-S11; W-PRO4-Δ4, Δ5 |
 | **AC2** | The chooser never offers a property with an unchecked side without saying so | W-PRO8-Δ4, Δ40 |
-| **AC3** | C-S6 writes each unchecked side of an attribute relation it is given on stderr, with exit 0, and writes no such line otherwise | W-CS6-Δ85, Δ21, Δ68 |
+| **AC3** | C-S6 writes each unchecked side of an attribute relation given in its act on stderr, with exit 0, and writes no such line for a carried relation, a refused act or a relation with both sides named | W-CS6-Δ85; W-CS6-Δ108 (carried, not reported); W-CS6-Δ21, Δ68 |
 | **AC4** | The validator is 1.2.0, and item hashes and `computedSha256` are unchanged on every contract | `vendor-check`; CC-3; only §7.4's 52 files change |
-| **AC5** | Replay as ruled. **Frozen before any v1.2 change**, from the v3.1.0 code: a project with a committed `sdd-work/4` review and an unfinished `sdd-work/4` draft (`src/test/fixtures/v310-build-project.json`). This release rebuilds neither: the review shows the v3.1 notice and what its SDD records, and the draft is listed, can be discarded and is not continued. Opening writes nothing, and both work files stay byte-identical. v3.0's frozen project still shows the v3.0 notice. `sdd-work/3` is still replayed by the pinned v2.0.0 engine | W-PRJ-Δ22, Δ23, Δ24; the existing `sdd-work/3` scenes |
-| **AC6** | Every NSC diagnostic carries SDD's text for its code, with the validator's code, class and path. Every Inventory written is v3, and every v2 Inventory is read | W-CS1-Δ15, Δ22, Δ35, Δ37; W-CS2-Δ7; W-PRO7-Δ4, Δ5 |
+| **AC5** | Replay as ruled (ARCH-2026-12-30-011, extended by ARCH-2026-12-31-012). **Frozen before any v1.2 change**, from the v3.1.0 code: a project with a committed `sdd-work/4` review and an unfinished `sdd-work/4` draft (`src/test/fixtures/v310-build-project.json`). This release rebuilds neither: the review shows the v3.1 notice and what its SDD records, and the draft is listed, can be discarded and is not continued. Opening writes nothing, and both work files stay byte-identical. v3.0's frozen project still shows the v3.0 notice. `sdd-work/3` is still replayed by the pinned v2.0.0 engine | W-PRJ-Δ22, Δ23, Δ24; the existing `sdd-work/3` scenes |
+| **AC6** | Every NSC diagnostic carries SDD's text for its code, or the fallback for a code the table does not hold, with the validator's code, class and path. The build fails if the table does not cover the pinned build's catalogue. Every Inventory written is v3, and every v2 Inventory is read | W-CS1-Δ15, Δ22, Δ35, Δ37; W-CS2-Δ7; W-PRO7-Δ4, Δ5; `tools/nsc-text-check.mjs` |
 | **AC7** | Another `contractVersion` is refused, with its version named, before validation | W-CS1-Δ38, Δ39; W-CS7-Δ29; W-PRO7-Δ3 |
 
-## 12. Open questions
+## 12. Rulings, and what is still open
 
-Each question has neutral options and no recommendation.
+No question is open. The registrar's rulings of 2026-12-30 (Q1 to Q11, and the replay of earlier work) are applied throughout. Those of 2026-12-31 are recorded in ARCH-2026-12-31-012:
 
-| # | Question | Options |
-|---|---|---|
-| **Q12** | What does SDD do with a diagnostic whose code has no SDD text (a build newer than the table)? | (A) a generic text naming the code, for example `NSC {code}: this release has no text for this code.`; (B) refuse the contract, E-USAGE, exit 2, because the pinned build and the table disagree; (C) copy the validator's message for that code only |
-| **Q13** | Does this release read Inventory v2? | **Ruled** (Q8, 2026-12-30): it does. §5.7 shows the cost is small |
-| **Q14** | The notice for a v3.1 review. Its SDD cites the bundled term list, so **New SDD from this** carries every mapping, and ARCH-2026-12-30-011's last clause, `in which every mapping is decided again`, is untrue for it | (A) a v3.1 variant of the last clause, for example `New SDD from this starts a new review, in which every mapping is carried and can be reconsidered.`; (B) end the notice at `New SDD from this starts a new review.` for both releases (this changes ARCH-011's v3.0 text); (C) keep the registrar's text for both releases |
-| **Q15** | Basis `none` cannot occur on the bundled list (§3.1) | (A) keep it in the rule, the schema and the texts, for a later pin, unwitnessed on this list; (B) drop it until a pin needs it, so `basis` is `anonymous` only |
-| **Q16** | Which attribute relations C-S6's stderr reports | (A) only those given in this act's `relations` (as written); (B) every attribute relation of the SDD written, carried ones included |
-| **Q17** | The folder for the v1.1 bytes of the 52 re-issued files | (A) `fixtures/witnesses/superseded/v11/` (as written); (B) another name |
-| **Q18** | The codes on C-S6's stderr | (A) W-ACC-UNCHECKED-DOMAIN and W-ACC-UNCHECKED-RANGE (as written); (B) W-CHK-UNCHECKED-DOMAIN and -RANGE, the same codes as C-S4's |
-| **Q19** | The wording of the six codes whose 1.0.0 message was one fixed sentence (NSC-A01, A03, A05, A06, A07, X04) | (A) keep 1.0.0's wording (as written; 52 files re-issued); (B) write all 46 texts afresh in one style (99 files re-issued) |
+| # | Question | Ruling | Where it lands |
+|---|---|---|---|
+| **Q12** | A diagnostic whose code has no SDD text | **A.** A generic text naming the code, `This release of SDD has no text for {nscCode}.`. A build-time test fails the build if the table does not cover every code of the pinned validator. The closed set is the 46 texts and that fallback | §5.5, §5.6; R-S45 |
+| **Q13** | Does this release read Inventory v2? | Ruled with Q8 (2026-12-30): it does | §5.7; R-S45 |
+| **Q14** | The notice for a v3.1 review | **Release-specific.** v3.0 reviews keep ARCH-2026-12-30-011's text; v3.1 reviews have their own text, for the registrar's confirmation | §7.2; CV-O4, RV-O1; W-PRJ-Δ22, W-PRJ-Δ23 |
+| **Q15** | Basis `none` | **B.** Dropped until a pin needs it; `basis` is `anonymous` only | §3.1, §3.2, §3.5, §9.1; R-S21, R-S44, CV-O2, RV-O1, V-S11 |
+| **Q16** | Which attribute relations C-S6's stderr reports | **A.** Only those given in that act | §3.3, §11; R-S23, R-S44; W-CS6-Δ108 |
+| **Q17** | The folder for the v1.1 bytes | **A.** `fixtures/witnesses/superseded/v11/` | §7.4; SDD §11 |
+| **Q18** | The codes on C-S6's stderr | **B.** W-CHK-UNCHECKED-DOMAIN and W-CHK-UNCHECKED-RANGE, reused | §3.3; R-S21, R-S23, R-S44; W-CS6-Δ85 |
+| **Q19** | The six codes' wording | **A.** The 46 texts approved as drafted | §5.4; R-S45 |
+| **CC-10** | D5 and the `sdd-work/4` text on such a draft | **A.** The `/4` text replaces D5 | §7.2, §8; CV-O4, W-PRJ-N, W-PRJ-Δ24 |
 
-**Where the rulings meet v1.1's text** (for the registrar's attention; each is resolved in the v1.2 text unless it is a question above):
-1. **The v3.1 notice** (Q14): ARCH-011's text was written for v3.0 reviews, whose SDDs cite another term list.
+ARCH-2026-12-31-012 also records the extension of ARCH-2026-12-30-011's no-rebuild rule to v3.1 reviews and `sdd-work/4` drafts (§7.2).
+
+**The reviewer's two corrections** (REV-2026-12-30-007), applied:
+- (a) **W-CS1-Δ36** recomputes `provenance.contractSha256` after changing the enum, as its recipe now says (§9.1). Without it, the validator refuses with NSC-R16.
+- (b) **R-S45, §5.7 and the record** now state equality of semantic content and item hashes, with dependent digests and bindings recomputed transitively. They no longer claim byte equality except for the Inventory digest. W-CS2-Δ7's narrower claim about the Skeleton stays.
+
+**Awaiting the registrar's confirmation:**
+- the v3.1 notice's text (§7.2);
+- the release number (Q8, §7.1).
+
+**Where the rulings meet v1.1's text** (each is resolved in the v1.2 text):
+1. **The notice** (Q14): ARCH-011's text was written for v3.0 reviews, whose SDDs cite another term list. It is kept for them, and v3.1 reviews have their own text.
 2. **The decision of 2026-12-05.** "Diagnostics kept whole" is amended for the message (Q1 B). R-S25 and R-S30 no longer copy it, and RV-O4 no longer quotes it as the validator's.
 3. **R-S23.** v1.1 has stderr empty on success. Q5 C adds lines to a successful C-S6 (§3.3).
 4. **R-S25's pin sentence.** v1.1 pins "the build NSC-GEN vendors"; v1.2 pins NSC's release (§5.1).
 5. **v1.1's group (c) note.** `names no domain or range` for `bfo:BFO_0000171` (W-PRO8-Δ4) is inaccurate on CCO 2.2; it is restated (§3.5).
 6. **CV-O4.** "Sessions saved by this release are `sdd-work/4`" becomes `sdd-work/5`. v1.1 rebuilds v3.1 reviews; v1.2 does not.
-7. **Draft 1's basis-`none` witnesses** (W-CS4-Δ44 with *has recipient*, Owner's `cco:ont00001925`) cannot occur on CCO 2.2 and are replaced (§3.4).
+7. **Draft 1's basis-`none` witnesses** (W-CS4-Δ44 with *has recipient*, Owner's `cco:ont00001925`) cannot occur on CCO 2.2 and are replaced (§3.4), and basis `none` is dropped (Q15 B).
+8. **D5.** v1.1's W-PRJ-N says a draft saved under v3.0.0 shows D5. Under v1.2 an `sdd-work/4` draft, of v3.0 or v3.1, shows its own text instead (CC-10 A).
 
 ## 13. Plan
 
 | Step | Who | What |
 |---|---|---|
-| 1 | Reviewer (Codex) | Review Draft 2 under `review/PROTOCOL.md` |
-| 2 | Registrar | Review Draft 2 and the mockups; rule Q12, Q14 to Q19; confirm the release number (Q8) |
+| 1 | Reviewer (Codex) | Review the revised Draft 2 under `review/PROTOCOL.md` (after REV-2026-12-30-007) |
+| 2 | Registrar | Review Draft 2 and the mockups; confirm the v3.1 notice's text (§7.2) and the release number (Q8) |
 | 3 | Builder | **Before any change**, freeze `src/test/fixtures/v310-build-project.json` from the v3.1.0 code: a committed review and an unfinished draft (AC5). No engine is pinned |
 | 4 | SDD (spec) | The final text on the rulings |
 | 5 | Generator | `anonymous_sides` and its aid; the new fixtures and witnesses (§9.1); the re-issue of §7.4, with the v1.1 bytes under `superseded/v11/` |
-| 6 | Builder | `anonymous_sides` in `tools/build-term-list.mjs` (`terms_sha256` unchanged). R-S44 in the checker, with CheckReport v5. C-S6's stderr lines. R-S45's table, with Inventory v3 written and v2 read. The re-pin to `d1452d4`, with `PROVENANCE.md`. The detection detail. On the page: the chooser's heading, suffixes and notes; RV-O4's message; `sdd-work/5`; the `/4` notice and draft text. Tests; E-O3 measured (CC-11); CC-4, CC-5, CC-9, CC-10 |
+| 6 | Builder | `anonymous_sides` in `tools/build-term-list.mjs` (`terms_sha256` unchanged). R-S44 in the checker, with CheckReport v5. C-S6's stderr lines. R-S45's table and fallback, with Inventory v3 written and v2 read, and the build-time test `tools/nsc-text-check.mjs`. The re-pin to `d1452d4`, with `PROVENANCE.md`. The detection detail. On the page: the chooser's heading, suffixes and notes; RV-O4's message; `sdd-work/5`; the `/4` notice and draft text. Tests; E-O3 measured (CC-11); CC-4, CC-5, CC-9, CC-10 |
 | 7 | Judge | The witnesses, V-S11, the scenes, the UI contract additions |
-| 8 | SDD | Known Limitations; release notes. These must say three things: C-S6 now writes advice on stderr when it succeeds; an `sdd-work/4` draft is not continued, so finish it before upgrading; and v3.0 and v3.1 reviews are shown, not rebuilt |
+| 8 | SDD | Known Limitations; release notes. They must say `accept may write warnings to stderr; check the exit code, not stderr, for failure.`; that an `sdd-work/4` draft is not continued, so finish it before upgrading; and that v3.0 and v3.1 reviews are shown, not rebuilt |
 | 9 | Registrar | Merge and release decision |
 
 ## 14. Estimate
 
-**About 6 to 7.5 agent-days of effort, and about 4 to 6 working days elapsed** from the registrar's approval to a release candidate. The generator and judge work alongside the builder. This is within the 3 to 6 days the orchestrator gave the registrar, but not at its low end.
+**About 6.25 to 7.75 agent-days of effort, and about 4 to 6 working days elapsed** from the registrar's approval to a release candidate. The generator and judge work alongside the builder. This is within the 3 to 6 days the orchestrator gave the registrar, but not at its low end.
 
 | Role | Work | Days |
 |---|---|---|
-| Builder | Freeze the v3.1.0 project (0.25); `anonymous_sides` (0.25); R-S44 and CheckReport v5 (0.5); C-S6's stderr (0.25); R-S45, Inventory v3 and reading v2 (0.5); the re-pin and the detection detail (0.5); the page (1 to 1.5); tests, site build, browser harnesses, SHACL, CC-4, CC-5, CC-9, CC-10 and CC-11 (0.5 to 0.75) | 3.75 to 4.5 |
-| Generator | Five contracts, a v2 Inventory, two proposals, six new outputs, the aid, and the re-issue of 52 files | about 1 |
-| Judge | 9 new and 12 restated service witnesses, stderr included; V-S11 (1,602 cases); 8 new scenes, two of them H-O3 project scenes, and 3 restated or noted | about 1 |
+| Builder | Freeze the v3.1.0 project (0.25); `anonymous_sides` (0.25); R-S44 and CheckReport v5 (0.5); C-S6's stderr (0.25); R-S45, its fallback, Inventory v3 and reading v2 (0.5); the build-time test (0.25); the re-pin and the detection detail (0.5); the page (1 to 1.5); tests, site build, browser harnesses, SHACL, CC-4, CC-5, CC-9, CC-10 and CC-11 (0.5 to 0.75) | 4 to 4.75 |
+| Generator | Five contracts, a v2 Inventory, three proposals, nine new outputs (W-CS6-Δ108's four files included), the aid, and the re-issue of 52 files | about 1 |
+| Judge | 10 new and 12 restated service witnesses, stderr included; V-S11 (1,602 cases); 8 new scenes, two of them H-O3 project scenes, and 3 restated or noted | about 1 |
 | Review | Codex on Draft 2 and on the build; the spec's final text | 0.5 to 1 |
 
 **Against Draft 1's scope:**
@@ -627,10 +652,11 @@ Each question has neutral options and no recommendation.
 - **Added:**
   - SDD's text table and Inventory v3 (about 0.5 day);
   - C-S6's stderr channel (0.25);
+  - the fallback's build-time test (0.25), on the ruling of 2026-12-31;
   - the v3.1 notice and draft scenes (0.25).
 
 **Risks:**
-- Q14's ruling changes one notice.
+- The registrar's confirmation of the v3.1 notice may change one text.
 - E-O3 (CC-11) is unmeasured.
 - If the builder finds that a reader of `sdd-relay-material/3` rejects `basis` (CC-9), that reader needs a change.
 
@@ -654,4 +680,4 @@ Each question has neutral options and no recommendation.
 | OS-15, OS-16 | none new | OS-15 is v1.1's CCO move; OS-16's subject (temporal claims) is out |
 | `superseded/v1.0/` | `superseded/v11/` | v1.1 has `superseded/v10/` |
 | Validator 1.1.1 at `4651336` | 1.2.0 at `d1452d4` | Q11 B |
-| Q1 to Q10 | ruled; Q12 to Q19 here | |
+| Q1 to Q10 | ruled 2026-12-30; Q12 to Q19 and CC-10 ruled 2026-12-31 | ARCH-2026-12-31-012 |
